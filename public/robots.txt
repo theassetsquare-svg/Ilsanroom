@@ -28,10 +28,18 @@ Allow: /
 User-agent: Yeti
 Content-Signal: search=yes, ai-input=yes
 Allow: /
+Disallow: /nights/dapsimnimiraclenight/
+Disallow: /region/%EB%8B%B5%EC%8B%AD%EB%A6%AC/nights/
+Disallow: /region/%EB%8B%B5%EC%8B%AD%EB%A6%AC/$
+Disallow: /og/dapsimni-yjs-
 
 User-agent: NaverBot
 Content-Signal: search=yes, ai-input=yes
 Allow: /
+Disallow: /nights/dapsimnimiraclenight/
+Disallow: /region/%EB%8B%B5%EC%8B%AD%EB%A6%AC/nights/
+Disallow: /region/%EB%8B%B5%EC%8B%AD%EB%A6%AC/$
+Disallow: /og/dapsimni-yjs-
 
 User-agent: Daumoa
 Content-Signal: search=yes, ai-input=yes

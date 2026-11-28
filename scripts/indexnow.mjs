@@ -14,6 +14,7 @@
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { resolve } from 'path';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const SITE = 'nolcool.com';
 // [놀쿨11-3] 키는 위성 indexnow-send.mjs 방식 — public/ 의 키 파일(<32hex>.txt)에서 읽는다. 환경변수는 있을 때만 우선.
@@ -92,7 +93,7 @@ async function main() {
 
   const prev = readSnapshot();
   const firstRun = Object.keys(prev).length === 0;
-  const changed = diffChanged(current, prev);
+  const changed = withoutNaverHidden(diffChanged(current, prev)); // [등록87-1] 네이버에 내지 않는 쪽 뺌
 
   console.log(`📊 sitemap ${total}개 · 직전 스냅샷 ${Object.keys(prev).length}개 · 변경/신규 ${changed.length}개${firstRun ? ' (최초 실행 — 전량이 신규)' : ''}`);
 

@@ -20,6 +20,7 @@
 import https from 'https';
 import fs from 'fs';
 import path from 'path';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const BASE = 'https://nolcool.com';
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
@@ -161,6 +162,7 @@ async function runAudit(venues) {
 }
 
 async function submitIndexNow(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
   if (!INDEXNOW_KEY || urls.length === 0) return { skipped: true };
   const body = { host: 'nolcool.com', key: INDEXNOW_KEY, keyLocation: `${BASE}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 1000) };
   const results = [];

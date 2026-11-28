@@ -147,6 +147,12 @@ export const PAGE_CARD = {
   '/region/대전/nights/': { file: 'region-daejeon-nights-call-card-v1', kind: 'ad', shop: '대전원나이트', hue: 330, google: true, altFull: true, variant: 'right-top' },
   '/tag/대전나이트/': { file: 'tag-daejeon-night-call-card-v1', kind: 'ad', shop: '대전원나이트', hue: 100, google: true, altFull: true, variant: 'one-mid' },
   '/region/대전/': { file: 'region-daejeon-call-card-v1', kind: 'ad', shop: '대전원나이트', hue: 225, google: true, altFull: true, variant: 'left-split-low' },
+  // [등록87-1 · 대표님 2026-11-29 03:15 · 06:1x 「답십리미라클나이트 광고주 유재석 썸네일이미지하고 번호 먼저」] 가게 쪽 · 답십리 나이트 지역 쪽 · 답십리 지역 모음 쪽 = 유재석 광고 카드(명단 「답십리미라클나이트」 줄 · 쪽으로 묶음)
+  //   본사이트 카드 = 가게 이름 / 닉네임 / 번호 세 줄(kakao: false = 그리개가 「광고문의 카톡」 줄을 그리지 않음 · 대표님 02:42 · 02:59 · 하위 도메인 카드는 그 줄 그대로) · 새 파일 이름(dapsimni-yjs-* · /og/* 30일 캐시)
+  //   이 셋은 네이버에 내지 않는다(대표님 03:15 「네이버에서 나오는것은 절대로 등록하지마」) — public/robots.txt 가 Yeti · NaverBot 에게 쪽 셋과 /og/dapsimni-yjs- 그림을 막고 IndexNow 는 scripts/lib/naver-hide.mjs 가 뺀다
+  '/nights/dapsimnimiraclenight/': { file: 'dapsimni-yjs-night-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 285, google: true, altFull: true, kakao: false, variant: 'right-low' },
+  '/region/답십리/nights/': { file: 'dapsimni-yjs-region-nights-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 175, google: true, altFull: true, kakao: false, variant: 'left' },
+  '/region/답십리/': { file: 'dapsimni-yjs-region-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 55, google: true, altFull: true, kakao: false, variant: 'split-low' },
 };
 /** [일산76-1 · 대표님 2026-11-13 13:48] 광고주 이름 줄 한 곳 — 「<가게><sep><닉네임>」. 닉네임 줄이 가게 이름으로 시작하면(「일산룸 총책임자 …」) 가게 이름을 두 번 적지 않고 닉네임 줄만 적는다.
  *  카드 그림 설명(아래 pageCardAlt · sep 빈칸)과 프리렌더 카드 블록의 이름 줄(sep 가운뎃점)이 같이 쓴다 — 닉네임이 가게 이름으로 시작하지 않는 다른 광고주는 옛 글자 그대로 */

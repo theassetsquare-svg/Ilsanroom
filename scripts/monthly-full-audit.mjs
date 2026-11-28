@@ -41,6 +41,7 @@ import fs from 'node:fs';
 import { getAccessToken, hasGscCredentials } from './lib/gsc-auth.mjs';
 import { getGaToken, runReport, runRealtimeReport, gaErrorReason } from './lib/ga-auth.mjs';
 import { PAGES_PER_VISIT_GOAL, diagnosePages } from './lib/northstar-eval.mjs'; // [놀쿨16-1] 방문당 쪽 수 목표(30) — 한 곳 · [놀쿨16-2] 전 쪽 기준표 판정
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const SITE = 'nolcool.com';
 const BASE = 'https://nolcool.com';
@@ -89,6 +90,7 @@ function dateRange(days) {
 }
 
 async function indexNowPing(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
   if (!INDEXNOW_KEY) { console.log('⏭️ INDEXNOW_KEY 없음 — 재크롤 핑 스킵'); return false; }
   if (!urls.length) return false;
   const body = JSON.stringify({ host: SITE, key: INDEXNOW_KEY, keyLocation: `${BASE}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 500) });

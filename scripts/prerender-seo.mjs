@@ -145,6 +145,7 @@ import { applyProse, PROSE_STATS } from './uniq-prose.mjs';
 // [놀쿨11-2] 제목 창고(소원 엔진 제목 자리 하나) · 완독 뼈대 엔진
 import { makeTitle, registerFixed, report as titleBankReport } from './lib/title-bank.mjs'; // [놀쿨34-1 · C5] H1 = 제목 글자 그대로 — makeH1(제목과 다른 문구)은 더 부르지 않는다
 import { applySkeleton, skelTypeOf } from './skeleton/index.mjs';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 // [놀쿨16-1] 4 키워드 허브(강남호빠·장안동호빠·건대호빠) 고유 og 카드 — 목록 한 곳 data/hub-og-cards.json(그림은 gen-category-og.mjs 가 만든다)
 const HUB_OG_CARDS = JSON.parse(fs.readFileSync('data/hub-og-cards.json', 'utf8')).cards; // 다른 자료와 같이 저장소 뿌리 기준 상대 경로
 
@@ -3637,7 +3638,7 @@ async function submitIndexNow() {
   // [놀쿨11-6 앞] 바뀐 쪽만 — 이번 빌드에서 lastmod 가 오늘이 된 쪽(콘텐츠 해시가 바뀐 쪽)만 보낸다. 매 빌드 전량 제출 0.
   const _dec = (x) => { try { return decodeURIComponent(x); } catch { return x; } };
   const _todayRoutes = new Set(Object.entries(NEW_LASTMOD).filter(([, v]) => v && v.lastmod === today).map(([r]) => _dec(r).replace(/\/$/, '') || '/'));
-  const changedUrls = [...new Set(allUrls)].filter((u) => _todayRoutes.has(_dec(u.replace(BASE_URL, '')).replace(/\/$/, '') || '/'));
+  const changedUrls = withoutNaverHidden([...new Set(allUrls)].filter((u) => _todayRoutes.has(_dec(u.replace(BASE_URL, '')).replace(/\/$/, '') || '/')));
   if (!changedUrls.length) { console.log('   IndexNow: 바뀐 쪽 0 — 보내지 않음'); return; }
   const payload = JSON.stringify({
     host: 'nolcool.com',

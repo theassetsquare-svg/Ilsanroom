@@ -51,7 +51,7 @@ for (const a of nolcoolAds) {
 for (const [route, pc] of Object.entries(PAGE_CARD)) {
   const ad = pc.kind === 'ad' ? nolcoolAds.find((a) => (a.pages || []).some((p) => pageKey(p) === pageKey(route))) : null;
   if (pc.kind === 'ad' && !ad) continue;
-  venues.push({ slug: pc.file, nameKo: ad ? ad.shop : pc.shop, cat: 'page', nick: ad ? ad.nickname : '', phone: ad ? ad.phone : '', file: pc.file, hue: pc.hue, variant: pc.variant || '' }); // [구글69-1] variant: 낱말을 -로 이어 조합(variantTokens) — low(아래로) · mid(세로 가운데) · split(줄 나눔) · small(글자 0.7배) · left/right(왼쪽/오른쪽 맞춤 · 0.7배 · 세로 가운데) — 같은 글자 카드끼리 dHash(옆 칸 밝기 비교) 거리를 벌림
+  venues.push({ slug: pc.file, nameKo: ad ? ad.shop : pc.shop, cat: 'page', nick: ad ? ad.nickname : '', phone: ad ? ad.phone : '', file: pc.file, hue: pc.hue, variant: pc.variant || '', kakao: pc.kakao !== false }); // [구글69-1] variant: 낱말을 -로 이어 조합(variantTokens) — low(아래로) · mid(세로 가운데) · split(줄 나눔) · small(글자 0.7배) · left/right(왼쪽/오른쪽 맞춤 · 0.7배 · 세로 가운데) — 같은 글자 카드끼리 dHash(옆 칸 밝기 비교) 거리를 벌림
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -119,7 +119,7 @@ export function buildSvg(v) {
   const top0 = isAd ? 70 : 110;
   const nameBlockH = gap * lines.length;
   // [구글69-1] variant 'low' — 기본 배치의 맨 아래(카톡 줄 아래)에서 1150 까지 비는 자리 안에서(최대 300px) 전체를 아래로 내린다 · 글자·크기·색은 그대로
-  const bottom0 = (() => { let yy = top0 + nameBlockH + (isAd ? 60 : 90); if (isAd) { const ns = Math.min(128, Math.floor(1000 / Math.max(2, v.nick.length)), size - 20); yy += ns * 1.2; const ps = Math.min(110, size - 30); yy += ps * 1.35; return Math.min(yy + 56, 1150) + 20; } const s2 = Math.min(120, size - 30); yy += s2 * 1.3; return yy + s2 * 0.9 + 20; })();
+  const bottom0 = (() => { let yy = top0 + nameBlockH + (isAd ? 60 : 90); if (isAd) { const ns = Math.min(128, Math.floor(1000 / Math.max(2, v.nick.length)), size - 20); yy += ns * 1.2; const ps = Math.min(110, size - 30); yy += ps * 1.35; return (v.kakao === false ? yy : Math.min(yy + 56, 1150)) + 20; } const s2 = Math.min(120, size - 30); yy += s2 * 1.3; return yy + s2 * 0.9 + 20; })();
   const vt = variantTokens(v);
   const dy = vt.has('low') ? Math.max(0, Math.min(300, 1150 - bottom0)) : (vt.has('mid') || ((vt.has('left') || vt.has('right')) && !vt.has('top'))) ? Math.max(0, Math.round((1200 - (bottom0 - top0)) / 2) - top0) : 0; // [놀쿨85-1] 'top' = left·right 를 맨 위에(dy 0)
   const top = top0 + dy;
@@ -136,7 +136,8 @@ export function buildSvg(v) {
     const phoneSize = Math.min(110, size - 30);
     rest += `\n  <text x="${X}" y="${Math.round(y + phoneSize * 0.9)}" text-anchor="${anchor}" font-family="KO" font-size="${phoneSize}" font-weight="900" fill="#FFFFFF" letter-spacing="0.01em">${esc(v.phone.replace(/-/g, ' '))}</text>`;
     y += phoneSize * 1.35;
-    rest += `\n  <text x="${X}" y="${Math.round(Math.min(y + 56, 1150))}" text-anchor="${anchor}" font-family="KO" font-size="58" font-weight="700" fill="#E8F5E9">${esc(KAKAO_LINE)}</text>`;
+    // [등록87-1] 쪽 카드 표에 kakao: false 인 쪽(본사이트 답십리 셋)은 이 줄을 그리지 않는다 — 가게 이름 / 닉네임 / 번호 세 줄
+    if (v.kakao !== false) rest += `\n  <text x="${X}" y="${Math.round(Math.min(y + 56, 1150))}" text-anchor="${anchor}" font-family="KO" font-size="58" font-weight="700" fill="#E8F5E9">${esc(KAKAO_LINE)}</text>`;
   } else {
     const s2 = Math.min(120, size - 30);
     rest += `<text x="${X}" y="${Math.round(y + s2 * 0.9)}" text-anchor="${anchor}" font-family="KO" font-size="${s2}" font-weight="900" fill="#FFFFFF">광고문의</text>`;

@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import { getAccessToken, hasGscCredentials, SITE_PROPERTY } from './lib/gsc-auth.mjs';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const WATCH_FILE = 'scripts/.serp-t1-watch.json';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,6 +38,8 @@ async function inspect(token, inspectionUrl, attempt = 0) {
 }
 
 async function pingIndexNow(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
+  if (!urls.length) return;
   const key = process.env.INDEXNOW_KEY;
   if (!key) { console.log('⏭️  INDEXNOW_KEY 없음 — 재핑 스킵'); return; }
   const body = JSON.stringify({ host: 'nolcool.com', key, keyLocation: 'https://nolcool.com/indexnow-key.txt', urlList: urls });

@@ -27,6 +27,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { getAccessToken, gscQuery, hasGscCredentials } from './lib/gsc-auth.mjs';
 import { archiveInsteadOfSend } from './lib/monthly-inbox.mjs';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT_DIR = `${ROOT}data/wish-engine/weekly`;
@@ -86,6 +87,7 @@ async function fetchLastmods() {
 }
 
 async function indexNowPing(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
   if (!INDEXNOW_KEY) { console.log('⏭️  INDEXNOW_KEY 없음 — 재크롤 핑 스킵'); return { sent: 0, status: 'no-key' }; }
   if (!urls.length) return { sent: 0, status: 'no-urls' };
   const list = urls.slice(0, PING_CAP);

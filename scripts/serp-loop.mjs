@@ -31,6 +31,7 @@ import path from 'node:path';
 import { getAccessToken, gscQuery, hasGscCredentials } from './lib/gsc-auth.mjs';
 import { getGaToken, runReport } from './lib/ga-auth.mjs';
 import { localityOf } from './lib/region-admin.mjs';
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const SITE = 'nolcool.com';
 const BASE = `https://${SITE}`;
@@ -218,6 +219,7 @@ async function referrerSessions() {
 
 /* ─── IndexNow 핑 (결손 발견 URL만) ─── */
 async function pingIndexNow(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
   if (!INDEXNOW_KEY || urls.length === 0) return { sent: 0, status: urls.length === 0 ? 'none' : 'no-key' };
   const payload = { host: SITE, key: INDEXNOW_KEY, keyLocation: `${BASE}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, PING_CAP) };
   const codes = [];

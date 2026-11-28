@@ -14,6 +14,7 @@
  *   NOTIFICATION_EMAIL  필수 — 수신자 (theassetsquare@gmail.com)
  *   INDEXNOW_KEY        선택 — 있으면 IndexNow 재제출
  */
+import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 
 const TARGET_PAGES = [
   {
@@ -149,6 +150,8 @@ async function checkPage(page) {
 }
 
 async function submitIndexNow(urls) {
+  urls = withoutNaverHidden(urls); // [등록87-1] 네이버에 내지 않는 쪽 뺌
+  if (!urls.length) return { skipped: true, reason: '보낼 쪽 0' };
   if (!INDEXNOW_KEY) return { skipped: true, reason: 'INDEXNOW_KEY 미설정' };
   const body = {
     host: 'nolcool.com',
