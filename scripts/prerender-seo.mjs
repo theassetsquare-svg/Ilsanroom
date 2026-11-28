@@ -1907,8 +1907,11 @@ for (const pg of staticPages) {
       })
     });
     // ★ FAQPage JSON-LD — 카테고리 리스팅 페이지용 (5 Q&A, 카테고리별 unique)
-    // [놀쿨12-2 · 13:18-2] 「인기 있는 곳은 …」 문장은 파일 순서가 아니라 목록 추천 순서(광고는 「광고」라고 밝힘)에서
-    const topNames = catVenues.slice(0, 5).map(vv => vv.nameKo + (isAdVenue(vv) ? '(예약담당)' : '')).join(', ');
+    // [놀쿨12-2 · 13:18-2] 「인기 있는 곳은 …」 문장은 파일 순서가 아니라 목록 순서(recOrder · 예약담당 가게 먼저)에서
+    // [등록87-1 · 2026-11-29] 예약담당 가게는 이름마다 「(예약담당)」을 붙이지 않고 앞에 「예약담당 가게」로 한 번 밝힘(목록 순서상 예약담당 가게가 앞 · 글이 길어지지 않게)
+    const top5 = catVenues.slice(0, 5);
+    const topAd = top5.filter(isAdVenue).map(vv => vv.nameKo), topRest = top5.filter(vv => !isAdVenue(vv)).map(vv => vv.nameKo);
+    const topNames = topAd.length ? `예약담당 가게 ${topAd.join(', ')}${topRest.length ? `, 그다음 ${topRest.join(', ')}` : ''}` : topRest.join(', ');
     const regionsForCat = catTree.sidos.map((x) => x.label);
     const regionListText = regionsForCat.slice(0, 6).join(', ');
     // 카테고리별 차별화 Q&A 2개씩 추가
@@ -1943,7 +1946,7 @@ for (const pg of staticPages) {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: [
-        { '@type': 'Question', name: `${catKo} 목록은 어떤 순서인가요?`, acceptedAnswer: { '@type': 'Answer', text: `${catKo} 목록은 예약담당이 있는 가게를 먼저, 그다음 인기 순위(28일 실측), 나머지는 가나다 순으로 보여줍니다. 지금 맨 앞은 ${topNames}이고 모두 ${catVenues.length}곳입니다.` } },
+        { '@type': 'Question', name: `${catKo} 목록 순서는?`, acceptedAnswer: { '@type': 'Answer', text: `예약담당 가게가 먼저, 그다음 인기 순위(28일 실측), 나머지는 가나다 순입니다. 지금 맨 앞은 ${topNames}이고 모두 ${catVenues.length}곳입니다.` } },
         { '@type': 'Question', name: `${catKo} 몇 곳 있나요?`, acceptedAnswer: { '@type': 'Answer', text: `놀쿨에 등록된 ${catKo}${eunNeun(catKo)} 전국 ${catVenues.length}곳이고, 가게 주소 기준 ${regionsForCat.length}개 시·도(${regionListText})에 있습니다.${catTree.unknown ? ` 주소를 확인하는 중인 곳이 ${catTree.unknown}곳 있습니다.` : ''}` } },
         { '@type': 'Question', name: `${catKo} 처음인데 어떻게 가나요?`, acceptedAnswer: { '@type': 'Answer', text: `놀쿨 입문 가이드(nolcool.com/guide)에서 ${catKo} 첫 방문 팁을 확인하세요. 드레스코드, 예산, 분위기까지 정리되어 있습니다.` } },
         ...extraFaq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
