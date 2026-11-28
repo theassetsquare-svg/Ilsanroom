@@ -116,7 +116,7 @@ export function regionTree(list) {
 
 /** 정렬 칩(같은 주소의 ?sort= 만 바뀐다) */
 export const SORT_KEYS = ['rec', 'pop', 'name', 'new'];
-export const SORT_LABELS = { rec: '추천', pop: '인기', name: '가나다', new: '새로 입점' };
+export const SORT_LABELS = { rec: '기본', pop: '인기', name: '가나다', new: '새로 입점' };
 
 const byName = (a, b) => String(a.nameKo || '').localeCompare(String(b.nameKo || ''), 'ko');
 const idNum = (v) => Number(String(v.id || '').replace(/\D/g, '')) || 0;

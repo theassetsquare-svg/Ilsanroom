@@ -12,7 +12,7 @@ export default function OnboardingPage() {
       {/* 카톡 문의 */}
       <div className="rounded-2xl border p-8 text-center mb-6" style={{ borderColor: '#E5E7EB', backgroundColor: '#FFFFFF' }}>
         <p className="text-5xl mb-4">💬</p>
-        <p className="text-lg font-bold mb-1" style={{ color: '#111' }}>광고/입점 문의</p>
+        <p className="text-lg font-bold mb-1" style={{ color: '#111' }}>카톡 문의</p>
         <p className="text-3xl font-black mb-2" style={{ color: '#8B5CF6' }}>카카오톡 besta12</p>
         <p className="text-sm" style={{ color: '#555' }}>카카오톡에서 besta12를 검색해서 문의해주세요</p>
       </div>

@@ -112,7 +112,7 @@ export default function RegionCategoryPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {filtered.map(v => (
           <Link key={v.id} to={getHref(v)} className="rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
-            <h2 className="font-semibold">{v.nameKo} {isAdVenue(v) && <span className="ml-1 rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111] align-middle" data-ad-label>광고</span>}</h2>
+            <h2 className="font-semibold">{v.nameKo} {isAdVenue(v) && <span className="ml-1 rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111] align-middle" data-ad-label>예약담당</span>}</h2>
             <p className="mt-1 text-sm text-[#444] line-clamp-2">{v.shortDescription}</p>{/* [놀쿨12-2] 글자 수로 자르면 낱말 가운데서 끊겼다 → 두 줄 말줄임 */}
           </Link>
         ))}

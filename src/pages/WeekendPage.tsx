@@ -46,7 +46,7 @@ export default function WeekendPage() {
             📅 이번 주말 큐레이션
           </span>
           <NcH1 className="text-2xl md:text-4xl font-bold text-neon-text mb-3">
-            금토일 갈만한 {WEEKEND_N}곳 — 광고 먼저, 그다음 인기 엔진 순위로 알려준다
+            금토일 갈만한 {WEEKEND_N}곳 — 예약담당이 있는 가게 먼저, 그다음 인기 엔진 순위로 알려준다
           </NcH1>
           <p className="text-neon-text-muted text-base md:text-lg">
             영업 확인된 곳만 큐레이션. 주말 헛걸음 0번 만들자.

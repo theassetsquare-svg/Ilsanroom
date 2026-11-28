@@ -21,7 +21,7 @@ function onCafeClick(hall: Hall) {
 const rows = [
   { item: '1관', body: '위치·영업시간·주차·복장·가는 길' },
   { item: '2관', body: '이벤트·행사·시간대 팁' },
-  { item: '공통', body: '만 19세 이상 · 운영 놀쿨(nolcool.com) · 광고·제휴 문의 카카오톡 besta12' },
+  { item: '공통', body: '만 19세 이상 · 운영 놀쿨(nolcool.com) · 문의 카카오톡 besta12' },
 ];
 
 /* 가입 3단계 — 사진·인물 없는 글자 카드(SVG 숫자 원 + 짧은 문장) */

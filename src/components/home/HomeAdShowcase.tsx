@@ -30,7 +30,7 @@ export default function HomeAdShowcase() {
     <section aria-labelledby="home-ad-showcase-title" className="px-4 pt-4 pb-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
       <div className="mb-2.5 flex items-end justify-between gap-3">
         <h2 id="home-ad-showcase-title" className="text-[17px] font-black text-neon-text">
-          놀쿨 광고주 <span className="text-neon-primary">{cards.length}</span>곳
+          예약담당이 있는 가게 <span className="text-neon-primary">{cards.length}</span>곳
         </h2>
         <p className="text-[11px] text-neon-text-subtle">앞자리는 날마다 한 칸씩 돌아갑니다</p>
       </div>
@@ -68,7 +68,7 @@ export default function HomeAdShowcase() {
           <p className="mt-0.5 text-[12px] text-neon-text-muted">홈 진열장에 더해 가게 쪽 맨 위 카드와 전화 단추가 같이 들어갑니다</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="text-[13px] font-bold text-neon-text">광고문의 카카오톡 {KAKAO_ID}</span>
+          <span className="text-[13px] font-bold text-neon-text">카카오톡 {KAKAO_ID}</span>
           <button
             type="button"
             onClick={copyId}

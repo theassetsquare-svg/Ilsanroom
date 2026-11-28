@@ -25,7 +25,7 @@ const infoLinks = [
   { href: '/terms', label: '이용약관' },
   { href: '/privacy', label: '개인정보처리방침' },
   { href: '/help', label: '고객센터' },
-  { href: '/pricing', label: '광고/요금제' },
+  { href: '/pricing', label: '요금제' },
 ];
 
 const regionalLinks = {
@@ -81,7 +81,7 @@ export default function Footer() {
             BUSINESS INQUIRY
           </p>
           <p className="text-lg font-bold text-white mb-1">
-            광고문의
+            사장님 문의
           </p>
           <div className="flex items-center justify-center gap-2 mt-3 mb-4">
             <span

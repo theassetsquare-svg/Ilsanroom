@@ -153,7 +153,7 @@ function getTodayFortune() {
 }
 
 /* ── Tabs ── */
-const feedTabs = ['🔥인기', '🆕신규', '⭐추천', '📍지역별'] as const;
+const feedTabs = ['🔥인기', '🆕신규', '📞예약담당', '📍지역별'] as const;
 
 /* ── VenueCard — 재사용 카드 컴포넌트 (memo로 불필요한 리렌더링 방지) ── */
 const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, rank, priority }: { venue: Venue; isFavorite: boolean; toggleFavorite: (id: string) => void; rank?: number; priority?: boolean }) {
@@ -188,7 +188,7 @@ const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, r
             <h3 className="truncate text-sm font-bold leading-tight text-neon-text">{venue.nameKo}</h3>
             <div className="mt-0.5 flex items-center justify-between gap-1">
               <p className="truncate text-[11px] text-neon-text-subtle">{catLabel[venue.category]} · {venue.regionKo}</p>
-              {img && <span className="shrink-0 rounded bg-neon-text px-1 text-[10px] font-bold text-white">광고주</span>}
+              {img && <span className="shrink-0 rounded bg-neon-text px-1 text-[10px] font-bold text-white">예약담당</span>}
             </div>
           </div>
         </div>
@@ -775,7 +775,7 @@ export default function HomePage() {
       {/* ═══ 파트4 S4 — 역전 문구: 전부 실제 상태와 일치하는 사실 서술만 (경쟁사 실명 0, 과장 0) ═══ */}
       <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
         <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl border border-gray-100 bg-gray-50 px-3.5 py-2.5">
-          {['후기는 회원이 쓴 것만 싣습니다', '광고비로 순위 못 삽니다', '6개 업종을 한곳에서'].map(t => (
+          {['후기는 회원이 쓴 것만 싣습니다', '돈으로 순위 못 삽니다', '6개 업종을 한곳에서'].map(t => (
             <span key={t} className="text-[11px] font-medium text-[#555]">✓ {t}</span>
           ))}
         </div>
@@ -1192,7 +1192,7 @@ export default function HomePage() {
         {/* 탭 라벨 */}
         {activeTab === 0 && <div className="mb-3"><span className="text-xs font-medium text-[#7C3AED]">인기 점수 순</span> <RankingBasisInline /></div>}
         {activeTab === 1 && <p className="text-xs font-medium text-[#7C3AED] mb-3">최근 등록된 업소 순</p>}
-        {activeTab === 2 && <p className="text-xs font-medium text-[#7C3AED] mb-3">광고주 가게 먼저 · 그다음 인기 순위</p>}
+        {activeTab === 2 && <p className="text-xs font-medium text-[#7C3AED] mb-3">예약담당이 있는 가게 먼저 · 그다음 인기 순위</p>}
         {activeTab === 3 && <p className="text-xs font-medium text-[#7C3AED] mb-3">지역별로 한눈에 보기</p>}
 
         {/* 지역별 탭 — 지역 그룹 레이아웃 */}

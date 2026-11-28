@@ -56,7 +56,7 @@ function factsTable(type, ctx) {
   if (type === 'venue') {
     push('업종', f.cat); push('지역', f.region); push('가까운 역', f.station); push('영업시간', f.hours); push('입장 기준', f.ageGroup);
     push('드레스코드', f.dressCode); push('추천 시간', f.bestTime); push('주차', f.parking); if (f.features && f.features.length) push('특징', f.features.slice(0, 6).join(' · '));
-    if (f.staffNickname && f.staffPhone) push('예약 문의(광고)', `${f.staffNickname} ${f.staffPhone}`);
+    if (f.staffNickname && f.staffPhone) push('예약담당', `${f.staffNickname} ${f.staffPhone}`);
   } else if (type === 'magazine') { push('분류', f.tag); push('작성일', f.date); push('작성', '놀쿨 편집'); }
   else { push('업소 수', f.n ? `${f.n}곳` : ''); push('업종', f.cats); push('지역', f.regions); push('가까운 역', f.stations); }
   if (!rows.length) return '';
@@ -89,7 +89,7 @@ function memberList(ctx) {
     let kept = toks.length >= 2 ? toks.filter((t) => !keys.some((k) => k && t.includes(k))) : toks;
     if (oneCat && kept.length >= 2 && kept[0].endsWith(cat[v.cat] || '')) kept = kept.slice(1);
     const label = kept.length ? kept.join(' ') : v.nameKo;
-    return `<li><a href="${esc(ctx.venueHref ? ctx.venueHref(v) : '#')}">${esc(label)}</a>${isAdVenue(v) ? ' <span class="nc-ad-mark">광고</span>' : ''}${line ? ` — ${esc(line)}` : ''}${meta ? ` <span class="nc-meta">(${esc(meta)})</span>` : ''}${rank ? ` <span class="nc-rank">인기 ${rank}위</span>` : ''}</li>`;
+    return `<li><a href="${esc(ctx.venueHref ? ctx.venueHref(v) : '#')}">${esc(label)}</a>${isAdVenue(v) ? ' <span class="nc-ad-mark">예약담당</span>' : ''}${line ? ` — ${esc(line)}` : ''}${meta ? ` <span class="nc-meta">(${esc(meta)})</span>` : ''}${rank ? ` <span class="nc-rank">인기 ${rank}위</span>` : ''}</li>`;
   });
   // 순위 설명 줄은 순위가 실제로 표시된 쪽에만(틀 문장 되풀이 최소화 · ⑤ 틀 글자)
   const anyRank = ms.some((v) => ctx.popRank && ctx.popRank.get(v.slug));

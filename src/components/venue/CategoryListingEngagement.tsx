@@ -76,14 +76,14 @@ export function FeaturedVenueCard({ venue, href, accentColor, categoryLabel }: F
         <div className="flex items-center gap-2 mb-3">
           <span className={`${colors.badge} text-white text-xs font-bold px-2.5 py-1 rounded-full`}>
             {/* 파트4 S1e — "1위"는 28일 실측 점수가 실제 카테고리 최고일 때만. 그 외(광고 포함)는 "추천"으로 정직 표기. */}
-            {hasPopularityData() && isRanked(venue.slug) &&
+            {!isAdVenue(venue) && hasPopularityData() && isRanked(venue.slug) &&
              !Object.entries(popularity.venues).some(([slug, e]) => e.ranked && slug !== venue.slug && e.score > popScore(venue.slug))
               ? `${categoryLabel} 1위`
-              : `${categoryLabel} 추천`}
+              : (isAdVenue(venue) ? categoryLabel : `${categoryLabel} 추천`)}
           </span>
           {/* [놀쿨12-2 · 13:18-2] 「PREMIUM」 대신 명단 광고주만 「광고」(표시광고법) */}
           {isAdVenue(venue) && (
-            <span className="bg-white text-[#111] border border-[#111] text-xs font-bold px-2.5 py-1 rounded-full" data-ad-label>광고</span>
+            <span className="bg-white text-[#111] border border-[#111] text-xs font-bold px-2.5 py-1 rounded-full" data-ad-label>예약담당</span>
           )}
         </div>
         <h2 className={`text-xl sm:text-2xl font-extrabold ${colors.text} mb-2 group-hover:underline`}>
@@ -168,7 +168,7 @@ export function TopPicksMini({ venues, hrefPattern, accentColor }: TopPicksProps
               {i + 1}
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-[#111] truncate">{v.nameKo}{isAdVenue(v) ? ' · 광고' : ''}</p>
+              <p className="text-sm font-bold text-[#111] truncate">{v.nameKo}{isAdVenue(v) ? ' · 예약담당' : ''}</p>
               <p className="text-xs text-[#444] truncate">{regionOf(v).label}</p>
             </div>
           </Link>

@@ -24,7 +24,7 @@ function ClubCard({ venue, href }: { venue: Venue; href: string }) {
   return (
     <Card href={href}>
       <div className="flex flex-wrap gap-2 mb-3">
-        {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+        {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
         {venue.tags?.slice(0, 2).map((tag) => (
           <span key={tag} className="inline-block rounded-full bg-purple-100 px-2 py-0.5 text-xs text-purple-700">{tag}</span>
         ))}

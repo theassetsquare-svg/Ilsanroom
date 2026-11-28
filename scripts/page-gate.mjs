@@ -397,7 +397,7 @@ export function ilsanProblems(html, ctx = {}) {
       const telDigits = String(ad.phone).replace(/\D/g, '');
       if (!cp.tels.includes(telDigits)) out.push(`A6 광고 카드의 tel 링크 없음(${ad.phone})`);
       if (!strip(html).includes(ad.nick)) out.push(`A6 광고주 닉네임 「${ad.nick}」 글자 없음`);
-      if (!/ssr-adlabel|>광고</.test(html)) out.push('A6 「광고」 표시 없음');
+      if (!/ssr-adlabel|>예약담당</.test(html)) out.push('A6 「예약담당」 표시 없음');
       const other = numsAll.filter((n) => n !== telDigits);
       if (other.length) out.push(`A6 광고주 번호 말고 다른 번호 ${other.join(',')}`);
       // [놀쿨44-1 · 새 맥락 검토] 꼴을 바꿔 쓴 다른 번호(+82 · 080 · 붙여 쓴 지역번호 · 사이 태그) · 본문 카드 그림·카드 블록이 빠진 쪽
@@ -496,7 +496,7 @@ export function gatePage(html, ctx = {}) {
   if (!noindex && ctx.canonicalMap && ctx.canonicalMap[route]) { /* 병합 canonical 은 허용 */ }
   else if (!noindex && decodeURIComponent(canonical) !== decodeURIComponent(want)) block.push(`L2 canonical ${canonical} ≠ ${want}`);
   const hasTel = /href="tel:/.test(html);
-  if (hasTel && !/ssr-adlabel|>광고</.test(html)) block.push('A1 tel 링크 있는데 광고 라벨 없음');
+  if (hasTel && !/ssr-adlabel|>예약담당</.test(html)) block.push('A1 tel 링크 있는데 예약담당 라벨 없음');
   for (const b of contactBlocks(html, { route, type, dist: ctx.dist || DIST })) block.push(b); // [놀쿨44-1] A2 · A3 · A4(금지 번호) · A6 · A7 · A8
   { const ip = imageProblems(html, ctx.dist || DIST); if (ip.photos.length) block.push(`A5 판정표 밖 가게 사진 ${ip.photos.slice(0, 3).join(',')}`); if (ip.bad.length) block.push(`A5 금지 그림 ${ip.bad.slice(0, 3).join(',')}`); }
   const bodyText = strip((html.match(/<article id="nc-article"[\s\S]*?<\/article>/) || [html])[0]);

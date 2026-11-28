@@ -77,12 +77,12 @@ const faqCategories: FaqCategory[] = [
       {
         question: "처음 등록할 때 비용이 발생하나요?",
         answer:
-          "업소 등록 자체는 무료이며, 노출 위치·기간에 따라 광고 옵션을 별도로 선택할 수 있습니다. 자세한 단가는 카카오톡 besta12 상담을 통해 안내드립니다.",
+          "업소 등록 자체는 무료이며, 위치·기간에 따라 노출 옵션을 별도로 선택할 수 있습니다. 자세한 단가는 카카오톡 besta12 상담을 통해 안내드립니다.",
       },
       {
         question: "결제는 어떻게 진행되나요?",
         answer:
-          "현재 카드 결제 시스템은 준비 중입니다. 광고·입점은 카카오톡 besta12 상담 후 개별 안내로 진행됩니다.",
+          "현재 카드 결제 시스템은 준비 중입니다. 가게 등록은 카카오톡 besta12 상담 후 개별 안내로 진행됩니다.",
       },
     ],
   },
@@ -311,12 +311,12 @@ export default function HelpPage() {
             <div className="flex items-start gap-4 rounded-2xl border border-neon-border bg-neon-surface p-6">
               <MessageCircle className="mt-0.5 h-6 w-6 shrink-0 text-neon-primary-light" />
               <div>
-                <h3 className="text-sm font-semibold">광고문의 카톡</h3>
+                <h3 className="text-sm font-semibold">사장님 문의 카톡</h3>
                 <p className="mt-1 text-xs text-neon-text-muted">
                   카카오톡 ID: besta12
                 </p>
                 <p className="mt-0.5 text-xs text-neon-text-subtle">
-                  광고문의 및 상담
+                  문의 및 상담
                 </p>
               </div>
             </div>

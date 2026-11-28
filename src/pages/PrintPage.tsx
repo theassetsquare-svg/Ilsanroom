@@ -65,7 +65,7 @@ export default function PrintPage() {
                 <span className="text-sm text-neon-text-muted">리뷰 {venue.reviewCount}개</span>
               </>
             )}
-            {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+            {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
           </div>
         )}
 

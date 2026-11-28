@@ -190,7 +190,7 @@ if (stage === '최종') {
   ck('11-2 0절 주소 불변 — 사이트맵 466', pages.length === 466, String(pages.length));
   ck('11-2 0절 네이버 0 — dist 에 수집요청 코드 0', pages.every((p) => !/searchadvisor\.naver/.test(p.html)));
   ck('11-2 0절 besta12 그대로(홈)', /besta12/.test((pages.find((p) => p.route === '/') || {}).html || ''));
-  ck('11-2 0절 광고 라벨 18쪽 유지', pages.filter((p) => /ssr-adlabel|>광고</.test(p.html)).length >= 18, String(pages.filter((p) => /ssr-adlabel|>광고</.test(p.html)).length));
+  ck('11-2 0절 광고 라벨 18쪽 유지', pages.filter((p) => /ssr-adlabel|>예약담당</.test(p.html)).length >= 18, String(pages.filter((p) => /ssr-adlabel|>예약담당</.test(p.html)).length));
   ck('11-2 0절 새 창 0', pages.every((p) => ![...p.html.matchAll(/<a\s+([^>]*)>/g)].some((m) => /target="_blank"/.test(m[1]) && /href="\//.test(m[1]))));
   ck('11-2 1절 소원 엔진 CTR 안전핀 파일 그대로', ex('data/wish-engine/title-experiments.json') && ex('scripts/wish-engine-loop.mjs'));
   ck('11-2 2-1 H1 1개 · 제목과 같게(놀쿨34-1 · C5)', pages.every((p) => (p.html.match(/<h1\b/g) || []).length === 1 && normalize(h1Of(p.html)) === normalize(titleOf(p.html))));

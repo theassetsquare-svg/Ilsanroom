@@ -2,7 +2,7 @@ import NcH1 from '@/components/seo/NcH1';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export default function PricingPage() {
-  useDocumentMeta('업소 입점·광고 문의 안내', '업소 상황·지역·규모에 맞춰 단가를 협의 후 안내합니다. 일률적인 요금표 없이 필요한 노출만 선택. 카카오톡 besta12로 상세 문의.');
+  useDocumentMeta('업소 등록 안내', '업소 상황·지역·규모에 맞춰 단가를 협의 후 안내합니다. 일률적인 요금표 없이 필요한 노출만 선택. 카카오톡 besta12로 상세 문의.');
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">

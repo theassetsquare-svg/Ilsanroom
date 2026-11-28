@@ -71,7 +71,7 @@ const sections = [
         items: [
           "기본 신청: 무료 (기본 가게 상세사항 게시)",
           "프리미엄 신청: 월 정액제 (놀쿨 내 우선 노출, 프로모션 배너, 상세 통계 포함)",
-          "광고 상품: 별도 협의 (메인 페이지 노출, 이벤트 프로모션 등)",
+          "노출 상품: 별도 협의 (메인 페이지 노출, 이벤트 프로모션 등)",
         ],
       },
       {
@@ -136,7 +136,7 @@ const sections = [
 ];
 
 export default function VenueTermsPage() {
-  useDocumentMeta('업소 등록 및 광고 게재 약관', '업소 게재 조건·환불 정책·삭제 기준 명시. 신청 절차, 콘텐츠 검수 기준, 부적절 광고 처리, 분쟁 시 환불·중재 절차까지. 사장님 등록 전 반드시 읽으세요.');
+  useDocumentMeta('업소 등록 및 게재 약관', '업소 게재 조건·환불 정책·삭제 기준 명시. 신청 절차, 콘텐츠 검수 기준, 부적절 게시물 처리, 분쟁 시 환불·중재 절차까지. 사장님 등록 전 반드시 읽으세요.');
   return (
     <div className="min-h-screen bg-neon-bg text-neon-text">
       <div className="mx-auto max-w-4xl px-4 py-16">

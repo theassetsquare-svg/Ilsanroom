@@ -261,7 +261,7 @@ export default function HeroSearch() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <p className="truncate text-[15px] font-medium text-neon-text">{v.nameKo}</p>
-                          {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+                          {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
                         </div>
                         <p className="truncate text-[13px] text-neon-text-muted">
                           {v.regionKo} · {CATEGORY_FILTERS.find(f => f.key === v.category)?.label}

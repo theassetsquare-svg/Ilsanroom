@@ -518,7 +518,7 @@ export default function RankingPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                    {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>광고</span>}
+                    {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>예약담당</span>}
                   </div>
                   <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                 </div>
@@ -558,7 +558,7 @@ export default function RankingPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                        {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>광고</span>}
+                        {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>예약담당</span>}
                       </div>
                       <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                     </div>
@@ -586,7 +586,7 @@ export default function RankingPage() {
           <ul className="text-xs space-y-1" style={{ color: '#555' }}>
             <li><strong>리스트 정렬:</strong> 갱신일까지 28일 동안 실제 조회·전화 문의·검색 유입 가중 점수{hasPopularityData() ? ` (마지막 갱신 ${POPULARITY_UPDATED_AT})` : ' — 데이터가 쌓이는 대로 자동 전환, 그 전까지는 최신 등록순'}. 표본 미달 업소는 순위 없이 최신 등록순으로만 표시.</li>
             <li><strong>투표 랭킹:</strong> 회원 직접 투표. 카테고리별 월 1표. 매월 1일 시즌 초기화.</li>
-            <li><strong>공정성:</strong> 광고비로 순위를 살 수 없습니다(광고 업소는 「광고」 표시만). 후기는 회원이 직접 쓴 것만 싣습니다. 투표는 계정 하나에 카테고리별 월 1회입니다.</li>
+            <li><strong>공정성:</strong> 돈을 내도 순위는 바뀌지 않습니다(예약담당이 있는 가게는 「예약담당」 표시만). 후기는 회원이 직접 쓴 것만 싣습니다. 투표는 계정 하나에 카테고리별 월 1회입니다.</li>
           </ul>
         </div>
 

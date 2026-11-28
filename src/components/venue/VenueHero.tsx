@@ -43,7 +43,7 @@ export default function VenueHero({ name, staffNickname, isAd, regionLabel, slug
         )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {isAd && (
-            <span className="rounded border border-[#111] bg-white px-2 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>
+            <span className="rounded border border-[#111] bg-white px-2 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>
           )}
           <span className="text-sm text-[#444]">{regionLabel}</span>
         </div>

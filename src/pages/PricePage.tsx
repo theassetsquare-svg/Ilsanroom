@@ -85,7 +85,7 @@ export default function PricePage() {
                     >
                       {v.nameKo}
                     </Link>
-                    {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+                    {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
                   </td>
                   <td className="px-4 py-3 text-neon-text-muted">{v.regionKo}</td>
                   <td className="px-4 py-3 text-neon-text">{v.liquorInfo || '매장 문의'}</td>

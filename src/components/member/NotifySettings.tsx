@@ -51,7 +51,7 @@ export default function NotifySettings({ user, regions }: { user: User; regions:
         새 가게·새 글·주간 투표 결과가 실제로 생겼을 때만 보냅니다. 주 최대 {MAX_WEEKLY}번 · 밤 {NIGHT_START}시~아침 {NIGHT_END}시엔 보내지 않습니다.
       </p>
       <div className="mt-3 space-y-2">
-        {([['service', '서비스 알림', '내 지역·관심 업종 새 가게·새 글·주간 투표 결과'], ['ad', '광고성 정보', '이벤트·광고주 소식 · 제목에 (광고) 표시']] as const).map(([k, label, note]) => (
+        {([['service', '서비스 알림', '내 지역·관심 업종 새 가게·새 글·주간 투표 결과'], ['ad', '광고성 정보', '이벤트·예약담당 소식 · 제목에 (광고) 표시']] as const).map(([k, label, note]) => (
           <label key={k} className="flex items-start justify-between gap-3">
             <span className="min-w-0 text-[13px]" style={{ color: '#111' }}>{label}<span className="block text-[11px]" style={{ color: '#888' }}>{note}</span></span>
             <button type="button" role="switch" aria-checked={prefs[k]} disabled={saving} onClick={() => toggle(k)} data-nc-notify-toggle={k}

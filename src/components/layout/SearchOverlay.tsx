@@ -158,7 +158,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                     {v.regionKo} · {catLabelMap[v.category] || v.category}
                   </p>
                 </div>
-                {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+                {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
               </Link>
             ))}
           </div>

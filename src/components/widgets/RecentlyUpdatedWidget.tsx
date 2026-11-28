@@ -54,7 +54,7 @@ export default function RecentlyUpdatedWidget() {
             <span className="text-base">🆕</span>
             <h2 className="text-sm font-bold text-[#111]">최근 업데이트</h2>
           </div>
-          <span className="text-[10px] text-gray-400">광고주 직접 갱신</span>
+          <span className="text-[10px] text-gray-400">예약담당 직접 갱신</span>
         </div>
         <ul className="space-y-1">
           {top.map(v => (

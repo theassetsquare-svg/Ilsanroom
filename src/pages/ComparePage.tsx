@@ -159,7 +159,7 @@ export default function ComparePage() {
                   <Link to={getCategoryHref(v)}>
                     <h3 className="text-lg font-bold text-[#8B5CF6] hover:text-[#7C3AED] mb-2 transition-colors">{v.nameKo}</h3>
                   </Link>
-                  {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>광고</span>}
+                  {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
 
                   <dl className="space-y-2 text-sm">
                     <div><dt className="text-[#999] text-xs">카테고리</dt><dd className="text-[#111] font-medium">{categoryLabels[v.category]}</dd></div>

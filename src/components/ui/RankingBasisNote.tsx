@@ -9,8 +9,8 @@ export function RankingBasisInline({ className = '' }: { className?: string }) {
   return (
     <span className={`text-[10px] ${className}`} style={{ color: '#6B7280' }}>
       {hasPopularityData()
-        ? `28일 실측 조회·문의·검색 기준 · ${POPULARITY_UPDATED_AT} 갱신 · 광고비 반영 0`
-        : '최신 등록순 · 실측 데이터 수집 중 · 광고비 반영 0'}
+        ? `28일 실측 조회·문의·검색 기준 · ${POPULARITY_UPDATED_AT} 갱신 · 돈 받고 올린 순위 없음`
+        : '최신 등록순 · 실측 데이터 수집 중 · 돈 받고 올린 순위 없음'}
     </span>
   );
 }
@@ -26,9 +26,9 @@ export default function RankingBasisNote({ tone = 'light' }: { tone?: 'light' | 
       }}
     >
       {hasPopularityData() ? (
-        <>순위 기준: 갱신일까지 28일 동안 실제 조회·전화 문의·검색 유입 점수 · 마지막 갱신 {POPULARITY_UPDATED_AT} · 광고비로 순위를 살 수 없습니다</>
+        <>순위 기준: 갱신일까지 28일 동안 실제 조회·전화 문의·검색 유입 점수 · 마지막 갱신 {POPULARITY_UPDATED_AT} · 돈을 내도 순위는 바뀌지 않습니다</>
       ) : (
-        <>지금은 최신 등록순 정렬입니다. 실제 조회 데이터가 쌓이는 대로 실측 순위로 전환됩니다 · 광고비로 순위를 살 수 없습니다</>
+        <>지금은 최신 등록순 정렬입니다. 실제 조회 데이터가 쌓이는 대로 실측 순위로 전환됩니다 · 돈을 내도 순위는 바뀌지 않습니다</>
       )}
     </p>
   );

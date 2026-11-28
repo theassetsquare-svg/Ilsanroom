@@ -115,7 +115,7 @@ export default function WelcomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {[
             { icon: '🧹', text: '후기는 회원이 직접 쓴 것만 싣습니다. 비어 있어도 지어낸 글로 채우지 않습니다.' },
-            { icon: '🚫', text: '광고비로 순위를 살 수 없습니다. 순위는 갱신일까지 28일 동안의 실제 조회·문의·검색 점수로만 매기고, 광고 업소에는 광고 표시를 붙입니다.' },
+            { icon: '🚫', text: '돈을 내도 순위는 바뀌지 않습니다. 순위는 갱신일까지 28일 동안의 실제 조회·문의·검색 점수로만 매기고, 예약담당이 있는 가게에는 「예약담당」 표시를 붙입니다.' },
             { icon: '🗂️', text: '클럽·나이트·라운지·룸·요정·호빠 — 6개 업종을 한곳에서 비교합니다.' },
           ].map((p) => (
             <div key={p.icon} className="rounded-xl border border-violet-100 bg-violet-50/40 px-3 py-3">
