@@ -31,9 +31,20 @@ export function CategoryHero({ emoji, title, hook, venueCount, gradient, accentC
           {hook}
         </p>
         <div className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-4 py-1.5 text-sm font-bold text-white">
-            {venueCount}개 업소
-          </span>
+          {/* [놀쿨87 · 설계도 E] 누를 수 없던 글자(클래리티 7일 /nights 클릭 3위) → 누르면 아래 가게 목록으로 내려간다 */}
+          <button
+            type="button"
+            onClick={() => {
+              const base = window.location.pathname.replace(/\/+$/, '');
+              const list = document.querySelector('[data-venue-list-v2]') || document.querySelector(`main a[href^="${base}/"]`);
+              if (list) window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+              else window.scrollBy({ top: window.innerHeight * 0.6, behavior: 'smooth' }); // 가게가 아직 없는 지역 쪽 — 아래 안내 글로
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-4 py-1.5 text-sm font-bold text-white hover:bg-white/30 transition"
+            style={{ minHeight: 44 }}
+          >
+            {venueCount}개 업소 <span aria-hidden="true">↓</span>
+          </button>
         </div>
       </div>
     </div>

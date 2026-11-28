@@ -14,6 +14,7 @@ import PageAdBar from '@/components/venue/PageAdBar';
 import Toast from '@/components/ui/Toast';
 import SecretModeToast from '@/components/privacy/SecretModeToast';
 import { useSeoOverride } from '@/hooks/useSeoOverride';
+import PageShare from '@/components/layout/PageShare';
 
 // [놀쿨34-1 · G7] 여기 있던 Organization · WebSite JSON-LD 두 개는 뺐다.
 //   이 틀은 모든 쪽을 감싸므로, 브라우저가 그린 뒤에는 가게 쪽을 포함한 모든 쪽에 Organization 이 붙어 있었다(34-1 실측 75/75쪽 · 홈은 2개).
@@ -60,6 +61,8 @@ export default function MainLayout() {
         {/* [놀쿨11-2] 프리렌더 완독 뼈대 본문을 끌어안는 자리 — 크롤러와 사람이 같은 본문 */}
         <WelcomeBenefits />
         <SsrArticle />
+        {/* [놀쿨87 · 설계도 F] 본문 끝의 공유 단추(로그인 · 내 정보 같은 쪽에서는 그리지 않는다) */}
+        <PageShare where="page_end" />
       </main>
       {/* 찜한 업소 재노출 바 (찜 > 0일 때만 표시) — 의도적 저장이라 최근 본 위에 */}
       <SavedVenuesBar />

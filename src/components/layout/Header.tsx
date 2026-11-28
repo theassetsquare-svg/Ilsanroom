@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase';
 import { useNewPosts, type NewPost } from '@/hooks/useNewPosts';
 import { fetchNotifications, getUnreadCount, markAllAsRead, type Notification } from '@/lib/notification-api';
 import StealthToggle from '@/components/privacy/StealthToggle';
+import PageShare from '@/components/layout/PageShare';
 
 /* ── 6종류 업소 카테고리 — 인기순 (헤더 상단 노출) ── */
 const categoryTabs = [
@@ -237,6 +238,8 @@ export default function Header() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </Link>
+              {/* [놀쿨87 · 설계도 F] 모든 쪽 첫 화면의 공유 단추 */}
+              <PageShare where="header" />
               {user && (
                 <Link
                   to="/messages"
@@ -314,6 +317,8 @@ export default function Header() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </Link>
+              {/* [놀쿨87 · 설계도 F] 모든 쪽 첫 화면의 공유 단추 */}
+              <PageShare where="header" />
               {user && (
                 <Link
                   to="/messages"

@@ -608,6 +608,7 @@ input[type="text"]::-ms-reveal {
 .nc-ssr-adopted .nc-faq dd{margin:4px 0 0}
 .nc-ssr-adopted .nc-summary{border-left:4px solid rgba(128,128,128,.6);padding-left:12px}
 .nc-ssr-adopted .nc-next ul{list-style:none;padding:0}
+.nc-ssr-adopted .nc-skel li:has(> a:only-of-type){cursor:pointer} /* [놀쿨87 · E] 고리가 하나뿐인 목록 줄은 줄 전체가 눌린다(SsrArticle onHostClick) */
 .nc-ssr-adopted .nc-meta{opacity:.7;font-size:14px}
 .nc-ssr-adopted .nc-rank{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font-size:12px}
 .nc-ssr-adopted .nc-rank-note{font-size:13px;opacity:.7}

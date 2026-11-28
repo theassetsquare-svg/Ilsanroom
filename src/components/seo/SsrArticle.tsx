@@ -54,6 +54,12 @@ function onHostClick(e: Event) {
     const li = link.closest('li[data-nc-module]') as HTMLElement | null;
     trackEvent('next_click', { module: li?.dataset.ncModule || (link.closest('.nc-next-hubs') ? 'hub' : 'inner'), to: link.getAttribute('href') || '' });
   }
+  // [놀쿨87 · 설계도 E] 목록 줄에서 가게 이름만 고리이던 것 — 그 줄의 설명 · 지역 글자를 눌러도 같은 가게로 간다(고리가 하나뿐인 줄만 · 글자를 끌어 고르는 중이면 그대로 둔다)
+  if (!t.closest('a,button')) {
+    const row = t.closest('#nc-article li') as HTMLElement | null;
+    const links = row ? row.querySelectorAll<HTMLAnchorElement>('a[href]') : null;
+    if (links && links.length === 1 && !window.getSelection()?.toString()) links[0].click();
+  }
 }
 
 function normPath(p: string) {
