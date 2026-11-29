@@ -153,6 +153,11 @@ export const PAGE_CARD = {
   '/nights/dapsimnimiraclenight/': { file: 'dapsimni-yjs-night-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 285, google: true, altFull: true, kakao: false, variant: 'right-low' },
   '/region/답십리/nights/': { file: 'dapsimni-yjs-region-nights-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 175, google: true, altFull: true, kakao: false, variant: 'left' },
   '/region/답십리/': { file: 'dapsimni-yjs-region-card-v1', kind: 'ad', shop: '답십리미라클나이트', hue: 55, google: true, altFull: true, kakao: false, variant: 'split-low' },
+  // [등록87-1 · 대표님 2026-11-29 03:15 · 06:4x · 09:1x 「내말은 놀쿨먼저하라고」] 가게 쪽 셋 = 그 가게 예약담당 카드(명단 줄 · 쪽으로 묶음 · 본사이트 하나에만)
+  //   본사이트 카드 = 가게 이름 / 닉네임 / 번호 세 줄(kakao: false) · 새 파일 이름(/og/* 30일 캐시) · 네이버 · 구글 · AI 모두 그대로(robots · IndexNow 막기 0)
+  '/nights/sangbonghangukgwannight/': { file: 'sangbong-bnn-night-card-v1', kind: 'ad', shop: '상봉동한국관나이트', hue: 20, google: true, altFull: true, kakao: false, variant: 'right-low' },
+  '/nights/bundangpongpongnight/': { file: 'bundang-dj-night-card-v1', kind: 'ad', shop: '분당퐁퐁나이트', hue: 200, google: true, altFull: true, kakao: false, variant: 'left' },
+  '/nights/daegubabambanight/': { file: 'daegu-dl-night-card-v1', kind: 'ad', shop: '대구바밤바나이트', hue: 120, google: true, altFull: true, kakao: false, variant: 'split-low' },
 };
 /** [일산76-1 · 대표님 2026-11-13 13:48] 광고주 이름 줄 한 곳 — 「<가게><sep><닉네임>」. 닉네임 줄이 가게 이름으로 시작하면(「일산룸 총책임자 …」) 가게 이름을 두 번 적지 않고 닉네임 줄만 적는다.
  *  카드 그림 설명(아래 pageCardAlt · sep 빈칸)과 프리렌더 카드 블록의 이름 줄(sep 가운뎃점)이 같이 쓴다 — 닉네임이 가게 이름으로 시작하지 않는 다른 광고주는 옛 글자 그대로 */

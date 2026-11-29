@@ -132,6 +132,39 @@
       "fixedBar": true,
       "since": "2026-11-29",
       "근거": "대표님 2026-11-29 03:15 · 06:1x(naver-watch docs/대표님원문/2026-11-29_06-1x_… · 지시서 등록87-1) — 쪽으로 묶인 줄(제목 낱말 없음): 가게 쪽 · 답십리 나이트 지역 쪽 · 답십리 지역 모음 쪽 셋. 이 셋은 구글 · AI 에만 내고 네이버에는 내지 않는다(public/robots.txt 의 Yeti · NaverBot 막음 · scripts/lib/naver-hide.mjs 가 IndexNow 에서 뺌). 같은 주소가 naver-watch data/forbidden-contacts.json 허용쪽에 있다. 본사이트 카드라 그림에 「광고문의 카톡」 줄을 그리지 않는다(쪽 카드 표 kakao: false · 대표님 2026-11-29 02:42 · 02:59)."
+    },
+    {
+      "shop": "상봉동한국관나이트",
+      "nickname": "바나나",
+      "phone": "010-5717-0770",
+      "pages": [
+        "/nights/sangbonghangukgwannight/"
+      ],
+      "fixedBar": true,
+      "since": "2026-11-29",
+      "근거": "대표님 2026-11-29 03:15 · 06:4x · 09:1x(naver-watch docs/대표님원문/2026-11-29_09-1x_… · 지시서 등록87-1) — 쪽으로 묶인 줄(제목 낱말 없음): 가게 쪽 하나 · 본사이트 하나에만(하위 도메인 · 다른 사이트 0) · 네이버 · 구글 · AI 모두 그대로"
+    },
+    {
+      "shop": "분당퐁퐁나이트",
+      "nickname": "돼지",
+      "phone": "010-7362-1093",
+      "pages": [
+        "/nights/bundangpongpongnight/"
+      ],
+      "fixedBar": true,
+      "since": "2026-11-29",
+      "근거": "대표님 2026-11-29 03:15 · 06:4x · 09:1x(naver-watch docs/대표님원문/2026-11-29_09-1x_… · 지시서 등록87-1) — 쪽으로 묶인 줄(제목 낱말 없음): 가게 쪽 하나 · 본사이트 하나에만(하위 도메인 · 다른 사이트 0) · 네이버 · 구글 · AI 모두 그대로"
+    },
+    {
+      "shop": "대구바밤바나이트",
+      "nickname": "둘리",
+      "phone": "010-2387-7373",
+      "pages": [
+        "/nights/daegubabambanight/"
+      ],
+      "fixedBar": true,
+      "since": "2026-11-29",
+      "근거": "대표님 2026-11-29 03:15 · 06:4x · 09:1x(naver-watch docs/대표님원문/2026-11-29_09-1x_… · 지시서 등록87-1) — 쪽으로 묶인 줄(제목 낱말 없음): 가게 쪽 하나 · 본사이트 하나에만(하위 도메인 · 다른 사이트 0) · 네이버 · 구글 · AI 모두 그대로"
     }
   ]
 }
