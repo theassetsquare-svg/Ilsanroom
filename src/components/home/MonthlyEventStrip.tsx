@@ -24,7 +24,7 @@ export default function MonthlyEventStrip() {
   return (
     <div className="mb-3 rounded-2xl border border-yellow-300/60 bg-black/40 p-3.5" data-nc-event="nolcool-king-strip">
       <p className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-        <span className="text-[19px] font-black text-yellow-200">👑 이번 달의 놀쿨왕</span>
+        <span className="text-[19px] font-black text-yellow-200">👑 이번 달 {m}월 놀쿨왕</span>
         <span className="text-[14px] font-bold text-white/90">
           {left > 0 ? `${m}월 ${last}일 마감 · ${left}일 남았어요` : '오늘 밤 12시 마감이에요'}
         </span>

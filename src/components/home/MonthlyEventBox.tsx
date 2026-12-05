@@ -82,7 +82,7 @@ export default function MonthlyEventBox() {
       <div className="rounded-2xl border border-neon-border bg-neon-surface p-4">
         <div className="mb-2 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
           <h2 id="nc-monthly-elite-title" className="text-[18px] font-black text-neon-text">
-            👑 이번 달의 놀쿨왕
+            👑 이번 달 {monthLabel} 놀쿨왕
           </h2>
           <span className="text-[14px] font-bold text-neon-primary">
             {left > 0 ? `${m}월 ${last}일 마감 · ${left}일 남았어요` : '오늘 밤 12시 마감이에요'}
