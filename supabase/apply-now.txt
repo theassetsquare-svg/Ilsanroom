@@ -1,3 +1,4 @@
 # 여기에 적힌 SQL 파일만 슈퍼베이스에 넣는다(.github/workflows/sql-apply-now.yml) — 한 줄에 파일 이름 하나.
 # 옛 자동 넣기(migrate.yml)는 08-17부터 꺼져 있다. 다시 켜면 11-22에 들어온 옛 파일까지 돌 수 있어 켜지 않는다.
 zzz_monthly_elite_event_2026_12_06.sql
+# 다시 넣음 2026-12-06 — users.role 이 없는 칸이라 가게 주인(venues.owner_id) · 운영자(is_admin 명단)로 바꿈

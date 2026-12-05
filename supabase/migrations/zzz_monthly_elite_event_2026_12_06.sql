@@ -120,7 +120,8 @@ AS $$
   LEFT JOIN c ON c.uid = u.uid
   LEFT JOIN s ON s.uid = u.uid
   LEFT JOIN f ON f.uid = u.uid
-  WHERE NOT EXISTS (SELECT 1 FROM users ux WHERE ux.id = u.uid AND ux.role IN ('admin', 'owner'))
+  WHERE NOT EXISTS (SELECT 1 FROM venues v WHERE v.owner_id = u.uid)  -- 가게 주인 계정 빠짐
+    AND NOT EXISTS (SELECT 1 FROM auth.users au WHERE au.id = u.uid AND au.email IN ('qotjsdnr123@naver.com', 'theassetsquare@gmail.com'))  -- 운영자(is_admin 명단과 같음) 빠짐
     AND NOT EXISTS (SELECT 1 FROM user_profiles up WHERE up.user_id = u.uid AND COALESCE(up.is_banned, false));
 $$;
 REVOKE ALL ON FUNCTION monthly_member_stats(TEXT) FROM PUBLIC, anon, authenticated;
