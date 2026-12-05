@@ -42,10 +42,10 @@ export default function MonthlyEventBox() {
   const me = data?.me ?? null;
 
   const items = [
-    { icon: '✍️', label: '글 쓰기', v: me?.posts ?? 0, min: rules.min_posts, unit: '개', tip: '30자 넘게' },
-    { icon: '💬', label: '댓글 달기', v: me?.comments ?? 0, min: rules.min_comments, unit: '개', tip: '5자 넘게' },
-    { icon: '🔗', label: '내 주소 공유', v: me?.share_visits ?? 0, min: rules.min_share_visits, unit: '명', tip: '내 주소로 들어온 사람' },
-    { icon: '👫', label: '친구 데려오기', v: me?.friends ?? 0, min: rules.min_friends, unit: '명', tip: '가입하고 글이나 댓글 1개' },
+    { icon: '✍️', label: '글', v: me?.posts ?? 0, min: rules.min_posts, unit: '개', tip: '30자 넘게 쓰기' },
+    { icon: '💬', label: '댓글', v: me?.comments ?? 0, min: rules.min_comments, unit: '개', tip: '5자 넘게 달기' },
+    { icon: '🔗', label: '공유로 온 사람', v: me?.share_visits ?? 0, min: rules.min_share_visits, unit: '명', tip: '내 주소로 들어온 사람' },
+    { icon: '👫', label: '친구', v: me?.friends ?? 0, min: rules.min_friends, unit: '명', tip: '가입하고 글·댓글 1개' },
   ];
   const next = me ? items.find((it) => it.v < it.min) : undefined;
 
@@ -80,12 +80,12 @@ export default function MonthlyEventBox() {
       aria-labelledby="nc-monthly-elite-title"
     >
       <div className="rounded-2xl border border-neon-border bg-neon-surface p-4">
-        <div className="mb-2 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
-          <h2 id="nc-monthly-elite-title" className="text-[18px] font-black text-neon-text">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 id="nc-monthly-elite-title" className="text-[20px] font-black leading-tight text-neon-text">
             👑 이번 달 {monthLabel} 놀쿨왕
           </h2>
-          <span className="text-[14px] font-bold text-neon-primary">
-            {left > 0 ? `${m}월 ${last}일 마감 · ${left}일 남았어요` : '오늘 밤 12시 마감이에요'}
+          <span className="shrink-0 rounded-full bg-yellow-300 px-2.5 py-1 text-[14px] font-black text-black" title={`${m}월 ${last}일 밤 12시 마감`}>
+            {left > 0 ? `D-${left}` : 'D-DAY'}
           </span>
         </div>
 
@@ -107,16 +107,15 @@ export default function MonthlyEventBox() {
           </p>
         )}
 
-        <p className="text-[16px] leading-[1.7] text-neon-text">
-          아래 4가지를 <b>모두</b> 하면 도전 자격이 생겨요.
+        <p className="text-[17px] font-bold leading-[1.6] text-neon-text">
+          4가지를 다 하면 도전 자격 ✅
           <br />
-          그중 <b className="text-neon-primary">점수 1등</b>이 그달의 놀쿨왕! (점수가 같으면 추첨)
+          그중 <span className="text-neon-primary">점수 1등</span>이 놀쿨왕!
         </p>
 
-        <div className="mt-2.5 rounded-xl border border-yellow-300/50 bg-yellow-300/10 px-3 py-2.5 text-[16px] leading-[1.7] text-neon-text">
-          🎁 <b>상품: {prize}</b>
-          <br />
-          1등이 「예약담당이 있는 가게」 중에서 <b>가고 싶은 곳을 직접 골라요.</b>
+        <div className="mt-2.5 rounded-xl border border-yellow-300/50 bg-yellow-300/10 px-3 py-2.5 text-neon-text">
+          <p className="text-[17px] font-black">🎁 1등 상품: {prize}</p>
+          <p className="text-[15px] leading-[1.6]">가게는 1등이 직접 골라요.</p>
           <button
             type="button"
             onClick={showShops}
@@ -127,21 +126,17 @@ export default function MonthlyEventBox() {
         </div>
 
         <p className="mt-3 text-[16px] font-black text-neon-text">이렇게 하면 돼요</p>
-        <ul className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {items.map((it, idx) => {
+        <ul className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {items.map((it) => {
             const pct = Math.min(100, it.min > 0 ? Math.round((it.v / it.min) * 100) : 100);
             const done = !!me && it.v >= it.min;
             return (
               <li key={it.label} className="rounded-xl bg-neon-bg px-3 py-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[16px] font-bold text-neon-text">
-                    {idx + 1}. {it.icon} {it.label}
-                  </span>
-                  <span className="shrink-0 text-[16px] font-black text-neon-text">
-                    {done ? '✅ ' : ''}{me ? `${it.v} / ` : ''}{it.min}{it.unit}
-                  </span>
-                </div>
-                <p className="text-[14px] text-neon-text-subtle">{it.tip}</p>
+                <p className="text-[16px] font-bold leading-snug text-neon-text">{done ? '✅' : it.icon} {it.label}</p>
+                <p className="text-[20px] font-black leading-tight text-neon-primary">
+                  {me ? `${it.v}/` : ''}{it.min}{it.unit}
+                </p>
+                <p className="mt-0.5 text-[14px] leading-snug text-neon-text-subtle">{it.tip}</p>
                 {me && (
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-neon-border" aria-hidden="true">
                     <div className="h-full rounded-full bg-neon-primary" style={{ width: `${pct}%` }} />
