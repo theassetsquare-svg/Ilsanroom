@@ -33,6 +33,11 @@ const REMOVED_OG_SHA16 = new Set<string>([
   '8470edcc88cbb4e0', 'ad444da324970f9a', '8bbe01cee2be6219', 'f079568a7b621945',
   '60e9c0682a8fe359', '564b613bd7dc3429', 'd2de864de0d1c229', '5dedc57a3bc73705',
   'd7a9f176f4b23283', 'db707a8a23578461', '82da3b3dd198f192', 'e6211db0d90b406d',
+  // [놀쿨88-2 · 대표님 2026-11-22 01:00 창원룰루랄라나이트 = 광고문의] 뺀 닉네임·번호가 그려진 옛 카드 -v3 · -v5 · -v8 · -v12 와 그 축소판(16 주소)
+  'b6eb6c25384a5a56', 'd7f3f8202b4f09ea', 'a877604205030908', 'b06f12f65204cdd1',
+  'a0c8c0fa75105c5f', '94f940df2bc088ff', 'b7fb94b3bad2e47d', 'b22e995d6e96e154',
+  '522d0186fbf3c87d', 'a41955e6f4453c58', '42fd0dbb0d0c0658', 'e2ec01a3da2f2b76',
+  'f9b5ce4c97d91389', '97e718e8fbb66278', '8151b1ec89bf9ced', '25e5a4cc363a7df6',
 ]);
 
 async function sha16(text: string): Promise<string> {

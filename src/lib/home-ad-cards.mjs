@@ -31,6 +31,7 @@ const ROWS = [
   { slug: 'bulgwangdonghobaknight', shop: '불광동호박나이트', cat: 'night', region: 'bulgwang', regionKo: '불광' },
   { slug: 'sinlimgrandprixnight', shop: '신림그랑프리나이트', cat: 'night', region: 'sinlim', regionKo: '신림' },
   { slug: 'cheongdamh2onight', shop: '청담H2O나이트', cat: 'night', region: 'cheongdam', regionKo: '청담' },
+  { slug: 'dapsimnimiraclenight', shop: '답십리미라클나이트', cat: 'night', region: 'dapsimni', regionKo: '답십리' }, // [놀쿨88-2 · 대표님 2026-12-06 01:05] 유재석 = 네이버 · 구글 · AI 전부 나오게 → 홈 진열장에도
   { slug: 'jangandong-hoppa-flex', shop: '장안동호빠 큐브', cat: 'hoppa', region: 'jangandong', regionKo: '장안동' },
   { slug: 'geondaehoppa-w', shop: '건대호빠', cat: 'hoppa', region: 'geondae', regionKo: '건대' },
   { slug: 'seongnamshampoonight', shop: '성남샴푸나이트', cat: 'night', region: 'seongnam', regionKo: '성남' },
@@ -38,7 +39,6 @@ const ROWS = [
   { slug: 'daejeonsevennight', shop: '대전세븐나이트', cat: 'night', region: 'daejeon', regionKo: '대전' },
   { slug: 'daejeononenight', shop: '대전원나이트', cat: 'night', region: 'daejeon', regionKo: '대전' },
   { slug: 'busanmulnight', shop: '부산물나이트', cat: 'night', region: 'busan', regionKo: '부산' },
-  { slug: 'changwon-lululalala', shop: '창원룰루랄라나이트', cat: 'night', region: 'changwon', regionKo: '창원' },
 ];
 
 /** 그 가게 쪽이 싣는 광고 카드 파일 이름(확장자 없음) */

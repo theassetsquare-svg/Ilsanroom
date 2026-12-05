@@ -34,7 +34,7 @@ for (const block of blocks) {
   const cat = block.match(/category:\s*'([^']+)'/)?.[1];
   const nick = block.match(/staffNickname:\s*'([^']+)'/)?.[1] || '';
   const phone = block.match(/staffPhone:\s*'([^']+)'/)?.[1] || '';
-  if (slug && nameKo && cat) venues.push({ slug, nameKo, cat, nick, phone, ...(nick && phone ? { variant: 'mid' } : {}), ...(VENUE_LOOK[slug] || {}) }); // [놀쿨88] 담당 번호가 있는 가게의 세 줄 카드 = 세로 가운데(홈 진열장 카드를 한 가지 틀로 — 대표님 11-29 02:59)
+  if (slug && nameKo && cat) venues.push({ slug, nameKo, cat, nick, phone, ...(nick && phone ? { variant: 'uni' } : {}), ...(VENUE_LOOK[slug] || {}) }); // [놀쿨88] 담당 번호가 있는 가게의 세 줄 카드 = 세로 가운데(홈 진열장 카드를 한 가지 틀로 — 대표님 11-29 02:59)
 }
 // [놀쿨26-1 · 대표님 2026-10-04 03:43] 놀쿨 전용 광고주 명단(src/data/advertisers.nolcool.json)도 읽는다 — 명단의 매거진 쪽은 가게이름 자리에 명단의 가게 이름을 넣은 4줄 카드
 //   (파일 = venue-file-ver.mjs MAGAZINE_OG · 바탕 색조는 쪽마다 다름). 명단의 가게 쪽은 venues.ts 담당 칸으로 4줄이 되고 판은 ogOwnVer(-v9).
@@ -93,8 +93,20 @@ function tint(slug, fixedHue) {
  *  [놀쿨85-1 · 2026-11-15] 'one'(가게 이름을 한 줄로 — 글자·색·크기 셈 그대로 · 줄 배치만 다름) · 'top'(left·right 를 세로 가운데 대신 맨 위에) — 같은 가게 카드가 열 장을 넘어 위 낱말 조합이 바닥났을 때(일산명월관요정 14쪽 · 썸네일 표준 「표준 모양 안에서 배경 톤·테두리·배치를 바꾼다」) · 이 두 낱말이 없는 카드는 전과 한 글자도 같게 그려진다 */
 export const variantTokens = (v) => new Set(String(v.variant || '').split('-').filter(Boolean));
 
+/** [놀쿨88-2 · 대표님 2026-12-06 04:29 「놀쿨홈화면에서 이미지 썸네일 통일감있게 만들라고 … 썸네일이미지 안에 보면 글들이 전부 다르게 나와서 통일감이 없다고」]
+ *  'uni' = 홈 진열장 한 틀 — 카드마다 글자 크기 · 줄 자리 · 가운데 맞춤이 전부 같다(바탕 색조만 가게마다 다름).
+ *   가게 이름 136px 금색(한두 줄 · 두 줄 자리의 한가운데) / 닉네임 92px / 번호 116px. 광고주(닉네임 · 번호) 카드에만 쓴다. */
+export const UNI = { name: 136, nick: 92, phone: 116, nameGap: 156, nameMid: 484, nickY: 744, phoneY: 884 };
+export function uniLines(name) {
+  const sp = name.split(/\s+/).filter(Boolean);
+  if (sp.length === 2) return sp;
+  const m = name.match(/^(.+?)(나이트|클럽|라운지|요정)$/);
+  return m && name.length >= 6 ? [m[1], m[2]] : [name];
+}
+
 export function layout(v) {
   const isAd = !!(v.nick && v.phone);
+  if (isAd && variantTokens(v).has('uni')) return { isAd, lines: uniLines(v.nameKo), size: UNI.name, score: 0 };
   // 이름 칸 세로 예산: 광고주는 아래 세 줄, 그 밖은 두 줄 자리를 남긴다
   const budget = isAd ? 560 : 640;
   let best = null;
@@ -112,9 +124,31 @@ export function layout(v) {
   return { isAd, ...best };
 }
 
+const frame = (t, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:${t.a};stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:${t.b};stop-opacity:1"/>
+    </linearGradient>
+    <style>@font-face { font-family: 'KO'; src: url(data:font/ttf;base64,${FONT_B64}) format('truetype'); }</style>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="1152" rx="40" fill="none" stroke="#3a3a46" stroke-width="4"/>
+  ${body}
+</svg>`;
+
 export function buildSvg(v) {
   const { isAd, lines, size } = layout(v);
   const t = tint(v.slug, v.hue);
+  if (isAd && variantTokens(v).has('uni')) { // [놀쿨88-2] 한 틀 — 줄 자리가 카드마다 같다
+    const y0 = UNI.nameMid - (UNI.nameGap * (lines.length - 1)) / 2;
+    const tx = (y, s, fill, str, ls = '') => `<text x="600" y="${Math.round(y)}" text-anchor="middle" font-family="KO" font-size="${s}" font-weight="900" fill="${fill}"${ls}>${esc(str)}</text>`;
+    return frame(t, [
+      ...lines.map((l, i) => tx(y0 + UNI.nameGap * i, UNI.name, '#FFD54A', l, ' letter-spacing="-0.02em"')),
+      tx(UNI.nickY, UNI.nick, '#FFFFFF', v.nick),
+      tx(UNI.phoneY, UNI.phone, '#FFFFFF', v.phone.replace(/-/g, ' '), ' letter-spacing="0.01em"'),
+    ].join('\n  '));
+  }
   const gap = size * 1.08;
   const top0 = isAd ? 70 : 110;
   const nameBlockH = gap * lines.length;
@@ -143,19 +177,7 @@ export function buildSvg(v) {
     y += s2 * 1.3;
     rest += `\n  <text x="${X}" y="${Math.round(y + s2 * 0.9)}" text-anchor="${anchor}" font-family="KO" font-size="${s2}" font-weight="900" fill="#E8F5E9">카톡 besta12</text>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:${t.a};stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:${t.b};stop-opacity:1"/>
-    </linearGradient>
-    <style>@font-face { font-family: 'KO'; src: url(data:font/ttf;base64,${FONT_B64}) format('truetype'); }</style>
-  </defs>
-  <rect width="1200" height="1200" fill="url(#bg)"/>
-  <rect x="24" y="24" width="1152" height="1152" rx="40" fill="none" stroke="#3a3a46" stroke-width="4"/>
-  ${nameTexts}
-  ${rest}
-</svg>`;
+  return frame(t, `${nameTexts}\n  ${rest}`);
 }
 
 if (/\/scripts\/generate-og-name11\.mjs$/.test(String(process.argv[1] || '').replace(/\\/g, '/'))) { // [놀쿨88] 윈도우 · 리눅스 어디서 불러도 직접 실행을 알아본다(앞 판은 리눅스에서 안 돌았다)

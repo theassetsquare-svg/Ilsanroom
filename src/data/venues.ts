@@ -3935,8 +3935,6 @@ export const venues: Venue[] = [
     lng: 128.68409280000003,
     name: '창원룰루랄라나이트',
     nameKo: '창원룰루랄라나이트',
-    staffNickname: '로또',
-    staffPhone: '010-7528-4936',
     category: 'night' as VenueCategory,
     region: 'changwon',
     regionKo: '창원',

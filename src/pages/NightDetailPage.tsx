@@ -6,7 +6,6 @@ import { getHookingTitle, getHookingDescription } from '@/lib/seo-hooks';
 import { getVenueOgImageBySlug } from '@/lib/og-image';
 import { pageCardOf, pageCardJpg } from '@/lib/venue-file-ver'; // [나머지86-1] 쪽 카드 표 — 광고 카드가 걸린 나이트 쪽은 og:image 도 그 카드(프리렌더 withPageCard · VenueHero 첫 그림과 같은 파일)
 import { getVenueBySlug, getRelatedVenues } from '@/data/venues';
-import ChangwonLullalalaCallBar from '@/components/venue/ChangwonLullalalaCallBar';
 import { Link } from '@/components/ui/SafeLink';
 
 const defaultFaqs = (name: string) => [
@@ -154,7 +153,6 @@ export default function NightDetailPage() {
 
   const isDapsimnri = slug === 'dapsimnidontellmamanight';
   const isDaejeonSeven = slug === 'daejeonsevennight';
-  const isChangwonLullalala = slug === 'changwon-lululalala';
   const isDapsimnriMiracle = slug === 'dapsimnimiraclenight';
 
   const topContent = isDapsimnri
@@ -180,7 +178,7 @@ export default function NightDetailPage() {
   return (
     <>
       {/* 고정 전화바 venue: 하단 여백 추가 */}
-      {(isDaejeonSeven || isChangwonLullalala) && <style>{`body { padding-bottom: 120px !important; }`}</style>}
+      {isDaejeonSeven && <style>{`body { padding-bottom: 120px !important; }`}</style>}
       <VenueDetailPage
         venue={venue}
         categoryLabel="나이트"
@@ -194,7 +192,6 @@ export default function NightDetailPage() {
         topContent={topContent}
       />
       {isDaejeonSeven && <DaejeonSevenFixedBar />}
-      {isChangwonLullalala && <ChangwonLullalalaCallBar />}
     </>
   );
 }

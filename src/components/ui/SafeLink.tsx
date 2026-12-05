@@ -5,10 +5,13 @@
  * 호출부에서 target을 명시하면 명시값이 우선 (예예외 케이스 허용).
  *
  * 2026-05-24 추가: prefetch on hover/touchstart/visible → 다음 페이지 0초 전환.
+ * 2026-12-06 [놀쿨88-2 · 대표님 「유료로 쓰지 않고 최적화 … 사이트에 아무 문제없이」]: 화면에 보이기만 해도 미리 받던 것(visible · IntersectionObserver)을 뺐다 —
+ *   홈을 한 번 내리면 쪽 100개쯤을 미리 받아 Cloudflare Pages Functions 하루 요청 한도(10만)의 약 70% 를 이것이 썼다(잰 값 · docs/클라우드플레어_하루요청한도_원인과_고친것).
+ *   손끝 미리 받기(hover · touchstart)는 그대로 — 누르려는 쪽만 받는다. 쪽 넘김은 SPA 가 하므로 화면에 달라지는 것은 없다.
  * - 한 번 prefetch 한 href는 sessionStorage Set으로 중복 차단
  * - external href / hash-only는 prefetch 안 함
  */
-import { forwardRef, useEffect, useRef } from 'react';
+import { forwardRef } from 'react';
 import { Link as RouterLink, LinkProps } from 'react-router-dom';
 
 const prefetched = new Set<string>();
@@ -61,39 +64,6 @@ function prefetch(href: string) {
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props, ref) {
   const { target, rel, to, onMouseEnter, onTouchStart, ...rest } = props;
   const safeRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
-  const innerRef = useRef<HTMLAnchorElement | null>(null);
-
-  // IntersectionObserver — 뷰포트 진입 시 1회 prefetch
-  useEffect(() => {
-    if (target === '_blank') return;
-    const el = innerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const href = typeof to === 'string' ? to : '';
-    if (!href) return;
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          // 메인 콘텐츠 로딩 끝난 뒤로 미루기
-          if ('requestIdleCallback' in window) {
-            (window as any).requestIdleCallback(() => prefetch(href), { timeout: 2000 });
-          } else {
-            setTimeout(() => prefetch(href), 500);
-          }
-          io.disconnect();
-          break;
-        }
-      }
-    }, { rootMargin: '200px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to, target]);
-
-  const setRef = (node: HTMLAnchorElement | null) => {
-    innerRef.current = node;
-    if (typeof ref === 'function') ref(node);
-    else if (ref) (ref as React.MutableRefObject<HTMLAnchorElement | null>).current = node;
-  };
-
   const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (target !== '_blank' && typeof to === 'string') prefetch(to);
     onMouseEnter?.(e);
@@ -105,7 +75,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props
 
   return (
     <RouterLink
-      ref={setRef}
+      ref={ref}
       to={to}
       target={target}
       rel={safeRel}
