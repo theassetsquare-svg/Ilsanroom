@@ -29,6 +29,10 @@ const REMOVED_OG_SHA16 = new Set<string>([
   '06b7625186c4a4e2', '318c205b0133c4b8', '1926f87361f189c4', '7d5aa210deeeac05',
   '107f755162eddad3', '7e78ceaa6ed2964d', 'e2070441693374a6', '0e7c90d95f13347f',
   'b2f830109596738c', 'a1ecb8cf50ed3e7e', '741bf8fd88b76d93', '506c8f2affec2816',
+  // [놀쿨88 · 대표님 2026-12-06 01:05 부산아시아드나이트 = 광고문의] 뺀 닉네임·번호가 그려진 옛 카드 -v4 · -v5 · -v8 과 그 축소판(12 주소)
+  '8470edcc88cbb4e0', 'ad444da324970f9a', '8bbe01cee2be6219', 'f079568a7b621945',
+  '60e9c0682a8fe359', '564b613bd7dc3429', 'd2de864de0d1c229', '5dedc57a3bc73705',
+  'd7a9f176f4b23283', 'db707a8a23578461', '82da3b3dd198f192', 'e6211db0d90b406d',
 ]);
 
 async function sha16(text: string): Promise<string> {
