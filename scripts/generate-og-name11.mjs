@@ -2,7 +2,7 @@
  * 전 업소 "가게이름" 1:1 표준 카드 (1200×1200) — og:image · 목록 썸네일 · 가게 쪽 첫 그림이 모두 이 한 장.
  * [놀쿨12-2 · 대표님 13:18-7 · 2026-09-24] 새 판(-v8): 가게 이름이 가장 크게(목록 표시 100px 에서도 읽히게 — 원본 글자 높이 140px 이상)
  *   · 긴 이름은 두세 줄 자동 맞춤 · 어두운 바탕에 밝은 글자(대비 4.5:1 이상) · 쪽마다 고유(이름이 다르고 바탕 색조도 가게마다 다름)
- *   · 줄 수 = 썸네일 표준: 광고주 4줄(가게 이름 / 닉네임 / 번호 / 광고문의 카톡 besta12) · 그 밖 3줄(가게 이름 / 광고문의 / 카톡 besta12)
+ *   · 줄 수 = 썸네일 표준: 광고주 3줄(가게 이름 / 닉네임 / 번호 — [놀쿨88] 맨 밑 「광고문의 카톡」 줄은 그리지 않는다) · 그 밖 3줄(가게 이름 / 광고문의 / 카톡 besta12)
  *   · 광고주 = venues.ts staffNickname+staffPhone(= naver-watch data/advertisers.json 명단 + 놀쿨 명단 src/data/advertisers.nolcool.json)
  *   · [놀쿨44-1 → 일산74-1] 일산명월관요정 = 3줄(-v11 · 광고문의 · 배치 VENUE_LOOK) · 일산룸 = 3줄(-v10 · 광고문의) · 쪽 카드 = PAGE_CARD · [일산76-1] 일산 열두 쪽의 쪽 카드 = 광고 카드 4줄(가게 이름 / 닉네임 줄 / 번호 / 광고문의 줄 · 파일 이름 *-chief-card-v1)
  * - 출력: public/og/{slug}{판}.jpg (판 = src/lib/venue-file-ver.mjs ogVer · 파일 이름을 올려야 엣지 캐시가 옛 그림을 안 준다)
@@ -34,7 +34,7 @@ for (const block of blocks) {
   const cat = block.match(/category:\s*'([^']+)'/)?.[1];
   const nick = block.match(/staffNickname:\s*'([^']+)'/)?.[1] || '';
   const phone = block.match(/staffPhone:\s*'([^']+)'/)?.[1] || '';
-  if (slug && nameKo && cat) venues.push({ slug, nameKo, cat, nick, phone, ...(VENUE_LOOK[slug] || {}) });
+  if (slug && nameKo && cat) venues.push({ slug, nameKo, cat, nick, phone, ...(nick && phone ? { variant: 'mid' } : {}), ...(VENUE_LOOK[slug] || {}) }); // [놀쿨88] 담당 번호가 있는 가게의 세 줄 카드 = 세로 가운데(홈 진열장 카드를 한 가지 틀로 — 대표님 11-29 02:59)
 }
 // [놀쿨26-1 · 대표님 2026-10-04 03:43] 놀쿨 전용 광고주 명단(src/data/advertisers.nolcool.json)도 읽는다 — 명단의 매거진 쪽은 가게이름 자리에 명단의 가게 이름을 넣은 4줄 카드
 //   (파일 = venue-file-ver.mjs MAGAZINE_OG · 바탕 색조는 쪽마다 다름). 명단의 가게 쪽은 venues.ts 담당 칸으로 4줄이 되고 판은 ogOwnVer(-v9).
@@ -119,7 +119,7 @@ export function buildSvg(v) {
   const top0 = isAd ? 70 : 110;
   const nameBlockH = gap * lines.length;
   // [구글69-1] variant 'low' — 기본 배치의 맨 아래(카톡 줄 아래)에서 1150 까지 비는 자리 안에서(최대 300px) 전체를 아래로 내린다 · 글자·크기·색은 그대로
-  const bottom0 = (() => { let yy = top0 + nameBlockH + (isAd ? 60 : 90); if (isAd) { const ns = Math.min(128, Math.floor(1000 / Math.max(2, v.nick.length)), size - 20); yy += ns * 1.2; const ps = Math.min(110, size - 30); yy += ps * 1.35; return (v.kakao === false ? yy : Math.min(yy + 56, 1150)) + 20; } const s2 = Math.min(120, size - 30); yy += s2 * 1.3; return yy + s2 * 0.9 + 20; })();
+  const bottom0 = (() => { let yy = top0 + nameBlockH + (isAd ? 60 : 90); if (isAd) { const ns = Math.min(128, Math.floor(1000 / Math.max(2, v.nick.length)), size - 20); yy += ns * 1.2; const ps = Math.min(110, size - 30); yy += ps * 1.35; return yy + 20; } const s2 = Math.min(120, size - 30); yy += s2 * 1.3; return yy + s2 * 0.9 + 20; })();
   const vt = variantTokens(v);
   const dy = vt.has('low') ? Math.max(0, Math.min(300, 1150 - bottom0)) : (vt.has('mid') || ((vt.has('left') || vt.has('right')) && !vt.has('top'))) ? Math.max(0, Math.round((1200 - (bottom0 - top0)) / 2) - top0) : 0; // [놀쿨85-1] 'top' = left·right 를 맨 위에(dy 0)
   const top = top0 + dy;
@@ -136,8 +136,7 @@ export function buildSvg(v) {
     const phoneSize = Math.min(110, size - 30);
     rest += `\n  <text x="${X}" y="${Math.round(y + phoneSize * 0.9)}" text-anchor="${anchor}" font-family="KO" font-size="${phoneSize}" font-weight="900" fill="#FFFFFF" letter-spacing="0.01em">${esc(v.phone.replace(/-/g, ' '))}</text>`;
     y += phoneSize * 1.35;
-    // [등록87-1] 쪽 카드 표에 kakao: false 인 쪽(본사이트 답십리 셋)은 이 줄을 그리지 않는다 — 가게 이름 / 닉네임 / 번호 세 줄
-    if (v.kakao !== false) rest += `\n  <text x="${X}" y="${Math.round(Math.min(y + 56, 1150))}" text-anchor="${anchor}" font-family="KO" font-size="58" font-weight="700" fill="#E8F5E9">${esc(KAKAO_LINE)}</text>`;
+    // [놀쿨88 · 대표님 2026-11-29 02:42 · 02:59 · 2026-12-06 04:00 「광고주 썸네일이미지에서만 광고문의카톡을 지우라고」] 광고주 카드 = 가게 이름 / 닉네임 / 번호 세 줄 — 맨 밑 「광고문의 카톡」 줄은 그리지 않는다(광고주가 없는 가게의 카드는 아래 else — 광고문의 / 카톡 besta12 그대로)
   } else {
     const s2 = Math.min(120, size - 30);
     rest += `<text x="${X}" y="${Math.round(y + s2 * 0.9)}" text-anchor="${anchor}" font-family="KO" font-size="${s2}" font-weight="900" fill="#FFFFFF">광고문의</text>`;
@@ -159,7 +158,7 @@ export function buildSvg(v) {
 </svg>`;
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+if (/\/scripts\/generate-og-name11\.mjs$/.test(String(process.argv[1] || '').replace(/\\/g, '/'))) { // [놀쿨88] 윈도우 · 리눅스 어디서 불러도 직접 실행을 알아본다(앞 판은 리눅스에서 안 돌았다)
   const targetSlug = process.argv[2];
   const targets = targetSlug ? venues.filter((v) => v.slug === targetSlug) : venues;
   if (targetSlug && targets.length === 0) {
