@@ -5,6 +5,7 @@ import AdminLayout from './layouts/AdminLayout';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { RewardToastProvider } from './components/community/RewardToast';
 import { installVisitorTracker, trackPageView } from './lib/visitor-tracker';
+import { installMonthlyEvent } from './lib/monthly-event';
 
 /* chunk load 실패 시 자동 재시도 (배포 후 구 chunk 404 대응) */
 function lazyRetry(factory: () => Promise<any>) {
@@ -131,6 +132,7 @@ function PageLoading() {
 export default function App() {
   const location = useLocation();
   useEffect(() => { installVisitorTracker(); }, []);
+  useEffect(() => installMonthlyEvent(), []);
   useEffect(() => { trackPageView(location.pathname); }, [location.pathname]);
   return (
     <ErrorBoundary resetKey={location.pathname}>

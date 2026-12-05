@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackEvent } from '@/lib/visitor-tracker';
 import { addUTMParams } from '@/lib/utm';
+import { cachedMyShareCode, withShareCode, EVENT_SHARE_TEXT } from '@/lib/monthly-event';
 
 /**
  * [놀쿨87 · 설계도 F] 모든 쪽의 첫 화면(머리띠)과 본문 끝에 두는 「공유」.
@@ -19,15 +20,17 @@ export default function PageShare({ where }: { where: 'header' | 'page_end' }) {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const share = async () => {
-    const url = addUTMParams(window.location.origin + window.location.pathname, { source: 'share', medium: 'social', campaign: 'page_share', content: where });
+    // [이달의 엘리트] 로그인 회원은 내 공유 코드를 붙이고 「놀쿨 이벤트 참여」를 함께 보낸다(대가 있는 공유 표시)
+    const code = cachedMyShareCode();
+    const url = withShareCode(addUTMParams(window.location.origin + window.location.pathname, { source: 'share', medium: 'social', campaign: 'page_share', content: where }), code);
     const title = document.title;
     trackEvent('share_click', { channel: where });
     if (navigator.share) {
-      try { await navigator.share({ title, url }); } catch { /* 공유 창을 닫음 */ }
+      try { await navigator.share({ title, text: code ? EVENT_SHARE_TEXT : undefined, url }); } catch { /* 공유 창을 닫음 */ }
       return;
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(code ? `${EVENT_SHARE_TEXT} ${url}` : url);
       setCopied(true);
       timer.current = setTimeout(() => setCopied(false), 2000);
     } catch {

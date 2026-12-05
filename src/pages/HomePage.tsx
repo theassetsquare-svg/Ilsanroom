@@ -21,6 +21,7 @@ import HomeAdShowcase from '@/components/home/HomeAdShowcase';
 const HomeFeed = lazy(() => import('@/components/community/HomeFeed').then(m => ({ default: m.HomeFeed })));
 const TemperatureRanking = lazy(() => import('@/components/community/TemperatureRanking').then(m => ({ default: m.TemperatureRanking })));
 const TrendingTodayWidget = lazy(() => import('@/components/widgets/TrendingTodayWidget'));
+const MonthlyEventBox = lazy(() => import('@/components/home/MonthlyEventBox'));
 const RecentlyUpdatedWidget = lazy(() => import('@/components/widgets/RecentlyUpdatedWidget'));
 const LiveStats = lazy(() => import('@/components/live/LiveStats'));
 const FreshPostsZone = lazy(() => import('@/components/home/FreshPostsZone'));
@@ -562,6 +563,11 @@ export default function HomePage() {
       {/* ═══ 1.30 놀쿨 광고주 진열장 — [놀쿨86-1 · 대표님 11-22 18:26] 홈 그림은 광고주 넉 줄 카드만 · 보자마자 광고문의
               (옛 「첫 100명 창립멤버」 띠는 막 연 사이트처럼 보여 뺐다) ═══ */}
       <HomeAdShowcase />
+
+      {/* ═══ 1.305 이달의 엘리트 — 한 달 기준 넷(글 · 댓글 · 공유로 온 사람 · 친구) + 룸 이용권 한 분(대표님 06:01 · 06:53) ═══ */}
+      <Suspense fallback={<div style={{ minHeight: 360 }} aria-hidden="true" />}>
+        <MonthlyEventBox />
+      </Suspense>
 
       {/* ═══ 1.31 오늘 가장 본 곳 — 실 page_events 24h 집계(가짜 카운터 0) · 데이터 없으면 자동 숨김 · 진열장 바로 밑으로 올림(86-1) ═══ */}
       <Suspense fallback={null}>

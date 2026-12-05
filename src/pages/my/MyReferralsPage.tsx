@@ -1,26 +1,37 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { getReferralStats } from '@/lib/growth-engine';
+import { useAuth } from '@/hooks/useAuth';
+import { getMyShareCode, withShareCode, EVENT_SHARE_TEXT } from '@/lib/monthly-event';
 
 export default function MyReferralsPage() {
   useDocumentMeta(
     '내 추천 링크 — 친구 초대하고 같이 보기',
-    '내 추천 링크를 카카오톡·문자·SNS로 공유. 친구가 같은 페이지에서 후기·랭킹·커뮤니티를 그대로 볼 수 있게 도와줍니다. 추천 보상은 없습니다.'
+    '내 추천 링크를 카카오톡·문자·SNS로 공유. 친구가 가입해 글이나 댓글을 남기면 「이달의 엘리트」 점수(친구 15점)가 쌓입니다(놀쿨 이벤트 참여).'
   );
 
   const [copied, setCopied] = useState(false);
-  const stats = getReferralStats();
-  // [놀쿨11-5] 예전 /ref/<코드> 는 라우트가 없어 404 였다 → 있는 /welcome 쪽 + 매개변수(주소를 늘리지 않는다)
-  const referralUrl = `${window.location.origin}/welcome?utm_source=invite&ref=${stats.code}`;
+  const { user, loading } = useAuth();
+  const [code, setCode] = useState<string | null>(null);
+  useEffect(() => {
+    if (loading || !user) return;
+    let alive = true;
+    getMyShareCode().then((c) => { if (alive) setCode(c); });
+    return () => { alive = false; };
+  }, [user, loading]);
+  // [이달의 엘리트 2026-12-06] 회원마다 서버가 준 공유 코드(?nc=) — 옛 브라우저 저장 코드(/welcome?ref=)는 아무 데서도 세지 않아 바꿈
+  const referralUrl = code ? withShareCode(`${window.location.origin}/?utm_source=invite&utm_medium=member`, code) : '';
 
   const copyLink = useCallback(() => {
-    navigator.clipboard.writeText(referralUrl);
+    if (!referralUrl) return;
+    navigator.clipboard.writeText(`${EVENT_SHARE_TEXT} ${referralUrl}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }, [referralUrl]);
 
   const share = useCallback(() => {
-    const message = '놀쿨에서 단골만 아는 후기 보고 가자';
+    if (!referralUrl) return;
+    const message = `${EVENT_SHARE_TEXT} — 놀쿨에서 단골만 아는 후기 보고 가자`;
     if (navigator.share) {
       navigator.share({ title: '놀쿨 추천', text: message, url: referralUrl });
     } else {
@@ -37,11 +48,12 @@ export default function MyReferralsPage() {
         같이 갈 친구한테 링크 한 번 보내봐
       </p>
 
-      {/* [놀쿨11-5] 추천 보상 표시(추천·보증 심사지침) — 보상이 없으므로 「없음」을 첫머리에. 늘지 않던 「누적 추천 N명」(브라우저 저장값·집계 없음)은 뺐다 */}
-      <section className="mb-8 rounded-2xl border border-neon-primary/20 bg-neon-surface p-6 text-center" data-nc-reward="none">
-        <p className="text-base font-bold text-neon-primary">추천 보상: 없음</p>
-        <p className="mt-2 text-xs text-neon-muted">
-          링크를 보내도 적립·혜택은 없습니다. 보상이 생기면 조건·기간을 이 자리 첫머리에 먼저 적습니다.
+      {/* [이달의 엘리트 2026-12-06] 추천 보상 표시(추천 · 보증 심사지침) — 보상이 생겨서 조건 · 기간을 첫머리에 적는다 */}
+      <section className="mb-8 rounded-2xl border border-neon-primary/20 bg-neon-surface p-6 text-center" data-nc-reward="monthly-elite">
+        <p className="text-base font-bold text-neon-primary">추천 보상: 「이달의 엘리트」 점수 — 친구 1명당 15점</p>
+        <p className="mt-2 text-sm text-neon-muted">
+          내 링크로 들어와 가입하고 19세 확인을 마친 뒤 글이나 댓글을 하나라도 남긴 친구만 셉니다. 한 달 기준(글 · 댓글 · 공유로 온 사람 · 친구)을
+          모두 채운 분 중 한 분께 광고주 가게 룸 이용권을 드립니다(점수만큼 기회 · 매달 1일 새로 시작). 공유할 때 「{EVENT_SHARE_TEXT}」 문구가 함께 보내집니다.
         </p>
       </section>
 
@@ -51,7 +63,7 @@ export default function MyReferralsPage() {
           <input
             type="text"
             readOnly
-            value={referralUrl}
+            value={referralUrl || (user ? '만드는 중…' : '로그인하면 생겨요')}
             className="min-w-0 flex-1 rounded-lg bg-transparent px-3 py-2 text-sm"
           />
           <button
@@ -61,7 +73,7 @@ export default function MyReferralsPage() {
             {copied ? '복사됨!' : '복사'}
           </button>
         </div>
-        <p className="mt-2 text-xs text-neon-muted">추천 코드: {stats.code}</p>
+        <p className="mt-2 text-xs text-neon-muted">{code ? `내 코드: ${code}` : user ? '링크를 만드는 중…' : <Link to="/login" className="font-bold text-neon-primary underline">로그인하면 내 공유 링크가 생겨요</Link>}</p>
       </section>
 
       <section className="mb-8">
