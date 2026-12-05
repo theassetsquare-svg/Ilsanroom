@@ -1,0 +1,27 @@
+name: 놀쿨왕 정하기 (매달 1일 · 한국 오전 무작위)
+
+# 지난달 「도전 자격」을 채운 분 중 점수 1등을 놀쿨왕으로 적는다(같은 점수면 추첨 · draw_monthly_winner).
+# 시각: 매달 1일 UTC 00:17(한국 09:17) + 0~14분 무작위. 이미 정해진 달은 그대로 둔다(같은 닉네임만 돌려줌).
+on:
+  schedule:
+    - cron: '17 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 무작위로 조금 쉬기
+        run: sleep $(( RANDOM % 840 ))
+      - name: 지난달 놀쿨왕 정하기
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          PREV=$(TZ=Asia/Seoul date -d "$(TZ=Asia/Seoul date +%Y-%m-01) -1 day" +%Y-%m)
+          echo "지난달: $PREV"
+          curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/draw_monthly_winner" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+            -H "Content-Type: application/json" -d "{\"p_month\":\"$PREV\"}"
+          echo

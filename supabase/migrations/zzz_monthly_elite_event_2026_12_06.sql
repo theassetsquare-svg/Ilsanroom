@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS monthly_event_config (
   min_share_visits INTEGER NOT NULL DEFAULT 10,
   min_friends      INTEGER NOT NULL DEFAULT 1,
   prize_title      TEXT,                                -- 가게 이름 + 「룸 이용권」(가격 없음) · 비면 「곧 공지」
-  draw_method      TEXT NOT NULL DEFAULT 'weighted' CHECK (draw_method IN ('weighted', 'top')),
+  draw_method      TEXT NOT NULL DEFAULT 'top' CHECK (draw_method IN ('weighted', 'top')),  -- 대표님 07:57 「일등해서 룸이용권」 → 점수 1등(같으면 추첨)
   winner_user_id   UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   drawn_at         TIMESTAMPTZ,
   created_at       TIMESTAMPTZ DEFAULT NOW()
@@ -347,6 +347,31 @@ END;
 $$;
 REVOKE ALL ON FUNCTION draw_monthly_winner(TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION draw_monthly_winner(TEXT) TO authenticated, service_role;
+
+-- 놀쿨왕 명예의 전당(닉네임만 · 누구나) · 내가 놀쿨왕이 된 달(로그인한 본인만 → 자랑하기 단추)
+CREATE OR REPLACE FUNCTION monthly_kings(p_limit INTEGER DEFAULT 12)
+RETURNS TABLE (month TEXT, nickname TEXT)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT c.month, up.nickname
+  FROM monthly_event_config c
+  JOIN user_profiles up ON up.user_id = c.winner_user_id
+  ORDER BY c.month DESC
+  LIMIT LEAST(GREATEST(COALESCE(p_limit, 12), 1), 36);
+$$;
+REVOKE ALL ON FUNCTION monthly_kings(INTEGER) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION monthly_kings(INTEGER) TO anon, authenticated;
+
+CREATE OR REPLACE FUNCTION my_king_months()
+RETURNS TABLE (month TEXT)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT c.month FROM monthly_event_config c
+  WHERE c.winner_user_id = auth.uid()
+  ORDER BY c.month DESC;
+$$;
+REVOKE ALL ON FUNCTION my_king_months() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION my_king_months() TO authenticated;
 
 -- 이벤트 트리거 원상복구(위 함수는 SECURITY DEFINER + search_path 를 손수 지정)
 ALTER EVENT TRIGGER auto_rls_trigger ENABLE;

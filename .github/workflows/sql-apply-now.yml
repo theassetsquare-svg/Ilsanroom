@@ -1,0 +1,25 @@
+name: SQL 적힌 파일만 넣기 (supabase/apply-now.txt)
+
+# 옛 「Auto SQL Migrations」(migrate.yml)는 08-17부터 꺼져 있다 — 다시 켜면 옛 파일까지 돌 수 있어 그대로 둔다.
+# 이 로봇은 supabase/apply-now.txt 에 적힌 파일만 넣는다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/apply-now.txt'
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 적힌 파일만 넣기
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/migrate-only.mjs

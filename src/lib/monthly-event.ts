@@ -148,20 +148,65 @@ export interface MyProgress {
   min_posts: number; min_comments: number; min_share_visits: number; min_friends: number; qualified: boolean; my_rank: number | null;
 }
 
-export async function loadMonthlyEvent(loggedIn: boolean): Promise<{ ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null }> {
+/** 서버를 못 읽을 때 보여 줄 이달 기준(12월 숫자) — 홈 띠와 상자가 같이 쓴다 */
+export const EVENT_RULES_DEFAULT = { min_posts: 5, min_comments: 15, min_share_visits: 10, min_friends: 1 };
+
+/** 한국 시간 기준 이번 달(m) · 마지막 날(last) · 남은 날(left) */
+export function kstMonth() {
+  const now = new Date(Date.now() + 9 * 3600 * 1000);
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth() + 1;
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { m, last, left: last - now.getUTCDate() };
+}
+
+type RpcRes = { data: any; error: any };
+const safeRpc = (p: any): Promise<RpcRes> => Promise.resolve(p).then((x: any) => x, () => ({ data: null, error: true }));
+
+// 이번 달 기준 · 순위는 홈 맨 위 띠와 아래 상자가 함께 쓰므로 1분에 한 번만 부른다
+const once: Record<string, { t: number; p: Promise<RpcRes> }> = {};
+function cachedRpc(name: string, args?: Record<string, unknown>): Promise<RpcRes> {
   const sb = createClient();
-  if (!sb) return { ok: false, info: null, top: [], me: null };
-  const safe = (p: any) => Promise.resolve(p).then((x: any) => x, () => ({ data: null, error: true }));
-  const [i, r, m] = await Promise.all([
-    safe(sb.rpc('monthly_event_info') as any),
-    safe(sb.rpc('monthly_ranking', { p_limit: 5 }) as any),
-    loggedIn ? safe(sb.rpc('my_monthly_progress') as any) : Promise.resolve({ data: null }),
+  if (!sb) return Promise.resolve({ data: null, error: true });
+  const hit = once[name];
+  if (hit && Date.now() - hit.t < 60_000) return hit.p;
+  const p = safeRpc(sb.rpc(name, args) as any);
+  once[name] = { t: Date.now(), p };
+  return p;
+}
+const eventInfoRes = () => cachedRpc('monthly_event_info');
+const rankingRes = () => cachedRpc('monthly_ranking', { p_limit: 5 });
+
+export async function getEventInfo(): Promise<EventInfo | null> {
+  const r = await eventInfoRes();
+  return !r.error && Array.isArray(r.data) ? r.data[0] ?? null : null;
+}
+/** 지금 점수 1등(없으면 null) — 홈 맨 위 띠 */
+export async function getLeader(): Promise<RankRow | null> {
+  const r = await rankingRes();
+  return !r.error && Array.isArray(r.data) ? r.data[0] ?? null : null;
+}
+
+export interface KingRow { month: string; nickname: string }
+
+export async function loadMonthlyEvent(loggedIn: boolean): Promise<{ ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null; kings: KingRow[]; myKing: string | null }> {
+  const sb = createClient();
+  if (!sb) return { ok: false, info: null, top: [], me: null, kings: [], myKing: null };
+  const none = Promise.resolve({ data: null, error: null });
+  const [i, r, m, k, mk] = await Promise.all([
+    eventInfoRes(),
+    rankingRes(),
+    loggedIn ? safeRpc(sb.rpc('my_monthly_progress') as any) : none,
+    safeRpc(sb.rpc('monthly_kings', { p_limit: 6 }) as any),    // 놀쿨왕 명예의 전당
+    loggedIn ? safeRpc(sb.rpc('my_king_months') as any) : none, // 내가 놀쿨왕이 된 달 → 자랑하기 단추
   ]);
-  const info: EventInfo | null = Array.isArray(i?.data) ? i.data[0] ?? null : null;
+  const info: EventInfo | null = !i.error && Array.isArray(i.data) ? i.data[0] ?? null : null;
   return {
-    ok: !i?.error && !r?.error && info !== null,
+    ok: !i.error && !r.error && info !== null,
     info,
-    top: Array.isArray(r?.data) ? r.data : [],
-    me: Array.isArray(m?.data) ? m.data[0] ?? null : null,
+    top: Array.isArray(r.data) ? r.data : [],
+    me: Array.isArray(m.data) ? m.data[0] ?? null : null,
+    kings: Array.isArray(k.data) ? k.data : [],
+    myKing: Array.isArray(mk.data) && mk.data[0]?.month ? String(mk.data[0].month) : null,
   };
 }

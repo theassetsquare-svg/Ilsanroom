@@ -16,6 +16,7 @@ import { useFavorites as useFavoritesHook } from '@/hooks/useFavorites';
 // [놀쿨86-1 · 대표님 11-22 18:26] 홈 가게 그림 = 광고주 넉 줄 카드만(광고문의 석 줄 카드 0) — 고르는 자리는 home-ad-cards 한 곳
 import { homeCardImg } from '@/lib/home-ad-cards';
 import HomeAdShowcase from '@/components/home/HomeAdShowcase';
+import MonthlyEventStrip from '@/components/home/MonthlyEventStrip'; // [이달의 엘리트 · 대표님 12-06 07:44] 첫 화면 띠 — 작은 고정 글이라 lazy 아님
 // 아래로 접힌 무거운 위젯들은 lazy — TBT(메인 스레드 블로킹) 감소가 목적.
 // 모두 above-the-fold 아래에 위치 → LCP/FCP 영향 0.
 const HomeFeed = lazy(() => import('@/components/community/HomeFeed').then(m => ({ default: m.HomeFeed })));
@@ -505,6 +506,9 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 px-4 pt-4 pb-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
+          {/* 0. 놀쿨왕 띠 — 홈 맨 위, 들어오자마자 보이게(대표님 12-06 07:44 · 07:57) */}
+          <MonthlyEventStrip />
+
           {/* 실시간 접속자 + 타이틀 — 한 줄 */}
           <div className="flex flex-wrap items-center justify-between mb-2">
             <NcH1 className="text-[22px] sm:text-[28px] font-black text-white leading-tight">
@@ -565,9 +569,11 @@ export default function HomePage() {
       <HomeAdShowcase />
 
       {/* ═══ 1.305 이달의 엘리트 — 한 달 기준 넷(글 · 댓글 · 공유로 온 사람 · 친구) + 룸 이용권 한 분(대표님 06:01 · 06:53) ═══ */}
-      <Suspense fallback={<div style={{ minHeight: 360 }} aria-hidden="true" />}>
-        <MonthlyEventBox />
-      </Suspense>
+      <div id="nc-monthly-elite" style={{ scrollMarginTop: 72 }}>
+        <Suspense fallback={<div style={{ minHeight: 360 }} aria-hidden="true" />}>
+          <MonthlyEventBox />
+        </Suspense>
+      </div>
 
       {/* ═══ 1.31 오늘 가장 본 곳 — 실 page_events 24h 집계(가짜 카운터 0) · 데이터 없으면 자동 숨김 · 진열장 바로 밑으로 올림(86-1) ═══ */}
       <Suspense fallback={null}>
