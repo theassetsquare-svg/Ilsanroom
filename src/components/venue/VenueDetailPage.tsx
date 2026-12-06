@@ -13,6 +13,7 @@ import InlineJoinCard from '@/components/member/JoinCard'; // [놀쿨11-5] 동�
 import RelatedMagazineForVenue from '@/components/venue/RelatedMagazineForVenue';
 import LiveStats from '@/components/live/LiveStats';
 import VenueLivePulse from '@/components/venue/VenueLivePulse';
+import MonthlyEventStrip from '@/components/home/MonthlyEventStrip'; // [12-06 12:14] 가게 쪽에도 놀쿨왕 띠
 import type { Venue } from '@/types';
 import { useRecentVenues } from '@/hooks/useRecentVenues';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -199,6 +200,13 @@ export default function VenueDetailPage({
           )}
         </section>
       )}
+
+      {/* [놀쿨왕 · 대표님 2026-12-06 12:14 「모든광고에 놀쿨왕도 같이」 · 12:22 「광고는 전부 놀쿨 메인사이트 페이지」]
+          광고로 들어오는 가게 쪽에도 홈과 같은 놀쿨왕 띠 — 구글애즈 공식 「광고에 쓴 행사는 도착 쪽에도」(support.google.com/adwords/answer/6167131).
+          가게 쪽 바탕은 밝아서(#F5F5F5) 검은 틀로 흰 · 노란 글자 대비를 지킨다. */}
+      <section className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6" data-nc-king-venue>
+        <div className="rounded-2xl bg-[#111]"><MonthlyEventStrip /></div>
+      </section>
 
 
       {/* [놀쿨12-2 · 13:18-11 「네이버처럼 가게 쪽 — 찾아가는 길」] 주소·가까운 역을 글자로(지도 넣지 않는 규칙 · 가게 장부 주소) */}

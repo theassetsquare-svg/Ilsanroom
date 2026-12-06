@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Link } from '../ui/SafeLink';
 import { getEventInfo, getLeader, kstMonth, type RankRow } from '@/lib/monthly-event';
 
@@ -22,7 +23,14 @@ export default function MonthlyEventStrip() {
     return () => { alive = false; };
   }, []);
 
-  const go = () => document.getElementById('nc-monthly-elite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* [12-06 12:14 「모든광고에 놀쿨왕도 같이」] 가게 쪽에도 이 띠가 뜬다 — 규칙 상자는 홈에만 있으니 가게 쪽에서는 홈으로(→) */
+  const onHome = useLocation().pathname === '/';
+  const nav = useNavigate();
+  const arrow = onHome ? '↓' : '→';
+  const go = () => {
+    if (!onHome) { nav('/'); return; }
+    document.getElementById('nc-monthly-elite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div className="mb-3 rounded-2xl border border-yellow-300/70 bg-black/55 p-3.5" data-nc-event="nolcool-king-strip">
@@ -47,8 +55,8 @@ export default function MonthlyEventStrip() {
         {leader === undefined
           ? '지금 1등을 불러오고 있어요…'
           : leader
-            ? `지금 1등: ${leader.nickname} · ${leader.score}점 ↓`
-            : '아직 1등이 없어요 · 글 하나면 1등! ↓'}
+            ? `지금 1등: ${leader.nickname} · ${leader.score}점 ${arrow}`
+            : `아직 1등이 없어요 · 글 하나면 1등! ${arrow}`}
       </button>
       <Link
         to="/community/free?write=true"
