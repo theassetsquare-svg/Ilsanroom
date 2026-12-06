@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # 대표님 「자동화는 무조건 랜덤시간」(11-01) — 예약 실행만 0~25분 쉼
+      - name: 무작위로 조금 쉬기
+        if: github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 1500 ))
       - name: 인기 점수 재계산 (GA4+GSC 읽기전용)
         run: node scripts/popularity-engine.mjs
         env:

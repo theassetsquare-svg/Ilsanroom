@@ -16,9 +16,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 대표님 「자동화는 무조건 랜덤시간」(11-01) — 예약 실행만 0~9분 쉼(21:2x 고치는 루틴보다 먼저 끝나게)
+      - name: 무작위로 조금 쉬기
+        if: github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 540 ))
       - name: Clarity 전 행동지표 수집 + 착시컷 판정 + FINDINGS 로그 (읽기전용·메일 0)
         run: node scripts/clarity-daily-watch.mjs
         env:
           CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
           CLARITY_PROJECT_ID: ${{ secrets.CLARITY_PROJECT_ID }}
           CLARITY_BUDGET: ${{ github.event.inputs.budget }}
+
+      # [휴대폰 홈 점검 · 대표님 2026-12-06 08:25 「휴대폰 모바일 … 확인은 무조건」 · 09:18 「한 달 동안 한 것 … 자동화」]
+      # 같은 밤 21:2x 「놀쿨 일일 개선 루틴」이 이 런 로그의 [HOME_CHECK_JSON] 줄을 읽어 게이트 안에서 고친다. 측정만 · 메일 0.
+      - name: 크롬 준비 (휴대폰 홈 점검용)
+        id: chrome
+        continue-on-error: true
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+      - name: 휴대폰(390×844) 홈 점검 — 읽기전용
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          mkdir -p /tmp/hc && cp scripts/home-mobile-check.mjs /tmp/hc/
+          cd /tmp/hc && npm i --no-audit --no-fund --silent puppeteer-core@24 && node home-mobile-check.mjs
