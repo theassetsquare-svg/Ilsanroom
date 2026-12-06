@@ -5,7 +5,7 @@
    - 모바일: MobileBottomNav(56px) 바로 위(bottom:56px)에 위치 → 네비와 z-index/영역 충돌 0.
    - PC(md+): 하단 네비가 없으므로 화면 맨 아래(bottom:0)에 고정 — 스크롤해도 안 움직임.
    - 인쇄 시 숨김.
-   - data-fixed-phonebar: 이 바가 있는 페이지는 SecretModeToast(시크릿 팝업) 자동 숨김(전화 CTA 우선). */
+   - data-fixed-phonebar: 이 바가 있는 페이지는 읽기 이정표(ReadingMilestone) 자동 숨김(전화 CTA 우선). */
 export default function IlsanMyeongwolgwanCallBar({ phone }: { phone: string }) {
   return (
     <div

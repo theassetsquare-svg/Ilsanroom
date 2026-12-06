@@ -1,7 +1,6 @@
 
 import NcH1 from '@/components/seo/NcH1';
-import { useState, useEffect, useRef, useMemo, useCallback, memo, lazy, Suspense, startTransition } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useMemo, memo, lazy, Suspense, startTransition } from 'react';
 import { Link } from '../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { trackEvent } from '@/lib/visitor-tracker';
@@ -20,17 +19,11 @@ import MonthlyEventStrip from '@/components/home/MonthlyEventStrip'; // [이달�
 // 아래로 접힌 무거운 위젯들은 lazy — TBT(메인 스레드 블로킹) 감소가 목적.
 // 모두 above-the-fold 아래에 위치 → LCP/FCP 영향 0.
 const HomeFeed = lazy(() => import('@/components/community/HomeFeed').then(m => ({ default: m.HomeFeed })));
-const TemperatureRanking = lazy(() => import('@/components/community/TemperatureRanking').then(m => ({ default: m.TemperatureRanking })));
-const TrendingTodayWidget = lazy(() => import('@/components/widgets/TrendingTodayWidget'));
 const MonthlyEventBox = lazy(() => import('@/components/home/MonthlyEventBox'));
 const RecentlyUpdatedWidget = lazy(() => import('@/components/widgets/RecentlyUpdatedWidget'));
 const LiveStats = lazy(() => import('@/components/live/LiveStats'));
 const FreshPostsZone = lazy(() => import('@/components/home/FreshPostsZone'));
 const StreakBadge = lazy(() => import('@/components/home/StreakBadge'));
-const PrivacyTrustBadge = lazy(() => import('@/components/privacy/PrivacyTrustBadge'));
-const InviteFriendBox = lazy(() => import('@/components/launch/InviteFriendBox'));
-const InfiniteRecommendLoop = lazy(() => import('@/components/home/InfiniteRecommendLoop'));
-const LuckyRoulette = lazy(() => import('@/components/home/LuckyRoulette'));
 import { articles as magazineArticles } from '@/data/magazine-articles';
 import { useAuth } from '@/hooks/useAuth';
 import { useCommunityActive } from '@/hooks/useCommunityActive';
@@ -53,8 +46,6 @@ function getCategoryHref(category: string, slug: string, region: string) {
 }
 
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
-const catEmoji: Record<string, string> = { club: '🎵', night: '🌙', lounge: '🍸', room: '🚪', yojeong: '🏮', hoppa: '🥂' };
-const catHrefs: Record<string, string> = { club: '/clubs', night: '/nights', lounge: '/lounges', room: '/rooms', yojeong: '/yojeong', hoppa: '/hoppa' };
 
 /* ── Region labels for 지역별 tab filter ── */
 const regionLabels = ['전체', '강남', '압구정', '홍대', '이태원', '부산', '대구', '광주', '대전', '수원', '일산', '인천', '성남', '천안', '울산'];
@@ -87,72 +78,8 @@ function getSeedDebates() {
 }
 const seedDebates = getSeedDebates();
 
-/* ── 무한 추천 문구 — 끝없는 탐색 유도 ── */
-const nextHooks = [
-  '이것도 볼래?', '다른 데도 궁금하지?', '여기는 가봤어?',
-  '아직 안 봤지?', '여기도 한번 볼래?', '조금 더 둘러볼까?',
-];
-
-/* ── VS 고르기 — 날마다 다른 3세트 (집계 없음 · 내 선택만 표시) ── */
-const vsPolls = [
-  { q: '강남 두 클럽, 어디가 더 끌려?', a: '레이스', b: '아르쥬', aEmoji: '🔥', bEmoji: '💎' },
-  { q: '금요일 밤, 뭐가 더 끌려?', a: '클럽', b: '나이트', aEmoji: '🎵', bEmoji: '🌙' },
-  { q: '혼자 가도 괜찮은 곳은?', a: '라운지', b: '나이트', aEmoji: '🍸', bEmoji: '💃' },
-  { q: '첫 방문이면 어디부터?', a: '홍대', b: '강남', aEmoji: '🎨', bEmoji: '💰' },
-  { q: '분위기 vs 가격, 뭐가 더 중요?', a: '분위기', b: '가격', aEmoji: '✨', bEmoji: '💵' },
-  { q: '단체 모임, 어디가 찐이야?', a: '룸', b: '호빠', aEmoji: '🚪', bEmoji: '🥂' },
-  { q: '주말 새벽 2시, 아직 놀고 싶다면?', a: '클럽', b: '요정', aEmoji: '🎶', bEmoji: '🏮' },
-];
-
-/* ── Fortune — 더 풍부하고 재미있는 밤 운세 ── */
-const allFortunes = [
-  { emoji: '🔥', title: '불꽃 에너지', text: '오늘 밤은 당신이 주인공. 입장 순간부터 시선 집중.', lucky: '강남 클럽', luckyColor: '레드', luckyNum: 7, tip: '첫 곡이 나올 때 플로어 앞줄로 가라. 운명이 바뀐다.' },
-  { emoji: '💃', title: '인연의 밤', text: '새로운 만남의 별이 빛난다. 눈이 마주치면 먼저 웃어라.', lucky: '나이트', luckyColor: '핑크', luckyNum: 3, tip: '혼자 갈수록 더 좋은 인연이 온다. 믿어라.' },
-  { emoji: '🍸', title: '고급 취향', text: '조용한 대화가 통하는 밤. 분위기로 승부하라.', lucky: '라운지', luckyColor: '골드', luckyNum: 9, tip: '칵테일 한 잔의 여유가 오늘 밤을 결정한다.' },
-  { emoji: '🎶', title: '리듬 마스터', text: '리듬을 타면 모든 게 풀린다. 몸이 먼저 아는 밤.', lucky: '클럽', luckyColor: '퍼플', luckyNum: 5, tip: 'DJ가 바뀌는 타임에 가면 최고의 셋을 만난다.' },
-  { emoji: '✨', title: '탐험가의 밤', text: '안 가본 곳이 행운이다. 새로운 도전이 대박의 시작.', lucky: '신규 업소', luckyColor: '블루', luckyNum: 1, tip: '친구가 추천한 곳 말고, 니 직감을 믿어라.' },
-  { emoji: '🥂', title: '인싸력 만렙', text: '사람이 모이는 곳에 니가 있다. 오늘은 단체전이 답.', lucky: '호빠', luckyColor: '로즈골드', luckyNum: 8, tip: '3명 이상이면 분위기 장악 가능. 크루를 소집하라.' },
-  { emoji: '🌙', title: '새벽형 인간', text: '밤이 깊을수록 좋아진다. 새벽 타임이 진짜 시작.', lucky: '새벽 영업', luckyColor: '네이비', luckyNum: 2, tip: '자정 넘어서 도착하면 VIP 대우를 받는다.' },
-  { emoji: '🎭', title: '변신의 밤', text: '평소와 다른 스타일을 시도하라. 오늘 밤은 반전이다.', lucky: '요정', luckyColor: '에메랄드', luckyNum: 6, tip: '드레스 코드를 한 단계 올리면 대접이 달라진다.' },
-  { emoji: '💎', title: '럭셔리 운', text: '오늘은 좋은 곳에 가야 한다. 아끼지 마라, 돌아온다.', lucky: '고급 업소', luckyColor: '다이아', luckyNum: 4, tip: '테이블 예약하면 3배 더 즐긴다. 투자하라.' },
-  { emoji: '🎪', title: '파티 본능', text: '음악이 커질수록 기분이 올라간다. 미친 듯이 놀아라.', lucky: '클럽', luckyColor: '네온그린', luckyNum: 11, tip: '혼자 춤추는 사람이 가장 멋있다. 눈치 보지 마라.' },
-];
-
-/* ── 미니 성향테스트 — 3탭으로 /quiz 유도 ── */
-const miniQuizQuestions = [
-  { q: '오늘 밤 기분은?', opts: [{ emoji: '🔥', label: '미친듯이 놀고싶다', result: 'club' }, { emoji: '🍸', label: '조용히 한잔', result: 'lounge' }, { emoji: '💃', label: '새로운 만남', result: 'night' }] },
-  { q: '누구랑 갈 거야?', opts: [{ emoji: '👥', label: '친구들이랑', result: 'club' }, { emoji: '🤝', label: '거래처 접대', result: 'room' }, { emoji: '🙋', label: '혼자 가도 OK', result: 'lounge' }] },
-  { q: '분위기 취향은?', opts: [{ emoji: '🎶', label: 'EDM 쿵쿵', result: 'club' }, { emoji: '🏮', label: '격 있는 전통', result: 'yojeong' }, { emoji: '🥂', label: '화끈한 서비스', result: 'hoppa' }] },
-];
-
-/* ── 카테고리별 드림고객 카피 (클릭 유도용) ── */
-const dreamCustomerCopy: Record<string, { hook: string; painPoint: string; cta: string }> = {
-  club: { hook: '오늘은 클럽이 어울려요', painPoint: '어디가 핫한지 모를 때', cta: '클럽 보기' },
-  night: { hook: '오늘은 나이트가 어울려요', painPoint: '새로운 사람을 만나고 싶을 때', cta: '나이트 보기' },
-  lounge: { hook: '오늘은 라운지가 어울려요', painPoint: '소개팅·데이트 장소 고민', cta: '라운지 둘러보기' },
-  room: { hook: '오늘은 룸이 어울려요', painPoint: '일행끼리 조용히 모일 때', cta: '룸 보기' },
-  yojeong: { hook: '오늘은 요정이 어울려요', painPoint: '격 있는 장소 찾을 때', cta: '전통 요정 보기' },
-  hoppa: { hook: '오늘은 호빠가 어울려요', painPoint: '처음이라 망설여질 때', cta: '호빠 보기' },
-};
-
-/* ── 추천 검색어 (요일별 회전 · 검색 기록에서 뽑은 순위가 아니다) ── */
-const trendingKeywords = [
-  ['강남클럽', '홍대나이트', '부산룸', '일산요정', '호빠후기', '강남라운지'],
-  ['이태원클럽', '수원나이트', '해운대룸', '대전요정', '강남호빠', '압구정라운지'],
-  ['홍대클럽', '일산나이트', '강남룸', '광주요정', '부산호빠', '잠실라운지'],
-  ['부산클럽', '대구나이트', '수원룸', '대구요정', '인천호빠', '홍대라운지'],
-  ['강남EDM', '인천나이트', '대전룸', '전주요정', '대전호빠', '강남바'],
-  ['클럽추천', '나이트추천', '룸추천', '접대장소', '호빠추천', '분위기바'],
-  ['오늘클럽', '주말나이트', '모임룸', '요정추천', '여자호빠', '데이트장소'],
-];
-
 /* ── Community hot posts — DB에서 가져옴 ── */
 interface JogakItem { id: string; title: string; region: string; gender: string; current: number | null; max: number | null; time: string; }
-
-function getTodayFortune() {
-  const idx = new Date().getDate() % allFortunes.length;
-  return allFortunes[idx];
-}
 
 /* ── Tabs ── */
 const feedTabs = ['🔥인기', '🆕신규', '📞예약담당', '📍지역별'] as const;
@@ -212,7 +139,6 @@ const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, r
 
 export default function HomePage() {
   useDocumentMeta(`놀쿨 — 전국 ${VENUES_TOTAL_OPEN}곳의 밤을 한눈에`, `놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${VENUES_TOTAL_OPEN}곳의 정보를 모은 플랫폼입니다. 가게마다 소개와 특징을 같은 순서로 정리했습니다. 마음에 드는 곳은 놀쿨 링크로 보내 함께 갈 사람과 고르세요.`); // [놀쿨86-1 · 2026-11-22] = scripts/prerender-seo.mjs 의 홈 제목 · 설명
-  const navigate = useNavigate();
   const { user } = useAuth();
   // 파트2.5 정직화 — 홈 커뮤니티 섹션 자동 스위치(실제 7일 회원 글 임계값 이상일 때만 노출)
   const { active: communityActive } = useCommunityActive();
@@ -262,76 +188,6 @@ export default function HomePage() {
       else clearTimeout(id as number);
     };
   }, []);
-
-  // === 네이버 스타일 실시간 검색 ===
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchFocused, setSearchFocused] = useState(false);
-  const [searchResults, setSearchResults] = useState<Venue[]>([]);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchWrapperRef = useRef<HTMLDivElement>(null);
-
-  // 실시간 검색 — 토큰 분리 + 카테고리/지역 인식
-  const catKw: Record<string, string> = useMemo(() => ({
-    '클럽': 'club', '나이트': 'night', '나이트클럽': 'night', '라운지': 'lounge',
-    '바': 'lounge', '룸': 'room',
-    '요정': 'yojeong', '호빠': 'hoppa', '호스트바': 'hoppa', '고구려': 'night',
-  }), []);
-  const norm = useCallback((s: string) => s.toLowerCase().replace(/\s+/g, '').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣]/g, ''), []);
-
-  useEffect(() => {
-    if (!searchQuery.trim()) { setSearchResults([]); return; }
-    const timer = setTimeout(() => {
-      const qn = norm(searchQuery);
-      let detectedCat = '';
-      let residual = qn;
-      for (const [kw, code] of Object.entries(catKw).sort((a, b) => b[0].length - a[0].length)) {
-        if (residual.includes(norm(kw))) { if (!detectedCat) detectedCat = code; residual = residual.replace(norm(kw), ''); }
-      }
-      const scored = openVenues.map(v => {
-        let score = 0;
-        const nk = norm(v.nameKo); const rk = norm(v.regionKo);
-        if (nk === qn) score += 1000;
-        else if (nk.startsWith(qn)) score += 600;
-        else if (nk.includes(qn)) score += 300;
-        if (v.tags?.some(t => norm(t) === qn)) score += 500;
-        if (v.tags?.some(t => norm(t).includes(qn))) score += 150;
-        if (detectedCat && v.category === detectedCat) score += 200;
-        if (residual && (rk.includes(residual) || residual.includes(rk))) score += 200;
-        if (residual && nk.includes(residual)) score += 150;
-        if (qn.length >= 2 && score === 0) {
-          for (let len = Math.min(qn.length, nk.length); len >= 2; len--) {
-            let found = false;
-            for (let i = 0; i <= qn.length - len; i++) { if (nk.includes(qn.substring(i, i + len))) { score += len * 15; found = true; break; } }
-            if (found) break;
-          }
-        }
-        if (v.isPremium) score += 20;
-        return { venue: v, score };
-      });
-      const filtered = scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score);
-      setSearchResults(filtered.slice(0, 8).map(s => s.venue));
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [searchQuery, openVenues, catKw, norm]);
-
-  // 검색창 바깥 클릭 시 닫기
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (searchWrapperRef.current && !searchWrapperRef.current.contains(e.target as Node)) {
-        setSearchFocused(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
-
-  const handleSearchSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchFocused(false);
-    }
-  };
 
   // === COMMUNITY DATA FROM SUPABASE ===
   const [jogakList, setJogakList] = useState<JogakItem[]>([]);
@@ -406,77 +262,17 @@ export default function HomePage() {
     return Object.entries(groups).filter(([, list]) => list.length > 0);
   }, [filteredVenues, activeTab]);
 
-  // === VS Vote (날짜별 키로 저장 — 날짜 바뀌면 투표 초기화) ===
-  const vsDateKey = useMemo(() => {
-    const d = new Date();
-    return `nolcool_vs_home_${d.getFullYear()}_${d.getMonth()}_${d.getDate()}`;
-  }, []);
-  const [vsVotes, setVsVotes] = useState<Record<number, string>>(() => {
-    try { const s = localStorage.getItem(vsDateKey); return s ? JSON.parse(s) : {}; } catch { return {}; }
-  });
-  const [vsAnimating, setVsAnimating] = useState(false);
-  const todayPolls = useMemo(() => {
-    const d = new Date().getDate();
-    return [vsPolls[d % vsPolls.length], vsPolls[(d + 3) % vsPolls.length]];
-  }, []);
-  const vsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (vsTimerRef.current) clearTimeout(vsTimerRef.current); }, []);
-  const handleVsVote = useCallback((pollIdx: number, opt: string) => {
-    if (vsVotes[pollIdx] || vsAnimating) return;
-    setVsAnimating(true);
-    setVsVotes(prev => {
-      const next = { ...prev, [pollIdx]: opt };
-      try { localStorage.setItem(vsDateKey, JSON.stringify(next)); } catch {}
-      return next;
-    });
-    vsTimerRef.current = setTimeout(() => setVsAnimating(false), 600);
-  }, [vsVotes, vsAnimating, vsDateKey]);
-
-  // === Mini Quiz ===
-  const [quizStep, setQuizStep] = useState(-1); // -1 = not started
-  const [quizAnswers, setQuizAnswers] = useState<string[]>([]);
-
-  // === Fortune ===
-  const [fortuneRevealed, setFortuneRevealed] = useState(false);
-
   // === Favorites (하이브리드: localStorage + Supabase) ===
   const { favorites, toggleFavorite } = useFavoritesHook();
 
-  const fortune = useMemo(() => getTodayFortune(), []);
-  const fortuneScore = useMemo(() => Math.floor(60 + (new Date().getDate() * 7 + new Date().getMonth() * 13) % 40), []);
-
   // === Category counts (정적 — 빌드 시점 venues-counts.ts에서 주입) ===
   const catCounts = VENUES_BY_CATEGORY;
-
-  // === Category TOP 3 (각 카테고리별 상위 3개) ===
-  const categoryTop3 = useMemo(() => {
-    const cats = ['club', 'night', 'lounge', 'room', 'yojeong', 'hoppa'] as const;
-    const result: Record<string, Venue[]> = {};
-    cats.forEach(cat => {
-      result[cat] = popularityOrder(openVenues.filter(v => v.category === cat)).slice(0, 3);
-    });
-    return result;
-  }, [openVenues]);
-
-  // === Today's trending keywords ===
-  const todayTrending = useMemo(() => {
-    const dow = new Date().getDay();
-    return trendingKeywords[dow];
-  }, []);
 
   // === Magazine teasers (실제 발행일 최신순 3개) — 배열순 대신 date 정렬로 신선 콘텐츠 노출 ===
   const magazineTeasers = useMemo(
     () => [...magazineArticles].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3),
     [],
   );
-
-  // === 오늘의 추천 업소 (큰 카드) ===
-  const featuredVenue = useMemo(() => {
-    const d = new Date().getDate();
-    const top = popularVenues.slice(0, 5);
-    return top[d % top.length];
-  }, [popularVenues]);
-  const featuredImg = featuredVenue ? homeCardImg(featuredVenue.slug) : null; // [86-1] 광고주일 때만 넉 줄 카드
 
   // 가짜 실시간 접속자 카운터 제거 — 출처 검증 불가 (놀쿨 신뢰 규칙)
 
@@ -575,48 +371,24 @@ export default function HomePage() {
         </Suspense>
       </div>
 
-      {/* ═══ 1.31 오늘 가장 본 곳 — 실 page_events 24h 집계(가짜 카운터 0) · 데이터 없으면 자동 숨김 · 진열장 바로 밑으로 올림(86-1) ═══ */}
-      <Suspense fallback={null}>
-        <TrendingTodayWidget />
-      </Suspense>
-
-      {/* ═══ 1.35 프라이버시 신뢰 뱃지 — 백만 회원 친구 추천 안심 포인트 ═══ */}
-      <section className="px-4 pt-3 pb-1 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <Suspense fallback={null}>
-          <PrivacyTrustBadge />
-        </Suspense>
-      </section>
-
-      {/* ═══ 1.35 v25 큐레이션 4가지 — 시점·상황·예산 진입점 ═══ */}
-      <section className="px-4 pt-2 pb-1 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto" aria-label="큐레이션 빠른 진입">
-        <div className="grid grid-cols-4 gap-2">
-          <Link to="/roulette" className="flex flex-col items-center justify-center gap-1 rounded-xl bg-gradient-to-br from-[#8B5CF6]/10 to-white border border-[#7C3AED]/20 py-2.5 active:scale-[0.97] transition">
-            <span className="text-xl">🎲</span>
-            <span className="text-[11px] font-bold text-[#111] leading-tight">룰렛 추천</span>
-          </Link>
-          <Link to="/weekend" className="flex flex-col items-center justify-center gap-1 rounded-xl bg-gradient-to-br from-[#EC4899]/10 to-white border border-[#EC4899]/20 py-2.5 active:scale-[0.97] transition">
-            <span className="text-xl">📅</span>
-            <span className="text-[11px] font-bold text-[#111] leading-tight">이번 주말</span>
-          </Link>
-          <Link to="/occasion" className="flex flex-col items-center justify-center gap-1 rounded-xl bg-gradient-to-br from-[#FCD34D]/10 to-white border border-[#FCD34D]/30 py-2.5 active:scale-[0.97] transition">
-            <span className="text-xl">🎯</span>
-            <span className="text-[11px] font-bold text-[#111] leading-tight">상황별</span>
-          </Link>
-          <Link to="/budget" className="flex flex-col items-center justify-center gap-1 rounded-xl bg-gradient-to-br from-[#10B981]/10 to-white border border-[#10B981]/20 py-2.5 active:scale-[0.97] transition">
-            <span className="text-xl">💼</span>
-            <span className="text-[11px] font-bold text-[#111] leading-tight">예산별</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ═══ 1.37 카톡 원클릭 친구 초대 — 입소문 가속기 ═══ */}
-      <Suspense fallback={null}>
-        <InviteFriendBox />
-      </Suspense>
-
-      {/* ═══ 1.38 원터치 투표 — 실측 상위 2곳, 손가락 한 번 참여 (파트4.5) ═══ */}
-      <section className="px-4 pt-2 pb-1 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto" aria-label="원터치 투표">
-        <WeeklyVoteWidget />
+      {/* ═══ 한마디 남기기 — 회원/비회원 분기 ═══ */}
+      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
+        <Link to="/community/free?write=true" className="block rounded-2xl border border-purple-100 bg-gradient-to-r from-[#F5F3FF] to-white p-4 active:bg-purple-50 transition">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#7C3AED]/10">
+              <span className="text-lg">✏️</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[16px] font-bold text-[#222]">오늘 밤 어땠어? 한마디 남겨봐</p>
+            </div>
+            <span className="shrink-0 rounded-full bg-[#7C3AED] px-3 py-1.5 text-xs font-bold text-white">글쓰기</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-[13px] text-[#555]">
+            <span>📝 30자 넘게 쓰면 놀쿨왕 10점</span>
+            <span>·</span>
+            <span>💬 다녀온 사람만 아는 디테일</span>
+          </div>
+        </Link>
       </section>
 
       {/* ═══ 1.4 커뮤니티 섹션 — 파트2.5 정직화: 실제 7일 회원 글 임계값 이상일 때만 노출.
@@ -636,176 +408,12 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* ═══ 1.5 실시간 밤의 온도 — 실제 회원 활동이 있을 때만(빈 랭킹 '데이터 없음' 노출 방지) ═══ */}
-      {communityActive && (
-        <section className="px-4 py-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-          <Suspense fallback={<div className="h-32" aria-hidden="true" />}>
-            <TemperatureRanking limit={5} />
-          </Suspense>
-        </section>
-      )}
-
       {/* ═══ 1.7 커뮤니티 피드 — 활동 있을 때만(가짜 0) · [86-1] 「커뮤니티를 시작하는 중」 안내는 막 연 사이트처럼 보여 뺐다 ═══ */}
       {communityActive && (
         <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
           <HomeFeed />
         </Suspense>
       )}
-
-      {/* ═══ 2. 미니 성향테스트 — "3초 만에 오늘 밤 결정" (→ /quiz 유도) ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        {quizStep === -1 ? (
-          <button onClick={() => setQuizStep(0)}
-            className="w-full rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] p-4 text-left transition-all active:scale-[0.98] relative overflow-hidden">
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-4xl opacity-30">🎯</div>
-            <p className="text-[13px] font-bold text-white/80">3초 성향테스트</p>
-            <p className="text-lg font-black text-white leading-tight mt-0.5">오늘 밤, 나한테 딱 맞는 곳은?</p>
-            <p className="text-[11px] text-white/60 mt-1">터치 한 번이면 끝 →</p>
-          </button>
-        ) : quizStep < miniQuizQuestions.length ? (
-          <div className="rounded-2xl border border-[#7C3AED]/20 bg-gradient-to-br from-[#FAFAFE] to-[#F5F3FF] p-4 animate-fade-in">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-bold text-[#111]">{miniQuizQuestions[quizStep].q}</p>
-              <span className="text-[11px] text-[#7C3AED] font-bold">{quizStep + 1}/{miniQuizQuestions.length}</span>
-            </div>
-            <div className="space-y-2">
-              {miniQuizQuestions[quizStep].opts.map(opt => (
-                <button key={opt.label} onClick={() => {
-                  const newAnswers = [...quizAnswers, opt.result];
-                  setQuizAnswers(newAnswers);
-                  setQuizStep(quizStep + 1);
-                }}
-                  className="w-full flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-left transition-all active:scale-[0.98] active:border-[#7C3AED]"
-                  style={{ minHeight: 48 }}>
-                  <span className="text-xl">{opt.emoji}</span>
-                  <span className="text-sm font-medium text-[#111]">{opt.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-[#7C3AED]/20 bg-gradient-to-br from-[#F5F3FF] to-[#FDF2F8] p-4 animate-fade-in">
-            <p className="text-sm font-bold text-[#7C3AED] mb-1">당신의 오늘 밤 추천</p>
-            {(() => {
-              const counts: Record<string, number> = {};
-              quizAnswers.forEach(a => { counts[a] = (counts[a] || 0) + 1; });
-              const topCat = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'club';
-              const topVenue = categoryTop3[topCat]?.[0];
-              const copy = dreamCustomerCopy[topCat];
-              return (
-                <div className="space-y-2">
-                  <p className="text-lg font-black text-[#111]">{catEmoji[topCat]} {copy?.hook}</p>
-                  {topVenue && (
-                    <Link to={getCategoryHref(topVenue.category, topVenue.slug, topVenue.region)}
-                      className="flex items-center gap-3 rounded-xl bg-white border border-gray-200 p-3 active:bg-gray-50 transition">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F3F0FF] text-lg">{catEmoji[topCat]}</div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-bold text-[#111] truncate">{topVenue.nameKo}</p>
-                        <p className="text-[11px] text-[#555]">{topVenue.regionKo} · {catLabel[topCat]}</p>
-                      </div>
-                      <span className="text-[#7C3AED] font-bold text-sm">→</span>
-                    </Link>
-                  )}
-                  <div className="flex gap-2">
-                    <Link to={catHrefs[topCat] || '/clubs'} className="flex-1 rounded-xl bg-[#7C3AED] py-2.5 text-center text-sm font-bold text-white active:scale-[0.98]" style={{ minHeight: 40 }}>
-                      {copy?.cta || '더보기'}
-                    </Link>
-                    <Link to="/quiz" className="flex-1 rounded-xl border border-[#7C3AED] py-2.5 text-center text-sm font-bold text-[#7C3AED] active:scale-[0.98]" style={{ minHeight: 40 }}>
-                      정밀 분석 받기
-                    </Link>
-                  </div>
-                  <button onClick={() => { setQuizStep(-1); setQuizAnswers([]); }} className="w-full text-center text-[11px] text-[#666] py-1">다시 하기</button>
-                </div>
-              );
-            })()}
-          </div>
-        )}
-      </section>
-
-      {/* ═══ v28 최근 업데이트 — 광고주가 실제로 갱신한 venue (updated_at 가짜 터치 X) ═══ */}
-      <Suspense fallback={null}>
-        <RecentlyUpdatedWidget />
-      </Suspense>
-
-      {/* ═══ 한마디 남기기 — 회원/비회원 분기 ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <Link to="/community/free?write=true" className="block rounded-2xl border border-purple-100 bg-gradient-to-r from-[#F5F3FF] to-white p-4 active:bg-purple-50 transition">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#7C3AED]/10">
-              <span className="text-lg">✏️</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm text-gray-500">오늘 밤 어땠어? 한마디 남겨봐</p>
-            </div>
-            <span className="shrink-0 rounded-full bg-[#7C3AED] px-3 py-1.5 text-xs font-bold text-white">글쓰기</span>
-          </div>
-          <div className="flex items-center gap-3 mt-2 text-[10px] text-gray-500">
-            <span>📝 후기 한 줄도 OK</span>
-            <span>·</span>
-            <span>💬 다녀온 사람만 아는 디테일</span>
-          </div>
-        </Link>
-      </section>
-
-      {/* ═══ 3. VS 골라 보기 — 고른 것은 이 기기에만 남는다 (집계·비율 없음) ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        {(() => {
-          const poll = todayPolls[0];
-          const voted = vsVotes[0];
-          return (
-            <div className="rounded-2xl border border-[#7C3AED]/20 bg-gradient-to-br from-[#FAFAFE] to-[#F5F3FF] p-4 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-bold text-[#111]">{poll.q}</p>
-                <Link to="/vs" className="text-[11px] text-[#7C3AED] font-medium shrink-0 ml-2 inline-block py-1.5 -my-1.5">더보기</Link>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <button onClick={() => handleVsVote(0, poll.a)} disabled={!!voted}
-                  className={`relative rounded-xl overflow-hidden transition-all duration-300 ${voted === poll.a ? 'ring-2 ring-[#8B5CF6] scale-[1.02]' : voted ? 'opacity-60' : 'hover:shadow-md active:scale-95'}`}
-                  style={{ minHeight: 60 }}>
-                  <div className="relative z-10 flex flex-col items-center justify-center h-full py-2">
-                    <span className="text-xl">{poll.aEmoji}</span>
-                    <span className="text-sm font-bold text-[#111]">{poll.a}</span>
-                    {voted === poll.a && <span className="text-xs font-bold text-[#7C3AED]">내 선택</span>}
-                  </div>
-                </button>
-                <button onClick={() => handleVsVote(0, poll.b)} disabled={!!voted}
-                  className={`relative rounded-xl overflow-hidden transition-all duration-300 ${voted === poll.b ? 'ring-2 ring-[#EC4899] scale-[1.02]' : voted ? 'opacity-60' : 'hover:shadow-md active:scale-95'}`}
-                  style={{ minHeight: 60 }}>
-                  <div className="relative z-10 flex flex-col items-center justify-center h-full py-2">
-                    <span className="text-xl">{poll.bEmoji}</span>
-                    <span className="text-sm font-bold text-[#111]">{poll.b}</span>
-                    {voted === poll.b && <span className="text-xs font-bold text-[#EC4899]">내 선택</span>}
-                  </div>
-                </button>
-              </div>
-              <p className="mt-1.5 text-[11px] text-center text-[#666]">{voted ? `${voted === poll.a ? poll.a : poll.b} 선택!` : '터치해서 골라 보기'}</p>
-            </div>
-          );
-        })()}
-      </section>
-
-      {/* ═══ 파트4 S4 — 역전 문구: 전부 실제 상태와 일치하는 사실 서술만 (경쟁사 실명 0, 과장 0) ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl border border-gray-100 bg-gray-50 px-3.5 py-2.5">
-          {['후기는 회원이 쓴 것만 싣습니다', '돈으로 순위 못 삽니다', '6개 업종을 한곳에서'].map(t => (
-            <span key={t} className="text-[11px] font-medium text-[#555]">✓ {t}</span>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══ 4. 인기 점수 TOP 4 — 핵심 업소 즉시 노출 ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-1">
-          <h2 className="text-base font-bold text-[#111]">인기 점수 높은 곳</h2>
-          <Link to="/ranking" className="text-xs text-[#7C3AED] font-medium inline-block py-1.5 -my-1.5">전체 순위 →</Link>
-        </div>
-        <div className="mb-2"><RankingBasisInline /></div>
-        <div className="grid grid-cols-2 gap-2.5">
-          {popularVenues.slice(0, 4).map((v, i) => (
-            <VenueCard key={v.id} venue={v} isFavorite={favorites.has(v.id)} toggleFavorite={toggleFavorite} rank={i + 1} priority={i === 0} />
-          ))}
-        </div>
-      </section>
 
       {/* ═══ 5. 커뮤니티 보드 퀵링크 (인기글 리스트는 위 HomeFeed가 담당) ═══ */}
       <section className="px-4 py-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
@@ -852,66 +460,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══ 6. 검색바 — 정보 섹션 시작 전 자연스런 위치 ═══ */}
-      <section className="px-4 py-1 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <div ref={searchWrapperRef} className="relative mx-auto" style={{ maxWidth: 520 }}>
-          <form onSubmit={handleSearchSubmit} className="relative">
-            <div className={`flex items-center rounded-2xl border bg-white px-4 transition-all ${
-              searchFocused ? 'border-[#7C3AED] shadow-lg shadow-[#8B5CF6]/10' : 'border-gray-200 shadow-sm'
-            }`}>
-              <svg className="h-5 w-5 text-[#7C3AED] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input ref={searchInputRef} type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setSearchFocused(true)} placeholder="업소명, 지역, 업종으로 검색..."
-                className="h-11 w-full bg-transparent px-3 text-[14px] text-[#111] outline-none placeholder-gray-400 [&::-webkit-search-cancel-button]:hidden"
-                autoComplete="off" autoCorrect="off" spellCheck={false} />
-              {searchQuery && (
-                <button type="button" onClick={() => { setSearchQuery(''); searchInputRef.current?.focus(); }} className="shrink-0 rounded-full p-1 text-gray-500 hover:text-gray-600">
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                </button>
-              )}
-            </div>
-          </form>
-          {searchFocused && (
-            <div className="absolute left-0 right-0 top-full z-[80] mt-2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl animate-fade-in" style={{ maxHeight: 400, overflowY: 'auto' }}>
-              {searchQuery.trim() && searchResults.length > 0 ? (
-                <div className="py-2">
-                  <p className="px-4 py-1.5 text-[11px] font-bold text-[#7C3AED] tracking-wider">검색 결과</p>
-                  {searchResults.map((v) => (
-                    <Link key={v.id || v.slug} to={getCategoryHref(v.category, v.slug, v.region)}
-                      onClick={() => { setSearchFocused(false); setSearchQuery(''); }}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F3F0FF] text-sm font-bold text-[#7C3AED]">{v.nameKo.charAt(0)}</div>
-                      <div className="min-w-0 flex-1 text-left">
-                        <p className="text-sm font-medium text-[#111] truncate">{v.nameKo}</p>
-                        <p className="text-xs text-[#555] truncate">{v.regionKo} · {catLabel[v.category]}</p>
-                      </div>
-                    </Link>
-                  ))}
-                  <button onClick={handleSearchSubmit} className="w-full border-t border-gray-100 py-3 text-center text-sm font-medium text-[#7C3AED] hover:bg-gray-50 transition">
-                    "{searchQuery}" 전체 검색 결과 보기
-                  </button>
-                </div>
-              ) : searchQuery.trim() && searchResults.length === 0 ? (
-                <div className="px-4 py-6 text-center">
-                  <p className="text-sm text-[#555]">"{searchQuery}" 결과가 없습니다</p>
-                  <p className="mt-1 text-xs text-gray-500">다른 키워드로 검색해 보세요</p>
-                </div>
-              ) : (
-                <div className="py-3">
-                  <p className="px-4 py-1.5 text-[11px] font-bold text-[#7C3AED] tracking-wider">추천 검색어</p>
-                  {['강남클럽', '홍대나이트', '일산룸', '강남호빠', '해운대', '압구정라운지', '일산요정', '부산나이트'].map((term, i) => (
-                    <button key={term} onClick={() => { setSearchQuery(term); searchInputRef.current?.focus(); }}
-                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-gray-50 transition-colors">
-                      <span className="flex h-6 w-6 items-center justify-center rounded bg-gray-100 text-xs text-gray-500" aria-hidden="true">#</span>
-                      <span className="text-sm text-[#111]">{term}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+      {/* ═══ 1.38 원터치 투표 — 실측 상위 2곳, 손가락 한 번 참여 (파트4.5) ═══ */}
+      <section className="px-4 pt-2 pb-1 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto" aria-label="원터치 투표">
+        <WeeklyVoteWidget />
+      </section>
+
+      {/* ═══ v28 최근 업데이트 — 광고주가 실제로 갱신한 venue (updated_at 가짜 터치 X) ═══ */}
+      <Suspense fallback={null}>
+        <RecentlyUpdatedWidget />
+      </Suspense>
+
+      {/* ═══ 4. 인기 점수 TOP 4 — 핵심 업소 즉시 노출 ═══ */}
+      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
+        <div className="flex items-center justify-between mb-1">
+          <h2 className="text-base font-bold text-[#111]">인기 점수 높은 곳</h2>
+          <Link to="/ranking" className="text-xs text-[#7C3AED] font-medium inline-block py-1.5 -my-1.5">전체 순위 →</Link>
+        </div>
+        <div className="mb-2"><RankingBasisInline /></div>
+        <div className="grid grid-cols-2 gap-2.5">
+          {popularVenues.slice(0, 4).map((v, i) => (
+            <VenueCard key={v.id} venue={v} isFavorite={favorites.has(v.id)} toggleFavorite={toggleFavorite} rank={i + 1} priority={i === 0} />
+          ))}
         </div>
       </section>
 
@@ -966,56 +535,6 @@ export default function HomePage() {
         <p className="text-center text-[11px] text-[#666] mt-2">혼자 가기 심심하면 여기서 크루를 만들어봐</p>
       </section>
 
-      {/* ═══ 8. 오늘 밤 운세 — 터치 인터랙션 (스크롤 보상) ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        {!fortuneRevealed ? (
-          <button onClick={() => setFortuneRevealed(true)}
-            className="w-full rounded-2xl bg-gradient-to-br from-indigo-900 via-purple-900 to-violet-800 p-5 text-center transition-all hover:shadow-xl active:scale-[0.98] relative overflow-hidden"
-            style={{ minHeight: 100 }}>
-            <div className="absolute inset-0 opacity-20">
-              {['✦', '✧', '⭑'].map((s, i) => (
-                <span key={i} className="absolute text-white animate-pulse" style={{ top: `${20 + i * 25}%`, left: `${15 + i * 30}%`, fontSize: `${12 + i * 3}px`, animationDelay: `${i * 0.3}s` }}>{s}</span>
-              ))}
-            </div>
-            <div className="relative z-10">
-              <span className="text-3xl block mb-2">🔮</span>
-              <p className="text-base font-black text-white">터치해서 오늘의 밤 운세 확인</p>
-              <p className="text-[11px] text-white/50 mt-1">매일 자정에 바뀌는 당신만의 운세</p>
-            </div>
-          </button>
-        ) : (
-          <div className="rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border border-purple-200 p-4 animate-fade-in">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-2xl">{fortune.emoji}</span>
-              <div className="flex-1">
-                <p className="text-base font-black text-[#111]">{fortune.title}</p>
-                <p className="text-[11px] text-[#7C3AED] font-bold">밤 에너지 {fortuneScore}점</p>
-              </div>
-            </div>
-            <p className="text-sm font-bold text-[#111] leading-relaxed mb-3 bg-white/60 rounded-xl p-3">{fortune.text}</p>
-            <div className="grid grid-cols-3 gap-2 mb-2">
-              <div className="rounded-lg bg-white/80 p-2 text-center">
-                <p className="text-[9px] text-[#666]">행운 장소</p>
-                <p className="text-xs font-bold text-[#111]">{fortune.lucky}</p>
-              </div>
-              <div className="rounded-lg bg-white/80 p-2 text-center">
-                <p className="text-[9px] text-[#666]">행운 색</p>
-                <p className="text-xs font-bold text-[#111]">{fortune.luckyColor}</p>
-              </div>
-              <div className="rounded-lg bg-white/80 p-2 text-center">
-                <p className="text-[9px] text-[#666]">행운 숫자</p>
-                <p className="text-xs font-bold text-[#7C3AED]">{fortune.luckyNum}</p>
-              </div>
-            </div>
-            <div className="rounded-lg bg-[#7C3AED]/5 border border-[#7C3AED]/10 p-2.5">
-              <p className="text-[11px] font-bold text-[#7C3AED] mb-0.5">꿀팁</p>
-              <p className="text-[13px] text-[#333] leading-relaxed">{fortune.tip}</p>
-            </div>
-            <button onClick={() => setFortuneRevealed(false)} className="mt-2 w-full text-center text-[11px] text-[#666] py-1.5">카드 다시 덮기</button>
-          </div>
-        )}
-      </section>
-
       {/* ═══ 9. 매거진 스토리 — 콘텐츠 깊이 유도 (→ /magazine/*) ═══ */}
       <section className="py-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
         <div className="flex items-center justify-between px-4 mb-2">
@@ -1043,115 +562,6 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* ═══ 10. 카테고리별 TOP 3 — 드림고객 카피로 클릭 유도 ═══ */}
-      <section className="px-4 py-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <h2 className="text-base font-bold text-[#111] mb-0.5">카테고리별 인기 TOP 3</h2>
-        <div className="mb-3"><RankingBasisInline /></div>
-        <div className="space-y-4">
-          {(['club', 'night', 'room', 'lounge', 'yojeong', 'hoppa'] as const).map(cat => {
-            const top = categoryTop3[cat];
-            const copy = dreamCustomerCopy[cat];
-            if (!top || top.length === 0) return null;
-            return (
-              <div key={cat} className="rounded-2xl border border-gray-100 bg-white p-3">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">{catEmoji[cat]}</span>
-                    <div>
-                      <p className="text-sm font-bold text-[#111]">{catLabel[cat]}</p>
-                      <p className="text-[10px] text-[#7C3AED] font-medium">{copy?.painPoint}</p>
-                    </div>
-                  </div>
-                  <Link to={catHrefs[cat]} className="text-[11px] text-[#7C3AED] font-medium inline-block py-1.5 -my-1.5">{copy?.cta} →</Link>
-                </div>
-                <div className="space-y-1.5">
-                  {top.map((v, i) => (
-                    <Link key={v.id} to={getCategoryHref(v.category, v.slug, v.region)}
-                      className="flex items-center gap-2.5 py-1.5 active:bg-gray-50 rounded-lg px-1 transition">
-                      <span className={`flex h-5 w-5 items-center justify-center rounded text-[10px] font-black text-white ${i === 0 ? 'bg-[#7C3AED]' : i === 1 ? 'bg-violet-600' : 'bg-gray-600'}`}>{i + 1}</span>
-                      <span className="text-[13px] font-medium text-[#111] truncate flex-1">{v.nameKo}</span>
-                      <span className="text-[11px] text-[#555]">{v.regionKo}</span>
-                      {v.rating > 0 && <span className="text-[11px] text-yellow-500 font-bold">★{v.rating.toFixed(1)}</span>}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ═══ 11. 추천 검색어 — 검색 유도 (→ /search) ═══ */}
-      <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-base font-bold text-[#111]">추천 검색어</h2>
-          <Link to="/search" className="text-xs text-[#7C3AED] font-medium inline-block py-1.5 -my-1.5">검색 →</Link>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {todayTrending.map((kw, i) => (
-            <Link key={kw} to={`/search?q=${encodeURIComponent(kw)}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1.5 active:bg-gray-50 transition"
-              style={{ minHeight: 44 }}>
-              <span className="text-[13px] font-medium text-[#111]">{kw}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══ 12. 피처드 카드 + 가로 스크롤 TOP 8 ═══ */}
-      {featuredVenue && (
-        <section className="px-4 py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-          <Link to={getCategoryHref(featuredVenue.category, featuredVenue.slug, featuredVenue.region)} className="block">
-            {/* [86-1] 넉 줄 카드는 잘리지 않게 정사각 그대로 옆에 · 광고주가 아니면 그림 0 */}
-            <div className="flex items-center gap-3 rounded-2xl bg-neon-text p-3" style={{ minHeight: 96 }}>
-              {featuredImg && (
-                <img src={featuredImg} alt={`${featuredVenue.nameKo} 안내 카드`} width={96} height={96} loading="lazy"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                  className="h-24 w-24 shrink-0 rounded-xl object-cover" />
-              )}
-              <div className="min-w-0 flex-1 px-1">
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="rounded-full bg-neon-primary px-2 py-0.5 text-[10px] font-bold text-white">오늘의 추천</span>
-                  <span className="truncate text-[11px] text-white/80">{catLabel[featuredVenue.category]} · {featuredVenue.regionKo}</span>
-                </div>
-                <h3 className="text-lg font-black leading-tight text-white">{featuredVenue.nameKo}</h3>
-              </div>
-            </div>
-          </Link>
-        </section>
-      )}
-
-      <section className="py-2 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
-        <div className="flex items-center justify-between px-4 mb-1">
-          <h2 className="text-base font-bold text-[#111]">TOP 8</h2>
-          <Link to="/ranking" className="text-xs text-[#7C3AED] font-medium inline-block py-1.5 -my-1.5">전체보기 →</Link>
-        </div>
-        <div className="px-4 mb-2"><RankingBasisInline /></div>
-        <div className="flex gap-2.5 px-4 overflow-x-auto scrollbar-hide pb-1">
-          {popularVenues.slice(0, 8).map((v, i) => {
-            // [86-1] 그림은 광고주 넉 줄 카드만 · 이름 줄은 그림 밑(카드 아래 줄을 가리지 않게)
-            const img = homeCardImg(v.slug);
-            return (
-              <Link key={v.id} to={getCategoryHref(v.category, v.slug, v.region)} className="flex-shrink-0" style={{ width: 120 }}>
-                <div className="relative overflow-hidden rounded-xl" style={{ width: 120, height: 120 }}>
-                  <div className="absolute inset-0 flex items-center justify-center bg-neon-bg px-2 text-center">
-                    <span className="text-[13px] font-black leading-snug text-neon-text break-keep">{v.nameKo}</span>
-                  </div>
-                  {img && (
-                    <img src={img} alt={`${v.nameKo} 안내 카드`} width={120} height={120} loading="lazy"
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                      className="absolute inset-0 z-[1] h-full w-full bg-neon-text object-cover" />
-                  )}
-                  <span className={`absolute top-1.5 left-1.5 z-[2] flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-black text-white ${i < 3 ? 'bg-[#7C3AED]' : 'bg-black/50'}`}>{i + 1}</span>
-                </div>
-                <p className="mt-1 truncate text-[12px] font-bold text-neon-text">{v.nameKo}</p>
-                <p className="truncate text-[11px] text-neon-text-subtle">{catLabel[v.category]} · {v.regionKo}</p>
-              </Link>
-            );
-          })}
         </div>
       </section>
 
@@ -1321,12 +731,6 @@ export default function HomePage() {
           </div>
         )}
       </section>
-
-      {/* ═══ LUCKY ROULETTE (lazy — 위폴드 hydration TBT 절감) ═══ */}
-      <LuckyRoulette openVenues={openVenues} />
-
-      {/* ═══ 무한 추천 루프 (lazy) — 끝없이 더보기 ═══ */}
-      <InfiniteRecommendLoop venues={openVenues} popularVenues={popularVenues} />
 
       {/* ═══ QUICK LINKS — 확장된 "더 놀기" 그리드 ═══ */}
       <section className="px-4 py-3 max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto space-y-3">

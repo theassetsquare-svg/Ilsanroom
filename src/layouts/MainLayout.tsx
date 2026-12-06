@@ -12,7 +12,6 @@ import RecentVenuesBar from '@/components/venue/RecentVenuesBar';
 import CompareBar from '@/components/venue/CompareBar';
 import PageAdBar from '@/components/venue/PageAdBar';
 import Toast from '@/components/ui/Toast';
-import SecretModeToast from '@/components/privacy/SecretModeToast';
 import { useSeoOverride } from '@/hooks/useSeoOverride';
 import PageShare from '@/components/layout/PageShare';
 
@@ -81,7 +80,6 @@ export default function MainLayout() {
       <CompareBar />
       <BackToTop />
       <Toast />
-      <SecretModeToast />
     </div>
   );
 }

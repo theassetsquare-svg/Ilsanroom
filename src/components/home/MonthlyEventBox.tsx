@@ -15,7 +15,7 @@ import {
  *  - 쉬운 글: GOV.UK 9살 기준 · 토스 해요체 / 진행 막대 + 「다음 할 일」: 도장 카드 실험(2006) · 스택오버플로 배지 연구(2013).
  *  - 공유하면 「놀쿨 이벤트 참여」 문구가 같이 나간다(추천 · 보증 심사지침 — 대가가 있는 공유 표시).
  */
-type Loaded = { ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null; kings: KingRow[]; myKing: string | null };
+type Loaded = { ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null; kings: KingRow[]; myKing: string | null; lucky: KingRow[]; myLucky: string | null };
 
 export default function MonthlyEventBox() {
   const { user, loading } = useAuth();
@@ -38,7 +38,9 @@ export default function MonthlyEventBox() {
   const { m, last, left } = kstMonth();
   const month = data?.info?.month;
   const monthLabel = month ? `${Number(month.slice(5, 7))}월` : `${m}월`;
-  const prize = data?.info?.prize_title || '룸 이용권 1장';
+  const nextMonthLabel = `${(Number(monthLabel.replace('월', '')) % 12) + 1}월`; // 12월 → 1월
+  const vouchers = Math.max(1, Number(data?.info?.vouchers ?? 1)); // 1등이 없던 달이 있으면 이월돼 쌓인 장수
+  const prize = data?.info?.prize_title || `룸 이용권 ${vouchers}장`;
   const me = data?.me ?? null;
 
   const items = [
@@ -51,14 +53,16 @@ export default function MonthlyEventBox() {
 
   const showShops = () => document.getElementById('home-ad-showcase-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  // brag = 놀쿨왕이 된 분의 「자랑하기」(당첨 사실을 글에 밝힘 — 추천 · 보증 심사지침)
-  const share = async (brag = false) => {
+  // king · lucky = 당첨된 분의 「자랑하기」(당첨 사실을 글에 밝힘 — 추천 · 보증 심사지침)
+  const share = async (kind: 'invite' | 'king' | 'lucky' = 'invite') => {
     const url = withShareCode(`${window.location.origin}/?utm_source=share&utm_medium=member&utm_campaign=nolcool_king`, myCode);
-    const kingMonth = data?.myKing ? `${Number(data.myKing.slice(5, 7))}월` : '';
-    const text = brag
-      ? `놀쿨 이벤트 당첨 — 나 ${kingMonth} 놀쿨왕 됐다 👑 룸 이용권 받았어!`
-      : myCode ? `${EVENT_SHARE_TEXT} — 이번 달 놀쿨왕 도전 중! 같이 하자` : '놀쿨에서 같이 보자';
-    trackEvent('share_click', { channel: brag ? 'nolcool_king_brag' : 'monthly_event' });
+    const mon = (v: string | null | undefined) => (v ? `${Number(v.slice(5, 7))}월` : '');
+    const text = kind === 'king'
+      ? `놀쿨 이벤트 당첨 — 나 ${mon(data?.myKing)} 놀쿨왕 됐다 👑 룸 이용권 받았어!`
+      : kind === 'lucky'
+        ? `놀쿨 이벤트 당첨 — 나 ${mon(data?.myLucky)} 놀쿨 양주 당첨 🍾`
+        : myCode ? `${EVENT_SHARE_TEXT} — 이번 달 놀쿨왕 도전 중! 같이 하자` : '놀쿨에서 같이 보자';
+    trackEvent('share_click', { channel: kind === 'invite' ? 'monthly_event' : `nolcool_${kind}_brag` });
     if (navigator.share) {
       try { await navigator.share({ title: document.title, text, url }); } catch { /* 공유 창을 닫음 */ }
       return;
@@ -94,7 +98,19 @@ export default function MonthlyEventBox() {
             <p className="text-[16px] font-black text-neon-text">👑 축하해요! {Number(data.myKing.slice(5, 7))}월 놀쿨왕이에요</p>
             <button
               type="button"
-              onClick={() => share(true)}
+              onClick={() => share('king')}
+              className="mt-1.5 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-yellow-300 px-4 text-[16px] font-black text-black transition active:scale-[0.98]"
+            >
+              친구들에게 자랑하기
+            </button>
+          </div>
+        )}
+        {data?.myLucky && (
+          <div className="mb-2 rounded-xl border border-yellow-300/60 bg-yellow-300/15 px-3 py-2.5">
+            <p className="text-[16px] font-black text-neon-text">🍾 축하해요! {Number(data.myLucky.slice(5, 7))}월 양주에 당첨됐어요</p>
+            <button
+              type="button"
+              onClick={() => share('lucky')}
               className="mt-1.5 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-yellow-300 px-4 text-[16px] font-black text-black transition active:scale-[0.98]"
             >
               친구들에게 자랑하기
@@ -106,6 +122,11 @@ export default function MonthlyEventBox() {
             👑 놀쿨왕 명예의 전당: {data.kings.map((k) => `${Number(k.month.slice(5, 7))}월 ${k.nickname}`).join(' · ')}
           </p>
         )}
+        {data && data.lucky.length > 0 && (
+          <p className="mb-2 rounded-lg bg-neon-bg px-3 py-2 text-[15px] leading-[1.7] text-neon-text">
+            🍾 양주 당첨: {data.lucky.map((k) => `${Number(k.month.slice(5, 7))}월 ${k.nickname}`).join(' · ')}
+          </p>
+        )}
 
         <p className="text-[17px] font-bold leading-[1.6] text-neon-text">
           4가지를 다 하면 도전 자격 ✅
@@ -114,8 +135,10 @@ export default function MonthlyEventBox() {
         </p>
 
         <div className="mt-2.5 rounded-xl border border-yellow-300/50 bg-yellow-300/10 px-3 py-2.5 text-neon-text">
-          <p className="text-[17px] font-black">🎁 1등 상품: {prize}</p>
+          <p className="text-[17px] font-black">🎁 1등 상품: {prize}{vouchers > 1 ? ' (이월!)' : ''}</p>
           <p className="text-[15px] leading-[1.6]">가게는 1등이 직접 골라요.</p>
+          <p className="mt-1.5 text-[15px] font-bold leading-[1.6]">🍾 1등이 없으면? 글·댓글을 1개라도 쓴 분 중 2명 추첨 → 양주 1병씩</p>
+          <p className="text-[15px] leading-[1.6]">🔁 그리고 룸 이용권은 다음 달 1등에게 넘어가요(이월) — {monthLabel}에 1등이 없으면 {nextMonthLabel} 1등은 {vouchers + 1}장</p>
           <button
             type="button"
             onClick={showShops}
@@ -225,10 +248,12 @@ export default function MonthlyEventBox() {
             <li>안 세는 것: 30자보다 짧은 글, 5자보다 짧은 댓글, 같은 글 여러 번, 숨겨진 글, 10초 안에 나간 방문, 블로그 · 카페 · 검색으로 들어온 방문. 공유는 한 사람당 하루 10명까지만 세요.</li>
             <li>친구: 내 주소로 들어와 가입하고, 19세 확인을 하고, 글이나 댓글을 1개 이상 쓴 분이에요.</li>
             <li>놀쿨왕 정하기: 4가지를 다 한 분 중 점수 1등이 놀쿨왕이에요. 점수가 같으면 그중에서 추첨해요. 운영자 · 가게 주인 계정은 빠져요.</li>
+            <li>이월: 그달 놀쿨왕이 없으면 룸 이용권은 다음 달 놀쿨왕에게 넘어가요. 예) 12월에 없으면 1월 놀쿨왕은 2장, 1월에도 없으면 2월 놀쿨왕은 3장. 놀쿨왕이 나오면 쌓인 장수를 전부 받고, 그다음 달은 다시 1장부터예요.</li>
+            <li>놀쿨왕이 없는 달: 그달 글이나 댓글을 1개라도 쓴 분 중 2명을 추첨해 양주 1병씩 드려요. 가게는 당첨된 분이 「예약담당이 있는 가게」 중에서 고르고, 그 가게 안에서 마시는 것만 돼요(집으로 보내지 않아요).</li>
             <li>상품: {prize}. 발표 날 놀쿨에 있는 「예약담당이 있는 가게」 중에서 1등이 한 곳을 골라요. 가는 날은 그 가게와 정해요.</li>
-            <li>발표: 다음 달 첫 주에 이 자리와 「놀쿨왕 명예의 전당」에 닉네임으로 올려요. 1등에게는 놀쿨이 따로 연락드려요.</li>
+            <li>발표: 달이 끝나면 바로 정하고, 이 자리의 「놀쿨왕 명예의 전당」 · 「양주 당첨」 줄에 닉네임으로 올려요. 당첨된 분께는 놀쿨이 따로 연락드려요.</li>
             <li>표시: 점수가 걸린 공유라서, 공유할 때 「{EVENT_SHARE_TEXT}」 글이 같이 나가요.</li>
-            <li>세금: 경품에는 세금이 생길 수 있어요. 당첨되면 따로 알려 드려요. 이용권은 19세 이상만 쓸 수 있어요.</li>
+            <li>세금: 경품에는 세금이 생길 수 있어요. 당첨되면 따로 알려 드려요. 이용권 · 양주는 19세 이상만 쓸 수 있어요.</li>
             <li>다음 달 숫자는 달이 시작하기 전에 이 자리에 먼저 알려 드려요.</li>
           </ul>
         </details>

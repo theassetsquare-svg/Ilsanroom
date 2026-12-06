@@ -138,6 +138,7 @@ export function installMonthlyEvent(): () => void {
 export interface EventInfo {
   month: string; min_posts: number; min_comments: number; min_share_visits: number; min_friends: number;
   prize_title: string | null; draw_method: string; participants: number; candidates: number; winner_nickname: string | null;
+  vouchers?: number; // 이번 달 1등이 받을 룸 이용권 수(앞달 이월 포함)
 }
 export interface RankRow {
   rnk: number; nickname: string; temperature: number | null; posts: number; comments: number;
@@ -189,24 +190,29 @@ export async function getLeader(): Promise<RankRow | null> {
 
 export interface KingRow { month: string; nickname: string }
 
-export async function loadMonthlyEvent(loggedIn: boolean): Promise<{ ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null; kings: KingRow[]; myKing: string | null }> {
+export async function loadMonthlyEvent(loggedIn: boolean): Promise<{ ok: boolean; info: EventInfo | null; top: RankRow[]; me: MyProgress | null; kings: KingRow[]; myKing: string | null; lucky: KingRow[]; myLucky: string | null }> {
   const sb = createClient();
-  if (!sb) return { ok: false, info: null, top: [], me: null, kings: [], myKing: null };
+  if (!sb) return { ok: false, info: null, top: [], me: null, kings: [], myKing: null, lucky: [], myLucky: null };
   const none = Promise.resolve({ data: null, error: null });
-  const [i, r, m, k, mk] = await Promise.all([
+  const [i, r, m, k, mk, l, ml] = await Promise.all([
     eventInfoRes(),
     rankingRes(),
     loggedIn ? safeRpc(sb.rpc('my_monthly_progress') as any) : none,
-    safeRpc(sb.rpc('monthly_kings', { p_limit: 6 }) as any),    // 놀쿨왕 명예의 전당
-    loggedIn ? safeRpc(sb.rpc('my_king_months') as any) : none, // 내가 놀쿨왕이 된 달 → 자랑하기 단추
+    safeRpc(sb.rpc('monthly_kings', { p_limit: 6 }) as any),     // 놀쿨왕 명예의 전당
+    loggedIn ? safeRpc(sb.rpc('my_king_months') as any) : none,  // 내가 놀쿨왕이 된 달 → 자랑하기
+    safeRpc(sb.rpc('monthly_lucky', { p_limit: 6 }) as any),     // 1등이 없던 달의 양주 당첨
+    loggedIn ? safeRpc(sb.rpc('my_lucky_months') as any) : none, // 내가 양주에 당첨된 달 → 자랑하기
   ]);
   const info: EventInfo | null = !i.error && Array.isArray(i.data) ? i.data[0] ?? null : null;
+  const first = (x: RpcRes) => (Array.isArray(x.data) && x.data[0]?.month ? String(x.data[0].month) : null);
   return {
     ok: !i.error && !r.error && info !== null,
     info,
     top: Array.isArray(r.data) ? r.data : [],
     me: Array.isArray(m.data) ? m.data[0] ?? null : null,
     kings: Array.isArray(k.data) ? k.data : [],
-    myKing: Array.isArray(mk.data) && mk.data[0]?.month ? String(mk.data[0].month) : null,
+    myKing: first(mk),
+    lucky: Array.isArray(l.data) ? l.data : [],
+    myLucky: first(ml),
   };
 }
