@@ -1584,7 +1584,8 @@ export const articles: MagazineArticle[] = [
     ogCardAlt: '2026년 클럽 · 나이트 입장 — 2007년생 O, 2008년생 X. 생일 말고 태어난 해로 본다. 청소년 보호법 제2조 제1호',
     content: `<p class="lead">클럽 나이 제한은 생일이 아니라 태어난 해로 끊는다. 2026년에는 2007년생까지 들어가고, 2008년생은 생일이 지나도 못 들어간다. 근거는 청소년 보호법 제2조 제1호의 단서 한 줄이다.</p>
 <h2>법 원문 한 줄, 19세가 되는 해의 1월 1일</h2>
-<p>청소년 보호법 제2조 제1호는 이렇게 적는다. “청소년”이란 19세 미만인 사람을 말한다. 다만, 19세가 되는 해의 1월 1일을 맞이한 사람은 제외한다.</p>
+<p><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C2%EC%A1%B0" target="_blank" rel="noopener noreferrer">청소년 보호법 제2조 제1호</a>는 이렇게 적는다.</p>
+<blockquote><p>“청소년”이란 19세 미만인 사람을 말한다. 다만, 19세가 되는 해의 1월 1일을 맞이한 사람은 제외한다.</p></blockquote>
 <p>만 나이로 19세가 안 됐어도 그해 1월 1일이 지나면 이 법에서 말하는 청소년이 아니다. 그래서 문 앞에서는 생년월일 가운데 태어난 해만 본다고 생각하면 된다.</p>
 <table>
 <thead><tr><th>태어난 해</th><th>2026년 입장</th><th>법에서 청소년이 아닌 날</th></tr></thead>
@@ -1597,15 +1598,17 @@ export const articles: MagazineArticle[] = [
 <p>2026년 12월 6일 기준, 국가법령정보센터에 올라 있는 현행 법(2026년 10월 8일 시행, 법률 제21537호)과 시행령으로 맞춰 봤다.</p>
 <h2>2007년 12월생은 만 18세여도 들어간다</h2>
 <p>2007년 12월 31일에 태어난 사람은 2026년 12월 30일까지 만 18세다. 그래도 2026년 1월 1일 0시부터는 청소년 보호법이 말하는 청소년이 아니다. 거꾸로 2008년 1월 1일생은 2026년 1월 1일에 만 18세가 되지만 그해에는 입장할 수 없다.</p>
-<p>정부가 2026년 1월 8일 복지로에 올린 카드뉴스도 같은 줄을 긋는다. “생일이 지났는지 여부와 상관없이 태어난 해를 기준으로 합니다.” 같은 카드에는 2008년 1월 1일 0시 이후에 태어났으면 청소년 출입이 막힌 업소를 이용할 수 없다는 그림도 들어 있다.</p>
-<p data-r="share">생일이 늦어 헷갈려 하는 친구가 있으면 이 기준을 그대로 보내 줘도 된다. <a href="sms:?&amp;body=%ED%81%B4%EB%9F%BD%20%EB%82%98%EC%9D%B4%20%EC%A0%9C%ED%95%9C%EC%9D%80%20%EC%97%B0%EB%82%98%EC%9D%B4%20%EA%B8%B0%EC%A4%80%2C%202007%EB%85%84%EC%83%9D%EC%9D%80%20%EB%90%98%EA%B3%A0%202008%EB%85%84%EC%83%9D%EC%9D%80%20%EC%95%88%20%EB%90%9C%EB%8B%A4%20https%3A%2F%2Fnolcool.com%2Fmagazine%2Fclub-age-limit-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_sms">문자로 보내기</a> · <a href="mailto:?subject=%ED%81%B4%EB%9F%BD%20%EB%82%98%EC%9D%B4%20%EC%A0%9C%ED%95%9C%EC%9D%80%20%EC%97%B0%EB%82%98%EC%9D%B4%20%EA%B8%B0%EC%A4%80%2C%202007%EB%85%84%EC%83%9D%EC%9D%80%20%EB%90%98%EA%B3%A0%202008%EB%85%84%EC%83%9D%EC%9D%80%20%EC%95%88%20%EB%90%9C%EB%8B%A4&amp;body=https%3A%2F%2Fnolcool.com%2Fmagazine%2Fclub-age-limit-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_mail">메일로 보내기</a></p>
+<p>정부가 2026년 1월 8일 <a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1309177_1118.html" target="_blank" rel="noopener noreferrer">복지로에 올린 카드뉴스</a>도 같은 줄을 긋는다.</p>
+<blockquote><p>생일이 지났는지 여부와 상관없이 태어난 해를 기준으로 합니다.</p></blockquote>
+<p>같은 카드에는 2008년 1월 1일 0시 이후에 태어났으면 청소년 출입이 막힌 업소를 이용할 수 없다는 그림도 들어 있다.</p>
+<p data-r="share">생일이 늦어 헷갈려 하는 친구가 있으면 이 기준을 그대로 보내 줘도 된다. <a href="sms:?&amp;body=%ED%81%B4%EB%9F%BD%20%EB%82%98%EC%9D%B4%20%EC%A0%9C%ED%95%9C%EC%9D%80%20%EC%97%B0%EB%82%98%EC%9D%B4%20%EA%B8%B0%EC%A4%80%2C%202007%EB%85%84%EC%83%9D%EC%9D%80%20%EB%90%98%EA%B3%A0%202008%EB%85%84%EC%83%9D%EC%9D%80%20%EC%95%88%20%EB%90%9C%EB%8B%A4%20https%3A%2F%2Fnolcool.com%2Fmagazine%2Fclub-age-limit-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_sms" target="_self">문자로 보내기</a> · <a href="mailto:?subject=%ED%81%B4%EB%9F%BD%20%EB%82%98%EC%9D%B4%20%EC%A0%9C%ED%95%9C%EC%9D%80%20%EC%97%B0%EB%82%98%EC%9D%B4%20%EA%B8%B0%EC%A4%80%2C%202007%EB%85%84%EC%83%9D%EC%9D%80%20%EB%90%98%EA%B3%A0%202008%EB%85%84%EC%83%9D%EC%9D%80%20%EC%95%88%20%EB%90%9C%EB%8B%A4&amp;body=https%3A%2F%2Fnolcool.com%2Fmagazine%2Fclub-age-limit-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_mail">메일로 보내기</a></p>
 <h2>나이트도 같은 줄에서 끊긴다</h2>
-<p>청소년 보호법은 「식품위생법」 식품접객업 가운데 대통령령으로 정하는 업소를 청소년 출입·고용금지업소로 묶는다. 시행령 제5조 ②가 그 업소로 주점영업 두 가지를 적어 두었다.</p>
+<p>청소년 보호법은 「식품위생법」 식품접객업 가운데 대통령령으로 정하는 업소를 청소년 출입·고용금지업소로 묶는다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B3%B4%ED%98%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C5%EC%A1%B0" target="_blank" rel="noopener noreferrer">시행령 제5조 ②</a>가 그 업소로 주점영업 두 가지를 적어 두었다.</p>
 <p>허가나 신고를 받았는지와 관계없이 실제로 하는 영업을 기준으로 업소를 나눈다는 문장도 법 제2조 제5호에 같이 있다. 간판에 클럽이라고 썼든 나이트라고 썼든, 그 자리에서 하는 영업이 이 두 가지에 들면 2008년생은 못 들어간다는 뜻이다.</p>
 <p>부모와 같이 가도 결과는 같다. 법 제29조 ⑤는 친권자등과 함께 오면 출입을 허용할 수 있게 하면서도 단서를 달았고, 시행령 제27조 ③이 그 단서의 업소를 같은 주점영업소 두 가지로 정했다.</p>
 <h2>문 앞 신분증, 안 보여 주면 못 들어간다</h2>
-<p>법 제29조 ②는 업주와 종사자에게 출입자의 나이를 확인해 청소년이 업소에 들어오지 못하게 하라고 정한다. 같은 조 ④에 따라 문 앞 직원은 주민등록증(모바일 주민등록증을 포함한다)이나 나이를 확인할 수 있는 증표를 보여 달라고 할 수 있다.</p>
-<p>정당한 사유 없이 증표를 안 보여 주면 그 업소의 출입을 제한할 수 있다는 문장도 ④에 붙어 있다. 2025년 4월 개정 때는 손님 쪽 의무를 적은 조문도 새로 들어갔다. 제49조의2는 나이 확인 요청을 받은 사람은 특별한 사유가 없으면 그 요청에 협조하여야 한다고 적는다.</p>
+<p><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C29%EC%A1%B0" target="_blank" rel="noopener noreferrer">법 제29조 ②</a>는 업주와 종사자에게 출입자의 나이를 확인해 청소년이 업소에 들어오지 못하게 하라고 정한다. 같은 조 ④에 따라 문 앞 직원은 주민등록증(모바일 주민등록증을 포함한다)이나 나이를 확인할 수 있는 증표를 보여 달라고 할 수 있다.</p>
+<p>정당한 사유 없이 증표를 안 보여 주면 그 업소의 출입을 제한할 수 있다는 문장도 ④에 붙어 있다. 2025년 4월 개정 때는 손님 쪽 의무를 적은 조문도 새로 들어갔다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C49%EC%A1%B0%EC%9D%982" target="_blank" rel="noopener noreferrer">제49조의2</a>는 나이 확인 요청을 받은 사람은 특별한 사유가 없으면 그 요청에 협조하여야 한다고 적는다.</p>
 <p>나이를 속이고 들어갔다가 걸리면 어떻게 될까. 제50조 ①은 나이를 속이는 등 위반의 원인을 제공한 청소년에 대해 친권자등에게 그 사실을 통보하도록 한다. 청소년을 들인 쪽은 제59조 제8호에 따라 2년 이하의 징역 또는 벌금 대상이 된다.</p>
 <h2>30대 · 40대 나이대 기준은 가게가 정한다</h2>
 <p>법이 긋는 줄은 아래쪽 하나뿐이다. 몇 살까지 받느냐는 위쪽 기준은 청소년 보호법 어디에도 없다.</p>
@@ -1644,12 +1647,14 @@ export const articles: MagazineArticle[] = [
 <p>세는 나이는 태어나자마자 한 살로 치고 해가 바뀔 때마다 한 살씩 더해서 연나이보다 늘 한 살 많다. 만 나이는 생일이 와야 한 살이 늘기 때문에 그해 생일 전에는 연나이보다 한 살 적다.</p>
 <p>두 번째 줄이 헷갈리는 자리다. 2007년 12월 31일생은 2026년 내내 만 18세로 지내다가 마지막 날에야 19세가 되지만, 연나이는 1월 1일부터 이미 19세다.</p>
 <h2>2023년 6월 28일, 민법과 행정기본법은 만 나이로 바뀌었다</h2>
-<p>민법 제158조는 “나이는 출생일을 산입하여 만(滿) 나이로 계산하고, 연수(年數)로 표시한다”고 적는다. 2022년 12월 27일 법률 제19098호로 조문을 통째로 다시 썼고, 2023년 6월 28일부터 시행됐다.</p>
-<p>같은 날 행정기본법에도 제7조의2가 새로 들어왔다. 행정에 관한 나이도 만 나이로 세라는 조문인데, 맨 앞에 “다른 법령등에 특별한 규정이 있는 경우를 제외하고는”이라는 말이 붙어 있다.</p>
+<p><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C158%EC%A1%B0" target="_blank" rel="noopener noreferrer">민법 제158조</a>는 이렇게 적는다.</p>
+<blockquote><p>나이는 출생일을 산입하여 만(滿) 나이로 계산하고, 연수(年數)로 표시한다. 다만, 1세에 이르지 아니한 경우에는 월수(月數)로 표시할 수 있다.</p></blockquote>
+<p>2022년 12월 27일 법률 제19098호로 조문을 통째로 다시 썼고, 2023년 6월 28일부터 시행됐다.</p>
+<p>같은 날 행정기본법에도 <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%96%89%EC%A0%95%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C7%EC%A1%B0%EC%9D%982" target="_blank" rel="noopener noreferrer">제7조의2</a>가 새로 들어왔다. 행정에 관한 나이도 만 나이로 세라는 조문인데, 맨 앞에 “다른 법령등에 특별한 규정이 있는 경우를 제외하고는”이라는 말이 붙어 있다.</p>
 <h2>클럽 · 나이트 입장 제한에 남은 연나이</h2>
-<p>행정기본법 제7조의2가 예외로 남겨 둔 특별한 규정이 청소년 보호법에 있다. 제2조 제1호는 청소년을 19세 미만인 사람으로 정하면서, 19세가 되는 해의 1월 1일을 맞이한 사람은 청소년에서 뺀다.</p>
+<p>행정기본법 제7조의2가 예외로 남겨 둔 특별한 규정이 청소년 보호법에 있다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%AD%EC%86%8C%EB%85%84%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C2%EC%A1%B0" target="_blank" rel="noopener noreferrer">제2조 제1호</a>는 청소년을 19세 미만인 사람으로 정하면서, 19세가 되는 해의 1월 1일을 맞이한 사람은 청소년에서 뺀다.</p>
 <p>그래서 만 나이가 18세여도 연나이로 19세가 되는 해의 첫날부터는 이 법이 말하는 청소년이 아니다. 청소년 출입이 막힌 업소의 문 앞 기준도 이 줄을 따른다.</p>
-<p>병역법도 태어난 해로 센다. 제11조 ①은 “병역의무자는 19세가 되는 해에” 병역판정검사를 받아야 한다고 적는다.</p>
+<p>병역법도 태어난 해로 센다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B3%91%EC%97%AD%EB%B2%95/%EC%A0%9C11%EC%A1%B0" target="_blank" rel="noopener noreferrer">제11조 ①</a>은 “병역의무자는 19세가 되는 해에” 병역판정검사를 받아야 한다고 적는다.</p>
 <p>이 글의 조문은 모두 국가법령정보센터 현행판을 2026년 12월 6일 확인했다. 청소년 보호법은 2026년 10월 8일, 병역법은 2026년 10월 2일 시행판이다.</p>
 <h2>연나이 셈은 뺄셈 하나</h2>
 <p>올해 연도에서 태어난 연도를 빼면 끝이다. 2026년에 2007년생이면 2026에서 2007을 빼서 19가 나온다.</p>
@@ -1663,7 +1668,7 @@ export const articles: MagazineArticle[] = [
 <li>2027년 1월 1일 0시에 처음 입장할 수 있게 되는 사람은 몇 년생일까?</li>
 <li>병역판정검사를 받는 해는 생일로 정할까, 태어난 해로 정할까?</li>
 </ol>
-<p data-r="share">정답을 보기 전에 친구에게 먼저 풀어 보라고 보내도 된다. <a href="sms:?&amp;body=%EC%97%B0%EB%82%98%EC%9D%B4%20%ED%80%B4%EC%A6%88%205%EB%AC%B8%EC%A0%9C%2C%20%EB%AA%87%20%EA%B0%9C%20%EB%A7%9E%ED%9E%88%EB%82%98%20https%3A%2F%2Fnolcool.com%2Fmagazine%2Fyeonnai-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_sms">문자로 보내기</a> · <a href="mailto:?subject=%EC%97%B0%EB%82%98%EC%9D%B4%20%ED%80%B4%EC%A6%88%205%EB%AC%B8%EC%A0%9C%2C%20%EB%AA%87%20%EA%B0%9C%20%EB%A7%9E%ED%9E%88%EB%82%98&amp;body=https%3A%2F%2Fnolcool.com%2Fmagazine%2Fyeonnai-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_mail">메일로 보내기</a></p>
+<p data-r="share">정답을 보기 전에 친구에게 먼저 풀어 보라고 보내도 된다. <a href="sms:?&amp;body=%EC%97%B0%EB%82%98%EC%9D%B4%20%ED%80%B4%EC%A6%88%205%EB%AC%B8%EC%A0%9C%2C%20%EB%AA%87%20%EA%B0%9C%20%EB%A7%9E%ED%9E%88%EB%82%98%20https%3A%2F%2Fnolcool.com%2Fmagazine%2Fyeonnai-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_sms" target="_self">문자로 보내기</a> · <a href="mailto:?subject=%EC%97%B0%EB%82%98%EC%9D%B4%20%ED%80%B4%EC%A6%88%205%EB%AC%B8%EC%A0%9C%2C%20%EB%AA%87%20%EA%B0%9C%20%EB%A7%9E%ED%9E%88%EB%82%98&amp;body=https%3A%2F%2Fnolcool.com%2Fmagazine%2Fyeonnai-2026%2F%3Futm_source%3Dshare%26utm_medium%3Dsocial%26utm_campaign%3Dpage_share%26utm_content%3Darticle_mail">메일로 보내기</a></p>
 <p>여기서부터 정답이다. 번호는 문제와 같다.</p>
 <ol>
 <li>만 18세, 연나이 19세다. 생일이 아직 안 와서 만 나이는 한 살 적지만, 연나이는 2026에서 2007을 뺀 19다.</li>
