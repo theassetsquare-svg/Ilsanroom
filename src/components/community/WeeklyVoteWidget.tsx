@@ -12,6 +12,12 @@ import { popularity, isRanked, popScore, hasPopularityData, POPULARITY_UPDATED_A
  * 회원 1인 1표(weekly_poll_votes UNIQUE), 집계는 get_poll_counts RPC(실제 표 수만).
  * 실측 데이터가 없으면 위젯 자체를 렌더하지 않는다 (가짜 주제 0).
  */
+// 긴 가게 이름은 업종 꼬리 앞에서만 줄을 바꾼다(「부산아시아드나이 / 트」 대신 「부산아시아드 / 나이트」)
+const splitType = (name: string) => {
+  const m = name.match(/^(.+?)(나이트|클럽|호빠|라운지|룸|요정)$/);
+  return m ? <>{m[1]}<wbr />{m[2]}</> : name;
+};
+
 export default function WeeklyVoteWidget() {
   const { user } = useAuth();
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -83,7 +89,7 @@ export default function WeeklyVoteWidget() {
               className={`rounded-xl border-2 px-3 py-3 text-left transition active:scale-[0.98] ${picked ? 'border-[#8B5CF6] bg-[#F6F4FF]' : 'border-gray-200 bg-white'}`}
               style={{ minHeight: 64 }}
             >
-              <p className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</p>
+              <p className="line-clamp-2 break-keep text-sm font-bold leading-snug [overflow-wrap:anywhere]" style={{ color: '#111' }}>{splitType(v.nameKo)}</p>
               <p className="text-xs" style={{ color: '#767676' }}>{v.regionKo}</p>
               {(myChoice || total > 0) && (
                 <p className="mt-1 text-xs font-bold" style={{ color: '#7C3AED' }}>{n}표{total > 0 ? ` · ${Math.round((n / total) * 100)}%` : ''}</p>
