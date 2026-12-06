@@ -1,0 +1,1021 @@
+{
+  "generatedAt": "2026-12-06",
+  "windowDays": 28,
+  "minViews28d": 10,
+  "weights": {
+    "view": 1,
+    "user": 2,
+    "phoneClick": 30,
+    "gscClick": 3
+  },
+  "venues": {
+    "bundangpongpongnight": {
+      "views": 196,
+      "users": 62,
+      "phoneClicks": 9,
+      "gscClicks": 83,
+      "score": 839,
+      "ranked": true
+    },
+    "ilsanmyeongwolgwanyojeong": {
+      "views": 200,
+      "users": 131,
+      "phoneClicks": 0,
+      "gscClicks": 103,
+      "score": 771,
+      "ranked": true
+    },
+    "daejeononenight": {
+      "views": 172,
+      "users": 131,
+      "phoneClicks": 1,
+      "gscClicks": 110,
+      "score": 794,
+      "ranked": true
+    },
+    "busanmulnight": {
+      "views": 152,
+      "users": 108,
+      "phoneClicks": 15,
+      "gscClicks": 155,
+      "score": 1283,
+      "ranked": true
+    },
+    "busanasiadnight": {
+      "views": 148,
+      "users": 75,
+      "phoneClicks": 25,
+      "gscClicks": 138,
+      "score": 1462,
+      "ranked": true
+    },
+    "dapsimnimiraclenight": {
+      "views": 127,
+      "users": 79,
+      "phoneClicks": 0,
+      "gscClicks": 104,
+      "score": 597,
+      "ranked": true
+    },
+    "daejeonsevennight": {
+      "views": 143,
+      "users": 100,
+      "phoneClicks": 2,
+      "gscClicks": 31,
+      "score": 496,
+      "ranked": true
+    },
+    "bupyeongkissnight": {
+      "views": 105,
+      "users": 81,
+      "phoneClicks": 0,
+      "gscClicks": 75,
+      "score": 492,
+      "ranked": true
+    },
+    "daegubabambanight": {
+      "views": 109,
+      "users": 79,
+      "phoneClicks": 2,
+      "gscClicks": 48,
+      "score": 471,
+      "ranked": true
+    },
+    "busanyeonsandongmulnight": {
+      "views": 89,
+      "users": 57,
+      "phoneClicks": 1,
+      "gscClicks": 81,
+      "score": 476,
+      "ranked": true
+    },
+    "ilsanroom": {
+      "views": 122,
+      "users": 77,
+      "phoneClicks": 0,
+      "gscClicks": 87,
+      "score": 537,
+      "ranked": true
+    },
+    "doksangukbingwannight": {
+      "views": 94,
+      "users": 79,
+      "phoneClicks": 0,
+      "gscClicks": 76,
+      "score": 480,
+      "ranked": true
+    },
+    "cheongjuhobaknight": {
+      "views": 91,
+      "users": 70,
+      "phoneClicks": 0,
+      "gscClicks": 42,
+      "score": 357,
+      "ranked": true
+    },
+    "daejeonbongmyeongnight": {
+      "views": 96,
+      "users": 59,
+      "phoneClicks": 0,
+      "gscClicks": 16,
+      "score": 262,
+      "ranked": true
+    },
+    "cheongjudontellmamanight": {
+      "views": 86,
+      "users": 65,
+      "phoneClicks": 0,
+      "gscClicks": 39,
+      "score": 333,
+      "ranked": true
+    },
+    "gangseo-hobak": {
+      "views": 71,
+      "users": 61,
+      "phoneClicks": 0,
+      "gscClicks": 49,
+      "score": 340,
+      "ranked": true
+    },
+    "gumihobaknight": {
+      "views": 64,
+      "users": 55,
+      "phoneClicks": 0,
+      "gscClicks": 54,
+      "score": 336,
+      "ranked": true
+    },
+    "bucheongoraenight": {
+      "views": 65,
+      "users": 59,
+      "phoneClicks": 0,
+      "gscClicks": 41,
+      "score": 306,
+      "ranked": true
+    },
+    "incheonarabiannight": {
+      "views": 73,
+      "users": 52,
+      "phoneClicks": 0,
+      "gscClicks": 29,
+      "score": 264,
+      "ranked": true
+    },
+    "suwonchancenight": {
+      "views": 65,
+      "users": 54,
+      "phoneClicks": 1,
+      "gscClicks": 41,
+      "score": 326,
+      "ranked": true
+    },
+    "daejeonhangukgwannight": {
+      "views": 70,
+      "users": 53,
+      "phoneClicks": 0,
+      "gscClicks": 24,
+      "score": 248,
+      "ranked": true
+    },
+    "bulgwangdonghobaknight": {
+      "views": 60,
+      "users": 54,
+      "phoneClicks": 1,
+      "gscClicks": 37,
+      "score": 309,
+      "ranked": true
+    },
+    "ansandontellmamanight": {
+      "views": 58,
+      "users": 50,
+      "phoneClicks": 0,
+      "gscClicks": 40,
+      "score": 278,
+      "ranked": true
+    },
+    "daegutotoganight": {
+      "views": 60,
+      "users": 48,
+      "phoneClicks": 0,
+      "gscClicks": 22,
+      "score": 222,
+      "ranked": true
+    },
+    "cheongdamh2onight": {
+      "views": 70,
+      "users": 50,
+      "phoneClicks": 0,
+      "gscClicks": 18,
+      "score": 224,
+      "ranked": true
+    },
+    "pyeongtaekhobaknight": {
+      "views": 60,
+      "users": 55,
+      "phoneClicks": 0,
+      "gscClicks": 38,
+      "score": 284,
+      "ranked": true
+    },
+    "suyushampoonight": {
+      "views": 55,
+      "users": 51,
+      "phoneClicks": 1,
+      "gscClicks": 38,
+      "score": 301,
+      "ranked": true
+    },
+    "gildongchancenight": {
+      "views": 48,
+      "users": 43,
+      "phoneClicks": 0,
+      "gscClicks": 42,
+      "score": 260,
+      "ranked": true
+    },
+    "seongnamshampoonight": {
+      "views": 57,
+      "users": 49,
+      "phoneClicks": 0,
+      "gscClicks": 21,
+      "score": 218,
+      "ranked": true
+    },
+    "daejeonhoppa-eclipse": {
+      "views": 46,
+      "users": 38,
+      "phoneClicks": 0,
+      "gscClicks": 33,
+      "score": 221,
+      "ranked": true
+    },
+    "busanhoppa-menz": {
+      "views": 53,
+      "users": 41,
+      "phoneClicks": 0,
+      "gscClicks": 14,
+      "score": 177,
+      "ranked": true
+    },
+    "gwangjucheomdanempanight": {
+      "views": 51,
+      "users": 34,
+      "phoneClicks": 0,
+      "gscClicks": 15,
+      "score": 164,
+      "ranked": true
+    },
+    "jejunight": {
+      "views": 47,
+      "users": 27,
+      "phoneClicks": 0,
+      "gscClicks": 17,
+      "score": 152,
+      "ranked": true
+    },
+    "daeguhobaknight": {
+      "views": 41,
+      "users": 34,
+      "phoneClicks": 0,
+      "gscClicks": 22,
+      "score": 175,
+      "ranked": true
+    },
+    "osanhobaknight": {
+      "views": 39,
+      "users": 35,
+      "phoneClicks": 0,
+      "gscClicks": 24,
+      "score": 181,
+      "ranked": true
+    },
+    "gwangjumgmnight": {
+      "views": 42,
+      "users": 30,
+      "phoneClicks": 0,
+      "gscClicks": 17,
+      "score": 153,
+      "ranked": true
+    },
+    "indeokvon-gukbingwan-night": {
+      "views": 39,
+      "users": 34,
+      "phoneClicks": 0,
+      "gscClicks": 25,
+      "score": 182,
+      "ranked": true
+    },
+    "ansanhitnight": {
+      "views": 46,
+      "users": 30,
+      "phoneClicks": 0,
+      "gscClicks": 18,
+      "score": 160,
+      "ranked": true
+    },
+    "suwonhoppa-beast": {
+      "views": 43,
+      "users": 34,
+      "phoneClicks": 0,
+      "gscClicks": 24,
+      "score": 183,
+      "ranked": true
+    },
+    "daeguhangukgwannight": {
+      "views": 37,
+      "users": 28,
+      "phoneClicks": 0,
+      "gscClicks": 19,
+      "score": 150,
+      "ranked": true
+    },
+    "ilsanshampoonight": {
+      "views": 39,
+      "users": 35,
+      "phoneClicks": 0,
+      "gscClicks": 9,
+      "score": 136,
+      "ranked": true
+    },
+    "sangbonghangukgwannight": {
+      "views": 45,
+      "users": 35,
+      "phoneClicks": 0,
+      "gscClicks": 6,
+      "score": 133,
+      "ranked": true
+    },
+    "gurihobaknight": {
+      "views": 31,
+      "users": 27,
+      "phoneClicks": 0,
+      "gscClicks": 25,
+      "score": 160,
+      "ranked": true
+    },
+    "itaewonclub-utopia": {
+      "views": 35,
+      "users": 29,
+      "phoneClicks": 0,
+      "gscClicks": 10,
+      "score": 123,
+      "ranked": true
+    },
+    "haeundaegoguryeo": {
+      "views": 56,
+      "users": 50,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 165,
+      "ranked": true
+    },
+    "nowonhobaknight": {
+      "views": 35,
+      "users": 26,
+      "phoneClicks": 0,
+      "gscClicks": 17,
+      "score": 138,
+      "ranked": true
+    },
+    "jangandong-hoppa-flex": {
+      "views": 33,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 16,
+      "score": 115,
+      "ranked": true
+    },
+    "gwangjusangmunight": {
+      "views": 36,
+      "users": 28,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 98,
+      "ranked": true
+    },
+    "ilsan-hwajung-tunnel": {
+      "views": 31,
+      "users": 24,
+      "phoneClicks": 0,
+      "gscClicks": 12,
+      "score": 115,
+      "ranked": true
+    },
+    "sinlimgrandprixnight": {
+      "views": 41,
+      "users": 36,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 122,
+      "ranked": true
+    },
+    "suwonkoreanight": {
+      "views": 32,
+      "users": 29,
+      "phoneClicks": 0,
+      "gscClicks": 10,
+      "score": 120,
+      "ranked": true
+    },
+    "haeundaehoppa-michelin": {
+      "views": 24,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 10,
+      "score": 88,
+      "ranked": true
+    },
+    "gwangjutotonight": {
+      "views": 29,
+      "users": 19,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 76,
+      "ranked": true
+    },
+    "pajuyadangskydomenight": {
+      "views": 27,
+      "users": 25,
+      "phoneClicks": 1,
+      "gscClicks": 11,
+      "score": 140,
+      "ranked": true
+    },
+    "ulsannewworldnight": {
+      "views": 30,
+      "users": 27,
+      "phoneClicks": 0,
+      "gscClicks": 7,
+      "score": 105,
+      "ranked": true
+    },
+    "cheonanstardomnight": {
+      "views": 30,
+      "users": 27,
+      "phoneClicks": 0,
+      "gscClicks": 11,
+      "score": 117,
+      "ranked": true
+    },
+    "gimpohobaknight": {
+      "views": 24,
+      "users": 18,
+      "phoneClicks": 0,
+      "gscClicks": 17,
+      "score": 111,
+      "ranked": true
+    },
+    "gangnam-hoppa-again": {
+      "views": 35,
+      "users": 28,
+      "phoneClicks": 0,
+      "gscClicks": 5,
+      "score": 106,
+      "ranked": true
+    },
+    "bucheonmeritnight": {
+      "views": 27,
+      "users": 21,
+      "phoneClicks": 0,
+      "gscClicks": 5,
+      "score": 84,
+      "ranked": true
+    },
+    "dapsimnidontellmamanight": {
+      "views": 19,
+      "users": 18,
+      "phoneClicks": 0,
+      "gscClicks": 23,
+      "score": 124,
+      "ranked": true
+    },
+    "ilsan-mul-night": {
+      "views": 26,
+      "users": 19,
+      "phoneClicks": 0,
+      "gscClicks": 6,
+      "score": 82,
+      "ranked": true
+    },
+    "seongnamgukbingwannight": {
+      "views": 23,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 4,
+      "score": 69,
+      "ranked": true
+    },
+    "uijeongbubaekakgwannight": {
+      "views": 25,
+      "users": 21,
+      "phoneClicks": 0,
+      "gscClicks": 15,
+      "score": 112,
+      "ranked": true
+    },
+    "gangnamclub-race": {
+      "views": 32,
+      "users": 32,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 99,
+      "ranked": true
+    },
+    "changwon-lululalala": {
+      "views": 19,
+      "users": 16,
+      "phoneClicks": 0,
+      "gscClicks": 14,
+      "score": 93,
+      "ranked": true
+    },
+    "gangnamjuliananight": {
+      "views": 27,
+      "users": 25,
+      "phoneClicks": 0,
+      "gscClicks": 4,
+      "score": 89,
+      "ranked": true
+    },
+    "ulsanchampionnight": {
+      "views": 19,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 59,
+      "ranked": true
+    },
+    "yeongdeungpoterminalnight": {
+      "views": 19,
+      "users": 18,
+      "phoneClicks": 0,
+      "gscClicks": 14,
+      "score": 97,
+      "ranked": true
+    },
+    "hongdaeclub-bermuda": {
+      "views": 22,
+      "users": 20,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 71,
+      "ranked": true
+    },
+    "daejeonsugarclub": {
+      "views": 22,
+      "users": 22,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 75,
+      "ranked": true
+    },
+    "uijeongbuarena": {
+      "views": 16,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 40,
+      "ranked": true
+    },
+    "seosanhobaknight": {
+      "views": 20,
+      "users": 15,
+      "phoneClicks": 0,
+      "gscClicks": 5,
+      "score": 65,
+      "ranked": true
+    },
+    "uijeongbuhangukgwannight": {
+      "views": 19,
+      "users": 18,
+      "phoneClicks": 0,
+      "gscClicks": 7,
+      "score": 76,
+      "ranked": true
+    },
+    "haeundaehoppa-kkantappiya": {
+      "views": 18,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 55,
+      "ranked": true
+    },
+    "apgujeongcodelounge": {
+      "views": 16,
+      "users": 16,
+      "phoneClicks": 0,
+      "gscClicks": 7,
+      "score": 69,
+      "ranked": true
+    },
+    "cheongju-supermoon": {
+      "views": 13,
+      "users": 11,
+      "phoneClicks": 0,
+      "gscClicks": 6,
+      "score": 53,
+      "ranked": true
+    },
+    "gangnam-hoppa-flirting": {
+      "views": 18,
+      "users": 17,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 55,
+      "ranked": true
+    },
+    "geondaehoppa-w": {
+      "views": 12,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 36,
+      "ranked": true
+    },
+    "hongdae-hoppa": {
+      "views": 15,
+      "users": 14,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 43,
+      "ranked": true
+    },
+    "apgujeonglounge-dm": {
+      "views": 9,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 4,
+      "score": 33,
+      "ranked": false
+    },
+    "cheonankoreanight": {
+      "views": 17,
+      "users": 16,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 49,
+      "ranked": true
+    },
+    "apgujeongclub-hype": {
+      "views": 14,
+      "users": 13,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 43,
+      "ranked": true
+    },
+    "ilsanclub-cj": {
+      "views": 11,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 32,
+      "ranked": true
+    },
+    "gimposomenight": {
+      "views": 9,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 24,
+      "ranked": false
+    },
+    "gwangjuallnight": {
+      "views": 14,
+      "users": 14,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 42,
+      "ranked": true
+    },
+    "gangnamclub-jack": {
+      "views": 8,
+      "users": 8,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 24,
+      "ranked": false
+    },
+    "yonginbyeolbam": {
+      "views": 8,
+      "users": 8,
+      "phoneClicks": 0,
+      "gscClicks": 7,
+      "score": 45,
+      "ranked": false
+    },
+    "jangandonghoppa-bbangbbang": {
+      "views": 8,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 16,
+      "ranked": false
+    },
+    "apgujeongclub-muin": {
+      "views": 8,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 20,
+      "ranked": false
+    },
+    "gangnamclub-arte": {
+      "views": 7,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 22,
+      "ranked": false
+    },
+    "itaewongaepanpocha": {
+      "views": 9,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 27,
+      "ranked": false
+    },
+    "daeguhoppa-perfect": {
+      "views": 8,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 25,
+      "ranked": false
+    },
+    "haeundaehoppa-velvet": {
+      "views": 9,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 30,
+      "ranked": false
+    },
+    "hwajeonghangukgwannight": {
+      "views": 7,
+      "users": 7,
+      "phoneClicks": 0,
+      "gscClicks": 5,
+      "score": 36,
+      "ranked": false
+    },
+    "nowonstarnight": {
+      "views": 9,
+      "users": 9,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 27,
+      "ranked": false
+    },
+    "cheongdamclub-arju": {
+      "views": 6,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 18,
+      "ranked": false
+    },
+    "itaewon-savage": {
+      "views": 7,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 22,
+      "ranked": false
+    },
+    "itaewonclub-cakeshop": {
+      "views": 7,
+      "users": 7,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 21,
+      "ranked": false
+    },
+    "itaewonclub-maid": {
+      "views": 7,
+      "users": 8,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 26,
+      "ranked": false
+    },
+    "apgujeongclub-candyman": {
+      "views": 6,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 21,
+      "ranked": false
+    },
+    "gangnamclub-laputa": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 15,
+      "ranked": false
+    },
+    "gangnamclub-utopia": {
+      "views": 3,
+      "users": 3,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 15,
+      "ranked": false
+    },
+    "hongdaeclub-dokkaebi": {
+      "views": 6,
+      "users": 6,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 18,
+      "ranked": false
+    },
+    "hongdaeclub-maid": {
+      "views": 5,
+      "users": 2,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 9,
+      "ranked": false
+    },
+    "busanhoppa-aura": {
+      "views": 3,
+      "users": 3,
+      "phoneClicks": 0,
+      "gscClicks": 4,
+      "score": 21,
+      "ranked": false
+    },
+    "gangseonight": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "apgujeongclub-intro": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "bucheonclub-paragon": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "gangnamclub-miro": {
+      "views": 3,
+      "users": 3,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 9,
+      "ranked": false
+    },
+    "gangnamclub-octagon": {
+      "views": 2,
+      "users": 2,
+      "phoneClicks": 0,
+      "gscClicks": 3,
+      "score": 15,
+      "ranked": false
+    },
+    "gangnamclub-sound": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "incheonparadisecity": {
+      "views": 3,
+      "users": 3,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 9,
+      "ranked": false
+    },
+    "itaewonclub-prism": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "gangnamhoppa-royal": {
+      "views": 3,
+      "users": 3,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 12,
+      "ranked": false
+    },
+    "jeonju-hoppa-gallery": {
+      "views": 4,
+      "users": 4,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 12,
+      "ranked": false
+    },
+    "apgujeongclub-color": {
+      "views": 1,
+      "users": 1,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 3,
+      "ranked": false
+    },
+    "gangnamclub-bamnbam": {
+      "views": 1,
+      "users": 1,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 3,
+      "ranked": false
+    },
+    "gangnamclub-peak": {
+      "views": 2,
+      "users": 2,
+      "phoneClicks": 0,
+      "gscClicks": 1,
+      "score": 9,
+      "ranked": false
+    },
+    "hongdaeclub-pacific": {
+      "views": 1,
+      "users": 1,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 3,
+      "ranked": false
+    },
+    "nowoncheongchunpocha": {
+      "views": 1,
+      "users": 1,
+      "phoneClicks": 0,
+      "gscClicks": 2,
+      "score": 9,
+      "ranked": false
+    },
+    "seoulbanyantree": {
+      "views": 2,
+      "users": 2,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 6,
+      "ranked": false
+    },
+    "suwonhoppa-aura": {
+      "views": 2,
+      "users": 2,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 6,
+      "ranked": false
+    },
+    "apgujeongclub-dbridge": {
+      "views": 0,
+      "users": 0,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 0,
+      "ranked": false
+    },
+    "yongsandragoncity": {
+      "views": 0,
+      "users": 0,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 0,
+      "ranked": false
+    },
+    "busanhoppa-star": {
+      "views": 0,
+      "users": 0,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 0,
+      "ranked": false
+    },
+    "apgujeongidiotlounge": {
+      "views": 0,
+      "users": 0,
+      "phoneClicks": 0,
+      "gscClicks": 0,
+      "score": 0,
+      "ranked": false
+    }
+  }
+}
