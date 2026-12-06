@@ -103,6 +103,7 @@ export default function MonthlyEventBox() {
             >
               친구들에게 자랑하기
             </button>
+            <Link to="/my/prize" className="mt-1.5 flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-yellow-300 px-4 text-[16px] font-black text-neon-text">🎟️ 내 당첨권 보기</Link>
           </div>
         )}
         {data?.myLucky && (
@@ -115,6 +116,7 @@ export default function MonthlyEventBox() {
             >
               친구들에게 자랑하기
             </button>
+            <Link to="/my/prize" className="mt-1.5 flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-yellow-300 px-4 text-[16px] font-black text-neon-text">🎟️ 내 당첨권 보기</Link>
           </div>
         )}
         {data && data.kings.length > 0 && (
@@ -251,7 +253,8 @@ export default function MonthlyEventBox() {
             <li>이월: 그달 놀쿨왕이 없으면 룸 이용권은 다음 달 놀쿨왕에게 넘어가요. 예) 12월에 없으면 1월 놀쿨왕은 2장, 1월에도 없으면 2월 놀쿨왕은 3장. 놀쿨왕이 나오면 쌓인 장수를 전부 받고, 그다음 달은 다시 1장부터예요.</li>
             <li>놀쿨왕이 없는 달: 그달 글이나 댓글을 1개라도 쓴 분 중 2명을 추첨해 양주 1병씩 드려요. 가게는 당첨된 분이 「예약담당이 있는 가게」 중에서 고르고, 그 가게 안에서 마시는 것만 돼요(집으로 보내지 않아요).</li>
             <li>상품: {prize}. 발표 날 놀쿨에 있는 「예약담당이 있는 가게」 중에서 1등이 한 곳을 골라요. 가는 날은 그 가게와 정해요.</li>
-            <li>발표: 달이 끝나면 바로 정하고, 이 자리의 「놀쿨왕 명예의 전당」 · 「양주 당첨」 줄에 닉네임으로 올려요. 당첨된 분께는 놀쿨이 따로 연락드려요.</li>
+            <li>발표: 달이 끝나면 바로 정하고, 이 자리의 「놀쿨왕 명예의 전당」 · 「양주 당첨」 줄에 닉네임으로 올려요.</li>
+            <li>당첨권: 놀쿨에 로그인하면 「내 당첨권」 화면에 생겨요. 가게를 고른 뒤 가게 담당에게 그 화면을 보여 주세요. 시계 초가 움직이는 진짜 화면만 되고, 캡처 · 녹화는 안 돼요. 담당자가 「사용 완료」를 누르면 그 한 장은 끝나요.</li>
             <li>표시: 점수가 걸린 공유라서, 공유할 때 「{EVENT_SHARE_TEXT}」 글이 같이 나가요.</li>
             <li>세금: 경품에는 세금이 생길 수 있어요. 당첨되면 따로 알려 드려요. 이용권 · 양주는 19세 이상만 쓸 수 있어요.</li>
             <li>다음 달 숫자는 달이 시작하기 전에 이 자리에 먼저 알려 드려요.</li>

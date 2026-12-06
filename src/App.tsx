@@ -108,6 +108,7 @@ const WaitlistPage = lazyRetry(() => import('./pages/WaitlistPage'));
 const MyReferralsPage = lazyRetry(() => import('./pages/my/MyReferralsPage'));
 const MyCustomizePage = lazyRetry(() => import('./pages/my/MyCustomizePage'));
 const MyFavoritesPage = lazyRetry(() => import('./pages/my/MyFavoritesPage'));
+const MyPrizePage = lazyRetry(() => import('./pages/my/MyPrizePage')); // [내 당첨권 · 대표님 12-06 09:01]
 const MessagesPage = lazyRetry(() => import('./pages/MessagesPage'));
 const NotFoundPage = lazyRetry(() => import('./pages/NotFoundPage'));
 /* ── Lounge Pages ── */
@@ -216,6 +217,7 @@ export default function App() {
           <Route path="/my/referrals" element={<MyReferralsPage />} />
           <Route path="/my/customize" element={<MyCustomizePage />} />
           <Route path="/my/favorites" element={<MyFavoritesPage />} />
+          <Route path="/my/prize" element={<MyPrizePage />} />
           <Route path="/hidden" element={<HiddenPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/events" element={<EventsPage />} />

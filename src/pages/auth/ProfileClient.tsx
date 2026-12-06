@@ -7,6 +7,7 @@ import { fetchUserTempProfile, markAttendance, getTemperatureLevel } from '@/lib
 import { getViewedVenues } from '@/lib/community-api';
 import { fetchNotifications, markAsRead } from '@/lib/notification-api';
 import { isOfficialTeam } from '@/components/community/AuthorBadge';
+import MyPrizeEntry from '@/components/member/MyPrizeEntry'; // [내 당첨권 · 대표님 12-06 09:09 「그회원 마이페이지에 다가」]
 
 type TabKey = 'posts' | 'comments' | 'favorites' | 'recent' | 'alerts' | 'titles' | 'missions';
 
@@ -418,6 +419,9 @@ export default function ProfileClient() {
           {/* 온도계 (사이트 핵심 시각화) */}
           <TemperatureBar temperature={temperature} />
         </div>
+
+        {/* ── 내 당첨권(놀쿨왕 룸 이용권 · 양주) ── */}
+        <MyPrizeEntry />
 
         {/* ── Stats ── */}
         <div style={{ marginBottom: 16, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
