@@ -83,14 +83,14 @@ function VoucherCard({ v, offset, onChanged }: { v: Voucher; offset: number; onC
         {flash && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white/60" />}
 
         <div className="relative">
-          <p className={`text-[15px] font-bold ${live ? 'text-[#FFE066]' : 'text-gray-600'}`}>놀쿨 당첨권 · {v.code}</p>
+          <p className="text-[15px] font-bold" style={{ color: live ? '#FFE066' : '#4b5563' }}>놀쿨 당첨권 · {v.code}</p>
           <p className={`mt-1 text-[22px] font-black leading-snug ${live ? 'text-white' : 'text-gray-700'}`}>{title}</p>
           <p className={`mt-1 text-[16px] ${live ? 'text-white/90' : 'text-gray-600'}`}>당첨자 {v.nickname || '회원'}</p>
           <p className={`mt-0.5 text-[16px] font-bold ${live ? 'text-white' : 'text-gray-700'}`}>가게: {v.venue_slug ? shopName(v.venue_slug) : '아직 안 골랐어요'}</p>
 
             <div className="mt-3 rounded-2xl bg-black/50 px-3 py-3 text-center">
               <p className="text-[44px] font-black leading-none tracking-wider text-white tabular-nums">{time}</p>
-              <p className="mt-2 text-[15px] text-white/90">확인 숫자 <span className="text-[26px] font-black tracking-[0.3em] text-[#FFE066] tabular-nums">{check}</span> · {left}초 뒤 바뀜</p>
+              <p className="mt-2 text-[15px] text-white/90">확인 숫자 <span className="text-[26px] font-black tracking-[0.3em] tabular-nums" style={{ color: '#FFE066' }}>{check}</span> · {left}초 뒤 바뀜</p>
               <p className="mt-1 text-[13px] text-white/70">화면을 누르면 반짝여요</p>
             </div>
         </div>
@@ -126,7 +126,7 @@ function VoucherCard({ v, offset, onChanged }: { v: Voucher; offset: number; onC
           <button type="button" onClick={() => setPicking(true)} className="min-h-[44px] text-[15px] font-bold text-neon-primary">가게 바꾸기</button>
         </div>
       )}
-      {msg && <p className="mt-2 text-[15px] font-bold text-rose-600">{msg}</p>}
+      {msg && <p className="mt-2 text-[15px] font-bold" style={{ color: '#e11d48' }}>{msg}</p>}
     </div>
   );
 }
@@ -170,7 +170,7 @@ export default function MyPrizePage() {
         {loading ? (
           <p className="text-[16px] text-neon-text-muted">불러오는 중…</p>
         ) : !user ? (
-          <a href={loginHref('/my/prize')} className="flex min-h-[48px] items-center justify-center rounded-xl bg-neon-primary px-4 text-[16px] font-black text-white">로그인하면 내 당첨권이 보여요</a>
+          <a href={loginHref('/my/prize')} className="flex min-h-[48px] items-center justify-center rounded-xl bg-neon-primary px-4 text-[16px] font-black" style={{ color: '#fff' }}>로그인하면 내 당첨권이 보여요</a>
         ) : list === null ? (
           <p className="text-[16px] text-neon-text-muted">불러오는 중…</p>
         ) : list.length === 0 ? (

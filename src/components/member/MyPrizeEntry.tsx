@@ -22,14 +22,14 @@ export default function MyPrizeEntry() {
 
   if (unused && unused > 0) {
     return (
-      <Link to="/my/prize" className="mb-4 flex min-h-[56px] items-center justify-between rounded-2xl border-2 border-yellow-300 bg-black px-4 py-3" data-nc-prize-entry="has">
-        <span className="text-[17px] font-black text-white">🎟️ 내 당첨권 {unused}장</span>
-        <span className="text-[15px] font-bold text-[#FFE066]">가게에서 보여 주기 →</span>
+      <Link to="/my/prize" className="mb-4 flex min-h-[56px] items-center justify-between rounded-2xl border-2 border-yellow-300 bg-black px-4 py-3" style={{ color: '#fff' }} data-nc-prize-entry="has">
+        <span className="text-[17px] font-black" style={{ color: '#fff' }}>🎟️ 내 당첨권 {unused}장</span>
+        <span className="text-[15px] font-bold" style={{ color: '#FFE066' }}>가게에서 보여 주기 →</span>
       </Link>
     );
   }
   return (
-    <Link to="/my/prize" className="mb-4 flex min-h-[48px] items-center justify-between rounded-2xl border border-gray-200 px-4 text-[16px] font-bold text-[#222]" data-nc-prize-entry="none">
+    <Link to="/my/prize" className="mb-4 flex min-h-[48px] items-center justify-between rounded-2xl border border-gray-200 px-4 text-[16px] font-bold" style={{ color: '#222' }} data-nc-prize-entry="none">
       <span>🎟️ 내 당첨권 (놀쿨왕 · 양주)</span>
       <span aria-hidden="true">→</span>
     </Link>

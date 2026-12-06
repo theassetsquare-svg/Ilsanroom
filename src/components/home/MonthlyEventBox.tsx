@@ -88,7 +88,7 @@ export default function MonthlyEventBox() {
           <h2 id="nc-monthly-elite-title" className="text-[20px] font-black leading-tight text-neon-text">
             👑 이번 달 {monthLabel} 놀쿨왕
           </h2>
-          <span className="shrink-0 rounded-full bg-yellow-300 px-2.5 py-1 text-[14px] font-black text-black" title={`${m}월 ${last}일 밤 12시 마감`}>
+          <span className="shrink-0 rounded-full bg-yellow-300 px-2.5 py-1 text-[14px] font-black" style={{ color: '#000' }} title={`${m}월 ${last}일 밤 12시 마감`}>
             {left > 0 ? `D-${left}` : 'D-DAY'}
           </span>
         </div>
@@ -189,7 +189,8 @@ export default function MonthlyEventBox() {
           <div className="mt-3">
             <Link
               to="/login"
-              className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-neon-primary px-4 text-[16px] font-black text-white transition hover:opacity-90 active:scale-[0.98]"
+              className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-neon-primary px-4 text-[16px] font-black transition hover:opacity-90 active:scale-[0.98]"
+              style={{ color: '#fff' }}
             >
               로그인하고 참여하기
             </Link>

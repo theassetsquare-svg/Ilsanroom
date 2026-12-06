@@ -28,9 +28,9 @@ export default function MonthlyEventStrip() {
     <div className="mb-3 rounded-2xl border border-yellow-300/70 bg-black/55 p-3.5" data-nc-event="nolcool-king-strip">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[20px] font-black leading-tight text-white">
-          👑 이번 달 {m}월 <span className="text-[#FFE066]">놀쿨왕</span>
+          👑 이번 달 {m}월 <span style={{ color: '#FFE066' }}>놀쿨왕</span>
         </p>
-        <span className="shrink-0 rounded-full bg-yellow-300 px-2.5 py-1 text-[14px] font-black text-black" title={`${m}월 ${last}일 밤 12시 마감`}>
+        <span className="shrink-0 rounded-full bg-yellow-300 px-2.5 py-1 text-[14px] font-black" style={{ color: '#000' }} title={`${m}월 ${last}일 밤 12시 마감`}>
           {left > 0 ? `D-${left}` : 'D-DAY'}
         </span>
       </div>
@@ -52,7 +52,8 @@ export default function MonthlyEventStrip() {
       </button>
       <Link
         to="/community/free?write=true"
-        className="mt-1 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-yellow-300 px-4 text-[17px] font-black text-black transition active:scale-[0.98]"
+        className="mt-1 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-yellow-300 px-4 text-[17px] font-black transition active:scale-[0.98]"
+        style={{ color: '#000' }}
       >
         ✍️ 글 쓰고 놀쿨왕 도전하기
       </Link>
