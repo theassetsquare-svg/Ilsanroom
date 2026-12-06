@@ -8,10 +8,13 @@
  *  4. 「YYYY-MM-DD 기준」 날짜가 45일보다 오래되지 않았다(11-29 「날짜는 그날그날 데이터로」 · 멈춘 자동화 찾기)
  *  5. 홈에서 자바스크립트 오류 0
  *  6. /my/prize(내 당첨권)는 검색 제외(noindex)
- * 결과: 런 로그에 [HOME_CHECK_JSON] 한 줄 — 같은 밤 21:2x 「놀쿨 일일 개선 루틴」이 이 줄을 읽어 게이트 안에서 고치고, 고친 뒤에만 보고한다.
- * 측정만 한다: 걸린 것이 있어도 종료 코드 0(clarity-daily-watch 의 한 단계 · 메일 0 · 이슈 0).
+ * 결과: 런 로그에 [HOME_CHECK_JSON] 한 줄. 측정만 한다: 걸린 것이 있어도 종료 코드 0(clarity-daily-watch 의 한 단계).
+ * 메일(대표님 12-06 10:2x 「메일로만 알려줘」): 「새로 걸린」 줄이 있을 때만 [놀쿨] 메일 1통 — 어제도 걸렸던 줄은 다시 보내지 않는다.
+ *   어제 결과 = HC_STATE 파일(워크플로가 actions/cache 로 이어 줌) · 받는 곳 = NOTIFY_TO(깃허브 비밀값) · RESEND_API_KEY 가 없으면 메일 0.
  */
 import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const BASE = process.env.SITE || 'https://nolcool.com';
 const CHROME = process.env.CHROME_PATH;
@@ -79,5 +82,37 @@ try {
 
 const failed = results.filter((r) => !r.ok);
 const ts = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 16).replace('T', ' ');
-console.log(`[HOME_CHECK_JSON] ${JSON.stringify({ ts, site: BASE, failed: failed.length, results })}`);
-console.log(failed.length ? `❌ ${failed.length}개 걸림` : '✅ 전부 통과');
+
+// 새로 걸린 줄 = 지금 걸렸는데 어제 결과에서는 걸리지 않았던 줄(어제 결과가 없으면 지금 걸린 줄 전부)
+const statePath = process.env.HC_STATE || '';
+let prevFailed = new Set();
+if (statePath && fs.existsSync(statePath)) {
+  try { prevFailed = new Set(JSON.parse(fs.readFileSync(statePath, 'utf8')).failedNames || []); } catch { /* 깨진 파일 = 어제 결과 없음 */ }
+}
+const newFails = failed.filter((r) => !prevFailed.has(r.name));
+if (statePath) {
+  fs.mkdirSync(path.dirname(statePath), { recursive: true });
+  fs.writeFileSync(statePath, JSON.stringify({ ts, failedNames: failed.map((r) => r.name) }));
+}
+console.log(`[HOME_CHECK_JSON] ${JSON.stringify({ ts, site: BASE, failed: failed.length, newFailed: newFails.length, results })}`);
+console.log(failed.length ? `❌ ${failed.length}개 걸림 (새로 걸림 ${newFails.length})` : '✅ 전부 통과');
+
+if (newFails.length && process.env.RESEND_API_KEY && process.env.NOTIFY_TO) {
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const subject = `[놀쿨] 📱 휴대폰 홈 점검 — 새로 걸림 ${newFails.length}`;
+  const html = `<div style="font-family:sans-serif;font-size:16px;line-height:1.7">
+<p>배선욱대표님, 휴대폰 크기(390×844)로 놀쿨 홈을 열어 보니 새로 걸린 것이 있어요. (${esc(ts)} 한국 시각)</p>
+<ul>${newFails.map((r) => `<li><b>${esc(r.name)}</b> — ${esc(r.detail)}</li>`).join('')}</ul>
+<p>고치려면 claude.ai 채팅에 <b>「고쳐」</b> 한마디만 보내 주세요.</p>
+<p style="font-size:13px;color:#555">어제도 걸렸던 것은 다시 보내지 않아요. 전부 통과하면 메일은 오지 않아요.</p></div>`;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: '놀쿨 알림 <onboarding@resend.dev>', to: [process.env.NOTIFY_TO], subject, html }),
+    });
+    console.log(`📧 새로 걸림 메일 HTTP ${r.status}`);
+  } catch (e) {
+    console.log(`📧 메일 못 보냄 — ${String(e.message || e).slice(0, 120)}`);
+  }
+}

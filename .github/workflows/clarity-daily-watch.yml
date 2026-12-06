@@ -27,8 +27,15 @@ jobs:
           CLARITY_PROJECT_ID: ${{ secrets.CLARITY_PROJECT_ID }}
           CLARITY_BUDGET: ${{ github.event.inputs.budget }}
 
-      # [휴대폰 홈 점검 · 대표님 2026-12-06 08:25 「휴대폰 모바일 … 확인은 무조건」 · 09:18 「한 달 동안 한 것 … 자동화」]
-      # 같은 밤 21:2x 「놀쿨 일일 개선 루틴」이 이 런 로그의 [HOME_CHECK_JSON] 줄을 읽어 게이트 안에서 고친다. 측정만 · 메일 0.
+      # [휴대폰 홈 점검 · 대표님 2026-12-06 08:25 「휴대폰 모바일 … 확인은 무조건」 · 09:18 「한 달 동안 한 것 … 자동화」 · 10:2x 「메일로만 알려줘」]
+      # 측정만 하고 런 로그에 [HOME_CHECK_JSON] 한 줄. 새로 걸린 줄이 있을 때만 [놀쿨] 메일 1통(어제도 걸린 줄은 다시 안 보냄) → 대표님이 채팅에 「고쳐」.
+      - name: 어제 휴대폰 점검 결과 불러오기
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hc/state
+          key: home-check-${{ github.run_id }}
+          restore-keys: home-check-
       - name: 크롬 준비 (휴대폰 홈 점검용)
         id: chrome
         continue-on-error: true
@@ -40,6 +47,16 @@ jobs:
         timeout-minutes: 6
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          HC_STATE: /tmp/hc/state/last.json
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_TO: ${{ secrets.NOTIFICATION_EMAIL }}
         run: |
           mkdir -p /tmp/hc && cp scripts/home-mobile-check.mjs /tmp/hc/
           cd /tmp/hc && npm i --no-audit --no-fund --silent puppeteer-core@24 && node home-mobile-check.mjs
+      - name: 오늘 휴대폰 점검 결과 남기기(내일 견주기)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/hc/state
+          key: home-check-${{ github.run_id }}
