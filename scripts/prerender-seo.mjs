@@ -2665,7 +2665,10 @@ function parseMagazineArticles() {
     const answer = answerRaw ? answerRaw.replace(/\\'/g, "'").replace(/\\\\/g, '\\') : '';
     const contentMatch = block.match(/content:\s*`([\s\S]*?)`,?\s*\n  \},?/);
     const content = contentMatch ? contentMatch[1] : '';
-    if (id && title && content) result.push({ id, title, excerpt: excerpt || '', tag: tag || '매거진', date: date || BUILD_DATE_KST, content, answer });
+    // [2번 창 · 2026-12-06] 글 카드(ogCard · content 보다 앞 줄) — 없으면 빈 값(옛 글 59편은 바뀌는 것 0)
+    const ogCard = block.match(/\n\s+ogCard:\s*'([a-z0-9-]+)'/)?.[1] || '';
+    const ogCardAlt = block.match(/\n\s+ogCardAlt:\s*'([^']+)'/)?.[1] || '';
+    if (id && title && content) result.push({ id, title, excerpt: excerpt || '', tag: tag || '매거진', date: date || BUILD_DATE_KST, content, answer, ogCard, ogCardAlt });
   }
   return result;
 }
@@ -2737,6 +2740,8 @@ ${_relNav}
     // [놀쿨26-1] 놀쿨 전용 명단 광고주(따봉)의 매거진 쪽 — og:image·twitter:image 는 4줄 카드.
     // [놀쿨34-1 · G3] 첫 그림도 og:image 와 같은 파일(그 4줄 카드)로 — 자르지 않고(정사각) 바로 위에 「광고」 표시(예전에는 첫 그림만 공용 그림이었다 · 펩시17-2)
     ...(MAGAZINE_OG[a.id] && fs.existsSync(path.join('public', 'og', `${MAGAZINE_OG[a.id]}.jpg`)) ? { ogImage: `${BASE_URL}/og/${MAGAZINE_OG[a.id]}.jpg`, heroSquare: true, heroAd: true, heroAlt: magAdAlt(a.id) } : {}),
+    // [2번 창 · 2026-12-06] 광고 카드가 없는 새 글 — 글 카드(1200² PNG)가 og:image · twitter:image · 첫 그림(G3 · 콘텐츠 문 B7) · 파일이 없으면 지금 그대로
+    ...(!MAGAZINE_OG[a.id] && a.ogCard && fs.existsSync(path.join('public', 'og', `${a.ogCard}.png`)) ? { ogImage: `${BASE_URL}/og/${a.ogCard}.png`, ogImageAlt: a.ogCardAlt || a.title, heroSquare: true, heroAlt: a.ogCardAlt || a.title } : {}),
     keywords: `${a.title}, ${a.tag}, 나이트라이프 매거진, 놀쿨 매거진, 나이트라이프 ${a.tag}`,
   });
   magazineCount++;

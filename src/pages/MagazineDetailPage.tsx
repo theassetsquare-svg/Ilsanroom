@@ -28,7 +28,9 @@ export default function MagazineDetailPage() {
     article?.title || '매거진 글',
     article?.excerpt || '나이트라이프 현장 리포트와 깊이 있는 분석 매거진',
     // [놀쿨26-1] 놀쿨 전용 명단 광고주의 매거진 쪽(MAGAZINE_OG 에 적힌 쪽)은 4줄 카드(프리렌더와 같은 파일)
-    id && MAGAZINE_OG[id] ? `https://nolcool.com/og/${MAGAZINE_OG[id]}.jpg` : undefined
+    id && MAGAZINE_OG[id] ? `https://nolcool.com/og/${MAGAZINE_OG[id]}.jpg`
+      // [2번 창 · 2026-12-06] 광고 카드가 없는 새 글 — 글 카드(프리렌더 og:image 와 같은 PNG)
+      : article?.ogCard ? `https://nolcool.com/og/${article.ogCard}.png` : undefined
   );
 
   if (!article) {
@@ -93,6 +95,19 @@ export default function MagazineDetailPage() {
             <p className="text-[15px] font-medium" style={{ color: '#222', lineHeight: '1.8' }}>{article.answer}</p>
           </div>
         )}
+        {/* [2번 창 · 2026-12-06] 글 카드 — 프리렌더 첫 그림 · og:image 와 같은 파일(정사각 PNG) · 손님 화면에도 같은 그림 */}
+        {article.ogCard && !MAGAZINE_OG[article.id] && (
+          <img
+            src={`/og/${article.ogCard}.png`}
+            alt={article.ogCardAlt || article.title}
+            width={1200}
+            height={1200}
+            decoding="async"
+            className="mb-6 block h-auto w-full rounded-2xl"
+            style={{ maxWidth: 420, aspectRatio: '1 / 1' }}
+          />
+        )}
+
         {/* 목차 — 섹션 3개 이상 글만 (완독 레버) */}
         {showToc && (
           <nav aria-label="목차" className="mb-8 rounded-2xl border p-4 sm:p-5" style={{ borderColor: '#E9E4FF', background: '#FAF9FF' }}>
