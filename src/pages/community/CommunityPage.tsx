@@ -7,6 +7,8 @@ import { CommunityPulse } from '@/components/ui/LiveStats';
 import DailyPrompt from '@/components/community/DailyPrompt';
 import { venues } from '@/data/venues';
 import { useCommunityActive } from '@/hooks/useCommunityActive';
+import SiteActivityProof from '@/components/community/SiteActivityProof';
+import { SHOW_TODAY_POSTS_MIN, SHOW_TOTAL_POSTS_MIN, SHOW_BOARD_COUNT_MIN, showCount } from '@/lib/activity-thresholds';
 
 // 놀쿨에 실제 등록된(영업확인) 업소 수 — venues.ts 1차 데이터 그대로, 가공·창작 0
 const REGISTERED_VENUE_COUNT = venues.filter(v => v.status !== 'closed_or_unclear' && !v.sameAs).length;
@@ -69,20 +71,6 @@ export default function CommunityPage() {
     <div className="min-h-screen bg-neon-bg text-neon-text">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:py-16">
 
-        {/* 파트2.5 정직화 — 커뮤니티 시작 단계 정직 배너(실제 활동 임계 미만일 때만). 과장 0. */}
-        {!communityActive && (
-          <div className="mb-6 rounded-2xl border border-purple-500/30 bg-purple-500/5 p-4">
-            <p className="text-sm font-bold text-neon-primary">지금 커뮤니티를 시작하는 중입니다</p>
-            <p className="mt-1 text-base leading-relaxed text-neon-text">
-              놀쿨은 가짜 후기·가짜 회원으로 채우지 않습니다. 진짜 방문 후기가 한 줄씩 쌓이는 단계예요.
-              먼저 남겨주시는 창립멤버 1~100번께는 영구 뱃지를 드립니다.
-            </p>
-            <Link to="/community/free?write=true" className="mt-3 inline-flex items-center rounded-full bg-neon-primary px-4 text-base font-bold text-white" style={{ minHeight: 44 }}>
-              첫 글 남기기 →
-            </Link>
-          </div>
-        )}
-
         {/* ══════ HERO: 살아있는 사이트 느낌 ══════ */}
         <div className="mb-10 rounded-2xl border border-neon-primary/30 p-6 sm:p-8 text-center"
           style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.08), rgba(16,185,129,0.06))' }}>
@@ -93,25 +81,48 @@ export default function CommunityPage() {
             동네 이야기, 파티 모집, 궁금한 것을 한곳에서 나눕니다
           </p>
 
-          {/* Supabase 실시간 카운트 — 가짜 시드 없음 */}
-          <div className="flex items-center justify-center gap-4 sm:gap-8 mb-4 flex-wrap">
-            <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black" style={{ color: '#10B981' }}>
-                {todayPosts === null ? '—' : todayPosts.toLocaleString()}
-              </span>
-              <span className="text-xs mt-1" style={{ color: '#595959' }}>오늘 새 글</span>
+          {/* Supabase 실시간 카운트 — 가짜 시드 없음.
+              [대표님 2026-12-11] 오늘 새 글이 SHOW_TODAY_POSTS_MIN 미만이면 숫자를 숨기고(0 노출 금지) 놀쿨 실측 활동을 보여 준다. */}
+          {showCount(todayPosts, SHOW_TODAY_POSTS_MIN) ? (
+            <div className="flex items-center justify-center gap-4 sm:gap-8 mb-4 flex-wrap">
+              <div className="flex flex-col items-center">
+                <span className="text-2xl sm:text-3xl font-black" style={{ color: '#10B981' }}>
+                  {todayPosts.toLocaleString()}
+                </span>
+                <span className="text-xs mt-1" style={{ color: '#595959' }}>오늘 새 글</span>
+              </div>
+              {showCount(totalPosts, SHOW_TOTAL_POSTS_MIN) && (
+                <>
+                  <div className="h-8 w-px" style={{ backgroundColor: '#E5E7EB' }} />
+                  <div className="flex flex-col items-center">
+                    <span className="text-2xl sm:text-3xl font-black" style={{ color: '#8B5CF6' }}>
+                      {totalPosts.toLocaleString()}
+                    </span>
+                    <span className="text-xs mt-1" style={{ color: '#595959' }}>누적 글</span>
+                  </div>
+                </>
+              )}
             </div>
-            <div className="h-8 w-px" style={{ backgroundColor: '#E5E7EB' }} />
-            <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black" style={{ color: '#8B5CF6' }}>
-                {totalPosts === null ? '—' : totalPosts.toLocaleString()}
-              </span>
-              <span className="text-xs mt-1" style={{ color: '#595959' }}>누적 글</span>
-            </div>
-          </div>
+          ) : (
+            <SiteActivityProof />
+          )}
 
           <CommunityPulse className="justify-center" />
         </div>
+
+        {/* [대표님 2026-12-11] 「지금 커뮤니티를 시작하는 중입니다」가 맨 위에서 빈 곳처럼 보여 → 초대 문구로 바꿔 숫자 상자 아래로. 과장 0. */}
+        {!communityActive && (
+          <div className="mb-8 rounded-2xl border border-purple-500/30 bg-purple-500/5 p-4">
+            <p className="text-base font-bold text-neon-primary">첫 후기 주인공을 찾습니다</p>
+            <p className="mt-1 text-base leading-relaxed text-neon-text">
+              다녀온 가게가 있다면 솔직한 한 줄을 남겨 주세요. 먼저 남겨 주신 1~100번 회원께는 창립멤버 영구 뱃지를 드립니다.
+              놀쿨은 지어낸 후기를 싣지 않습니다.
+            </p>
+            <Link to="/community/free?write=true" className="mt-3 inline-flex items-center rounded-full bg-neon-primary px-4 text-base font-bold text-white" style={{ minHeight: 44 }}>
+              첫 글 남기기 →
+            </Link>
+          </div>
+        )}
 
         {/* ══════ 오늘의 글감 — 매일 자정 회전 ══════ */}
         <DailyPrompt />
@@ -166,8 +177,8 @@ export default function CommunityPage() {
                     </div>
                   </div>
                   <div className="flex shrink-0 gap-3 ml-3 text-xs" style={{ color: '#595959' }}>
-                    <span style={{ color: '#B91C1C' }}>♥ {post.likes}</span>
-                    <span>💬 {post.comment_count || 0}</span>
+                    {post.likes > 0 && <span style={{ color: '#B91C1C' }}>♥ {post.likes}</span>}
+                    {(post.comment_count || 0) > 0 && <span>💬 {post.comment_count}</span>}
                   </div>
                 </Link>
               ))}
@@ -236,9 +247,11 @@ export default function CommunityPage() {
                     <h3 className="text-lg font-bold group-hover:text-neon-primary-light">
                       {section.title}
                     </h3>
-                    <span className="text-xs" style={{ color: '#595959' }}>
-                      게시글 <span className="text-neon-primary-light font-bold">{(counts[section.category] || 0).toLocaleString()}</span>개
-                    </span>
+                    {showCount(counts[section.category], SHOW_BOARD_COUNT_MIN) && (
+                      <span className="text-xs" style={{ color: '#595959' }}>
+                        게시글 <span className="text-neon-primary-light font-bold">{counts[section.category].toLocaleString()}</span>개
+                      </span>
+                    )}
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed mb-2" style={{ color: '#555' }}>
