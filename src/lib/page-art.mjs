@@ -16,6 +16,16 @@ export const PAGE_ART = {
     alt: '등불 켜진 한옥 마당 대문 앞에서 한복 입은 여성이 손님을 맞는 그림',
     caption: '저녁에 손님을 맞는 요정 마당을 그린 그림입니다. 실제 가게 사진은 아닙니다.',
   },
+  '/nights/': {
+    file: 'nights-lady-v1',
+    alt: '보랏빛 무대 조명 아래 바 앞에서 잔을 든 검은 원피스 차림 여성의 수채 그림',
+    caption: '나이트 바 앞 저녁 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.',
+  },
+  '/hoppa/': {
+    file: 'hoppa-host-v1',
+    alt: '금빛 조명 라운지에서 남색 정장을 입고 웃는 젊은 남성의 수채 그림',
+    caption: '호빠 라운지의 손님 맞이 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.',
+  },
 };
 
 const key = (route) => { let r = String(route || ''); try { r = decodeURIComponent(r); } catch { /* 그대로 */ } return r === '/' ? '/' : r.replace(/\/*$/, '/'); };
