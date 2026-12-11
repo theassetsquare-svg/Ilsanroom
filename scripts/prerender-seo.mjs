@@ -1061,7 +1061,7 @@ function generateVenueDirectAnswer(v) {
     opBits.push(`${escHtml(st)}에서 ${pk(['가깝다', '도보로 가깝다', '가까운 거리다'], 3)}`);
   }
   if (v.address) opBits.push(`주소는 ${escHtml(v.address)}에 있다`);
-  if (v.openHours) opBits.push(`영업시간은 ${escHtml(v.openHours)}이다`);
+  // [12-11] 영업시간은 아래 ⏰ 줄·기본 정보 표에 이미 있다 — 첫 문단에서 요일별 7줄을 또 읊으면 같은 말이 3~4번 나온다
   if (v.ageGroup) opBits.push(`입장 기준은 ${escHtml(v.ageGroup)}이다`);
   if (opBits.length) sents.push(opBits.join(', ') + '.');
   // 3) 예약·문의 — 사실 기반 행동 안내
@@ -1189,7 +1189,7 @@ function generateVenueSsrBody(v, allVenues) {
     if (v.nearbyStation) bits.push(`${escHtml(v.nearbyStation)}에서 가깝다`);
     if (v.address) bits.push(`주소는 ${escHtml(v.address)}`);
     if (staff) bits.push(`${staff}${iGa(v.staffNickname)} 예약과 안내를 맡는다`);
-    if (v.openHours) bits.push(`영업시간은 ${escHtml(v.openHours)}`);
+    // [12-11] 영업시간은 ⏰ 줄·기본 정보 표에 있어 여기서는 뺌(같은 말 반복 방지)
     if (v.ageGroup) bits.push(`입장 기준은 ${escHtml(v.ageGroup)}`);
     if (bits.length) sections.push({ w: bits.join('').length + 60, html: `<h2>위치·이용 안내</h2><p>${bits.join('. ')}.</p>` });
   }
@@ -1324,14 +1324,9 @@ function generateVenueSsrBody(v, allVenues) {
     html += `<section><h2>일산요정 정보</h2><p><a href="/guide/ilsan-yojeong/">일산요정 유래·위치·예약 가이드</a>에서 전통 한정식 정찬과 국악 접객 문화, 마두역 인근 위치와 예약 방법을 확인할 수 있다.</p></section>`;
   }
 
-  // ★ 관련 키워드 — 검색엔진이 연관 검색어로 인식 (secondary 중심)
-  // 가게이름(primary)은 title·H1·H2·description에 이미 풍부 → footer에서 제외(키워드 밀도 stuffing 방지).
-  // 같은 지역+업종 페이지끼리 footer가 byte-identical 되는 걸 막기 위해 토큰 순서·구성을 slug로 변형.
-  // secondary(지역+업종 붙임)는 키워드 1회만 — 나머지는 공백 분리형(region+catKo)으로 밀도 희석
-  const kwBits = [`${secondary}`, `${region} ${catKo} ${pickN(['추천', '정보', '안내', '가이드'], 41)}`, `${region} ${catKo} ${pickN(['후기', '리뷰', '방문기', '평가'], 43)}`, `${region} ${catKo}`, `${region} ${pickN(['나이트라이프', '핫플', '놀거리', '밤거리'], 47)}`];
-  const kwRot = _h % kwBits.length;
-  const kwOrdered = kwBits.slice(kwRot).concat(kwBits.slice(0, kwRot));
-  html += `<footer><p>${kwOrdered.join(', ')}</p></footer>`;
+  // [12-11] '관련 키워드' 바닥줄(「분당나이트, 분당 나이트 안내, 분당 나이트 후기…」) 삭제 —
+  //   검색어만 늘어놓은 줄은 구글 스팸 정책의 키워드 반복(keyword stuffing)에 해당한다.
+  //   https://developers.google.com/search/docs/essentials/spam-policies
 
   // ★ 시즌69 floor — secondary(2번째 키워드)가 본문에 ≥3회 보장.
   // 밀도 높은(가게명이 secondary를 포함하는) 페이지는 건드리지 않고, secondary 등장이 적은
