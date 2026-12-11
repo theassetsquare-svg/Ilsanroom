@@ -2850,6 +2850,8 @@ function aggHubMesh(members, selfKind, selfKey) {
   const stations = [...new Set(members.map(aggStationOf).filter(Boolean))].filter(s => !(selfKind === 'near' && s === selfKey)).slice(0, 6);
   const cats = [...new Set(members.map(v => v.cat))].filter(c => !((selfKind === 'best' || selfKind === 'new') && c === selfKey));
   let html = '';
+  // [호빠 대표 쪽 12-11] canonical 을 지역 호빠 허브로 보낸 ○○호빠 태그 쪽 — 대표 쪽(허브)으로 키워드 글자 링크
+  if (selfKind === 'tag' && HOPPA_TAG_HUB[selfKey]) html += `<h2>${escHtml(selfKey)} 대표 페이지</h2><p><a href="${HOPPA_TAG_HUB[selfKey]}/">${escHtml(selfKey)} 전체 보기</a> — 같은 지역 호빠를 한 쪽에 모아 둔 곳이다.</p>`;
   if (topTags.length) {
     html += `<h2>함께 찾는 키워드</h2><ul>`;
     for (const t of topTags) html += HOPPA_TAG_HUB[t] ? `<li><a href="${HOPPA_TAG_HUB[t]}/">${escHtml(t)} 모아보기</a></li>` : `<li><a href="/tag/${encodeURIComponent(t)}/">#${escHtml(t)} 모아보기</a></li>`;
@@ -2874,10 +2876,11 @@ function aggHubMesh(members, selfKind, selfKey) {
 }
 // 인라인 CTA — 다크패턴 아님(공격적 팝업 X). 다음 행동 안내만. key로 문구 회전.
 function aggInlineCta(key, members) {
-  const v = members[0];
+  // [놀쿨 체류 12-11] 자기 번호(staffPhone)가 있는 곳만 「직통 번호」로 안내 — 번호 없는 가게(빵빵 등)에 직통 번호가 있다고 적지 않는다
+  const v = members.find((m) => m.staffPhone && !PHONE_HIDDEN_SLUGS.has(m.slug));
   const verb = aggPick(key, ['마음에 드는 곳을 찜해 두고', '관심 가는 곳을 저장해 두고', '가고 싶은 곳을 찜해 두면'], 9);
   const join = aggPick(key, ['커뮤니티에서 실제 다녀온 후기를 비교해 보세요', '커뮤니티 후기로 분위기를 한 번 더 확인해 보세요', '커뮤니티에서 회원 후기를 참고하면 결정이 쉽습니다'], 10);
-  return `<p class="agg-cta">${verb} <a href="/community/reviews/">${join}</a>. 바로 가고 싶다면 ${v ? `<a href="${venueHref(v)}">${escHtml(v.nameKo)}</a> 상세에서 직통 번호로 예약 가능 시간을 확인하면 됩니다.` : '각 업소 상세에서 직통 번호로 예약 가능 시간을 확인하면 됩니다.'}</p>`;
+  return `<p class="agg-cta">${verb} <a href="/community/reviews/">${join}</a>. 바로 가고 싶다면 ${v ? `<a href="${venueHref(v)}">${escHtml(v.nameKo)}</a> 상세에서 직통 번호로 예약 가능 시간을 확인하면 됩니다.` : '각 업소 상세에서 예약 방법과 연락할 곳을 먼저 확인하면 됩니다.'}</p>`;
 }
 
 // ── best/[category] — 인기순 (6개) ──
