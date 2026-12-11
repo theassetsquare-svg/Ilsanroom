@@ -435,8 +435,13 @@ const CANONICAL_MERGE_TO = {};
 for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', 'nowon'], ['의정부', 'uijeongbu'], ['부천', 'bucheon'], ['이태원', 'itaewon'], ['용산', 'yongsan'], ['서울', 'seoul']]) {
   CANONICAL_MERGE_TO[`/region/${encodeURIComponent(ko)}/clubs`] = `/clubs/${en}`;
 }
-CANONICAL_MERGE_TO[`/region/${encodeURIComponent('일산')}/rooms`] = '/rooms/ilsan';
-CANONICAL_MERGE_TO[`/region/${encodeURIComponent('일산')}/yojeong`] = '/yojeong/ilsan';
+// [놀쿨 상위노출 12-11] 일산 요정 · 일산 룸은 가게가 한 곳씩이라 목록 쪽(/yojeong/ilsan · /rooms/ilsan)이 가게 쪽과 같은 사실 · 같은 키워드로 순위를 나눠 가졌다
+//   (서치콘솔 28일 「일산명월관」 가게 쪽 7.5 · 목록 쪽 8.0 · 지역 허브 36.9). 키워드마다 대표 쪽 하나 = 가게 쪽 — 목록 쪽 · 지역 허브는 가게 쪽으로 canonical(301 없음 · 쪽은 그대로).
+//   지역 허브도 가게 쪽을 바로 가리킨다(canonical 이 한 번 더 이어지지 않게).
+for (const [list, venuePage] of [['/rooms/ilsan', '/rooms/ilsan/ilsanroom'], ['/yojeong/ilsan', '/yojeong/ilsan/ilsanmyeongwolgwanyojeong']]) {
+  CANONICAL_MERGE_TO[list] = venuePage;
+  CANONICAL_MERGE_TO[`/region/${encodeURIComponent('일산')}/${list.split('/')[1]}`] = venuePage;
+}
 
 // 시즌21 — SSR 내부링크: JS 미실행 봇(Yeti/Daum)도 anchor depth 1로 카테고리 도달
 function venueHref(v) {
@@ -3300,6 +3305,7 @@ for (const [cat, regions] of Object.entries(regionsByCategory)) {
   const cm = catMap[cat];
   if (!cm || !['club', 'room', 'yojeong'].includes(cat)) continue;
   for (const region of Object.keys(regions)) {
+    if (CANONICAL_MERGE_TO[`/${cm.path}/${region}`]) continue; // [놀쿨 상위노출 12-11] canonical 통합 목록 쪽(일산 요정 · 일산 룸)은 사이트맵에서 뺀다
     sitemapXml += `  <url><loc>${BASE_URL}/${cm.path}/${region}/</loc><lastmod>${lastmodFor(`/${cm.path}/${region}`)}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>${imgXml(`/${cm.path}/${region}`)}</url>\n`;
   }
 }
