@@ -91,6 +91,8 @@ const hashOf = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= c
 const PLAIN = /^\/(privacy|privacy-promise|terms|disclaimer|venue-terms|legal|status|help|pricing|demo|referral|welcome)\/$/;
 
 /** 쪽 그림 묶음(4장 이상) — [0] = 서론, 나머지 = 중간 · 모음 */
+// 받침이 있으면 '을', 없으면 '를'
+const objJosa = (w) => { const c = (w || '').trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '을' : '를'; };
 export const pageArtSetOf = (route) => {
   const k = key(route);
   const theme = artThemeOf(k);
@@ -103,7 +105,7 @@ export const pageArtSetOf = (route) => {
   const moods = picked.map((m) => ({
     file: `mood-${theme}-${m}-v1`,
     alt: `${MOTIF_TEXT[m][0]} — ${word} 분위기 그림`,
-    caption: `${word} ${MOTIF_TEXT[m][1]}을 그린 그림입니다. 실제 가게 사진은 아닙니다.`,
+    caption: `${word} ${MOTIF_TEXT[m][1]}${objJosa(MOTIF_TEXT[m][1])} 그린 그림입니다. 실제 가게 사진은 아닙니다.`,
   }));
   const own = PAGE_ART[k];
   let hero = own || null;
@@ -113,7 +115,7 @@ export const pageArtSetOf = (route) => {
 };
 
 /** 끝 그림 모음(2열) */
-export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="분위기 그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">분위기 그림 모음</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">쪽 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
+export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="분위기 그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">분위기 그림 모음</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽의 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
 
 /** 쪽 본문(ssrBody)에 그림 4장 이상 넣기: 서론 1 · 중간(본문 묶음 사이) · 끝 모음 */
 export const insertPageArts = (body, route) => {
