@@ -9,6 +9,7 @@
 import { useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import { CAT_KO, homeAdCardsToday } from '@/lib/home-ad-cards';
+import { trackEvent } from '@/lib/visitor-tracker';
 
 const KAKAO_ID = 'besta12';
 
@@ -21,6 +22,7 @@ export default function HomeAdShowcase() {
     try {
       await navigator.clipboard.writeText(KAKAO_ID);
       setCopy('done');
+      trackEvent('kakao_copy', { page: '/' }); // [12-11] 구글애즈 전환(아이디 값은 안 실음)
     } catch {
       setCopy('fail');
     }

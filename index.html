@@ -28,6 +28,8 @@
       // send_page_view:false — 자동 페이지뷰 끔. 진짜 방문자(봇·내부·관리자·자동화 제외)일 때만
       // visitor-tracker가 page_view를 쏜다 → GA4 이탈율이 사람 기준으로 정상화(감사봇 오염 차단).
       gtag('config', 'G-W6VE6KHLLD', { send_page_view: false, page_location: window.__ncScrubGaUrl(location.href) });
+      // [12-11 구글애즈 전환 추적] 공식(support.google.com/google-ads/answer/7548399): 이미 있는 Google 태그에 config 한 줄만 — 로더 추가 0
+      gtag('config', 'AW-18616727614', { page_location: window.__ncScrubGaUrl(location.href) });
     </script>
     <!-- Microsoft Clarity — window load 후 로드(메인스레드 800ms 블로킹 제거, LCP/TBT 보호).
          큐 스텁은 즉시 생성되므로 로드 전 clarity() 호출도 유실 0. -->
