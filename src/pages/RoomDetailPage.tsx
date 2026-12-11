@@ -44,10 +44,10 @@ export default function RoomDetailPage() {
       categoryPath="/rooms"
       regionKo={regionKo}
       regionPath={`/rooms/${region}`}
-      detailPath={`/rooms/${region}/${slug}`}
+      detailPath={`/rooms/${region}/${slug}/`}
       faqs={defaultFaqs(venue.nameKo)}
       related={related}
-      relatedHrefFn={(v) => `/rooms/${v.region}/${v.slug}`}
+      relatedHrefFn={(v) => `/rooms/${v.region}/${v.slug}/`}
     />
   );
 }

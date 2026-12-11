@@ -20,7 +20,7 @@ function YojeongCard({ venue, region }: { venue: Venue; region: string }) {
     f.includes('공연') || f.includes('국악') || f.includes('연주') || f.includes('전통')
   );
   return (
-    <Card href={`/yojeong/${region}/${venue.slug}`}>
+    <Card href={`/yojeong/${region}/${venue.slug}/`}>
       <div className="flex flex-wrap gap-2 mb-3">
         {venue.isPremium && <Badge variant="premium">PREMIUM</Badge>}
         {hasPerformance && (
@@ -76,7 +76,7 @@ export default function RegionalYojeongPage() {
         <section className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
           <FeaturedVenueCard
             venue={featured}
-            href={`/yojeong/${region}/${featured.slug}`}
+            href={`/yojeong/${region}/${featured.slug}/`}
             accentColor="emerald"
             categoryLabel={`${regionKo} 요정`}
           />
@@ -88,7 +88,7 @@ export default function RegionalYojeongPage() {
           {yojeongs.map((venue, idx) => {
             const elements = [];
             if (idx > 0 && idx % 12 === 0) {
-              elements.push(<TopPicksMini key={`top-${idx}`} venues={yojeongs} hrefPattern={`/yojeong/${region}/{slug}`} accentColor="emerald" />);
+              elements.push(<TopPicksMini key={`top-${idx}`} venues={yojeongs} hrefPattern={`/yojeong/${region}/{slug}/`} accentColor="emerald" />);
             } else if (idx > 0 && idx % 6 === 0) {
               elements.push(<ListMidHook key={`hook-${idx}`} index={Math.floor(idx / 6) - 1} />);
             }

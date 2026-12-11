@@ -43,7 +43,7 @@ export default function HoppaPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/hoppa/${featured.slug}`}
+              href={`/hoppa/${featured.slug}/`}
               accentColor="pink"
               categoryLabel="호빠"
             />
@@ -51,7 +51,7 @@ export default function HoppaPage() {
         )}
       </div>
 
-      <VenueListClient venues={venues} hrefPattern="/hoppa/{slug}" showEngagementHooks accentColor="pink" />
+      <VenueListClient venues={venues} hrefPattern="/hoppa/{slug}/" showEngagementHooks accentColor="pink" />
 
       <CategoryVSBattle venueA="강남 로얄" venueB="강남 어게인" topic="해당 지역 호스트바 최강자는?" />
 

@@ -43,7 +43,7 @@ export default function NightsPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/nights/${featured.slug}`}
+              href={`/nights/${featured.slug}/`}
               accentColor="blue"
               categoryLabel="나이트"
             />
@@ -51,7 +51,7 @@ export default function NightsPage() {
         )}
       </div>
 
-      <VenueListClient venues={venues} hrefPattern="/nights/{slug}" showEngagementHooks accentColor="blue" />
+      <VenueListClient venues={venues} hrefPattern="/nights/{slug}/" showEngagementHooks accentColor="blue" />
 
       {/* 시즌62 — 그리드 직후 인터랙티브 + 본문 즉시 노출 (체류 ↑) */}
       <CategoryVSBattle venueA="수원찬스돔나이트" venueB="인천아라비안나이트" topic="수원 vs 인천, 더 끌리는 나이트는?" />

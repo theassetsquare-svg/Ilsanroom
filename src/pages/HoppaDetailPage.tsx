@@ -38,10 +38,10 @@ export default function HoppaDetailPage() {
       categoryPath="/hoppa"
       regionKo={venue.regionKo}
       regionPath="/hoppa"
-      detailPath={`/hoppa/${slug}`}
+      detailPath={`/hoppa/${slug}/`}
       faqs={defaultFaqs(venue.nameKo)}
       related={related}
-      relatedHrefFn={(v) => `/hoppa/${v.slug}`}
+      relatedHrefFn={(v) => `/hoppa/${v.slug}/`}
     />
   );
 }

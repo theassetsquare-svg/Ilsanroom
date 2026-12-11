@@ -32,7 +32,7 @@ function RoomCard({ venue, region }: { venue: Venue; region: string }) {
     f.includes('예약') || f.includes('booking')
   );
   return (
-    <Card href={`/rooms/${region}/${venue.slug}`}>
+    <Card href={`/rooms/${region}/${venue.slug}/`}>
       <div className="flex flex-wrap gap-2 mb-3">
         {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
         {hasBooking && (
@@ -103,7 +103,7 @@ export default function RegionalRoomsPage() {
         <section className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
           <FeaturedVenueCard
             venue={featured}
-            href={`/rooms/${region}/${featured.slug}`}
+            href={`/rooms/${region}/${featured.slug}/`}
             accentColor="rose"
             categoryLabel={`${regionKo} 룸`}
           />
@@ -160,7 +160,7 @@ export default function RegionalRoomsPage() {
           {filtered.map((venue, idx) => {
             const elements = [];
             if (idx > 0 && idx % 12 === 0) {
-              elements.push(<TopPicksMini key={`top-${idx}`} venues={rooms} hrefPattern={`/rooms/${region}/{slug}`} accentColor="rose" />);
+              elements.push(<TopPicksMini key={`top-${idx}`} venues={rooms} hrefPattern={`/rooms/${region}/{slug}/`} accentColor="rose" />);
             } else if (idx > 0 && idx % 6 === 0) {
               elements.push(<ListMidHook key={`hook-${idx}`} index={Math.floor(idx / 6) - 1} />);
             }

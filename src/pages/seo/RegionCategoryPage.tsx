@@ -81,7 +81,7 @@ const REGION_CAT_BODY: Record<string, { lead: string; paras: string[]; sub: stri
 
 function getHref(v: { category: string; region: string; slug: string }) {
   const base = catPathMap[v.category] || v.category;
-  return ['club', 'room', 'yojeong'].includes(v.category) ? `/${base}/${v.region}/${v.slug}` : `/${base}/${v.slug}`;
+  return ['club', 'room', 'yojeong'].includes(v.category) ? `/${base}/${v.region}/${v.slug}/` : `/${base}/${v.slug}/`;
 }
 
 export default function RegionCategoryPage() {

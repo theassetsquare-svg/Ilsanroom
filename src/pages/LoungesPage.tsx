@@ -43,7 +43,7 @@ export default function LoungesPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/lounges/${featured.slug}`}
+              href={`/lounges/${featured.slug}/`}
               accentColor="amber"
               categoryLabel="라운지"
             />
@@ -51,7 +51,7 @@ export default function LoungesPage() {
         )}
       </div>
 
-      <VenueListClient venues={venues} hrefPattern="/lounges/{slug}" showEngagementHooks accentColor="amber" />
+      <VenueListClient venues={venues} hrefPattern="/lounges/{slug}/" showEngagementHooks accentColor="amber" />
 
       <CategoryVSBattle venueA="디엠" venueB="이디엇" topic="해당 동네 감성 바 맞대결" />
 

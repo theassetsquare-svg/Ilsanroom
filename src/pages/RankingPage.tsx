@@ -40,10 +40,10 @@ const regionFilters = [
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const map: Record<string, string> = {
-    club: `/clubs/${region}/${slug}`, night: `/nights/${slug}`, lounge: `/lounges/${slug}`,
-    room: `/rooms/${region}/${slug}`, yojeong: `/yojeong/${region}/${slug}`, hoppa: `/hoppa/${slug}`,
+    club: `/clubs/${region}/${slug}/`, night: `/nights/${slug}/`, lounge: `/lounges/${slug}/`,
+    room: `/rooms/${region}/${slug}/`, yojeong: `/yojeong/${region}/${slug}/`, hoppa: `/hoppa/${slug}/`,
   };
-  return map[category] || `/${category}/${slug}`;
+  return map[category] || `/${category}/${slug}/`;
 }
 
 // 파트4 S1 — 순위 = 실측만. 28일 GA4 조회·사용자·phone_click + GSC 클릭 가중 점수(popularity.ts).

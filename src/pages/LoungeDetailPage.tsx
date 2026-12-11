@@ -34,10 +34,10 @@ export default function LoungeDetailPage() {
       categoryPath="/lounges"
       regionKo={venue.regionKo}
       regionPath="/lounges"
-      detailPath={`/lounges/${slug}`}
+      detailPath={`/lounges/${slug}/`}
       faqs={defaultFaqs(venue.nameKo)}
       related={related}
-      relatedHrefFn={(v) => `/lounges/${v.slug}`}
+      relatedHrefFn={(v) => `/lounges/${v.slug}/`}
     />
   );
 }

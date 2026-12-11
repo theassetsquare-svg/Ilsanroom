@@ -38,10 +38,10 @@ export default function ClubDetailPage() {
       categoryPath="/clubs"
       regionKo={regionKo}
       regionPath={`/clubs/${region}`}
-      detailPath={`/clubs/${region}/${slug}`}
+      detailPath={`/clubs/${region}/${slug}/`}
       faqs={defaultFaqs(venue.nameKo)}
       related={related}
-      relatedHrefFn={(v) => `/clubs/${v.region}/${v.slug}`}
+      relatedHrefFn={(v) => `/clubs/${v.region}/${v.slug}/`}
     />
   );
 }

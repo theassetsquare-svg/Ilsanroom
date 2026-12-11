@@ -19,7 +19,7 @@ export interface CompareItem {
 function load(): CompareItem[] {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as CompareItem[]) : [];
+    return raw ? (JSON.parse(raw) as CompareItem[]).map((v) => (typeof v.path === 'string' && v.path !== '/' && !v.path.includes('?') ? { ...v, path: v.path.replace(/\/*$/, '/') } : v)) : []; // [2026-12-11] 예전에 끝 / 없이 저장된 주소를 / 붙은 주소로 맞춘다(내부 링크 정리 후 같은 가게가 두 번 보이지 않게)
   } catch {
     return [];
   }

@@ -12,14 +12,14 @@ const catEmoji: Record<string, string> = { club: '🎵', night: '🌙', lounge: 
 
 function getHref(v: Venue): string {
   const map: Record<string, string> = {
-    club: `/clubs/${v.region}/${v.slug}`,
-    night: `/nights/${v.slug}`,
-    lounge: `/lounges/${v.slug}`,
-    room: `/rooms/${v.region}/${v.slug}`,
-    yojeong: `/yojeong/${v.region}/${v.slug}`,
-    hoppa: `/hoppa/${v.slug}`,
+    club: `/clubs/${v.region}/${v.slug}/`,
+    night: `/nights/${v.slug}/`,
+    lounge: `/lounges/${v.slug}/`,
+    room: `/rooms/${v.region}/${v.slug}/`,
+    yojeong: `/yojeong/${v.region}/${v.slug}/`,
+    hoppa: `/hoppa/${v.slug}/`,
   };
-  return map[v.category] || `/${v.category}/${v.slug}`;
+  return map[v.category] || `/${v.category}/${v.slug}/`;
 }
 
 interface Section {

@@ -6,14 +6,14 @@ const catLabel: Record<string, string> = { club: '클럽', night: '나이트', l
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const pathMap: Record<string, string> = {
-    club: `/clubs/${region}/${slug}`,
-    night: `/nights/${slug}`,
-    lounge: `/lounges/${slug}`,
-    room: `/rooms/${region}/${slug}`,
-    yojeong: `/yojeong/${region}/${slug}`,
-    hoppa: `/hoppa/${slug}`,
+    club: `/clubs/${region}/${slug}/`,
+    night: `/nights/${slug}/`,
+    lounge: `/lounges/${slug}/`,
+    room: `/rooms/${region}/${slug}/`,
+    yojeong: `/yojeong/${region}/${slug}/`,
+    hoppa: `/hoppa/${slug}/`,
   };
-  return pathMap[category] || `/${category}/${slug}`;
+  return pathMap[category] || `/${category}/${slug}/`;
 }
 
 export default function LuckyRoulette({ openVenues }: { openVenues: Venue[] }) {

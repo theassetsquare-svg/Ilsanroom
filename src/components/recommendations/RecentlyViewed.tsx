@@ -7,14 +7,14 @@ import type { Venue } from '@/types';
 
 function getCategoryPath(venue: Venue): string {
   const paths: Record<string, string> = {
-    club: `/clubs/${venue.region}/${venue.slug}`,
-    night: `/nights/${venue.slug}`,
-    lounge: `/lounges/${venue.slug}`,
-    room: `/rooms/${venue.region}/${venue.slug}`,
-    yojeong: `/yojeong/${venue.region}/${venue.slug}`,
-    hoppa: `/hoppa/${venue.slug}`,
+    club: `/clubs/${venue.region}/${venue.slug}/`,
+    night: `/nights/${venue.slug}/`,
+    lounge: `/lounges/${venue.slug}/`,
+    room: `/rooms/${venue.region}/${venue.slug}/`,
+    yojeong: `/yojeong/${venue.region}/${venue.slug}/`,
+    hoppa: `/hoppa/${venue.slug}/`,
   };
-  return paths[venue.category] || `/${venue.category}/${venue.slug}`;
+  return paths[venue.category] || `/${venue.category}/${venue.slug}/`;
 }
 
 const categoryLabels: Record<string, string> = {

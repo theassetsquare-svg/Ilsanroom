@@ -91,10 +91,10 @@ export default function YojeongDetailPage() {
       categoryPath="/yojeong"
       regionKo={regionKo}
       regionPath={`/yojeong/${region}`}
-      detailPath={`/yojeong/${region}/${slug}`}
+      detailPath={`/yojeong/${region}/${slug}/`}
       faqs={isMyeongwolgwan ? myeongwolgwanFaqs : defaultFaqs(venue.nameKo)}
       related={related}
-      relatedHrefFn={(v) => `/yojeong/${v.region}/${v.slug}`}
+      relatedHrefFn={(v) => `/yojeong/${v.region}/${v.slug}/`}
       extraContent={isMyeongwolgwan ? <MyeongwolgwanExtraContent /> : undefined}
     />
   );

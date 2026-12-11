@@ -45,7 +45,7 @@ export default function YojeongPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/yojeong/${featured.region}/${featured.slug}`}
+              href={`/yojeong/${featured.region}/${featured.slug}/`}
               accentColor="emerald"
               categoryLabel="요정"
             />
@@ -53,7 +53,7 @@ export default function YojeongPage() {
         )}
       </div>
 
-      <VenueListClient venues={venues} hrefPattern="/yojeong/{region}/{slug}" showEngagementHooks accentColor="emerald" />
+      <VenueListClient venues={venues} hrefPattern="/yojeong/{region}/{slug}/" showEngagementHooks accentColor="emerald" />
 
       <CategoryVSBattle venueA="일산명월관요정" venueB="강남청담클럽 아르쥬" topic="오늘 밤 고른다면 — 요정 정찬 vs 청담 클럽" />
 

@@ -93,7 +93,7 @@ export default function RegionalClubsPage() {
         <section className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
           <FeaturedVenueCard
             venue={featured}
-            href={`/clubs/${region}/${featured.slug}`}
+            href={`/clubs/${region}/${featured.slug}/`}
             accentColor="violet"
             categoryLabel={`${regionKo} 클럽`}
           />
@@ -163,11 +163,11 @@ export default function RegionalClubsPage() {
           {filteredClubs.map((venue, idx) => {
             const elements = [];
             if (idx > 0 && idx % 12 === 0) {
-              elements.push(<TopPicksMini key={`top-${idx}`} venues={clubs} hrefPattern={`/clubs/${region}/{slug}`} accentColor="violet" />);
+              elements.push(<TopPicksMini key={`top-${idx}`} venues={clubs} hrefPattern={`/clubs/${region}/{slug}/`} accentColor="violet" />);
             } else if (idx > 0 && idx % 6 === 0) {
               elements.push(<ListMidHook key={`hook-${idx}`} index={Math.floor(idx / 6) - 1} />);
             }
-            elements.push(<ClubCard key={venue.id} venue={venue} href={`/clubs/${region}/${venue.slug}`} />);
+            elements.push(<ClubCard key={venue.id} venue={venue} href={`/clubs/${region}/${venue.slug}/`} />);
             return elements;
           })}
         </div>

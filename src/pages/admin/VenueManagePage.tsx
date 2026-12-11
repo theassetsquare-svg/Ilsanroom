@@ -45,8 +45,8 @@ const VENUE_PATH: Record<VenueCategory, string> = {
 
 function venueLiveUrl(v: Partial<DbVenue>): string {
   if (!v.slug || !v.region || !v.category) return '/';
-  if (v.category === 'lounge') return `/${VENUE_PATH[v.category]}/${v.slug}`;
-  return `/${VENUE_PATH[v.category]}/${v.region}/${v.slug}`;
+  if (v.category === 'lounge') return `/${VENUE_PATH[v.category]}/${v.slug}/`;
+  return `/${VENUE_PATH[v.category]}/${v.region}/${v.slug}/`;
 }
 
 // ── 입력 컴포넌트 ──

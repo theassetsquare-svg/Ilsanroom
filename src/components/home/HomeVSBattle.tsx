@@ -7,8 +7,8 @@ import ShareButtons from '@/components/interactive/ShareButtons';
 
 
 function getCategoryHref(category: string, slug: string, region: string) {
-  const map: Record<string, string> = { club: `/clubs/${region}/${slug}`, night: `/nights/${slug}`, lounge: `/lounges/${slug}`, room: `/rooms/${region}/${slug}`, yojeong: `/yojeong/${region}/${slug}`, hoppa: `/hoppa/${slug}` };
-  return map[category] || `/${category}/${slug}`;
+  const map: Record<string, string> = { club: `/clubs/${region}/${slug}/`, night: `/nights/${slug}/`, lounge: `/lounges/${slug}/`, room: `/rooms/${region}/${slug}/`, yojeong: `/yojeong/${region}/${slug}/`, hoppa: `/hoppa/${slug}/` };
+  return map[category] || `/${category}/${slug}/`;
 }
 
 function findVenue(name: string) {

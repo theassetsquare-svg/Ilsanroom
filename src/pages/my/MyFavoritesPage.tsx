@@ -12,10 +12,10 @@ const catLabel: Record<string, string> = { club: '클럽', night: '나이트', l
 
 function getHref(v: { category: string; region: string; slug: string }) {
   const map: Record<string, string> = {
-    club: `/clubs/${v.region}/${v.slug}`, night: `/nights/${v.slug}`, lounge: `/lounges/${v.slug}`,
-    room: `/rooms/${v.region}/${v.slug}`, yojeong: `/yojeong/${v.region}/${v.slug}`, hoppa: `/hoppa/${v.slug}`,
+    club: `/clubs/${v.region}/${v.slug}/`, night: `/nights/${v.slug}/`, lounge: `/lounges/${v.slug}/`,
+    room: `/rooms/${v.region}/${v.slug}/`, yojeong: `/yojeong/${v.region}/${v.slug}/`, hoppa: `/hoppa/${v.slug}/`,
   };
-  return map[v.category] || `/${v.category}/${v.slug}`;
+  return map[v.category] || `/${v.category}/${v.slug}/`;
 }
 
 /** 파트4 S2b — ⭐내 단골 목록 + 이번 주말 알림 신청(회원 전용). 찜 저장키는 id/slug 혼용이라 둘 다 매칭. */

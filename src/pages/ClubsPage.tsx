@@ -73,7 +73,7 @@ export default function ClubsPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/clubs/${featured.region}/${featured.slug}`}
+              href={`/clubs/${featured.region}/${featured.slug}/`}
               accentColor="violet"
               categoryLabel="클럽"
             />
@@ -82,7 +82,7 @@ export default function ClubsPage() {
       </div>
 
       {/* ═══ 업소 목록 — 핵심 콘텐츠 즉시 노출 ═══ */}
-      <VenueListClient venues={venues} hrefPattern="/clubs/{region}/{slug}" showEngagementHooks accentColor="violet" />
+      <VenueListClient venues={venues} hrefPattern="/clubs/{region}/{slug}/" showEngagementHooks accentColor="violet" />
 
       {/* 시즌62 — 그리드 직후 인터랙티브 + 본문 즉시 노출 */}
       <CategoryVSBattle venueA="청담 레이스" venueB="압구정 하입" topic="강남 vs 압구정 — EDM 파티 대결" />

@@ -185,10 +185,10 @@ export default function NightDetailPage() {
         categoryPath="/nights"
         regionKo={venue.regionKo}
         regionPath="/nights"
-        detailPath={`/nights/${slug}`}
+        detailPath={`/nights/${slug}/`}
         faqs={defaultFaqs(venue.nameKo)}
         related={related}
-        relatedHrefFn={(v) => `/nights/${v.slug}`}
+        relatedHrefFn={(v) => `/nights/${v.slug}/`}
         topContent={topContent}
       />
       {isDaejeonSeven && <DaejeonSevenFixedBar />}

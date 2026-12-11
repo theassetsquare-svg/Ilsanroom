@@ -11,7 +11,7 @@ const catLabelMap: Record<string, string> = { club: '클럽', night: '나이트'
 
 function getHref(v: { category: string; region: string; slug: string }) {
   const base = catPathMap[v.category] || v.category;
-  return ['club', 'room', 'yojeong'].includes(v.category) ? `/${base}/${v.region}/${v.slug}` : `/${base}/${v.slug}`;
+  return ['club', 'room', 'yojeong'].includes(v.category) ? `/${base}/${v.region}/${v.slug}/` : `/${base}/${v.slug}/`;
 }
 
 export default function RegionLandingPage() {

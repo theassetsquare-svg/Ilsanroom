@@ -42,7 +42,7 @@ export default function RoomsPage() {
           <div className="mb-4">
             <FeaturedVenueCard
               venue={featured}
-              href={`/rooms/${featured.region}/${featured.slug}`}
+              href={`/rooms/${featured.region}/${featured.slug}/`}
               accentColor="rose"
               categoryLabel="룸"
             />
@@ -50,7 +50,7 @@ export default function RoomsPage() {
         )}
       </div>
 
-      <VenueListClient venues={venues} hrefPattern="/rooms/{region}/{slug}" showEngagementHooks accentColor="rose" />
+      <VenueListClient venues={venues} hrefPattern="/rooms/{region}/{slug}/" showEngagementHooks accentColor="rose" />
 
       <CategoryVSBattle venueA="일산룸" venueB="해운대고구려" topic="독립 룸 맞대결" />
 

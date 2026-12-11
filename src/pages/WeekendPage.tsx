@@ -10,14 +10,14 @@ import type { Venue } from '@/types';
 
 function getHref(v: Venue) {
   const map: Record<string, string> = {
-    club: `/clubs/${v.region}/${v.slug}`,
-    night: `/nights/${v.slug}`,
-    lounge: `/lounges/${v.slug}`,
-    room: `/rooms/${v.region}/${v.slug}`,
-    yojeong: `/yojeong/${v.region}/${v.slug}`,
-    hoppa: `/hoppa/${v.slug}`,
+    club: `/clubs/${v.region}/${v.slug}/`,
+    night: `/nights/${v.slug}/`,
+    lounge: `/lounges/${v.slug}/`,
+    room: `/rooms/${v.region}/${v.slug}/`,
+    yojeong: `/yojeong/${v.region}/${v.slug}/`,
+    hoppa: `/hoppa/${v.slug}/`,
   };
-  return map[v.category] || `/${v.category}/${v.slug}`;
+  return map[v.category] || `/${v.category}/${v.slug}/`;
 }
 
 const catLabel: Record<string, string> = {
