@@ -14,7 +14,9 @@ type EventType =
   // [놀쿨11-4] 10쪽 루프 측정 — scroll_90(세로 90%) · next_click(다음에 볼 곳 어느 모듈) · compare_open(비교 2곳↑) · search_use(홈 검색창)
   | 'scroll_90' | 'next_click' | 'compare_open' | 'search_use'
   // [놀쿨11-5] 회원 루프 — signup_start(가입 버튼) · signup(=GA4 sign_up · 가입 완료) · save(찜) · vote(주간 투표) · notify_optin(알림 켬) · share_click(=GA4 share)
-  | 'signup_start' | 'save' | 'vote' | 'notify_optin';
+  | 'signup_start' | 'save' | 'vote' | 'notify_optin'
+  // [12-11 구글애즈 전환] kakao_copy = 사장님 문의 카톡 아이디(besta12) 복사
+  | 'kakao_copy';
 
 /* ── GA4(gtag) 전달 대상 이벤트 → GA4 권장 이벤트명 매핑 ──
  * 의미 있는 행동만 GA4로도 보냄(스크롤/체류/뷰는 GA4 향상측정이 이미 수집).
@@ -28,6 +30,16 @@ const GA4_EVENT_NAME: Partial<Record<EventType, string>> = {
   scroll_90: 'scroll_90', next_click: 'next_click', compare_open: 'compare_open', search_use: 'search_use',
   // [놀쿨11-5] 가입 시작·찜·투표·알림 동의 — 전부 send() 게이트 뒤
   signup_start: 'signup_start', save: 'save', vote: 'vote', notify_optin: 'notify_optin',
+  kakao_copy: 'kakao_copy',
+};
+
+/* ── 구글애즈 전환 — [12-11 대표님 「작업해」] ──
+ * 공식: support.google.com/google-ads/answer/6331304 (클릭 전환) · 7548399 (이미 있는 Google 태그에 config 한 줄).
+ * 진짜 방문자(send() 게이트: 봇·관리자·내부 제외)의 전화 단추 클릭 · 카톡 아이디 복사만 전환으로 보낸다(가짜 0).
+ * 번호 · 아이디 값은 싣지 않는다(PII 0). */
+const GADS_CONVERSION: Partial<Record<EventType, string>> = {
+  phone_click: 'AW-18616727614/xX_PCJD57skdEL7wkq1F',
+  kakao_copy: 'AW-18616727614/3N7qCJP57skdEL7wkq1F',
 };
 
 /* ── page_path 정규화 — /clubs 와 /clubs/ 를 한 형태로 통합 ──
@@ -70,6 +82,8 @@ function forwardToGa4(eventType: EventType, meta?: Record<string, any>) {
   const name = GA4_EVENT_NAME[eventType];
   if (!name) return;
   gtag('event', name, scrubPii({ ...(meta || {}) }));
+  const sendTo = GADS_CONVERSION[eventType];
+  if (sendTo) gtag('event', 'conversion', scrubPii({ send_to: sendTo }));
 }
 
 type SourceType = 'google' | 'naver' | 'kakao' | 'daum' | 'bing' | 'twitter' | 'facebook' | 'instagram' | 'youtube' | 'direct' | 'internal' | 'other';
@@ -323,5 +337,10 @@ export function installVisitorTracker() {
     if (t?.closest?.('a[href^="tel:"]')) {
       send('phone_click', { meta: { page: currentPath || normalizePath(window.location.pathname) }, once: false });
     }
+  }, true);
+  // ── 카톡 아이디 복사 전환 — 바닥글 · 글 속 「카톡 besta12」를 손으로 긁어 복사한 경우(복사한 글자는 싣지 않음)
+  document.addEventListener('copy', () => {
+    const sel = String(window.getSelection?.() || '');
+    if (sel.includes('besta12')) send('kakao_copy', { meta: { page: currentPath || normalizePath(window.location.pathname) }, once: false });
   }, true);
 }
