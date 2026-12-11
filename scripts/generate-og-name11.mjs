@@ -180,7 +180,9 @@ export function buildSvg(v) {
   return frame(t, `${nameTexts}\n  ${rest}`);
 }
 
-if (/\/scripts\/generate-og-name11\.mjs$/.test(String(process.argv[1] || '').replace(/\\/g, '/'))) { // [놀쿨88] 윈도우 · 리눅스 어디서 불러도 직접 실행을 알아본다(앞 판은 리눅스에서 안 돌았다)
+// [이미지 · 2026-12-11] 카드는 이제 scripts/generate-og-unified.mjs(한 틀 · -u1 판)가 그린다. 이 파일로 그리면 새 판 이름에 옛 틀이 덮어써지므로 직접 실행을 막는다.
+if (/\/scripts\/generate-og-name11\.mjs$/.test(String(process.argv[1] || '').replace(/\\/g, '/'))) { console.error('❌ 카드는 node scripts/generate-og-unified.mjs 로 그립니다(한 틀).'); process.exit(1); }
+if (false) { // [놀쿨88] 윈도우 · 리눅스 어디서 불러도 직접 실행을 알아본다(앞 판은 리눅스에서 안 돌았다)
   const targetSlug = process.argv[2];
   const targets = targetSlug ? venues.filter((v) => v.slug === targetSlug) : venues;
   if (targetSlug && targets.length === 0) {
