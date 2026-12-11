@@ -1479,17 +1479,24 @@ const venues = parseVenues();
 //   태그에 묶인 가게가 모두 그 허브 지역의 호빠일 때만 합친다(허브가 태그 쪽을 다 품을 때만) · 아니면 그대로 둔다.
 //   가게 쪽 「태그로 더 찾기」 줄도 같은 키워드 글자로 허브를 가리키게 한다(HOPPA_TAG_HUB).
 const HOPPA_TAG_HUB = {};
+// [놀쿨 상위노출 12-11] 부산 두 허브(부산 · 부산 해운대)는 #부산호빠 · #해운대호빠 태그가 두 지역에 걸쳐 붙어 있다.
+//   허브가 자기 지역 밖의 태그 가게도 「○○호빠로 같이 찾는 곳」 절로 이름 링크를 걸면(HOPPA_HUB_EXTRA · 아래 허브 절) 태그 쪽을 다 품으므로 합친다.
+const HOPPA_HUB_NEIGHBOR = { '부산': '부산 해운대', '부산 해운대': '부산' };
+const HOPPA_HUB_EXTRA = {}; // 허브 지역 → [{ tag, venues: 허브 지역 밖 태그 가게 }]
 for (const [tag, hubRegionKo] of Object.entries({
   '장안동호빠': '장안동', '건대호빠': '건대', '강남호빠': '강남', '부산호빠': '부산', '해운대호빠': '부산 해운대',
   '수원호빠': '수원', '인계동호빠': '수원', '홍대호빠': '홍대', '대구호빠': '대구', '대전호빠': '대전', '전주호빠': '전주',
 })) {
   const tagged = venues.filter((v) => (v.tags || []).includes(tag));
   const hubHas = venues.some((v) => v.cat === 'hoppa' && v.regionKo === hubRegionKo);
-  if (!tagged.length || !hubHas || !tagged.every((v) => v.cat === 'hoppa' && v.regionKo === hubRegionKo)) {
+  const inHubArea = (v) => v.regionKo === hubRegionKo || v.regionKo === HOPPA_HUB_NEIGHBOR[hubRegionKo];
+  if (!tagged.length || !hubHas || !tagged.every((v) => v.cat === 'hoppa' && inHubArea(v))) {
     if (tagged.length) console.warn(`  ⚠ [호빠 대표 쪽] #${tag} → ${hubRegionKo} 허브로 합치지 않음(태그 가게가 허브 지역 호빠만이 아님)`);
     continue;
   }
   HOPPA_TAG_HUB[tag] = `/region/${encodeURIComponent(hubRegionKo)}/hoppa`;
+  const outside = tagged.filter((v) => v.regionKo !== hubRegionKo);
+  if (outside.length) (HOPPA_HUB_EXTRA[hubRegionKo] = HOPPA_HUB_EXTRA[hubRegionKo] || []).push({ tag, venues: outside });
   if (tagged.length >= 2) CANONICAL_MERGE_TO[`/tag/${encodeURIComponent(tag)}`] = HOPPA_TAG_HUB[tag]; // 한 곳만 묶인 태그 쪽은 이미 noindex(아래 tag 절) — noindex 와 canonical 을 같이 걸지 않는다
 }
 console.log(`   [호빠 대표 쪽] 태그 → 허브 canonical ${Object.keys(HOPPA_TAG_HUB).length}개: ${Object.keys(HOPPA_TAG_HUB).join(', ')}`);
@@ -3097,6 +3104,13 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
       }
     });
     cSsr += `</ul>`;
+    // [놀쿨 상위노출 12-11] 태그가 이웃 지역에 걸친 허브(부산 · 부산 해운대) — 그 태그 가게를 이름 링크로 이어 태그 쪽 전부를 이 쪽이 품게 한다(HOPPA_HUB_EXTRA)
+    if (catKey === 'hoppa') for (const ex of (HOPPA_HUB_EXTRA[regionKo] || [])) {
+      const exRegions = [...new Set(ex.venues.map((v) => v.regionKo))].join(' · ');
+      cSsr += `<h2>${escHtml(ex.tag)}로 같이 찾는 곳 ${ex.venues.length}곳</h2><p>놀쿨에서 ${escHtml(ex.tag)} 태그가 붙은 가게 가운데, 지역 이름이 ${escHtml(exRegions)}로 따로 묶여 위 목록에는 빠진 곳이다. 가게 소개는 각 쪽에서 읽으면 된다.</p><ul>`;
+      for (const v of ex.venues) cSsr += `<li><a href="${venueHref(v)}">${escHtml(v.nameKo)}</a></li>`;
+      cSsr += `</ul>`;
+    }
     if (ov && ov.bodyHtml) cSsr += ov.bodyHtml; // [구글69-1] 덮어쓰기 허브 본문 절(뼈대 body 조각 · 그 쪽 사실만 · 뒤 agg-cta 도 body 로 묶임)
     // 시즌88 — 동일 템플릿 문단 제거 → 멤버 실데이터 본문 + 허브-메시(막다른길 0)
     const crossShort = (cv) => { const ps = (cv.nameKo || '').split(/\s+/); return ps.length > 1 ? ps.slice(1).join(' ') : cv.nameKo; };
