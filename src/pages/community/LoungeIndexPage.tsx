@@ -5,6 +5,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { LOUNGE_DEFS } from '@/lib/lounge-api';
 import { createClient } from '@/lib/supabase';
 import UserLevelCard from '@/components/community/UserLevelCard';
+import { SHOW_TODAY_POSTS_MIN, SHOW_BOARD_COUNT_MIN, showCount } from '@/lib/activity-thresholds';
 
 export default function LoungeIndexPage() {
   useDocumentMeta(
@@ -50,11 +51,14 @@ export default function LoungeIndexPage() {
             업종별 라운지
           </NcH1>
           <p className="text-neon-text-muted">같은 취향, 같은 관심사끼리 모이는 전용 게시판</p>
-          <div className="mt-4 flex items-center justify-center gap-6 text-sm">
-            <span className="text-neon-text-muted">
-              오늘 새 글 {todayPosts === null ? '—' : todayPosts}개
-            </span>
-          </div>
+          {/* [대표님 2026-12-11] 적은 숫자(0 등)는 숨김 — 가짜 숫자 0 */}
+          {showCount(todayPosts, SHOW_TODAY_POSTS_MIN) && (
+            <div className="mt-4 flex items-center justify-center gap-6 text-sm">
+              <span className="text-neon-text-muted">
+                오늘 새 글 {todayPosts}개
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
@@ -74,7 +78,7 @@ export default function LoungeIndexPage() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-xs text-neon-text-muted">
-                  <span>{counts[def.type] ?? 0}개 글</span>
+                  <span>{showCount(counts[def.type], SHOW_BOARD_COUNT_MIN) ? `${counts[def.type]}개 글` : '글 보러 가기'}</span>
                   <span className="text-violet-400 group-hover:translate-x-1 transition-transform">→</span>
                 </div>
               </Link>

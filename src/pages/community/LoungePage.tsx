@@ -6,6 +6,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useAuth } from '@/hooks/useAuth';
 import { LOUNGE_DEFS, fetchLoungePosts, createLoungePost, type LoungeType, type LoungePost } from '@/lib/lounge-api';
 import UserLevelCard from '@/components/community/UserLevelCard';
+import { SHOW_BOARD_COUNT_MIN, showCount } from '@/lib/activity-thresholds';
 
 function timeAgo(dateStr: string): string {
   const diff = Date.now() - new Date(dateStr).getTime();
@@ -99,7 +100,7 @@ export default function LoungePage() {
                 <NcH1 className="text-2xl font-black" style={{ color: '#111' }}>
                   {loungeDef.icon} {loungeDef.name}
                 </NcH1>
-                <p className="text-sm text-neon-text-muted mt-1">{total}개의 글</p>
+                <p className="text-sm text-neon-text-muted mt-1">{showCount(total, SHOW_BOARD_COUNT_MIN) ? `${total}개의 글` : loungeDef.desc}</p>
               </div>
               <button
                 onClick={() => setShowWrite(!showWrite)}
