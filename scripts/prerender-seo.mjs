@@ -438,9 +438,10 @@ for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', '
 // [놀쿨 상위노출 12-11] 일산 요정 · 일산 룸은 가게가 한 곳씩이라 목록 쪽(/yojeong/ilsan · /rooms/ilsan)이 가게 쪽과 같은 사실 · 같은 키워드로 순위를 나눠 가졌다
 //   (서치콘솔 28일 「일산명월관」 가게 쪽 7.5 · 목록 쪽 8.0 · 지역 허브 36.9). 키워드마다 대표 쪽 하나 = 가게 쪽 — 목록 쪽 · 지역 허브는 가게 쪽으로 canonical(301 없음 · 쪽은 그대로).
 //   지역 허브도 가게 쪽을 바로 가리킨다(canonical 이 한 번 더 이어지지 않게).
-for (const [list, venuePage] of [['/rooms/ilsan', '/rooms/ilsan/ilsanroom'], ['/yojeong/ilsan', '/yojeong/ilsan/ilsanmyeongwolgwanyojeong']]) {
+//   해운대고구려(대표님 키워드)도 같은 꼴 — 부산 해운대 룸은 해운대고구려 한 곳뿐.
+for (const [list, venuePage, regionKo] of [['/rooms/ilsan', '/rooms/ilsan/ilsanroom', '일산'], ['/yojeong/ilsan', '/yojeong/ilsan/ilsanmyeongwolgwanyojeong', '일산'], ['/rooms/busan-haeundae', '/rooms/busan-haeundae/haeundaegoguryeo', '부산 해운대']]) {
   CANONICAL_MERGE_TO[list] = venuePage;
-  CANONICAL_MERGE_TO[`/region/${encodeURIComponent('일산')}/${list.split('/')[1]}`] = venuePage;
+  CANONICAL_MERGE_TO[`/region/${encodeURIComponent(regionKo)}/${list.split('/')[1]}`] = venuePage;
 }
 
 // 시즌21 — SSR 내부링크: JS 미실행 봇(Yeti/Daum)도 anchor depth 1로 카테고리 도달
