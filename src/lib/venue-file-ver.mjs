@@ -61,7 +61,7 @@ export const catOgFile = (slug) => `${slug}${CAT_OG_VER}`;
 
 /** [놀쿨12-2 · 13:18-6·7] 화면의 가게 그림 = 표준 카드(가게 이름이 가장 크게)의 webp 축소판(빌드가 dist/og/<이름>-w600.webp 로 만든다).
  *  가게 사진(/venues/*)은 사진 판정표(docs/NOLCOOL12_사진판정_2026-09-27.md) 여섯 가지를 모두 넘은 것만 쓰는데 지금 0장이라 전부 카드다. */
-export const cardSrc = (slug) => `/og/${slug}${ogVer(slug)}-w600.webp`;
+export const cardSrc = (slug) => `/og/${listCardBase(slug)}-w600.webp`;
 
 /** [놀쿨26-1 · 대표님 2026-10-04 03:43] 놀쿨 전용 명단(src/data/advertisers.nolcool.json · 따봉)의 4줄 카드 — 명단에 적힌 쪽에서만 쓴다.
  *  가게 쪽: 자기 쪽의 og:image·첫 그림만 이 판(-v9 · 가게이름 / 닉네임 / 번호 / 광고문의 카톡 besta12). 목록·검색 같은 다른 쪽은 ogVer(3줄 판) 그대로.
@@ -183,3 +183,25 @@ export const pageCardLight = (file) => `/og/${file}-w1200.webp`;
 /** 경로(인코딩돼 있어도 됨 · 끝 빗금 없어도 됨) → 표의 열쇠 꼴 */
 export const pageKey = (route) => { let r = String(route || ''); try { r = decodeURIComponent(r); } catch { /* 풀 수 없는 글자는 그대로 */ } return r === '/' ? '/' : r.replace(/\/*$/, '/'); };
 export const pageCardOf = (route) => PAGE_CARD[pageKey(route)] || null;
+
+/**
+ * [이미지 · 대표님 2026-12-11 01:04 「카테고리 나이트 광고주 썸네일이 광고문의로 나오는 이유 … 광고주 번호 썸네일이미지 나오게」]
+ *   업종 목록 · 검색 · 최근 본 · 찜 칸의 가게 그림 = 그 가게 쪽이 싣는 광고주 카드(닉네임 · 번호) 그대로.
+ *   전에는 목록이 목록 카드(ogVer)만 불러서, 쪽에만 싣던 광고주 카드 대신 「광고문의」 석 줄 카드가 나왔다.
+ *   빵빵 · 플렉스(장안동호빠)는 쪽 카드가 다른 가게(큐브) 카드라 목록에는 넣지 않는다.
+ *   목록 칸은 브라우저에서만 그린다(미리 만든 쪽 글에는 이 그림이 없다).
+ */
+export const LIST_AD_SLUGS = [
+  'ilsanmyeongwolgwanyojeong', 'ilsanroom', 'geondaehoppa-w', 'daejeononenight', 'dapsimnimiraclenight',
+  'sangbonghangukgwannight', 'bundangpongpongnight', 'daegubabambanight',
+  'busanmulnight', 'busanyeonsandongmulnight', 'sinlimgrandprixnight',
+];
+/** 목록 칸 카드 파일 이름(확장자 없음) — 광고주 가게는 그 가게 쪽의 광고주 카드, 그 밖은 목록 카드 */
+export const listCardBase = (slug) => {
+  if (LIST_AD_SLUGS.includes(slug)) {
+    const key = Object.keys(PAGE_CARD).find((k) => k.endsWith(`/${slug}/`) && PAGE_CARD[k].kind === 'ad');
+    if (key) return PAGE_CARD[key].file;
+    if (OG_OWN_PAGE_VER[slug]) return `${slug}${OG_OWN_PAGE_VER[slug]}`;
+  }
+  return `${slug}${ogVer(slug)}`;
+};

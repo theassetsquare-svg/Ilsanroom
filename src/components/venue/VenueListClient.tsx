@@ -3,7 +3,7 @@ import { useSearchParams, useLocation } from 'react-router-dom';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
 import { ListMidHook, TopPicksMini } from '@/components/venue/CategoryListingEngagement';
-import { ogVer } from '@/lib/venue-file-ver';
+import { listCardBase } from '@/lib/venue-file-ver';
 import { useBookmarks } from '@/hooks/useBookmarks';
 import { useCompareList } from '@/hooks/useCompareList';
 import { popularity, isRanked } from '@/lib/popularity';
@@ -194,7 +194,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
               const inCompare = isInCompare(path);
               const ad = isAdVenue(venue);
               const rank = isRanked(venue.slug) ? POP_RANK.get(venue.slug) : undefined;
-              const card = `/og/${venue.slug}${ogVer(venue.slug)}`;
+              const card = `/og/${listCardBase(venue.slug)}`;
 
               elements.push(
                 <div key={venue.id} className="group relative" data-venue-card={venue.slug} data-ad={ad ? '1' : '0'}>
