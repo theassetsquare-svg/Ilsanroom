@@ -254,6 +254,9 @@ export default function VenueDetailPage({
         </section>
       )}
 
+      {/* [12-11] 본문 끝 표시 — 여기가 화면에 들어오면 끝까지읽기(scroll_100) */}
+      <div data-read-end aria-hidden="true" />
+
       {/* ═══ 9. Share — 바이럴 루프 (읽은 뒤에 공유) ═══ */}
       <section className="mx-auto max-w-[1200px] px-4 pt-2 pb-4 sm:px-6">
         <div className="rounded-2xl bg-gradient-to-r from-[#F3F0FF] to-white border border-[#E9E5FF] p-4">

@@ -266,7 +266,15 @@ function onScroll() {
   if (scrolled >= 0.50) send('scroll_50');
   if (scrolled >= 0.75) send('scroll_75');
   if (scrolled >= 0.90) send('scroll_90'); // [놀쿨11-4] GA4 향상측정 scroll(90%) 과 같은 문턱 · 게이트 통과 방문자만 · 페이지당 1회
-  if (scrolled >= 0.99) send('scroll_100');
+  // [12-11] 끝까지읽기 = 본문 끝(data-read-end 표시)이 화면에 들어왔을 때도 — 본문 뒤 추천·바닥글까지
+  //   99% 내려가야만 세던 탓에 80~170초 읽은 쪽도 0~7%로 나왔다. 표시가 없는 쪽은 예전처럼 99%.
+  //   send() 게이트(봇·관리자·내부 제외)·페이지당 1회는 그대로.
+  if (scrolled >= 0.99 || reachedReadEnd()) send('scroll_100');
+}
+
+function reachedReadEnd(): boolean {
+  const end = document.querySelector('[data-read-end]');
+  return !!end && end.getBoundingClientRect().top <= window.innerHeight;
 }
 
 function onExit() {
