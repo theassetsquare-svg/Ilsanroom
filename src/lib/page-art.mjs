@@ -110,8 +110,10 @@ export const pageArtSetOf = (route) => {
   const own = PAGE_ART[k];
   let hero = own || null;
   if (!hero && !PLAIN.test(k)) hero = HERO[theme] || (theme === 'clubs' || theme === 'rooms' || theme === 'lounges' || theme === 'city' || theme === 'magazine' ? HERO.nights : null);
-  const list = hero ? [hero, ...moods] : moods;
-  return list.slice(0, 6);
+  // [놀쿨 12-11 14:07 말씀 「이런 이미지는 넣지말라고 … 당장삭제해」] 직접 그린 분위기 그림(잔 · 등불 · 달 · 불빛 동그라미)은 쓰지 않는다.
+  // 사람 그림만 남긴다. 13일 01시 뒤 제미나이 사람 그림이 오면 여기에 더한다. moods 는 다시 쓰지 않는다.
+  void moods;
+  return hero ? [hero] : [];
 };
 
 /** 끝 그림 모음(2열) */
@@ -137,7 +139,7 @@ export const insertPageArts = (body, route) => {
   const hero = arts[0];
   const midArts = arts.slice(1, 1 + mids.length);
   const gal = arts.slice(1 + mids.length);
-  const ins = [{ at: heroAt, html: pageArtHtml(hero, true) }, ...mids.map((p, i) => ({ at: p, html: pageArtHtml(midArts[i]) }))];
+  const ins = [{ at: heroAt, html: pageArtHtml(hero, true) }, ...mids.filter((_, i) => midArts[i]).map((p, i) => ({ at: p, html: pageArtHtml(midArts[i]) }))];
   if (gal.length) ins.push({ at: endIdx, html: pageArtGalleryHtml(gal) });
   ins.sort((a, b) => b.at - a.at);
   let out = body; for (const x of ins) out = out.slice(0, x.at) + x.html + out.slice(x.at);
@@ -152,6 +154,5 @@ export const pageTopArtOf = (route) => {
   if (k === '/' || PLAIN.test(k) || NO_TOP.test(k)) return null;
   const set = pageArtSetOf(k);
   if (!set.length || !/(lady|host|gate|tea)-v1$/.test(set[0].file)) return null;
-  const moods = set.slice(1);
-  return { hero: set[0], moods: moods.slice(-3) };
+  return { hero: set[0], moods: [] };
 };

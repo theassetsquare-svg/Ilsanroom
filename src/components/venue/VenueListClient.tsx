@@ -116,7 +116,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
   const activeChip = accentBg[accentColor] || accentBg.violet;
   const chip = (active: boolean) =>
     `inline-flex items-center justify-center text-center gap-1.5 rounded-full border px-4 text-sm font-bold transition-colors ${active ? `${activeChip} text-white` : 'bg-white border-gray-300 text-[#222] hover:border-gray-500'}`;
-  const countPill = (active: boolean) => `inline-block min-w-[20px] rounded-full text-xs px-1.5 ${active ? 'bg-white text-[#222]' : 'bg-gray-100 text-[#444]'}`;
+  const countPill = (active: boolean) => `inline-block min-w-[20px] rounded-full text-xs px-1.5 ${active ? 'bg-black/25 text-white' : 'bg-gray-100 text-[#444]'}`;
 
   const visibleList = filtered.slice(0, visibleCount);
   const activeLabel = regionFilter === 'all' ? null : regionFilter === UNKNOWN_REGION ? '지역 확인 중' : regionFilter.replace('-', ' ');
