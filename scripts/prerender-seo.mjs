@@ -3112,7 +3112,7 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
     // [놀쿨 상위노출 12-11] 태그가 이웃 지역에 걸친 허브(부산 · 부산 해운대) — 그 태그 가게를 이름 링크로 이어 태그 쪽 전부를 이 쪽이 품게 한다(HOPPA_HUB_EXTRA)
     if (catKey === 'hoppa') for (const ex of (HOPPA_HUB_EXTRA[regionKo] || [])) {
       const exRegions = [...new Set(ex.venues.map((v) => v.regionKo))].join(' · ');
-      cSsr += `<h2>${escHtml(ex.tag)}로 같이 찾는 곳 ${ex.venues.length}곳</h2><p>놀쿨에서 ${escHtml(ex.tag)} 태그가 붙은 가게 가운데, 지역 이름이 ${escHtml(exRegions)}로 따로 묶여 위 목록에는 빠진 곳이다. 가게 소개는 각 쪽에서 읽으면 된다.</p><ul>`;
+      cSsr += `<h2>${escHtml(ex.tag)}로 같이 찾는 ${escHtml(exRegions)} 쪽 가게</h2><p>놀쿨에서 ${escHtml(ex.tag)} 태그가 붙은 가게 가운데, 지역 이름이 ${escHtml(exRegions)}로 따로 묶여 위 목록에는 빠진 곳이다. 가게 소개는 각 쪽에서 읽으면 된다.</p><ul>`;
       for (const v of ex.venues) cSsr += `<li><a href="${venueHref(v)}">${escHtml(v.nameKo)}</a></li>`;
       cSsr += `</ul>`;
     }
