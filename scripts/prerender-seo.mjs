@@ -192,7 +192,7 @@ function truncateDesc(text, maxLen = 150) {
 /**
  * HTML의 head 메타 태그를 교체
  */
-function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ssrBody, jsonLdList, noindex, datePublished, dateModified, keywords, preloadImage, diluteName, heroImage, heroSquare, preloadCard, lastmod, heroAlt, heroAd }) {
+function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ssrBody, jsonLdList, noindex, datePublished, dateModified, keywords, preloadImage, diluteName, heroImage, heroSquare, preloadCard, lastmod, heroAlt, heroAd, mergedFrom }) {
   let html = baseHtml;
   const desc = truncateDesc(description || '', 150);
   // canonical은 sitemap loc과 동일 형식이어야 함 (trailing slash 일치).
@@ -282,8 +282,8 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
   // canonical
   html = html.replace(
     /<link rel="canonical" href="[^"]*"/,
-    `<link rel="canonical" href="${escHtml(can)}"`
-  );
+    `<link rel="canonical" href="${escHtml(can)}"${mergedFrom ? ` data-nc-self="${escHtml(mergedFrom.endsWith('/') ? mergedFrom : `${mergedFrom}/`)}"` : ''}`
+  ); // [호빠 대표 쪽 · 2026-12-11] 다른 쪽으로 합친 canonical 은 data-nc-self 를 달아 화면 스크립트(useDocumentMeta)가 자기 주소로 덮어쓰지 않게 한다
 
   // [놀쿨34-1 · G4] hreflang 3줄(ko-KR · ko · x-default — 전부 자기 주소)은 뺐다. 놀쿨은 한국어 한 판뿐이고,
   //   구글 localized-versions 문서는 hreflang 을 「여러 언어·지역 판이 있을 때」 쓰라고 한다(index.html 에서도 지움 · 게이트 page-gate G4).
@@ -646,7 +646,7 @@ function writePage(routePath, meta) {
       ssrBody = ssrBody.replace('<main id="main-content">', `<main id="main-content">${crumb}`);
     }
   }
-  const html = renderPage({ ...meta, ssrBody, canonical: CANONICAL_MERGE_TO[routePath] || routePath, noindex: noIndexPathsSet.has(routePath), lastmod: pageLastmod });
+  const html = renderPage({ ...meta, ssrBody, canonical: CANONICAL_MERGE_TO[routePath] || routePath, mergedFrom: CANONICAL_MERGE_TO[routePath] ? routePath : undefined, noindex: noIndexPathsSet.has(routePath), lastmod: pageLastmod });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
@@ -1285,7 +1285,7 @@ function generateVenueSsrBody(v, allVenues) {
   // 시즌22 — 태그·역 anchor (tag/near 페이지 reachable)
   if (v.tags && v.tags.length > 0) {
     html += `<section><h2>태그로 더 찾기</h2><ul>`;
-    v.tags.forEach(t => { html += `<li><a href="/tag/${encodeURIComponent(t)}/">#${escHtml(t)} 관련 업소</a></li>`; });
+    v.tags.forEach(t => { html += HOPPA_TAG_HUB[t] ? `<li><a href="${HOPPA_TAG_HUB[t]}/">${escHtml(t)} 전체 보기</a></li>` : `<li><a href="/tag/${encodeURIComponent(t)}/">#${escHtml(t)} 관련 업소</a></li>`; }); // [호빠 대표 쪽] 합친 태그는 허브로 · 키워드 그대로
     html += `</ul></section>`;
   }
   if (v.nearbyStation) {
@@ -1474,6 +1474,25 @@ function getHookingTitle(nameKo, venue) {
 }
 
 const venues = parseVenues();
+// [놀쿨 상위노출 · 2026-12-11 · 대표님 「키워드마다 대표 쪽 하나」] 「○○호빠」 태그 쪽 → 그 지역 호빠 허브로 canonical(301 없음 · 주소 그대로)
+//   같은 키워드를 태그 쪽과 허브 쪽이 나눠 가져 순위가 갈렸다(서치콘솔 28일 「장안동호빠」 = 놀쿨 쪽 7개로 쪼개짐).
+//   태그에 묶인 가게가 모두 그 허브 지역의 호빠일 때만 합친다(허브가 태그 쪽을 다 품을 때만) · 아니면 그대로 둔다.
+//   가게 쪽 「태그로 더 찾기」 줄도 같은 키워드 글자로 허브를 가리키게 한다(HOPPA_TAG_HUB).
+const HOPPA_TAG_HUB = {};
+for (const [tag, hubRegionKo] of Object.entries({
+  '장안동호빠': '장안동', '건대호빠': '건대', '강남호빠': '강남', '부산호빠': '부산', '해운대호빠': '부산 해운대',
+  '수원호빠': '수원', '인계동호빠': '수원', '홍대호빠': '홍대', '대구호빠': '대구', '대전호빠': '대전', '전주호빠': '전주',
+})) {
+  const tagged = venues.filter((v) => (v.tags || []).includes(tag));
+  const hubHas = venues.some((v) => v.cat === 'hoppa' && v.regionKo === hubRegionKo);
+  if (!tagged.length || !hubHas || !tagged.every((v) => v.cat === 'hoppa' && v.regionKo === hubRegionKo)) {
+    if (tagged.length) console.warn(`  ⚠ [호빠 대표 쪽] #${tag} → ${hubRegionKo} 허브로 합치지 않음(태그 가게가 허브 지역 호빠만이 아님)`);
+    continue;
+  }
+  HOPPA_TAG_HUB[tag] = `/region/${encodeURIComponent(hubRegionKo)}/hoppa`;
+  if (tagged.length >= 2) CANONICAL_MERGE_TO[`/tag/${encodeURIComponent(tag)}`] = HOPPA_TAG_HUB[tag]; // 한 곳만 묶인 태그 쪽은 이미 noindex(아래 tag 절) — noindex 와 canonical 을 같이 걸지 않는다
+}
+console.log(`   [호빠 대표 쪽] 태그 → 허브 canonical ${Object.keys(HOPPA_TAG_HUB).length}개: ${Object.keys(HOPPA_TAG_HUB).join(', ')}`);
 // [놀쿨12-2 · 13:18-2·4] 목록에 드는 가게(영업 확인 · 같은 가게 둘째 쪽 제외) · 인기 엔진 점수표 · 목록 순서 한 자리
 const LISTED = venues.filter(isListed);
 const POP_VENUES = (() => { try { return JSON.parse(fs.readFileSync('src/data/popularity-scores.json', 'utf8')).venues || {}; } catch { return {}; } })();
@@ -2833,7 +2852,7 @@ function aggHubMesh(members, selfKind, selfKey) {
   let html = '';
   if (topTags.length) {
     html += `<h2>함께 찾는 키워드</h2><ul>`;
-    for (const t of topTags) html += `<li><a href="/tag/${encodeURIComponent(t)}/">#${escHtml(t)} 모아보기</a></li>`;
+    for (const t of topTags) html += HOPPA_TAG_HUB[t] ? `<li><a href="${HOPPA_TAG_HUB[t]}/">${escHtml(t)} 모아보기</a></li>` : `<li><a href="/tag/${encodeURIComponent(t)}/">#${escHtml(t)} 모아보기</a></li>`;
     html += `</ul>`;
   }
   if (regions.length) {

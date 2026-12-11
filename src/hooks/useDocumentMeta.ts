@@ -56,7 +56,14 @@ export function useDocumentMeta(title: string, description: string, ogImage?: st
 
     // Canonical link
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (canonical) {
+    // [호빠 대표 쪽 · 2026-12-11] 프리렌더가 다른 쪽으로 합친 canonical(data-nc-self = 이 주소)은 그대로 둔다
+    //   (예: /tag/장안동호빠/ → /region/장안동/hoppa/) — 덮어쓰면 구글이 렌더한 판에서 합친 canonical 이 사라진다
+    const mergedSelf = canonical?.getAttribute('data-nc-self');
+    const safeDecode = (x: string) => { try { return decodeURIComponent(x); } catch { return x; } };
+    if (canonical && mergedSelf && safeDecode(mergedSelf) === safeDecode(normalizedPath)) {
+      // 합친 canonical 유지
+    } else if (canonical) {
+      canonical.removeAttribute('data-nc-self');
       canonical.href = currentUrl;
     } else {
       canonical = document.createElement('link');
