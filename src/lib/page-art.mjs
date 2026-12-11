@@ -143,3 +143,15 @@ export const insertPageArts = (body, route) => {
   let out = body; for (const x of ins) out = out.slice(0, x.at) + x.html + out.slice(x.at);
   return out;
 };
+
+// [놀쿨 12-11 13:52 말씀] 화면 맨 위(서론) 그림 — 사람 그림 1장 + 글자 없는 분위기 그림 3장.
+// 글자 그림(가게 이름 카드)은 그림 수에 넣지 않는다. 홈 · 약관 같은 일반 쪽 · 회원 쪽은 그리지 않는다.
+const NO_TOP = /^\/(login|signup|register|my|mypage|admin|search|compare|bookmarks|favorites|notifications|settings|auth|logout|write|edit)(\/|$)/;
+export const pageTopArtOf = (route) => {
+  const k = key(route);
+  if (k === '/' || PLAIN.test(k) || NO_TOP.test(k)) return null;
+  const set = pageArtSetOf(k);
+  if (!set.length || !/(lady|host|gate|tea)-v1$/.test(set[0].file)) return null;
+  const moods = set.slice(1);
+  return { hero: set[0], moods: moods.slice(-3) };
+};
