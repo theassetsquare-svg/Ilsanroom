@@ -44,7 +44,6 @@ export default function PageTopArt() {
             })}
           </div>
         )}
-        <figcaption className="mt-1.5 text-center text-xs text-[#555]">이 쪽 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</figcaption>
       </figure>
     </section>
   );
