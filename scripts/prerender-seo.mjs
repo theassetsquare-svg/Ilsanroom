@@ -10,7 +10,7 @@ import crypto from 'crypto';
 import { execSync } from 'child_process';
 import { provinceOf, localityOf } from './lib/region-admin.mjs';
 import { ogVer, ogOwnVer, MAGAZINE_OG, pageCardOf, pageKey, pageCardAlt, adNameLine, catOgFile } from '../src/lib/venue-file-ver.mjs';
-import { pageArtOf, pageArtHtml } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
+import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
 import { isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
 import sharp from 'sharp'; // [놀쿨11-3] 첫 화면 그림(og jpg) 의 webp 축소판 생성
@@ -561,7 +561,8 @@ function writePage(routePath, meta) {
     const faqPairs = sk.faqPairs || (meta.jsonLdList || []).filter((j) => j && j['@type'] === 'FAQPage').flatMap((j) => (j.mainEntity || []).map((q) => ({ q: q.name, a: q.acceptedAnswer?.text || '' })));
     meta = { ...meta, h1, ssrBody: meta.ssrBody ? applySkeleton(type, meta.ssrBody, { ...sk, route: routePath, answer: sk.answer || meta.description || '', answerCard: meta.answerCard || '', faqPairs, catLabel: catLabelMap, venueHref, popRank: POP_RANK, next: buildNext(type, sk, routePath) }) : meta.ssrBody };
     // [이미지 · 대표님 2026-12-11 「모든 페이지 그 페이지에 맞는 이미지」] 쪽 그림(src/lib/page-art.mjs) — 첫 본문 묶음(data-skel="body") 바로 앞에 한 장
-    { const art = pageArtOf(routePath); if (art && meta.ssrBody) { const i = meta.ssrBody.search(/<(section|div)\b[^>]*data-skel="body"/); if (i >= 0) meta = { ...meta, ssrBody: meta.ssrBody.slice(0, i) + pageArtHtml(art) + meta.ssrBody.slice(i) }; } }
+    // [이미지 · 대표님 13:03 「모든 페이지 4개 이상 · 서론 하나는 무조건」] 서론 1 + 본문 중간 + 끝 모음(src/lib/page-art.mjs insertPageArts)
+    if (meta.ssrBody) meta = { ...meta, ssrBody: insertPageArts(meta.ssrBody, routePath) };
     // FAQPage JSON-LD = 화면 문답(dl) — 생성기 회전 질문과 LD 질문이 다르면 LD 를 화면 쪽으로 맞춘다(구글 「보이지 않는 콘텐츠 마크업 금지」)
     if (meta.ssrBody && Array.isArray(meta.jsonLdList)) {
       const faqBlock = (meta.ssrBody.match(/data-skel="faq"[\s\S]*?(?=<section data-skel="summary"|<nav data-skel="next"|<\/article>)/) || [''])[0];

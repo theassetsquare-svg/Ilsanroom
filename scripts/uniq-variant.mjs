@@ -79,6 +79,9 @@ function reorder(container, seed) {
   for (const n of container.children) {
     if (isShell(n)) { (/aria-label="사이트맵"/.test(n.attrs || '') ? back : front).push(n); continue; }
     const k = skel(n);
+    // [이미지 12-11 · 대표님 「서론에 하나는 무조건」] 서론 그림은 머리(답 바로 뒤)에 고정, 끝 그림 모음은 꼬리(문답 앞)에 고정 — 섞지 않는다
+    if (n.text === undefined && /\bnc-page-art-hero\b/.test(n.attrs || '')) { front.push(n); continue; }
+    if (n.text === undefined && /\bnc-art-gallery\b/.test(n.attrs || '')) { back.push(n); continue; }
     if (k === 'answer' || k === 'facts') front.push(n);
     else if (k === 'faq' || k === 'summary' || k === 'next') back.push(n);
     else rest.push(n);
