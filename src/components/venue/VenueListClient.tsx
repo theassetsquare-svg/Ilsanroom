@@ -115,7 +115,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
   };
   const activeChip = accentBg[accentColor] || accentBg.violet;
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-full border px-4 text-sm font-bold transition-colors ${active ? `${activeChip} text-white` : 'bg-white border-gray-300 text-[#222] hover:border-gray-500'}`;
+    `inline-flex items-center justify-center text-center gap-1.5 rounded-full border px-4 text-sm font-bold transition-colors ${active ? `${activeChip} text-white` : 'bg-white border-gray-300 text-[#222] hover:border-gray-500'}`;
   const countPill = (active: boolean) => `inline-block min-w-[20px] rounded-full text-xs px-1.5 ${active ? 'bg-white text-[#222]' : 'bg-gray-100 text-[#444]'}`;
 
   const visibleList = filtered.slice(0, visibleCount);
@@ -126,7 +126,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
       <div className="sticky top-0 z-[40] -mx-4 px-4 sm:mx-0 sm:px-0 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-gray-100 pt-2 pb-2 mb-3">
         {/* 1단 — 시·도 */}
         <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
-          <div className="flex items-center gap-2 pb-1 whitespace-nowrap" role="tablist" aria-label="시·도">
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-1" role="tablist" aria-label="시·도">
             <button type="button" role="tab" aria-selected={regionFilter === 'all'} onClick={() => setParam('region', 'all')} className={chip(regionFilter === 'all')} style={{ minHeight: 48 }} data-region-chip="all">
               전체 <span className={countPill(regionFilter === 'all')}>{tree.total}</span>
             </button>
@@ -148,7 +148,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
         {/* 2단 — 시·군·구 (시·도를 고르면 뜬다) */}
         {sidoNode && (sidoNode.sggs.length > 1 || sidoNode.noSgg > 0) && (
           <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto mt-1">
-            <div className="flex items-center gap-2 pb-1 whitespace-nowrap" role="tablist" aria-label={`${sidoNode.label} 시·군·구`}>
+            <div className="flex flex-wrap items-center justify-center gap-2 pb-1" role="tablist" aria-label={`${sidoNode.label} 시·군·구`}>
               <button type="button" role="tab" aria-selected={regionFilter === sidoNode.key} onClick={() => setParam('region', sidoNode.key)} className={chip(regionFilter === sidoNode.key)} style={{ minHeight: 48 }} data-region-chip={sidoNode.key}>
                 {sidoNode.label} 전체 <span className={countPill(regionFilter === sidoNode.key)}>{sidoNode.count}</span>
               </button>
@@ -162,7 +162,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
         )}
 
         {/* 정렬 칩 + 결과 수 */}
-        <div className="mt-2 flex flex-wrap items-center gap-2" role="tablist" aria-label="정렬">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="정렬">
           {SORT_KEYS.map((k) => (
             <button key={k} type="button" role="tab" aria-selected={sortKey === k} onClick={() => setParam('sort', k)} className={chip(sortKey === k)} style={{ minHeight: 48 }} data-sort-chip={k}>
               {SORT_LABELS[k]}
@@ -174,7 +174,7 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
           </span>
         </div>
         {sortKey === 'rec' && (
-          <p className="mt-1 text-xs text-[#444]">기본 = 예약담당이 있는 가게 먼저 → 인기 순위(28일 실측 · {popularity.generatedAt || '집계 전'} 기준) → 가나다</p>
+          <p className="mt-1 text-center text-xs text-[#444]">기본 = 예약담당이 있는 가게 먼저 → 인기 순위(28일 실측 · {popularity.generatedAt || '집계 전'} 기준) → 가나다</p>
         )}
       </div>
 

@@ -14,6 +14,7 @@ import PageAdBar from '@/components/venue/PageAdBar';
 import Toast from '@/components/ui/Toast';
 import { useSeoOverride } from '@/hooks/useSeoOverride';
 import PageShare from '@/components/layout/PageShare';
+import PageTopArt from '@/components/seo/PageTopArt'; // [놀쿨 12-11] 모든 쪽 맨 위 사람 그림 + 그림 3장
 
 // [놀쿨34-1 · G7] 여기 있던 Organization · WebSite JSON-LD 두 개는 뺐다.
 //   이 틀은 모든 쪽을 감싸므로, 브라우저가 그린 뒤에는 가게 쪽을 포함한 모든 쪽에 Organization 이 붙어 있었다(34-1 실측 75/75쪽 · 홈은 2개).
@@ -56,6 +57,7 @@ export default function MainLayout() {
       {/* [놀쿨34-1 · 흔들림] 본문 칸은 처음부터 첫 화면 높이 이상(min-h-screen) — 내용이 짧은 쪽에서 아래 띠·푸터가 첫 화면 안에 걸려 있다가
           프리렌더 본문(SsrArticle)이 들어올 때 밀려 내려가는 흔들림을 없앤다(사이트 안에서 옮겨 와 본문을 늦게 받는 때도 같다). 숨김 0 · 글자 변화 0. */}
       <main id="main-content" className="flex-1 min-h-screen pt-[92px] md:pt-[56px] pb-[72px] md:pb-6">
+        <PageTopArt />
         <Outlet />
         {/* [놀쿨11-2] 프리렌더 완독 뼈대 본문을 끌어안는 자리 — 크롤러와 사람이 같은 본문 */}
         <WelcomeBenefits />
