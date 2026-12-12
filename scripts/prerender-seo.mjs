@@ -1547,6 +1547,7 @@ const staticPages = [
   // Interactive pages
   { path: '/guide', title: '처음이라 긴장된다고? 이거 읽고 가면 프로다', desc: '클럽·나이트·라운지·룸·요정·호빠 6개 업종별 입문 가이드. 강남 홍대 이태원 일산 부산 드레스코드, 혼자 가도 안전한 곳, 첫방문 매너, 부킹·셀렉션 흐름까지 5분 정독 완성.' },
   { path: '/guide/ilsan-yojeong', title: '일산요정 첫 방문 가이드 — 15첩 상차림, 방 15개, 일요일 휴무까지', desc: '일산요정에 처음 가는 날 알아 둘 것만 모았다. 일산명월관요정은 마두역과 가까운 장항동 895-1 지하 1층에 있고 일요일은 쉰다. 상은 계절마다 바뀌는 15첩 궁중 상차림이고, 방은 6인부터 20인 이상까지 15개다.' }, // [놀쿨83-1 둘째 판 · 2026-11-15] 제목에 숫자(1_규칙 T7) · 「한복 접객」(업소 확인 자료 0) 뺌 · 제목 = 아래 h1 = src/pages/IlsanYojeongGuidePage.tsx TITLE
+  { path: '/rooms/gangnam', title: '강남룸 처음 잡는 날 — 역삼·선릉·논현, 어느 역에서 모일까', desc: '강남룸 자리를 처음 잡는다면 어느 역에서 모일지부터 정하세요. 강남역·신논현역·역삼역·선릉역 동선, 예약 전화에서 물어볼 다섯 가지, 청소년 출입 금지와 카드 결제 규칙까지 법 조문을 확인해 정리했습니다.' }, // [강남룸 광고문의 쪽 · 2026-12-13] 강남 룸 가게 0곳 안내 쪽 · 본문 = GANGNAM_ROOM_BODY
   { path: '/quiz', title: '클럽형인지 라운지형인지, 테스트 해봐', desc: '8문항에 답하면 나에게 맞는 나이트라이프 스타일이 8가지 유형 가운데 하나로 나옵니다. 유형마다 어울리는 가게 두 곳을 함께 보여 줍니다.' },
   { path: '/roulette', title: '고민 끝, 룰렛이 대신 골라준다', desc: '오늘 밤 어디 갈지 망설일 때 탭 한 번이면 정해집니다. 등록된 ' + OPEN_N + '곳 가운데 한 곳을 무작위로 뽑고, 다시 돌리기는 몇 번이든 됩니다.' },
   { path: '/vs', title: '어디가 더 낫냐고? 둘 중 하나만 골라 봐', desc: '강남 클럽과 홍대 클럽, 나이트와 클럽, 테이블석과 스탠딩. 일곱 가지 주제에서 하나씩 골라 보세요. 고른 것은 이 기기에만 저장됩니다.' },
@@ -1810,8 +1811,64 @@ function _parseEarlyMagazineArticles() {
 }
 const _earlyMagazineList = _parseEarlyMagazineArticles();
 
+// [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01 「강남호빠 · 강남룸 · 일산룸 … 광고문의 페이지」] /rooms/gangnam/ — 놀쿨에 강남 룸 가게가 0곳일 때의 안내 쪽.
+//   가게 소개 0(등록 가게 없음 · 꾸민 가게 0) · 역별 동선 · 예약 전 확인 · 법 조문(원문 확인 2026-12-13: 식품위생법 시행령 제21조 8호 · 청소년 보호법 제2조 5호 가목 · 같은 법 시행령 제5조 · 여신전문금융업법 제19조 1항)
+//   · 광고문의 = 쪽 카드(src/lib/venue-file-ver.mjs PAGE_CARD 「/rooms/gangnam/」 inquiry). 가게가 등록되면 이 쪽은 지역 목록 틀로 넘어간다(regionsByCategory 에 room/gangnam 이 생기면 아래 정적 쪽 줄을 뺀다).
+const GANGNAM_ROOM_FAQ = [
+  { q: '강남룸은 몇 명부터 갈 수 있나요?', a: '방 크기는 가게마다 다릅니다. 예약 전화에서 모이는 인원을 먼저 말하고 그 인원에 맞는 방이 비어 있는지 물어보면 됩니다.' },
+  { q: '강남룸에 청소년이 함께 들어갈 수 있나요?', a: '들어갈 수 없습니다. 청소년 보호법 제2조 제5호 가목과 같은 법 시행령 제5조에 따라 룸이 신고하는 두 가지 주점 영업은 모두 청소년 출입·고용금지업소입니다.' },
+  { q: '카드로 계산하겠다고 하면 거절당할 수 있나요?', a: '여신전문금융업법 제19조 제1항은 신용카드가맹점이 신용카드로 거래한다는 이유로 결제를 거절하거나 회원을 불리하게 대우하지 못한다고 정합니다.' },
+  { q: '강남 어느 역에서 모이는 게 편한가요?', a: '일행이 오는 방향에 따라 다릅니다. 분당·판교 쪽은 신분당선이 서는 강남역이나 신논현역, 수원·분당선 쪽은 선릉역, 여의도 쪽은 9호선 신논현역이 갈아타기가 적습니다.' },
+];
+const GANGNAM_ROOM_BODY = () => `<h1>강남룸 처음 잡는 날 — 역삼·선릉·논현, 어느 역에서 모일까</h1>`
+  + `<p class="ssr-answer">강남은 넓어서 같은 「강남룸」이라도 강남역 쪽인지 선릉역 쪽인지에 따라 오가는 길이 크게 달라집니다. 가게를 고르기 전에 몇 명이 어느 역에서 모일지부터 정하면 늦는 사람도, 헤매는 시간도 줄어듭니다.</p>`
+  + `<h2>강남룸은 법으로 보면 어떤 가게일까</h2>`
+  + `<p>룸은 일행끼리만 쓰는 방에서 술을 마시는 가게를 흔히 부르는 말입니다. 법은 이런 가게를 「룸」이라는 이름으로 나누지 않고 영업 종류로 나눕니다.</p>`
+  + `<p>식품위생법 시행령 제21조는 주점 영업을 둘로 나눕니다. 손님이 노래만 부를 수 있는 단란주점영업과, 접객하는 종업원을 두거나 손님이 춤까지 출 수 있는 영업입니다. 그래서 간판이 같은 「룸」이라도 가게가 어느 영업으로 신고했는지에 따라 할 수 있는 일이 다릅니다.</p>`
+  + `<h2>어느 역에서 모일지부터 — 강남 역별 동선</h2>`
+  + `<ul>`
+  + `<li><strong>강남역</strong> — 2호선과 신분당선이 만납니다. 분당·판교에서 오는 일행은 갈아타지 않고 닿습니다.</li>`
+  + `<li><strong>신논현역</strong> — 9호선과 신분당선이 섭니다. 여의도 쪽에서 9호선을 타고 오는 일행에게 편합니다.</li>`
+  + `<li><strong>논현역</strong> — 7호선과 신분당선이 섭니다. 건대·청담 쪽에서 7호선으로 옵니다.</li>`
+  + `<li><strong>역삼역</strong> — 2호선 강남역과 선릉역 사이 한 정거장입니다. 두 역 어느 쪽에서 오든 가깝습니다.</li>`
+  + `<li><strong>선릉역</strong> — 2호선과 수인분당선이 만납니다. 수원·분당선 쪽 일행이 갈아타지 않고 옵니다.</li>`
+  + `<li><strong>선정릉역 · 언주역</strong> — 9호선이 지나고, 선정릉역에는 수인분당선도 섭니다.</li>`
+  + `</ul>`
+  + `<p>일행이 각자 어디서 오는지 먼저 적어 보고, 갈아타기가 가장 적은 역을 모이는 곳으로 잡으면 됩니다. 모두 2호선을 탄다면 역삼역처럼 가운데 역이 무난합니다.</p>`
+  + `<h2>예약 전화에서 물어볼 다섯 가지</h2>`
+  + `<ol>`
+  + `<li><strong>인원에 맞는 방</strong> — 네 명과 열 명은 쓰는 방이 다릅니다. 인원을 먼저 말하세요.</li>`
+  + `<li><strong>마감 시각</strong> — 영업이 끝나는 시각은 가게와 요일마다 다릅니다.</li>`
+  + `<li><strong>결제와 영수증</strong> — 카드 결제와 영수증 발급을 미리 확인해 두면 회사 정산이 편합니다.</li>`
+  + `<li><strong>주차와 대리운전</strong> — 차를 가져간다면 주차 칸과 대리운전 부르는 곳을 물어봅니다.</li>`
+  + `<li><strong>가게 이름과 주소</strong> — 전화 받은 곳과 간판 이름·주소가 같은지 확인합니다.</li>`
+  + `</ol>`
+  + `<h2>법으로 정해진 것 두 가지</h2>`
+  + `<p><strong>청소년은 함께 못 들어갑니다.</strong> 청소년 보호법 제2조 제5호 가목과 같은 법 시행령 제5조는 위의 두 가지 주점 영업을 모두 청소년 출입·고용금지업소로 정합니다. 일행 가운데 나이가 애매해 보일 사람이 있다면 신분증을 챙기게 하세요.</p>`
+  + `<p><strong>카드 결제는 거절할 수 없습니다.</strong> 여신전문금융업법 제19조 제1항은 「신용카드가맹점은 신용카드로 거래한다는 이유로 신용카드 결제를 거절하거나 신용카드회원을 불리하게 대우하지 못한다」고 적고 있습니다.</p>`
+  + `<h2>끝나는 시간과 집에 가는 길</h2>`
+  + `<p>자정을 넘기면 지하철 막차가 끊기는 노선이 많습니다. 막차 시각은 노선과 요일마다 다르니 모이기 전에 각자 타고 갈 노선의 막차를 확인해 두세요. 택시를 부를 사람과 대리운전을 부를 사람을 미리 정해 두면 마지막에 서두를 일이 없습니다.</p>`
+  + `<h2>강남룸 사장님이라면 — 광고문의</h2>`
+  + `<p>놀쿨에는 아직 강남 룸으로 등록된 가게가 없습니다. 강남에서 룸을 운영하신다면 카톡 besta12로 문의해 주세요. 가게 이름과 주소, 직접 받는 연락처를 확인한 뒤 이 쪽에 가게를 올립니다.</p>`
+  + faqPairsDl('강남룸 자주 묻는 질문', GANGNAM_ROOM_FAQ)
+  + `<h2>함께 보면 좋은 쪽</h2><ul>`
+  + `<li><a href="/rooms/ilsan/ilsanroom/">일산룸 — 마두역 쪽 룸 한 곳 자세히</a></li>`
+  + `<li><a href="/rooms/busan-haeundae/haeundaegoguryeo/">해운대고구려 — 부산 해운대 룸</a></li>`
+  + `<li><a href="/rooms/">전국 룸 모아보기</a></li>`
+  + `<li><a href="/region/%EA%B0%95%EB%82%A8/hoppa/">강남호빠 세 곳 한 쪽에서 비교</a></li>`
+  + `<li><a href="/region/%EA%B0%95%EB%82%A8/nights/">강남 나이트 모아보기</a></li>`
+  + `<li><a href="/clubs/gangnam/">강남 클럽 모아보기</a></li>`
+  + `<li><a href="/region/%EA%B0%95%EB%82%A8/">강남 전체 가게</a></li>`
+  + `<li><a href="/magazine/ilsan-room-guide/">일산룸 처음 가는 날 읽을거리</a></li>`
+  + `<li><a href="/yojeong/ilsan/">일산요정 — 한정식 접대 자리</a></li>`
+  + `<li><a href="/tag/%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97%EB%A3%B8/">프라이빗룸 태그 모음</a></li>`
+  + `<li><a href="/guide/">업종별 첫 방문 가이드</a></li>`
+  + `</ul>`
+  + `<p>본 정보는 만 19세 이상 성인을 대상으로 한 안내입니다.</p>`;
+
 // 인터랙티브 페이지 evergreen SSR — JS 페이지지만 SEO 본문 필요
 const INTERACTIVE_PAGE_BLURBS = {
+  '/rooms/gangnam': GANGNAM_ROOM_BODY,
   '/cafe': () => `<h1>놀쿨 카페는 두 곳입니다</h1><p>1관은 처음 가는 분을 위한 정보, 2관은 다니는 분을 위한 소식입니다. 만 19세 이상만 이용합니다.</p><h2>1관 정보 — 전국 나이트클럽 정보·후기</h2><p><a href="https://cafe.naver.com/qotjsdnr?utm_source=nolcool&amp;utm_medium=cafe_page&amp;utm_campaign=hall1" target="_blank" rel="noopener">1관 정보 카페로 가기</a> — 위치·영업시간·주차·복장·가는 길을 모아 둔 곳입니다.</p><h2>2관 소식 — 전국 나이트 이벤트·소식</h2><p><a href="https://cafe.naver.com/beasunwook?utm_source=nolcool&amp;utm_medium=cafe_page&amp;utm_campaign=hall2" target="_blank" rel="noopener">2관 소식 카페로 가기</a> — 이벤트·행사·시간대 팁을 올리는 곳입니다.</p><h2>가입 3단계</h2><ol><li>카페 선택 — 처음이면 1관, 다니는 분이면 2관</li><li>가입 — 네이버 로그인 후 만 19세 확인</li><li>가입인사 한 줄 — 지역·관심 업소 한 줄이면 됩니다</li></ol><h2>등업 혜택</h2><table><thead><tr><th>등급</th><th>할 수 있는 것</th></tr></thead><tbody><tr><td>새싹</td><td>가입 즉시 글·질문</td></tr><tr><td>단골</td><td>가입 3일·방문 5·글 1·댓글 5 자동 등업 → 가이드·교통 게시판 글쓰기</td></tr><tr><td>우수·VIP</td><td>댓글왕·후기왕 후보</td></tr></tbody></table><h2>어느 카페로 갈지 한눈에</h2><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>1관</td><td>위치·영업시간·주차·복장·가는 길</td></tr><tr><td>2관</td><td>이벤트·행사·시간대 팁</td></tr><tr><td>공통</td><td>만 19세 이상 · 운영 놀쿨(nolcool.com) · 문의 카카오톡 besta12</td></tr></tbody></table><p>가짜 후기·가짜 회원은 만들지 않습니다. 운영자 글은 놀쿨 이름으로만 올립니다.</p>`,
   '/ranking': () => `<h1>인기 랭킹 TOP 20 — 28일 조회·문의 순위와 회원 투표</h1><p>리스트는 갱신일까지 28일 동안 실제 조회·전화 문의·검색 유입에 가중치를 주어 더한 점수 순서이고, 마지막으로 갱신한 날을 페이지 안에 함께 적습니다. 표본이 모자란 가게는 순위 없이 최신 등록순으로 보여 줍니다. 회원 투표는 업종마다 한 달에 한 표이고 매월 1일에 새로 시작합니다.</p><h2>업종별 카테고리</h2><ul><li>클럽 — EDM·힙합 파티</li><li>나이트 — 부킹·웨이터 운영</li><li>라운지 — 칵테일·감성 바</li><li>룸 — 프라이빗 모임</li><li>요정 — 한정식·국악</li><li>호빠 — 호스트 클럽</li></ul><h2>투표 방식</h2><p>회원만 투표할 수 있고, 계정 하나에 카테고리별로 월 1표만 집계합니다. 돈을 내도 정렬은 바뀌지 않습니다.</p><h2>지역 필터</h2><ul><li>서울 — 강남/홍대/이태원/압구정</li><li>경기 — 일산/수원/성남</li><li>광역시 — 부산/대구/광주/대전/인천/울산</li></ul><h2>업소 등록 안내</h2><p>입점과 정보 수정은 문의로 받습니다.</p>`,
   '/quiz': () => `<h1>클럽형인지 라운지형인지, 테스트 해봐</h1><p>8문항에 답하면 나한테 맞는 나이트라이프 스타일이 8가지 유형 가운데 하나로 나옵니다. 결과 화면에는 그 유형에 어울리는 가게 두 곳이 함께 나옵니다.</p><h2>퀴즈 결과 8가지 유형</h2><ul><li>ESTJ 파티 총괄 매니저 — 일정과 장소를 미리 정해 두는 타입</li><li>ESTP 자유로운 클러버 — EDM 비트에 맞춰 새벽까지 노는 타입</li><li>ENFJ 분위기 메이커 — 같이 간 사람들이 즐겁게 놀도록 이끄는 타입</li><li>ENFP 모험하는 파티피플 — 새로운 곳과 새로운 사람을 찾아다니는 타입</li><li>ISTJ 단골 VIP — 마음에 든 곳을 꾸준히 다시 찾는 타입</li><li>ISTP 쿨한 관찰자 — 조용히 음악과 술을 즐기는 타입</li><li>INFJ 감성 라운지족 — 깊은 대화가 되는 조용한 공간을 고르는 타입</li><li>INFP 감성 야행성 — 분위기 좋은 곳에서 음악에 빠지는 타입</li></ul><h2>퀴즈 항목 미리보기</h2><ul><li>금요일 밤, 에너지가 넘칠 때 당신은?</li><li>새로운 업소를 선택할 때 기준은?</li><li>춤을 출 때 당신은?</li><li>음악 장르 선택은?</li><li>이상적인 밤의 마무리는?</li></ul><h2>결과 활용 팁</h2><p>결과에 나온 두 가게부터 소개를 읽어 보세요. 친구와 같이 풀어 보고 서로 다른 유형이 나오면, 두 유형에 맞는 가게를 번갈아 가 보는 것도 방법입니다.</p>`,
@@ -1910,6 +1967,7 @@ for (const pg of staticPages) {
     // ★ Evergreen 가이드 — 업소 수와 무관하게 SEO 본문 풍부
     if (CAT_GUIDE_BLURBS[catKey]) {
       ssrBody += CAT_GUIDE_BLURBS[catKey];
+      if (catKey === 'room') ssrBody += `<h2>강남에서 룸 자리를 잡는다면</h2><p>강남은 아직 등록된 룸이 없어 <a href="/rooms/gangnam/">강남룸 처음 잡는 날 안내</a>에 강남역·역삼역·선릉역 동선과 예약 전화에서 물어볼 것을 따로 적었습니다.</p>`; // [강남룸 · 2026-12-13] 안내 쪽으로 들어오는 길(퍼널 게이트 · 홈 → 룸 → 강남룸)
     }
     // 업소 수와 무관하게 모든 카테고리 페이지 보강
     ssrBody = enrichSsr(ssrBody, pg.path, pg.title);
@@ -2074,6 +2132,7 @@ for (const pg of staticPages) {
   }
   // 일산요정 정보 가이드 — FAQPage + Restaurant(LocalBusiness) 실데이터 스키마
   // (SSR dl 문구와 동일 소스, 창작 0. 평점 없음 = venue-rating-source-gate 준수)
+  if (pg.path === '/rooms/gangnam') jsonLdList.push(faqPairsJsonLd(GANGNAM_ROOM_FAQ), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: pg.title, description: pg.desc, url: `${BASE_URL}${pg.path}/`, inLanguage: 'ko-KR', isPartOf: { '@type': 'WebSite', name: '놀쿨', url: BASE_URL } }); // [강남룸 · 2026-12-13] 화면 dl 과 같은 배열
   if (pg.path === '/guide/ilsan-yojeong') {
     const cf = ILSAN_CONFIRMED;
     jsonLdList.push(faqPairsJsonLd([
@@ -2108,7 +2167,7 @@ for (const pg of staticPages) {
   }
   const _catKeyOfPath = Object.entries(catMap).find(([, ci]) => '/' + ci.path === pg.path)?.[0];
   const _catMembers = _catKeyOfPath ? recOrder(LISTED.filter(vv => vv.cat === _catKeyOfPath)) : [];
-  writePage(pg.path, { title: pg.title, description: pg.desc, ssrBody, jsonLdList: jsonLdList.length > 0 ? jsonLdList : undefined, ogImage: pageOgImage, heroAlt: pageOgImage && _catKeyOfPath ? `${catMap[_catKeyOfPath].labelKo} 안내 카드` : undefined /* [놀쿨34-1 · G3] 업종 카드(「놀쿨 / <업종> / 전체보기」)에 그려진 그대로 */, skel: _catKeyOfPath ? hubSkel('list', _catMembers, { cat: catMap[_catKeyOfPath].labelKo, factsHeading: `${catMap[_catKeyOfPath].labelKo} 전체 ${_catMembers.length}곳` }, undefined, `${catMap[_catKeyOfPath].labelKo}${eunNeun(catMap[_catKeyOfPath].labelKo)} 전국 ${_catMembers.length}곳이 등록돼 있다.`, 'list') : (pg.path === '/guide/ilsan-yojeong' ? { type: 'guide', h1Type: 'guide', facts: { region: '일산', cat: '요정', place: '마두' } } : undefined) }); // [놀쿨11-3] 안내 쪽도 장부 사실(지역·업종·역)로 허브 링크를 받는다 → L3 내부 링크 ≥6
+  writePage(pg.path, { title: pg.title, description: pg.desc, ssrBody, jsonLdList: jsonLdList.length > 0 ? jsonLdList : undefined, ogImage: pageOgImage, heroAlt: pageOgImage && _catKeyOfPath ? `${catMap[_catKeyOfPath].labelKo} 안내 카드` : undefined /* [놀쿨34-1 · G3] 업종 카드(「놀쿨 / <업종> / 전체보기」)에 그려진 그대로 */, skel: _catKeyOfPath ? hubSkel('list', _catMembers, { cat: catMap[_catKeyOfPath].labelKo, factsHeading: `${catMap[_catKeyOfPath].labelKo} 전체 ${_catMembers.length}곳` }, undefined, `${catMap[_catKeyOfPath].labelKo}${eunNeun(catMap[_catKeyOfPath].labelKo)} 전국 ${_catMembers.length}곳이 등록돼 있다.`, 'list') : (pg.path === '/guide/ilsan-yojeong' ? { type: 'guide', h1Type: 'guide', facts: { region: '일산', cat: '요정', place: '마두' } } : pg.path === '/rooms/gangnam' ? { type: 'list', h1Type: 'list', members: [], facts: { cats: '룸', regions: '강남', stations: '강남역, 신논현역, 논현역, 역삼역, 선릉역, 선정릉역, 언주역', factsHeading: '강남룸 한눈에' }, summary: '강남룸은 모일 역부터 고르고, 예약 전화에서 인원·마감 시각·결제를 확인하면 된다. 청소년은 함께 들어갈 수 없고, 카드 결제는 거절할 수 없다.' } : undefined) }); // [놀쿨11-3] 안내 쪽도 장부 사실(지역·업종·역)로 허브 링크를 받는다 → L3 내부 링크 ≥6
   pageCount++;
 }
 console.log(`✅ 정적 페이지 ${staticPages.length}개 생성`);

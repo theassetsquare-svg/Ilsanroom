@@ -148,6 +148,7 @@ export const PAGE_CARD = {
   '/region/강남/hoppa/': { file: 'region-gangnam-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남호빠', hue: 5, google: true, variant: 'left' },
   '/region/부산 해운대/hoppa/': { file: 'region-busan-haeundae-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대호빠', hue: 190, google: true, variant: 'right' }, // split 은 보통 가게 카드와 거리 10 → right
   '/region/부산/hoppa/': { file: 'region-busan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산호빠', hue: 310, google: true, variant: 'low' },
+  '/rooms/gangnam/': { file: 'rooms-gangnam-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남룸', hue: 255, google: true, variant: 'right-low' }, // [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01] 강남 룸 가게 0곳 안내 쪽의 광고문의 카드
   // [구글72-1 · 대표님 2026-11-11 08:38 「이거두개 페이지에서 부산물나이트 따봉 전화번호 삭제하고 광고문의 카톡 besta12 로 넣어」] 부산 나이트 매거진 두 쪽 = 광고문의 카드(3줄 · 번호 0)
   //   첫 줄 = 그 쪽 주제(제목에 든 글자 그대로) · 옛 4줄 카드와 다른 새 이름(같은 이름에 다른 그림 0 — /og/* 30일 캐시) · 색조·배치를 달리 적어 서로 다른 그림
   '/magazine/busan-night-guide/': { file: 'magazine-busan-night-guide-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산 나이트 3곳', hue: 45, google: true, variant: 'mid' },
