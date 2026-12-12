@@ -38,9 +38,13 @@ try {
     INSERT INTO public._diag_verify SELECT 'pe_same_window_yesterday', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
     INSERT INTO public._diag_verify SELECT 'rum_last_24h_before', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < '${SINCE}';
     NOTIFY pgrst, 'reload schema';`);
-  await new Promise((r) => setTimeout(r, 2500));
-  const r = await fetch(`${URL_}/rest/v1/_diag_verify?select=k,v`, { headers: H });
-  for (const row of await r.json()) console.log(row.k, row.v);
+  let rows = null;
+  for (let i = 0; i < 8 && !Array.isArray(rows); i++) {
+    await new Promise((r) => setTimeout(r, 2500));
+    rows = await (await fetch(`${URL_}/rest/v1/_diag_verify?select=k,v`, { headers: H })).json();
+    if (!Array.isArray(rows)) console.log('retry', String(rows?.code || ''));
+  }
+  for (const row of rows || []) console.log(row.k, row.v);
 } finally {
   await exec('DROP TABLE IF EXISTS public._diag_verify;');
 }
