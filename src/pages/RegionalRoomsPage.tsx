@@ -80,6 +80,18 @@ export default function RegionalRoomsPage() {
     );
   }, [rooms, activePurpose]);
 
+  // [강남룸 · 2026-12-13] 등록 가게가 0곳인 지역(지금 강남) — 빈 목록 · 0곳 칸 · 거르기 단추를 그리지 않는다.
+  //   이 주소의 글은 프리렌더 안내 쪽(scripts/prerender-seo.mjs GANGNAM_ROOM_BODY)이 아래 SsrArticle 자리에 그대로 실린다.
+  if (rooms.length === 0) {
+    return (
+      <div className="bg-neon-bg">
+        <section className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+          <Breadcrumb items={[{ label: '룸', href: '/rooms' }, { label: regionKo }]} />
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-neon-bg">
       <section className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
