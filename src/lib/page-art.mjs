@@ -70,6 +70,11 @@ const THEME_MOTIFS = {
   city: ['skyline', 'bokeh', 'neon', 'beams', 'glasses'],
   magazine: ['glasses', 'bokeh', 'neon', 'disco', 'skyline'],
 };
+/* [대표님 2026-12-13 06:09 「허락했어」 · 06:00 「이미지는 모두 한국사람으로」] PC 제미나이로 만드는 한국 사람 그림 묶음(약 40장) 자리.
+ *  그림이 오면 종류별 배열에 { file, alt, caption } 를 더하기만 하면 된다 — 쪽마다 사람 그림이 분위기 그림보다 먼저 들어간다(한 쪽 안 같은 그림 0).
+ *  계획: /mnt/project-files/nolcool-art/그림_채우기_계획_2026-12-13.md (나이트 여자 8 · 룸·요정 여자 6 · 호빠 남자 8 · 클럽 8 · 라운지 4 · 매거진 6). */
+export const PEOPLE_POOL = { nights: [], rooms: [], hoppa: [], clubs: [], lounges: [], magazine: [] };
+const POOL_OF = { nights: 'nights', clubs: 'clubs', rooms: 'rooms', yojeong: 'rooms', hoppa: 'hoppa', lounges: 'lounges', city: 'nights', magazine: 'magazine' };
 const THEME_WORD = { nights: '나이트', clubs: '클럽', rooms: '룸', yojeong: '요정', hoppa: '호빠', lounges: '라운지', city: '밤거리', magazine: '밤' };
 
 /** 주소로 업종(그림 색·장면) 고르기 */
@@ -110,13 +115,19 @@ export const pageArtSetOf = (route) => {
   const own = PAGE_ART[k];
   let hero = own || null;
   if (!hero && !PLAIN.test(k)) hero = HERO[theme] || (theme === 'clubs' || theme === 'rooms' || theme === 'lounges' || theme === 'city' || theme === 'magazine' ? HERO.nights : null);
+  // 나이트 사람 그림을 다른 업종 쪽에 쓸 때 「나이트 바 앞」 설명이 틀리므로 업종 이름 없는 설명으로 바꾼다.
+  if (hero && !own && theme !== 'nights' && hero === HERO.nights) hero = { ...hero, caption: '바 앞에서 잔을 든 손님의 저녁 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' };
   // [놀쿨 12-11 14:07 말씀 「이런 이미지는 넣지말라고 … 당장삭제해」] 직접 그린 분위기 그림(잔 · 등불 · 달 · 불빛 동그라미)은 쓰지 않는다.
   // 사람 그림만 남긴다. 13일 01시 뒤 제미나이 사람 그림이 오면 여기에 더한다. moods 는 다시 쓰지 않는다.
   // [지역 키워드 7개 · 대표님 2026-12-13 03:07 「그려넣는분위기 그림도 넣어 페이지에 맞는 그림/이미지/사진이면 되는거야」] 이 쪽들은 분위기 그림을 다시 넣어 4장 이상(사람 그림 + 분위기 그림 4)
   // [대표님 2026-12-13 03:07 · 05:28 「작업안해??」] 지역 키워드 7개 쪽에서 먼저 켠 것을 홈 빼고 모든 쪽으로 넓힘 — 쪽마다 사람 그림 1 + 쪽 업종에 맞는 분위기 그림 4 = 5장(한 쪽 안 같은 그림 0).
   //   대표님 PC 제미나이 사람 그림이 오면 분위기 그림 자리를 사람 그림으로 바꾼다.
   if (k === '/') return hero ? [hero] : [];
-  return hero ? [hero, ...moods.slice(0, 4)] : moods.slice(0, 4);
+  // 사람 그림 묶음이 있으면 쪽 주소로 정한 순서대로 먼저 넣고(맨 위 그림과 같은 파일 제외), 모자란 칸만 분위기 그림으로 채운다.
+  const pool = (PEOPLE_POOL[POOL_OF[theme]] || []).filter((a) => !hero || a.file !== hero.file);
+  const people = pool.length ? Array.from({ length: Math.min(pool.length, 4) }, (_, i) => pool[(h + i) % pool.length]) : [];
+  const fill = [...people, ...moods].slice(0, 4);
+  return hero ? [hero, ...fill] : fill;
 };
 
 /** 끝 그림 모음(2열) */
