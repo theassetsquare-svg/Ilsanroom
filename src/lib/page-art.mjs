@@ -73,7 +73,19 @@ const THEME_MOTIFS = {
 /* [대표님 2026-12-13 06:09 「허락했어」 · 06:00 「이미지는 모두 한국사람으로」] PC 제미나이로 만드는 한국 사람 그림 묶음(약 40장) 자리.
  *  그림이 오면 종류별 배열에 { file, alt, caption } 를 더하기만 하면 된다 — 쪽마다 사람 그림이 분위기 그림보다 먼저 들어간다(한 쪽 안 같은 그림 0).
  *  계획: /mnt/project-files/nolcool-art/그림_채우기_계획_2026-12-13.md (나이트 여자 8 · 룸·요정 여자 6 · 호빠 남자 8 · 클럽 8 · 라운지 4 · 매거진 6). */
-export const PEOPLE_POOL = { nights: [], rooms: [], hoppa: [], clubs: [], lounges: [], magazine: [] };
+// [대표님 2026-12-13 07:03 「호빠니깐 한국남자 이미지로 넣어야지 그페이지하고 키워드에 맞는 이미지 … 지금같은 이미지는 절대로 넣지마」] 호빠 = 한국 남자 그림만.
+export const PEOPLE_POOL = {
+  nights: [],
+  rooms: [],
+  hoppa: [
+    { file: 'hoppa-man-champagne-v1', alt: '금빛 조명 바 카운터에서 샴페인 잔을 들고 웃는 남색 정장 차림 한국 남자 호스트 그림', caption: '호빠 바 카운터에서 손님과 건배하는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'hoppa-man-welcome-v1', alt: '붉은 커튼 입구에서 손짓하며 손님을 맞는 검은 정장 차림 한국 남자 그림', caption: '호빠 입구에서 처음 온 손님을 맞는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'hoppa-man-karaoke-v1', alt: '붉은 소파 룸에서 마이크를 들고 노래하는 회색 정장 차림 한국 남자 그림', caption: '호빠 룸에서 노래하며 자리를 띄우는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  clubs: [],
+  lounges: [],
+  magazine: [],
+};
 const POOL_OF = { nights: 'nights', clubs: 'clubs', rooms: 'rooms', yojeong: 'rooms', hoppa: 'hoppa', lounges: 'lounges', city: 'nights', magazine: 'magazine' };
 const THEME_WORD = { nights: '나이트', clubs: '클럽', rooms: '룸', yojeong: '요정', hoppa: '호빠', lounges: '라운지', city: '밤거리', magazine: '밤' };
 
@@ -126,7 +138,8 @@ export const pageArtSetOf = (route) => {
   // 사람 그림 묶음이 있으면 쪽 주소로 정한 순서대로 먼저 넣고(맨 위 그림과 같은 파일 제외), 모자란 칸만 분위기 그림으로 채운다.
   const pool = (PEOPLE_POOL[POOL_OF[theme]] || []).filter((a) => !hero || a.file !== hero.file);
   const people = pool.length ? Array.from({ length: Math.min(pool.length, 4) }, (_, i) => pool[(h + i) % pool.length]) : [];
-  const fill = [...people, ...moods].slice(0, 4);
+  // 사람 그림이 3장 이상이면 분위기 그림(잔 · 불빛 · 디스코 공)은 넣지 않는다 — 맨 위 그림 + 사람 그림 3장 이상 = 4장 이상.
+  const fill = hero && people.length >= 3 ? people : [...people, ...moods].slice(0, 4);
   return hero ? [hero, ...fill] : fill;
 };
 
