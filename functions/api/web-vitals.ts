@@ -27,7 +27,27 @@ interface RumPayload {
   device?: string;
 }
 
+/* 2026-12-13 — Supabase Disk IO 예산 경고 대응: 봇·다른 사이트·엉뚱한 지표는 저장하지 않음 */
+const BOT_UA_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram|googlebot|yeti|gptbot|claude|chatgpt|perplexity|headlesschrome|phantomjs|puppeteer|playwright|lighthouse|pagespeed|google-inspectiontool/i;
+const METRICS = new Set(['LCP', 'CLS', 'INP', 'FCP', 'TTFB']);
+
+function fromOurSite(req: Request): boolean {
+  const src = req.headers.get('origin') || req.headers.get('referer') || '';
+  if (!src) return false;
+  try {
+    const h = new URL(src).hostname;
+    return h === 'nolcool.com' || h.endsWith('.nolcool.com');
+  } catch {
+    return false;
+  }
+}
+
 export const onRequestPost: PagesFunction<Env> = async (context) => {
+  const ua = context.request.headers.get('user-agent') || '';
+  if (!ua || BOT_UA_RE.test(ua) || !fromOurSite(context.request)) {
+    return new Response(null, { status: 204 });
+  }
+
   let data: RumPayload;
   try {
     data = await context.request.json();
@@ -37,6 +57,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   if (!data?.metric_name || typeof data.value !== 'number') {
     return new Response('Missing fields', { status: 400 });
+  }
+  if (!METRICS.has(String(data.metric_name)) || !Number.isFinite(data.value)) {
+    return new Response(null, { status: 204 });
   }
 
   // page 길이 가드 (악성 페이로드 차단)

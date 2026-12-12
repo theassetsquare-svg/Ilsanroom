@@ -51,7 +51,23 @@ function report(metric: Metric): void {
   }
 }
 
+/* 2026-12-13 — Supabase Disk IO 예산 경고 대응.
+ * 봇·자동화·내부 호스트는 보내지 않고, 실사용자도 페이지 로드의 절반만 표본으로 보냄.
+ * (표본이어도 지표 분포는 그대로 — 데이터베이스 쓰기만 줄어듦) */
+const RUM_BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram|googlebot|yeti|gptbot|claude|chatgpt|perplexity|headlesschrome|phantomjs|puppeteer|playwright|lighthouse|pagespeed|google-inspectiontool|chrome-lighthouse/i;
+const RUM_SAMPLE_RATE = 0.5;
+
+function shouldCollect(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  if (RUM_BOT_RE.test(navigator.userAgent || '')) return false;
+  if ((navigator as Navigator & { webdriver?: boolean }).webdriver === true) return false;
+  const h = window.location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h.endsWith('.pages.dev') || h.startsWith('192.168.') || h.startsWith('10.')) return false;
+  return Math.random() < RUM_SAMPLE_RATE;
+}
+
 export async function initWebVitals(): Promise<void> {
+  if (!shouldCollect()) return;
   // 동적 import — 메인 번들 영향 0
   const { onLCP, onCLS, onINP, onFCP, onTTFB } = await import('web-vitals');
   onLCP(report);
