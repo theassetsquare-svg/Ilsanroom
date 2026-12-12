@@ -1,4 +1,5 @@
 import { Link } from '../ui/SafeLink';
+import WishBar from '../feedback/WishBar';
 
 const categoryLinks = [
   { href: '/clubs', label: '클럽' },
@@ -68,6 +69,9 @@ export default function Footer() {
   return (
     <footer style={{ backgroundColor: '#FAFAFA', borderTop: '1px solid #E5E7EB' }}>
       <div className="mx-auto max-w-[1200px] px-4 py-10">
+
+        {/* 바라는 점 · 불편한 점 — 모든 쪽에서 한 줄로 받는다 (2026-12-13) */}
+        <WishBar />
 
         {/* ★ 광고문의 배너 — 깔끔하고 세련되게 ★ */}
         <div
