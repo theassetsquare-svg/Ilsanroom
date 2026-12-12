@@ -16,7 +16,7 @@ import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
 
 const regionNames: Record<string, string> = {
   gangnam: '강남', hongdae: '홍대', itaewon: '이태원', ilsan: '일산',
-  cheongdam: '청담', geondae: '건대',
+  cheongdam: '청담', geondae: '건대', nowon: '노원', // [지역 키워드 · 2026-12-13] 노원룸 안내 쪽(가게 0곳)
 };
 
 const SIZE_TAGS = [

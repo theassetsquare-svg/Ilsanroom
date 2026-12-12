@@ -146,6 +146,8 @@ export const PAGE_CARD = {
   '/tag/건대호빠/': { file: 'tag-geondae-hoppa-card-v2-u1', kind: 'ad', shop: '건대호빠', hue: 250, google: true, variant: 'right-low' }, // split(두 줄 · 위 가운데)은 보통 가게 카드와 거리 8 → right-low
   // [구글69-1 · 대표님 2026-11-07 00:23 「강남호빠 광고문의 · 해운대호빠 광고문의 · 부산호빠 광고문의」] 지역 허브 3 = 광고문의 카드(3줄 · 번호 0 · 카톡 besta12 는 카드·본문 카드에만)
   '/region/강남/hoppa/': { file: 'region-gangnam-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남호빠', hue: 5, google: true, variant: 'left' },
+  '/rooms/nowon/': { file: 'rooms-nowon-inquiry-card-v1-u1', kind: 'inquiry', shop: '노원룸', hue: 150, google: true, variant: 'split' }, // [지역 키워드 · 2026-12-13] 노원룸 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/의정부/hoppa/': { file: 'region-uijeongbu-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '의정부호빠', hue: 320, google: true, variant: 'small-mid' }, // [지역 키워드 · 2026-12-13] 의정부호빠 안내 쪽(가게 0곳) 광고문의 카드
   '/region/부산 해운대/hoppa/': { file: 'region-busan-haeundae-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대호빠', hue: 190, google: true, variant: 'right' }, // split 은 보통 가게 카드와 거리 10 → right
   '/region/부산/hoppa/': { file: 'region-busan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산호빠', hue: 310, google: true, variant: 'low' },
   '/rooms/gangnam/': { file: 'rooms-gangnam-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남룸', hue: 255, google: true, variant: 'right-low' }, // [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01] 강남 룸 가게 0곳 안내 쪽의 광고문의 카드
