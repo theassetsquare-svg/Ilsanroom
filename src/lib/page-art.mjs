@@ -118,7 +118,7 @@ export const pageArtSetOf = (route) => {
 };
 
 // [지역 키워드 7개 · 2026-12-13] 강남호빠 · 부산호빠 · 해운대호빠 · 이태원클럽 · 홍대클럽 · 노원룸 · 의정부호빠 쪽
-const MOOD_ON = new Set(['/region/강남/hoppa/', '/region/부산/hoppa/', '/region/부산 해운대/hoppa/', '/clubs/itaewon/', '/clubs/hongdae/', '/rooms/nowon/', '/region/의정부/hoppa/']);
+const MOOD_ON = new Set(['/region/강남/hoppa/', '/region/부산/hoppa/', '/region/부산 해운대/hoppa/', '/clubs/itaewon/', '/clubs/hongdae/', '/rooms/nowon/', '/region/의정부/hoppa/', '/region/부산/clubs/', '/region/대구/clubs/', '/region/서면/clubs/', '/region/건대/clubs/', '/region/창원/hoppa/', '/region/부천/hoppa/', '/region/광주/clubs/', '/region/동탄/rooms/']); // [지역 키워드 나머지 · 2026-12-13] 묶음 1 여덟 쪽
 
 /** 끝 그림 모음(2열) */
 export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="분위기 그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">분위기 그림 모음</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽의 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;

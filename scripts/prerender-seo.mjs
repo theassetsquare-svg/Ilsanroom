@@ -10,7 +10,7 @@ import crypto from 'crypto';
 import { execSync } from 'child_process';
 import { provinceOf, localityOf } from './lib/region-admin.mjs';
 import { ogVer, ogOwnVer, MAGAZINE_OG, pageCardOf, pageKey, pageCardAlt, adNameLine, catOgFile } from '../src/lib/venue-file-ver.mjs';
-import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword-guides.mjs'; // [지역 키워드 7개 · 2026-12-13] 호빠 허브 셋 넓히기 · 노원룸 · 의정부호빠 안내 쪽
+import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword-guides.mjs'; import { hubStoryList } from './data/keyword-guides-2.mjs'; // [지역 키워드 7개 · 2026-12-13] 호빠 허브 셋 넓히기 · 노원룸 · 의정부호빠 안내 쪽
 import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
 import { isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
@@ -1969,7 +1969,7 @@ for (const pg of staticPages) {
     if (CAT_GUIDE_BLURBS[catKey]) {
       ssrBody += CAT_GUIDE_BLURBS[catKey];
       if (catKey === 'room') ssrBody += `<h2>강남에서 룸 자리를 잡는다면</h2><p>강남은 아직 등록된 룸이 없어 <a href="/rooms/gangnam/">강남룸 처음 잡는 날 안내</a>에 강남역·역삼역·선릉역 동선과 예약 전화에서 물어볼 것을 따로 적었습니다.</p>`; // [강남룸 · 2026-12-13] 안내 쪽으로 들어오는 길(퍼널 게이트 · 홈 → 룸 → 강남룸)
-      for (const g of KEYWORD_GUIDES) if (catKey === g.hubCat) ssrBody += g.hubLink; // [지역 키워드 7개] 안내 쪽으로 들어오는 길(퍼널 게이트 · 홈 → 업종 → 안내 쪽)
+      for (const g of KEYWORD_GUIDES) if (catKey === g.hubCat) ssrBody += g.hubLink; ssrBody += hubStoryList(catKey); // [지역 키워드 나머지] 가게 0곳 동네 이야기 한 묶음 // [지역 키워드 7개] 안내 쪽으로 들어오는 길(퍼널 게이트 · 홈 → 업종 → 안내 쪽)
     }
     // 업소 수와 무관하게 모든 카테고리 페이지 보강
     ssrBody = enrichSsr(ssrBody, pg.path, pg.title);

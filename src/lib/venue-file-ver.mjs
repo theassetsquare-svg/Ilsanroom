@@ -148,6 +148,14 @@ export const PAGE_CARD = {
   '/region/강남/hoppa/': { file: 'region-gangnam-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남호빠', hue: 5, google: true, variant: 'left' },
   '/rooms/nowon/': { file: 'rooms-nowon-inquiry-card-v1-u1', kind: 'inquiry', shop: '노원룸', hue: 150, google: true, variant: 'split' }, // [지역 키워드 · 2026-12-13] 노원룸 안내 쪽(가게 0곳) 광고문의 카드
   '/region/의정부/hoppa/': { file: 'region-uijeongbu-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '의정부호빠', hue: 320, google: true, variant: 'small-mid' }, // [지역 키워드 · 2026-12-13] 의정부호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부산/clubs/': { file: 'region-busan-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산클럽', hue: 200, google: true, variant: 'right' }, // [지역 키워드 나머지 · 2026-12-13] 부산클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/대구/clubs/': { file: 'region-daegu-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '대구클럽', hue: 20, google: true, variant: 'left-top' }, // [지역 키워드 나머지 · 2026-12-13] 대구클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/서면/clubs/': { file: 'region-seomyeon-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '서면클럽', hue: 260, google: true, variant: 'low' }, // [지역 키워드 나머지 · 2026-12-13] 서면클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/건대/clubs/': { file: 'region-geondae-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '건대클럽', hue: 100, google: true, variant: 'right-top' }, // [지역 키워드 나머지 · 2026-12-13] 건대클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/창원/hoppa/': { file: 'region-changwon-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '창원호빠', hue: 340, google: true, variant: 'left' }, // [지역 키워드 나머지 · 2026-12-13] 창원호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부천/hoppa/': { file: 'region-bucheon-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부천호빠', hue: 300, google: true, variant: 'right-low' }, // [지역 키워드 나머지 · 2026-12-13] 부천호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/광주/clubs/': { file: 'region-gwangju-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '광주클럽', hue: 60, google: true, variant: 'left-low' }, // [지역 키워드 나머지 · 2026-12-13] 광주클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/동탄/rooms/': { file: 'region-dongtan-rooms-inquiry-card-v1-u1', kind: 'inquiry', shop: '동탄룸', hue: 180, google: true, variant: 'small' }, // [지역 키워드 나머지 · 2026-12-13] 동탄룸 안내 쪽(가게 0곳) 광고문의 카드
   '/region/부산 해운대/hoppa/': { file: 'region-busan-haeundae-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대호빠', hue: 190, google: true, variant: 'right' }, // split 은 보통 가게 카드와 거리 10 → right
   '/region/부산/hoppa/': { file: 'region-busan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산호빠', hue: 310, google: true, variant: 'low' },
   '/rooms/gangnam/': { file: 'rooms-gangnam-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남룸', hue: 255, google: true, variant: 'right-low' }, // [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01] 강남 룸 가게 0곳 안내 쪽의 광고문의 카드
