@@ -113,12 +113,11 @@ export const pageArtSetOf = (route) => {
   // [놀쿨 12-11 14:07 말씀 「이런 이미지는 넣지말라고 … 당장삭제해」] 직접 그린 분위기 그림(잔 · 등불 · 달 · 불빛 동그라미)은 쓰지 않는다.
   // 사람 그림만 남긴다. 13일 01시 뒤 제미나이 사람 그림이 오면 여기에 더한다. moods 는 다시 쓰지 않는다.
   // [지역 키워드 7개 · 대표님 2026-12-13 03:07 「그려넣는분위기 그림도 넣어 페이지에 맞는 그림/이미지/사진이면 되는거야」] 이 쪽들은 분위기 그림을 다시 넣어 4장 이상(사람 그림 + 분위기 그림 4)
-  if (MOOD_ON.has(k)) return hero ? [hero, ...moods.slice(0, 4)] : moods.slice(0, 4);
-  return hero ? [hero] : [];
+  // [대표님 2026-12-13 03:07 · 05:28 「작업안해??」] 지역 키워드 7개 쪽에서 먼저 켠 것을 홈 빼고 모든 쪽으로 넓힘 — 쪽마다 사람 그림 1 + 쪽 업종에 맞는 분위기 그림 4 = 5장(한 쪽 안 같은 그림 0).
+  //   대표님 PC 제미나이 사람 그림이 오면 분위기 그림 자리를 사람 그림으로 바꾼다.
+  if (k === '/') return hero ? [hero] : [];
+  return hero ? [hero, ...moods.slice(0, 4)] : moods.slice(0, 4);
 };
-
-// [지역 키워드 7개 · 2026-12-13] 강남호빠 · 부산호빠 · 해운대호빠 · 이태원클럽 · 홍대클럽 · 노원룸 · 의정부호빠 쪽
-const MOOD_ON = new Set(['/region/강남/hoppa/', '/region/부산/hoppa/', '/region/부산 해운대/hoppa/', '/clubs/itaewon/', '/clubs/hongdae/', '/rooms/nowon/', '/region/의정부/hoppa/']);
 
 /** 끝 그림 모음(2열) */
 export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="분위기 그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">분위기 그림 모음</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽의 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
