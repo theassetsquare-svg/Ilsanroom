@@ -6,7 +6,6 @@ import { getHookingTitle, getHookingDescription } from '@/lib/seo-hooks';
 import { getVenueOgImageBySlug } from '@/lib/og-image';
 import { pageCardOf, pageCardJpg } from '@/lib/venue-file-ver'; // [나머지86-1] 쪽 카드 표 — 광고 카드가 걸린 나이트 쪽은 og:image 도 그 카드(프리렌더 withPageCard · VenueHero 첫 그림과 같은 파일)
 import { getVenueBySlug, getRelatedVenues } from '@/data/venues';
-import { Link } from '@/components/ui/SafeLink';
 
 const defaultFaqs = (name: string) => [
   { question: `소셜 댄스 초보자도 ${name}에 갈 수 있나요?`, answer: `물론입니다. 나이트클럽에는 초보자를 위한 간단한 스텝을 알려주는 분위기가 자연스럽게 형성되어 있습니다. 지르박·부르스 같은 기본 스텝만 알아도 충분히 즐길 수 있으며, 현장에서 배우는 분도 많습니다.` },
@@ -126,19 +125,6 @@ function DaejeonSevenFixedBar() {
   );
 }
 
-/* 답십리 나이트 상호 링크 카드 (대표 지시 2026-08-22): 돈텔마마 ↔ 미라클 양방향, 내부 링크 = 같은 탭 */
-function DapsimniCrossLinkCard({ to, title, desc }: { to: string; title: string; desc: string }) {
-  return (
-    <Link
-      to={to}
-      className="block w-full max-w-[480px] mx-auto rounded-2xl border border-neon-border bg-neon-surface p-5 transition hover:border-neon-primary/50"
-    >
-      <p className="text-sm font-bold text-neon-text">{title}</p>
-      <p className="mt-1 text-xs text-neon-text-muted">{desc}</p>
-    </Link>
-  );
-}
-
 export default function NightDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const venue = getVenueBySlug(slug!);
@@ -151,23 +137,9 @@ export default function NightDetailPage() {
   if (!valid || !venue) return <Navigate to="/404" replace />;
   const related = getRelatedVenues(venue, 6);
 
-  const isDapsimnri = slug === 'dapsimnidontellmamanight';
   const isDaejeonSeven = slug === 'daejeonsevennight';
-  const isDapsimnriMiracle = slug === 'dapsimnimiraclenight';
 
-  const topContent = isDapsimnri
-    ? (
-      <DapsimniCrossLinkCard
-        to="/nights/dapsimnimiraclenight"
-        title="답십리미라클나이트로 재오픈 — 새 소식은 여기서"
-        desc="잠시 영업을 쉰 뒤 미라클이라는 새 이름으로 2026년 8월 13일 고미술로 99에서 다시 문을 열었다"
-      />
-    )
-    : isDapsimnriMiracle
-      ? undefined // [대표님 2026-12-11 11:28] 미라클 쪽에는 옛 이름 안내 카드를 두지 않는다
-      : isDaejeonSeven
-        ? <DaejeonSevenHeaderSection />
-        : undefined;
+  const topContent = isDaejeonSeven ? <DaejeonSevenHeaderSection /> : undefined;
 
   return (
     <>

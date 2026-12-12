@@ -423,8 +423,6 @@ if (stage === '최종') {
   ck('지시 G6 「정보 확인: YYYY-MM-DD 1곳 · 확인일 값 없으면 표기하지 않음」 — 93쪽 1곳 · 374쪽 0', (() => { const c = pages.map((p) => [...strip(bodyOf(p.html)).matchAll(/정보 확인\s*:\s*(\d{4}-\d{2}-\d{2})/g)].length); return c.filter((n) => n === 1).length === 93 && c.every((n) => n <= 1); })());
   ck('지시 G6 「다른 날짜 최소」 — 빌드 날짜 문구 0 · 고정 날짜 메타 0', pages.every((p) => !/콘텐츠 최근 갱신|citation_publication_date/.test(p.html)));
   ck('지시 G6 「dateModified·lastmod 는 내용 diff 가 있는 쪽만」 — 날짜 메타·매거진 수정일 = lastmod(게이트 G6 0)', gate.every((g) => !g.block.some((b) => b.startsWith('G6'))));
-  const cj = pages.find((p) => p.enc === '/nights/cheongjudontellmamanight');
-  ck('지시 「청주돈텔마마 쪽: 광고문의 카드 · 본문 전화 0 확인」', !!cj && !/href="tel:/.test(cj.html) && !ldsOf(cj.html).some((x) => x.telephone) && !/01[016789]-\d{3,4}-\d{4}/.test(strip(bodyOf(cj.html))) && /cheongjudontellmamanight-v8\.jpg/.test(metaOf(cj.html, 'og:image')) && (!BASE || git('diff', '--quiet', 'origin/main', '--', 'public/og/cheongjudontellmamanight-v8.jpg') !== null));
   ck('지시 「page-gate 에 검사 줄 추가: G2·G3·G4·G7·G6」', (() => { const pg = rd('scripts/page-gate.mjs'); return ['G2 ', 'G3 ', 'G4 ', 'G6 ', 'G7 '].every((k) => pg.includes('`' + k) || pg.includes("'" + k)); })());
   ck('지시 「주소 불변」 — 사이트맵 주소 고치기 전과 같음', BASE && ex(path.join(BASE, 'sitemap.xml')) ? (() => { const a = new Set(pagesOf(BASE).map((p) => p.enc)), b = new Set(pages.map((p) => p.enc)); return a.size === b.size && [...a].every((u) => b.has(u)); })() : null);
   ck('지시 「네이버 0」 — dist 에 네이버 수집·요청 코드 0', pages.every((p) => !/searchadvisor\.naver|naver\.com\/[^"'\s]*(request|submit)/i.test(p.html)));

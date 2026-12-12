@@ -135,7 +135,6 @@ async function main() {
     'https://nolcool.com/rooms/ilsan/ilsanroom/',
     'https://nolcool.com/clubs/gangnam/gangnamclub-race/',
     'https://nolcool.com/rooms/busan-haeundae/haeundaegoguryeo/',
-    'https://nolcool.com/nights/ansandontellmamanight/',
   ];
   for (const u of sampleUrls) {
     await inspectUrl(token, u);
