@@ -102,6 +102,10 @@ export default function RegionCategoryPage() {
     `${decodedRegion} ${catKo}, ${decodedRegion} ${catKo} 추천, ${decodedRegion} 나이트라이프`
   );
 
+  // [지역 키워드 · 2026-12-13] 등록 가게가 0곳인 지역×업종(지금 의정부 호빠) — 「0곳 · 없습니다」를 그리지 않는다.
+  //   이 주소의 글은 프리렌더 안내 쪽(scripts/data/keyword-guides.mjs)이 SsrArticle 자리에 그대로 실린다.
+  if (filtered.length === 0) return <div className="mx-auto max-w-4xl px-4 py-8" />;
+
   const hubAd = HUB_AD_BY_ROUTE[`/region/${encodeURIComponent(decodedRegion)}/${category || ''}`];
 
   return (
