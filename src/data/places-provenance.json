@@ -189,18 +189,6 @@
     ],
     "fetchedAt": "2026-06-22"
   },
-  "dapsimnidontellmamanight": {
-    "source": "google_places",
-    "place_id": "ChIJr5ysXwClfDURerscH8zHpG8",
-    "matchedName": "돈텔마마",
-    "fields": [
-      "address",
-      "openHours",
-      "nearbyStation",
-      "geo"
-    ],
-    "fetchedAt": "2026-06-22"
-  },
   "yeongdeungpoterminalnight": {
     "source": "google_places",
     "place_id": "ChIJlYoSrvyefDURxK4rSOMQjN8",
@@ -457,17 +445,6 @@
     "fields": [
       "address",
       "nearbyStation",
-      "geo"
-    ],
-    "fetchedAt": "2026-06-22"
-  },
-  "cheongjudontellmamanight": {
-    "source": "google_places",
-    "place_id": "ChIJAYLZOcAnZTURXS6FIWiEfKY",
-    "matchedName": "청주돈텔마마나이트",
-    "fields": [
-      "address",
-      "openHours",
       "geo"
     ],
     "fetchedAt": "2026-06-22"
@@ -785,18 +762,6 @@
     "source": "google_places",
     "place_id": "ChIJGe81ITZ9ezURwfR5-k4Iuc4",
     "matchedName": "고래나이트클럽",
-    "fields": [
-      "address",
-      "openHours",
-      "nearbyStation",
-      "geo"
-    ],
-    "fetchedAt": "2026-06-23"
-  },
-  "ansandontellmamanight": {
-    "source": "google_places",
-    "place_id": "ChIJ6Z5G_uNvezUR39vHP0GEJes",
-    "matchedName": "돈텔마마슈퍼나이트클럽",
     "fields": [
       "address",
       "openHours",

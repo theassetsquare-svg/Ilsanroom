@@ -53,7 +53,6 @@ const SAMPLE_PATHS = [
   '/tonight', '/weekend', '/budget', '/occasion',
   '/rooms/ilsan/ilsanroom/',
   '/clubs/gangnam/gangnamclub-race/',
-  '/nights/ansandontellmamanight/',
   '/lounges/apgujeongcodelounge/',
   '/hoppa/gangnamhoppa-royal/',
   '/yojeong/ilsan/ilsanmyeongwolgwanyojeong/',

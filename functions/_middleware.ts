@@ -38,11 +38,35 @@ const REMOVED_OG_SHA16 = new Set<string>([
   'a0c8c0fa75105c5f', '94f940df2bc088ff', 'b7fb94b3bad2e47d', 'b22e995d6e96e154',
   '522d0186fbf3c87d', 'a41955e6f4453c58', '42fd0dbb0d0c0658', 'e2ec01a3da2f2b76',
   'f9b5ce4c97d91389', '97e718e8fbb66278', '8151b1ec89bf9ced', '25e5a4cc363a7df6',
+  // [놀쿨 · 대표님 2026-12-11 「옛 이름 나이트 전부 삭제」] 지운 세 쪽의 옛 카드 그림(17 주소)
+  '0b52baba1043f62e', '2b3759f8fa0be987', '701c66c57516ec48', '72b82772fd2d09a6',
+  'e2276fe303d75f2e', 'b19ffacf1b32d9d7', 'acf78725774f3caf', '2bc80f77de4af047',
+  'ca28bb58e8c01119', '1733fa1721ace752', '01c8172770806cea', '6ed50335eccdbf53',
+  '9a70de0a3958ff80', 'afbc5140879c636a', 'f548d113cf728bdb',
+]);
+
+// [놀쿨 · 대표님 2026-12-11 「옛 이름 나이트 전부 삭제」] 지운 가게 쪽 주소는 404 로 답한다(301 아님).
+//   SPA 마지막 줄(/* → index.html 200) 때문에 지운 쪽이 200 빈 화면으로 남지 않게 막는다. 주소 글자 대신 SHA-256 앞 16자리.
+const REMOVED_PAGE_SHA16 = new Set<string>([
+  '2b39dc3c89570822', '0363cad83227ac70', '92180b25724ea56b', '0fa610d6dd3a2643',
+  '951131086665e968', 'abec58c83b544d25', 'cc58d95c4fe4e415', 'b4e01391919658da',
+  '225021f07301d5c8', '1934256cc7af1ab2', '060e7f98dde6412c', 'ff8280b133c29546',
+  '85320603f76a2e7c', '0bc31183e36207e0', 'b6af70d2c8c1d08e',
 ]);
 
 async function sha16(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(digest).slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function isRemovedPage(pathname: string): Promise<boolean> {
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    // 깨진 퍼센트 인코딩은 그대로 견준다
+  }
+  return REMOVED_PAGE_SHA16.has(await sha16(path));
 }
 
 async function isRemovedOg(pathname: string): Promise<boolean> {
@@ -73,6 +97,26 @@ export const onRequest: PagesFunction = async (context) => {
     return new Response('Not Found', {
       status: 404,
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+
+  // 지운 가게 쪽 → 404(사이트의 404 쪽 내용, 검색에서 빠지게 noindex)
+  if (await isRemovedPage(url.pathname)) {
+    let body: BodyInit = 'Not Found';
+    let type = 'text/plain; charset=utf-8';
+    try {
+      const env = context.env as { ASSETS?: { fetch: (r: Request | string) => Promise<Response> } };
+      const page = env.ASSETS ? await env.ASSETS.fetch(new URL('/404.html', url.origin).toString()) : null;
+      if (page && page.ok) {
+        body = await page.text();
+        type = 'text/html; charset=utf-8';
+      }
+    } catch {
+      // 404 쪽을 못 읽으면 글자로 답한다
+    }
+    return new Response(body, {
+      status: 404,
+      headers: { 'content-type': type, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
     });
   }
 

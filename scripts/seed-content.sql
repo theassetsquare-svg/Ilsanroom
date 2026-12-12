@@ -125,20 +125,6 @@ INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, i
 독산 나이트 중에 독산동국빈관나이트이 무난하고 좋음.', NULL, NULL, 24, 116, false, '2026-04-09T05:11:04.964Z', '2026-04-09T05:11:04.964Z');
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '독산동국빈관나이트 가보신 분?', '독산에서 나이트 가보려고 하는데 독산동국빈관나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 11, 211, false, '2026-04-19T18:29:40.850Z', '2026-04-19T18:29:40.850Z');
 
--- ── 답십리돈텔마마나이트 (답십리 나이트) ──
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '답십리돈텔마마나이트 첫 방문 후기', '답십리에서 나이트 찾다가 답십리돈텔마마나이트 갔는데 진짜 괜찮았음. 댄스홀, 라이브 음악 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 천사 실장한테 자리 안내받았는데 센스있더라. 다음 주말에 또 갈 예정.', 'dapsimnidontellmamanight', 5, 34, 228, false, '2026-04-03T16:49:23.806Z', '2026-04-03T16:49:23.806Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '금토 밤 답십리돈텔마마나이트 다녀왔습니다', '친구가 답십리돈텔마마나이트 추천해줘서 토요일에 갔는데 사람 꽤 많더라. 답십리 쪽에서는 여기가 젤 유명한 듯. 음악은 트로트 위주인데 올드팝도 섞어주니까 다양하게 즐길 수 있었음. 댄스 플로어 크기도 적당하고 조명도 좋았음. 주차는 좀 일찍 가야 자리 있을듯.', 'dapsimnidontellmamanight', 4, 29, 113, false, '2026-04-23T23:58:12.632Z', '2026-04-23T23:58:12.632Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '답십리 나이트 비교해봤는데', '답십리에서 나이트 3군데 돌아봤는데 답십리돈텔마마나이트이 제일 나았음. 시설도 깨끗하고 음향도 좋고. 특히 밴드 실력이 다름. 스텝 잘 못 춰도 분위기에 취해서 그냥 몸이 움직여짐ㅋㅋ 혼자 온 사람도 꽤 많아서 부담없이 갈 수 있음.', 'dapsimnidontellmamanight', 5, 20, 246, false, '2026-04-06T12:30:50.379Z', '2026-04-06T12:30:50.379Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('tips', '답십리돈텔마마나이트 처음 가는 분들 팁', '답십리돈텔마마나이트 몇 번 가봤는데 알게 된 것들 공유함.
-
-1. 주말은 10시 이후가 피크
-2. 깔끔한 캐주얼이면 충분
-3. 택시 타고 가는 게 편함
-4. 혼자 가도 전혀 어색하지 않음
-
-답십리 나이트 중에 답십리돈텔마마나이트이 무난하고 좋음.', NULL, NULL, 34, 74, false, '2026-04-09T00:25:07.483Z', '2026-04-09T00:25:07.483Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '답십리돈텔마마나이트 가보신 분?', '답십리에서 나이트 가보려고 하는데 답십리돈텔마마나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 31, 129, false, '2026-04-16T00:23:05.629Z', '2026-04-16T00:23:05.629Z');
-
 -- ── 강서나이트 (강서 나이트) ──
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '강서나이트 첫 방문 후기', '강서에서 나이트 찾다가 강서나이트 갔는데 진짜 괜찮았음. 댄스홀, 라이브 음악 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 다음 주말에 또 갈 예정.', 'gangseonight', 5, 21, 208, false, '2026-04-11T09:42:10.384Z', '2026-04-11T09:42:10.384Z');
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '금토 밤 강서나이트 다녀왔습니다', '친구가 강서나이트 추천해줘서 토요일에 갔는데 사람 꽤 많더라. 강서 쪽에서는 여기가 젤 유명한 듯. 음악은 트로트 위주인데 올드팝도 섞어주니까 다양하게 즐길 수 있었음. 댄스 플로어 크기도 적당하고 조명도 좋았음. 주차는 좀 일찍 가야 자리 있을듯.', 'gangseonight', 4, 15, 185, false, '2026-03-30T15:41:00.853Z', '2026-03-30T15:41:00.853Z');
@@ -475,20 +461,6 @@ INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, i
 안산 나이트 중에 안산히트나이트이 무난하고 좋음.', NULL, NULL, 10, 220, false, '2026-04-27T16:52:28.004Z', '2026-04-27T16:52:28.004Z');
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '안산히트나이트 가보신 분?', '안산에서 나이트 가보려고 하는데 안산히트나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 8, 146, false, '2026-04-27T17:47:50.079Z', '2026-04-27T17:47:50.079Z');
 
--- ── 안산돈텔마마나이트 (안산 나이트) ──
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '안산돈텔마마나이트 첫 방문 후기', '안산에서 나이트 찾다가 안산돈텔마마나이트 갔는데 진짜 괜찮았음. 댄스홀 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 다음 주말에 또 갈 예정.', 'ansandontellmamanight', 5, 10, 174, false, '2026-04-26T03:59:27.884Z', '2026-04-26T03:59:27.884Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '금토 밤 안산돈텔마마나이트 다녀왔습니다', '친구가 안산돈텔마마나이트 추천해줘서 토요일에 갔는데 사람 꽤 많더라. 안산 쪽에서는 여기가 젤 유명한 듯. 음악은 트로트 위주인데 올드팝도 섞어주니까 다양하게 즐길 수 있었음. 댄스 플로어 크기도 적당하고 조명도 좋았음. 주차는 좀 일찍 가야 자리 있을듯.', 'ansandontellmamanight', 4, 30, 228, false, '2026-04-09T18:01:54.748Z', '2026-04-09T18:01:54.748Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '안산 나이트 비교해봤는데', '안산에서 나이트 3군데 돌아봤는데 안산돈텔마마나이트이 제일 나았음. 시설도 깨끗하고 음향도 좋고. 특히 밴드 실력이 다름. 스텝 잘 못 춰도 분위기에 취해서 그냥 몸이 움직여짐ㅋㅋ 혼자 온 사람도 꽤 많아서 부담없이 갈 수 있음.', 'ansandontellmamanight', 5, 31, 105, false, '2026-04-14T18:53:20.024Z', '2026-04-14T18:53:20.024Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('tips', '안산돈텔마마나이트 처음 가는 분들 팁', '안산돈텔마마나이트 몇 번 가봤는데 알게 된 것들 공유함.
-
-1. 주말은 10시 이후가 피크
-2. 깔끔한 캐주얼이면 충분
-3. 택시 타고 가는 게 편함
-4. 혼자 가도 전혀 어색하지 않음
-
-안산 나이트 중에 안산돈텔마마나이트이 무난하고 좋음.', NULL, NULL, 9, 144, false, '2026-04-27T08:15:56.572Z', '2026-04-27T08:15:56.572Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '안산돈텔마마나이트 가보신 분?', '안산에서 나이트 가보려고 하는데 안산돈텔마마나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 28, 214, false, '2026-04-05T01:22:52.980Z', '2026-04-05T01:22:52.980Z');
-
 -- ── 천안스타돔나이트 (천안 나이트) ──
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '천안스타돔나이트 첫 방문 후기', '천안에서 나이트 찾다가 천안스타돔나이트 갔는데 진짜 괜찮았음. 댄스홀 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 다음 주말에 또 갈 예정.', 'cheonanstardomnight', 5, 9, 227, false, '2026-04-01T13:04:18.820Z', '2026-04-01T13:04:18.820Z');
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '금토 밤 천안스타돔나이트 다녀왔습니다', '친구가 천안스타돔나이트 추천해줘서 토요일에 갔는데 사람 꽤 많더라. 천안 쪽에서는 여기가 젤 유명한 듯. 음악은 트로트 위주인데 올드팝도 섞어주니까 다양하게 즐길 수 있었음. 댄스 플로어 크기도 적당하고 조명도 좋았음. 주차는 좀 일찍 가야 자리 있을듯.', 'cheonanstardomnight', 4, 12, 103, false, '2026-03-31T20:18:55.520Z', '2026-03-31T20:18:55.520Z');
@@ -572,20 +544,6 @@ INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, i
 
 대전 나이트 중에 대전한국관나이트이 무난하고 좋음.', NULL, NULL, 29, 52, false, '2026-03-30T06:12:20.611Z', '2026-03-30T06:12:20.611Z');
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '대전한국관나이트 가보신 분?', '대전에서 나이트 가보려고 하는데 대전한국관나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 21, 126, false, '2026-04-06T03:16:09.034Z', '2026-04-06T03:16:09.034Z');
-
--- ── 청주돈텔마마나이트 (청주 나이트) ──
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '청주돈텔마마나이트 첫 방문 후기', '청주에서 나이트 찾다가 청주돈텔마마나이트 갔는데 진짜 괜찮았음. 댄스홀 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 다음 주말에 또 갈 예정.', 'cheongjudontellmamanight', 5, 23, 164, false, '2026-04-28T07:59:24.799Z', '2026-04-28T07:59:24.799Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '금토 밤 청주돈텔마마나이트 다녀왔습니다', '친구가 청주돈텔마마나이트 추천해줘서 토요일에 갔는데 사람 꽤 많더라. 청주 쪽에서는 여기가 젤 유명한 듯. 음악은 트로트 위주인데 올드팝도 섞어주니까 다양하게 즐길 수 있었음. 댄스 플로어 크기도 적당하고 조명도 좋았음. 주차는 좀 일찍 가야 자리 있을듯.', 'cheongjudontellmamanight', 4, 25, 240, false, '2026-04-03T13:13:41.526Z', '2026-04-03T13:13:41.526Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '청주 나이트 비교해봤는데', '청주에서 나이트 3군데 돌아봤는데 청주돈텔마마나이트이 제일 나았음. 시설도 깨끗하고 음향도 좋고. 특히 밴드 실력이 다름. 스텝 잘 못 춰도 분위기에 취해서 그냥 몸이 움직여짐ㅋㅋ 혼자 온 사람도 꽤 많아서 부담없이 갈 수 있음.', 'cheongjudontellmamanight', 5, 12, 216, false, '2026-04-04T01:12:00.126Z', '2026-04-04T01:12:00.126Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('tips', '청주돈텔마마나이트 처음 가는 분들 팁', '청주돈텔마마나이트 몇 번 가봤는데 알게 된 것들 공유함.
-
-1. 주말은 10시 이후가 피크
-2. 깔끔한 캐주얼이면 충분
-3. 택시 타고 가는 게 편함
-4. 혼자 가도 전혀 어색하지 않음
-
-청주 나이트 중에 청주돈텔마마나이트이 무난하고 좋음.', NULL, NULL, 26, 155, false, '2026-04-20T08:21:40.692Z', '2026-04-20T08:21:40.692Z');
-INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('discussion', '청주돈텔마마나이트 가보신 분?', '청주에서 나이트 가보려고 하는데 청주돈텔마마나이트 어떤지 아시는 분 계신가요? 처음이라 좀 긴장되는데 혼자 가도 괜찮을까요? 분위기랑 사람들 매너 어떤지 알려주시면 감사하겠습니다.', NULL, NULL, 30, 218, false, '2026-03-30T11:08:43.690Z', '2026-03-30T11:08:43.690Z');
 
 -- ── 청주호박나이트 (청주 나이트) ──
 INSERT INTO posts (category, title, content, venue_slug, rating, likes, views, is_pinned, created_at, updated_at) VALUES ('reviews', '청주호박나이트 첫 방문 후기', '청주에서 나이트 찾다가 청주호박나이트 갔는데 진짜 괜찮았음. 댄스홀 이런 특징이 있어서 분위기가 딱 내 스타일이었음. 밴드 라이브 퀄리티가 생각보다 높아서 놀람. 처음이라 좀 쭈뼛거렸는데 옆 테이블 분이 먼저 말 걸어줘서 금방 적응함. 다음 주말에 또 갈 예정.', 'cheongjuhobaknight', 5, 30, 170, false, '2026-04-26T23:05:06.899Z', '2026-04-26T23:05:06.899Z');
