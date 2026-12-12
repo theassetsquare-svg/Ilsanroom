@@ -1,3 +1,4 @@
+import { STORY_ORDER_PATHS, storyKey } from './data/keyword-guides.mjs';
 /**
  * [플랫폼 트랙 P · 설계도 14장] 페이지 고유 레이아웃 변형 엔진 — prerender-seo.mjs 가 쓴다.
  *   - 글(문장·숫자·제목·URL)은 한 글자도 바꾸지 않는다. 마크업(섹션 순서·요소 형태·클래스 토큰·페이지별 CSS)만 바꾼다.
@@ -71,7 +72,7 @@ function firstTextIs(node, re) { return re.test(serialize(node).replace(/<[^>]+>
 
 /* ── 1) 섹션 순서 ── */
 /* article/main 바로 아래 자식들을 「머리(고정)·몸통(섞음)·꼬리(고정)」로 나눠 몸통만 씨앗 순서로 */
-function reorder(container, seed) {
+function reorder(container, seed, keepOrder = false) {
   // 껍데기(건너뛰기 링크·카테고리 nav → 맨 앞 / 사이트맵 footer → 맨 뒤)는 자리 고정
   const front = [], back = [], rest = [];
   // [놀쿨11-2] 완독 뼈대 — data-skel="answer|facts" 는 머리, "faq|summary|next" 는 꼬리로 고정, "body" 조각만 섞는다
@@ -101,7 +102,8 @@ function reorder(container, seed) {
     if (cur) cur.push(n); else groups.push([n]);
   }
   if (groups.length < 2) { container.children = front.concat(kids, back); return; }
-  const shuffled = shuffle(groups, seed);
+  // [지역 키워드 7개 · 대표님 03:38 「놀러오게 글을 재미있게」] 이야기로 읽히는 쪽은 글 순서를 지킨다(장면이 뒤섞이면 이야기가 안 된다)
+  const shuffled = keepOrder ? groups : shuffle(groups, seed);
   container.children = front.concat(kids.slice(0, i), shuffled.flat(), kids.slice(j), back);
 }
 
@@ -144,7 +146,8 @@ export function transformSsr(ssrBody, routePath) {
   const walk = (n) => { if (n.text !== undefined) return; if (n.tag === 'article' || n.tag === 'main') containers.push(n); n.children.forEach(walk); };
   walk(root);
   if (!containers.length) containers.push(root);
-  for (const c of containers) reorder(c, seed);
+  const keepOrder = STORY_ORDER_PATHS.has(storyKey(routePath));
+  for (const c of containers) reorder(c, seed, keepOrder);
   reshape(root, seed, []);
   tokenize(root, pageId(routePath), { n: 0 }, 0);
   return serialize(root);
