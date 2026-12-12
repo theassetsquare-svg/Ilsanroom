@@ -16,7 +16,7 @@ export default function PricingCTA({ planId, label, highlighted }: { planId: str
     return (
       <div className="mt-auto">
         <a
-          href="/onboarding"
+          href="/onboarding/"
           className="block rounded-xl px-6 py-3 text-center text-sm font-semibold border border-neutral-600 text-neon-text hover:bg-neon-surface-2 transition-colors"
           style={{ minHeight: 48 }}
         >
@@ -29,7 +29,7 @@ export default function PricingCTA({ planId, label, highlighted }: { planId: str
   return (
     <div className="mt-auto space-y-2">
       <a
-        href="/onboarding"
+        href="/onboarding/"
         className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-colors"
         style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
       >

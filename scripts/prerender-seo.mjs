@@ -14,6 +14,7 @@ import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword
 import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
 import { isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
+import { slashLdUrls } from '../src/lib/slash-path.mjs'; // [상위89-1 · 2026-12-13] 구조화 데이터 안 우리 주소 끝 `/` — 끝 `/` 없는 주소는 308 로 한 번 더 돈다(서치콘솔 크롤링 통계 301 답 28%)
 import sharp from 'sharp'; // [놀쿨11-3] 첫 화면 그림(og jpg) 의 webp 축소판 생성
 
 const DIST = path.resolve('dist');
@@ -341,8 +342,9 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
 
   // ★ JSON-LD 구조화 데이터 삽입 (AI 검색 크롤러용) — [놀쿨12-2 · P4] 머리(head)의 이 블록들은 첫 쪽 것 — 사이트 안에서 다른 쪽으로 옮기면 React(MainLayout SsrPageLdCleaner)가 지운다
   if (jsonLdList && jsonLdList.length > 0) {
+    // [상위89-1 · 2026-12-13] 우리 주소(https://nolcool.com/…)는 끝 `/` 를 붙여 내보낸다 — 뿌리 · 파일 · /api/ · 쿼리 뒤는 그대로(src/lib/slash-path.mjs)
     const jsonLdHtml = jsonLdList.map(data =>
-      `<script type="application/ld+json">${JSON.stringify(data)}</script>`
+      `<script type="application/ld+json">${JSON.stringify(slashLdUrls(data, BASE_URL))}</script>`
     ).join('\n    ');
     html = html.replace('</head>', `    ${jsonLdHtml}\n  </head>`);
   }

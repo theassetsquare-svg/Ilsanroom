@@ -13,6 +13,7 @@
  */
 import { forwardRef } from 'react';
 import { Link as RouterLink, LinkProps } from 'react-router-dom';
+import { slashTo } from '@/lib/slash-path';
 
 const prefetched = new Set<string>();
 
@@ -21,7 +22,7 @@ const prefetched = new Set<string>();
 const DYNAMIC_PREFETCH_SKIP = [
   /^\/community\/post\//,
   /^\/messages(\/|$)/,
-  /^\/profile\/[^/]+$/,
+  /^\/profile\/[^/]+\/?$/, // [2026-12-13] 끝 `/` 가 붙은 꼴도 같은 쪽이다
   /^\/u\//,
 ];
 
@@ -75,7 +76,9 @@ function prefetch(href: string) {
 }
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props, ref) {
-  const { target, rel, to, onMouseEnter, onTouchStart, ...rest } = props;
+  const { target, rel, to: rawTo, onMouseEnter, onTouchStart, ...rest } = props;
+  // [2026-12-13] 주소 끝 `/` 를 여기서 먼저 맞춘다 — 미리 받기(prefetch)가 `/nights` 를 받으면 서버가 `/nights/` 로 한 번 더 돌려보내 요청이 두 번 나갔다.
+  const to = slashTo(rawTo);
   const safeRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
   const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (target !== '_blank' && typeof to === 'string') prefetch(to);

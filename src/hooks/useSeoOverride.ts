@@ -67,7 +67,9 @@ export function useSeoOverride() {
     let cancelled = false;
     loadOverrides().then(map => {
       if (cancelled) return;
-      const ov = map.get(pathname);
+      // [상위89-1 · 2026-12-13] 사이트 안 링크가 끝 `/` 로 맞춰졌다 — 표(seo_overrides.path)에 적힌 꼴이 어느 쪽이든 찾는다
+      const bare = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+      const ov = map.get(pathname) || map.get(bare) || map.get(bare + '/');
       if (!ov) return;
       if (ov.title && !document.documentElement.hasAttribute('data-stealth')) document.title = ov.title;
       if (ov.description) setMeta('name', 'description', ov.description.slice(0, 160));

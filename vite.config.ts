@@ -13,9 +13,14 @@ export default defineConfig({
   base: '/',
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+    alias: [
+      { find: '@', replacement: path.resolve(__dirname, './src') },
+      // [2026-12-13] `react-router-dom` 을 얇은 덧씌움으로 돌린다 — 사이트 안 링크 · 쪽 옮기기 주소 끝에 `/` 를 붙인다.
+      //   구글에 알려 준 주소는 전부 `/` 로 끝나는데 화면 안 링크는 `/` 없이 나가 서버가 한 번 더 돌려보냈다(308).
+      //   덧씌움은 진짜 꾸러미(`react-router`)를 그대로 다시 내보내고 Link · NavLink · Navigate · useNavigate 넷만 감싼다.
+      //   까닭 · 붙이지 않는 주소: src/lib/slash-path.mjs · 시험: node scripts/slash-path-test.mjs
+      { find: /^react-router-dom$/, replacement: path.resolve(__dirname, './src/lib/react-router-slash.tsx') },
+    ],
   },
   define: {
     __BUILD_DATE__: JSON.stringify(buildDateKST()),
