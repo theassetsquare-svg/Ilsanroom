@@ -6,7 +6,7 @@ const exec = async (q) => { const r = await fetch(`${URL_}/rest/v1/rpc/exec_sql`
 const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
 
 // 1) 사이트 쪽 열림
-for (const p of ['/', '/club', '/night', '/room', '/community']) {
+for (const p of ['/', '/clubs', '/community/', '/events', '/for-business']) {
   const r = await fetch('https://nolcool.com' + p, { headers: { 'user-agent': UA }, redirect: 'manual' });
   console.log('page', p, r.status);
 }
@@ -14,13 +14,12 @@ for (const p of ['/', '/club', '/night', '/room', '/community']) {
 const html = await (await fetch('https://nolcool.com/', { headers: { 'user-agent': UA } })).text();
 const js = [...new Set([...html.matchAll(/\/assets\/[\w.-]+\.js/g)].map((m) => m[0]))];
 let found = false, seen = 0;
-const queue = [...js];
-const done = new Set();
-while (queue.length && seen < 80 && !found) {
-  const f = queue.shift(); if (done.has(f)) continue; done.add(f); seen++;
-  const t = await (await fetch('https://nolcool.com' + f)).text();
-  if (t.includes('google-inspectiontool') && t.includes('/api/web-vitals')) { found = true; console.log('new RUM code live in', f); }
-  for (const m of t.matchAll(/(?:\/assets\/|\.\/)([\w.-]+\.js)/g)) queue.push('/assets/' + m[1]);
+for (const f of js) {
+  const t = await (await fetch('https://nolcool.com' + f)).text(); seen++;
+  for (const m of t.matchAll(/web-vitals-[\w-]+\.js/g)) {
+    const c = await (await fetch('https://nolcool.com/assets/' + m[0])).text(); seen++;
+    if (c.includes('google-inspectiontool')) { found = true; console.log('new RUM code live in', m[0]); }
+  }
 }
 console.log('new RUM code found:', found, 'files scanned', seen);
 // 3) 서버: 봇 요청은 저장 없이 204
@@ -34,6 +33,10 @@ try {
     INSERT INTO public._diag_verify SELECT 'rum_check_rows', count(*)::text FROM public.web_vitals_rum WHERE page='/__check';
     INSERT INTO public._diag_verify SELECT 'pe_since', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}';
     INSERT INTO public._diag_verify SELECT 'pe_views_since', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}' AND event_type='view';
+    INSERT INTO public._diag_verify SELECT 'minutes_since', round(extract(epoch from now() - '${SINCE}'::timestamptz)/60)::text;
+    INSERT INTO public._diag_verify SELECT 'rum_same_window_yesterday', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
+    INSERT INTO public._diag_verify SELECT 'pe_same_window_yesterday', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
+    INSERT INTO public._diag_verify SELECT 'rum_last_24h_before', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < '${SINCE}';
     NOTIFY pgrst, 'reload schema';`);
   await new Promise((r) => setTimeout(r, 2500));
   const r = await fetch(`${URL_}/rest/v1/_diag_verify?select=k,v`, { headers: H });
