@@ -2400,6 +2400,7 @@ for (const [rk, more] of Object.entries(HOPPA_HUB_MORE)) {
   // [대표님 03:38 「놀러오게 글을 재미있게」] 놀러 오고 싶게 만드는 이야기를 본문 맨 앞에 · 직답도 그 말투로
   o.bodyHtml = more.bodyHtml + o.bodyHtml;
   if (more.answer) o.answer = more.answer;
+  if (more.desc) o.desc = more.desc;
   o.faq = [...more.faq, ...o.faq];
 }
 // 파트2 — GSC 실측 CTR 0% 허브만 직답형 개별 카피 (대전 클럽 102imp·청주 클럽 162imp, 나머지 허브는 기존 템플릿 유지)
