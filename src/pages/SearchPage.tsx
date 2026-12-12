@@ -149,6 +149,20 @@ function smartSearch(query: string, categoryFilter: string): { results: Venue[];
 
   filtered = filtered.filter(s => s.score > 0).sort((a, b) => b.score - a.score);
 
+  // [놀쿨 · 대표님 2026-12-13 01:00 「일산명월관검색을 하면 일산명월관페이지만 나와야 … 검색하는 키워드페이지만 나오게」]
+  // 가게 이름을 친 검색(이름이 검색어를 품거나, 검색어가 이름을 품음)은 그 가게만 보여 준다.
+  // 지역 이름 · 업종 이름만 친 검색(「일산」 「나이트」)은 그대로 — 그 지역 · 업종 가게를 다 보여 준다.
+  const isRegionOnly = [...REGION_SET].some(r => normalize(r) === qNorm);
+  const isCategoryOnly = Object.keys(CATEGORY_KEYWORDS).some(k => normalize(k) === qNorm);
+  if (qNorm.length >= 2 && !isRegionOnly && !isCategoryOnly) {
+    const named = filtered.filter(({ venue: v }) => {
+      const nameKo = normalize(v.nameKo || '');
+      const nameEn = normalize(v.name || '');
+      return nameKo.includes(qNorm) || (nameKo.length >= 3 && qNorm.includes(nameKo)) || (nameEn.length >= 3 && nameEn === qNorm);
+    });
+    if (named.length > 0) filtered = named;
+  }
+
   return { results: filtered.map(s => s.venue), total: filtered.length };
 }
 
@@ -430,10 +444,11 @@ export default function SearchPage() {
                       <span className="text-3xl">{catEmoji[venue.category] || '🎵'}</span>
                       <span className="mt-1 text-xs font-bold text-white/80">{venue.nameKo.slice(0, 4)}</span>
                     </div>
-                    <div className="absolute bottom-0 left-0 right-0 z-[2] bg-black/75 px-2.5 py-2">
-                      <h3 className="text-sm font-bold text-white leading-tight truncate">{isAdVenue(venue) && <span className="mr-1 rounded px-1 text-[11px] font-bold align-middle" style={{ background: '#FFFFFF', color: '#111111' }} data-ad-label>예약담당</span>}{venue.nameKo}</h3>{/* [놀쿨12-2] 「광고」는 카드 그림 위가 아니라 이름 줄에 — 카드 글자를 가리지 않게 */}
-                      <p className="text-[11px] text-white/90 truncate">{catLabel[venue.category] || venue.category} · {venue.regionKo}</p>
-                    </div>
+                  </div>
+                  {/* [놀쿨 12-13] 이름 띠는 그림 아래 — 그림 위에 얹으면 카드 속 닉네임 · 번호가 가려졌다(목록 카드와 같은 꼴) */}
+                  <div className="px-2.5 py-2">
+                    <h3 className="text-[15px] font-bold text-[#111] leading-snug truncate">{isAdVenue(venue) && <span className="mr-1 rounded border border-[#111] px-1 text-xs font-bold align-middle" data-ad-label>예약담당</span>}{venue.nameKo}</h3>
+                    <p className="text-xs text-[#444] truncate">{catLabel[venue.category] || venue.category} · {venue.regionKo}</p>
                   </div>
                 </div>
               </Link>

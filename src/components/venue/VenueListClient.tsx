@@ -123,7 +123,8 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
 
   return (
     <div data-venue-list-v2>
-      <div className="sticky top-0 z-[40] -mx-4 px-4 sm:mx-0 sm:px-0 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-gray-100 pt-2 pb-2 mb-3">
+      {/* [놀쿨 12-13] 휴대폰에서는 붙박이 0 — 칩이 여러 줄로 감긴 뒤로 화면 절반을 가려 가게 카드를 못 봤다(390×844 실측). 넓은 화면(sm 이상)에서만 붙박이 */}
+      <div className="sm:sticky sm:top-0 z-[40] -mx-4 px-4 sm:mx-0 sm:px-0 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 border-b border-gray-100 pt-2 pb-2 mb-3">
         {/* 1단 — 시·도 */}
         <div className="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <div className="flex flex-wrap items-center justify-center gap-2 pb-1" role="tablist" aria-label="시·도">
