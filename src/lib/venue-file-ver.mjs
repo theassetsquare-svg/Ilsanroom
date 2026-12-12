@@ -148,6 +148,40 @@ export const PAGE_CARD = {
   '/region/강남/hoppa/': { file: 'region-gangnam-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남호빠', hue: 5, google: true, variant: 'left' },
   '/rooms/nowon/': { file: 'rooms-nowon-inquiry-card-v1-u1', kind: 'inquiry', shop: '노원룸', hue: 150, google: true, variant: 'split' }, // [지역 키워드 · 2026-12-13] 노원룸 안내 쪽(가게 0곳) 광고문의 카드
   '/region/의정부/hoppa/': { file: 'region-uijeongbu-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '의정부호빠', hue: 320, google: true, variant: 'small-mid' }, // [지역 키워드 · 2026-12-13] 의정부호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부산/clubs/': { file: 'region-busan-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산클럽', hue: 200, google: true, variant: 'right' }, // [지역 키워드 나머지 · 2026-12-13] 부산클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/대구/clubs/': { file: 'region-daegu-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '대구클럽', hue: 20, google: true, variant: 'left-top' }, // [지역 키워드 나머지 · 2026-12-13] 대구클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/서면/clubs/': { file: 'region-seomyeon-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '서면클럽', hue: 260, google: true, variant: 'low' }, // [지역 키워드 나머지 · 2026-12-13] 서면클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/건대/clubs/': { file: 'region-geondae-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '건대클럽', hue: 100, google: true, variant: 'right-top' }, // [지역 키워드 나머지 · 2026-12-13] 건대클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/창원/hoppa/': { file: 'region-changwon-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '창원호빠', hue: 340, google: true, variant: 'left' }, // [지역 키워드 나머지 · 2026-12-13] 창원호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부천/hoppa/': { file: 'region-bucheon-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부천호빠', hue: 300, google: true, variant: 'right-low' }, // [지역 키워드 나머지 · 2026-12-13] 부천호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/광주/clubs/': { file: 'region-gwangju-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '광주클럽', hue: 60, google: true, variant: 'left-low' }, // [지역 키워드 나머지 · 2026-12-13] 광주클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/동탄/rooms/': { file: 'region-dongtan-rooms-inquiry-card-v1-u1', kind: 'inquiry', shop: '동탄룸', hue: 180, google: true, variant: 'small' }, // [지역 키워드 나머지 · 2026-12-13] 동탄룸 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부천/rooms/': { file: 'region-bucheon-rooms-inquiry-card-v1-u1', kind: 'inquiry', shop: '부천룸', hue: 140, google: true, variant: 'right' }, // [지역 키워드 묶음 2 · 2026-12-13] 부천룸 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/원주/hoppa/': { file: 'region-wonju-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '원주호빠', hue: 320, google: true, variant: 'left-top' }, // [지역 키워드 묶음 2 · 2026-12-13] 원주호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/인계동/clubs/': { file: 'region-ingye-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '인계동클럽', hue: 230, google: true, variant: 'low' }, // [지역 키워드 묶음 2 · 2026-12-13] 인계동클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/제주/rooms/': { file: 'region-jeju-rooms-inquiry-card-v1-u1', kind: 'inquiry', shop: '제주룸', hue: 160, google: true, variant: 'right-top' }, // [지역 키워드 묶음 2 · 2026-12-13] 제주룸 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/광안리/clubs/': { file: 'region-gwangalli-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '광안리클럽', hue: 210, google: true, variant: 'left' }, // [지역 키워드 묶음 2 · 2026-12-13] 광안리클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/수원/clubs/': { file: 'region-suwon-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '수원클럽', hue: 40, google: true, variant: 'right-low' }, // [지역 키워드 묶음 2 · 2026-12-13] 수원클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/신사/clubs/': { file: 'region-sinsa-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '신사클럽', hue: 280, google: true, variant: 'left-low' }, // [지역 키워드 묶음 2 · 2026-12-13] 신사클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/전주/clubs/': { file: 'region-jeonju-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '전주클럽', hue: 10, google: true, variant: 'small' }, // [지역 키워드 묶음 2 · 2026-12-13] 전주클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/천안/clubs/': { file: 'region-cheonan-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '천안클럽', hue: 120, google: true, variant: 'right' }, // [지역 키워드 묶음 2 · 2026-12-13] 천안클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부산 해운대/clubs/': { file: 'region-haeundae-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대클럽', hue: 190, google: true, variant: 'left-top' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 해운대클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/강릉/clubs/': { file: 'region-gangneung-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '강릉클럽', hue: 170, google: true, variant: 'low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 강릉클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/부평/clubs/': { file: 'region-bupyeong-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '부평클럽', hue: 250, google: true, variant: 'right-top' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 부평클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/울산/clubs/': { file: 'region-ulsan-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '울산클럽', hue: 30, google: true, variant: 'left' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 울산클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/울산/hoppa/': { file: 'region-ulsan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '울산호빠', hue: 330, google: true, variant: 'right-low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 울산호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/을지로/clubs/': { file: 'region-euljiro-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '을지로클럽', hue: 50, google: true, variant: 'left-low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 을지로클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/인천/hoppa/': { file: 'region-incheon-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '인천호빠', hue: 310, google: true, variant: 'small' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 인천호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/동성로/clubs/': { file: 'region-dongseongno-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '동성로클럽', hue: 0, google: true, variant: 'right' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 동성로클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/제주/clubs/': { file: 'region-jeju-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '제주클럽', hue: 150, google: true, variant: 'left-top' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 제주클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/천안/hoppa/': { file: 'region-cheonan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '천안호빠', hue: 350, google: true, variant: 'low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 천안호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/청주/hoppa/': { file: 'region-cheongju-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '청주호빠', hue: 290, google: true, variant: 'right-top' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 청주호빠 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/속초/clubs/': { file: 'region-sokcho-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '속초클럽', hue: 195, google: true, variant: 'left' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 속초클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/신림/clubs/': { file: 'region-sillim-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '신림클럽', hue: 90, google: true, variant: 'right-low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 신림클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/안산/rooms/': { file: 'region-ansan-rooms-inquiry-card-v1-u1', kind: 'inquiry', shop: '안산룸', hue: 130, google: true, variant: 'left-low' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 안산룸 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/양양/clubs/': { file: 'region-yangyang-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '양양클럽', hue: 175, google: true, variant: 'small' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 양양클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/종로/clubs/': { file: 'region-jongno-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '종로클럽', hue: 70, google: true, variant: 'right' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 종로클럽 안내 쪽(가게 0곳) 광고문의 카드
+  '/region/평택/clubs/': { file: 'region-pyeongtaek-clubs-inquiry-card-v1-u1', kind: 'inquiry', shop: '평택클럽', hue: 240, google: true, variant: 'left-top' }, // [지역 키워드 묶음 3·4 · 2026-12-13] 평택클럽 안내 쪽(가게 0곳) 광고문의 카드
   '/region/부산 해운대/hoppa/': { file: 'region-busan-haeundae-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대호빠', hue: 190, google: true, variant: 'right' }, // split 은 보통 가게 카드와 거리 10 → right
   '/region/부산/hoppa/': { file: 'region-busan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산호빠', hue: 310, google: true, variant: 'low' },
   '/rooms/gangnam/': { file: 'rooms-gangnam-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남룸', hue: 255, google: true, variant: 'right-low' }, // [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01] 강남 룸 가게 0곳 안내 쪽의 광고문의 카드
