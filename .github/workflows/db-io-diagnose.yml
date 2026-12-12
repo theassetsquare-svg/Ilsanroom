@@ -1,0 +1,24 @@
+name: DB Disk IO diagnose (read-only)
+
+# 슈퍼베이스 「Disk IO Budget」 경고 원인 재기 — 이 진단 가지(branch)에 올릴 때만 돎. 예약 0 · 데이터 변경 0.
+on:
+  push:
+    branches: ['claude/db-io-diag-1213']
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Diagnose
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/db-io-diagnose.mjs
