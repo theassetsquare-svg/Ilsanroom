@@ -41,6 +41,7 @@ const menuFeatures = [
 const menuExtra = [
   { icon: '🔍', label: '검색', href: '/search' },
   { icon: '💰', label: '요금제', href: '/pricing' },
+  { icon: '🤝', label: '입점 문의', href: '/onboarding' }, // [상위89-1 · 2026-12-13] 머리 메뉴에서 한 번에 — 가게를 올리려는 분의 길(길 걷기 ④)
   { icon: '⚙️', label: '설정', href: '/help' },
 ];
 

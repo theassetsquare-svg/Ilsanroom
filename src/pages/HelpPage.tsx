@@ -312,7 +312,7 @@ export default function HelpPage() {
             <div className="flex items-start gap-4 rounded-2xl border border-neon-border bg-neon-surface p-6">
               <MessageCircle className="mt-0.5 h-6 w-6 shrink-0 text-neon-primary-light" />
               <div>
-                <h3 className="text-sm font-semibold">사장님 문의 카톡</h3>
+                <h3 className="text-sm font-semibold">입점 문의 카톡</h3>
                 <div className="mt-2 text-neon-text-muted">
                   <KakaoIdCopy statusColor="inherit" align="start" />
                 </div>

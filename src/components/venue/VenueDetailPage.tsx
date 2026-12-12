@@ -20,6 +20,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { getVenueBySlug } from '@/data/venues';
 import { isAdVenue, isPageOnlyAd, regionOf } from '@/lib/venue-order';
 import { pageCardOf, pageCardAlt, pageKey } from '@/lib/venue-file-ver'; // [놀쿨61-1] 쪽 카드 표 — 가게 쪽에 다른 가게(명단 광고주)의 광고 카드가 걸린 쪽(장안동호빠 빵빵·플렉스 = 큐브 카드)
+import { trackEvent } from '@/lib/visitor-tracker'; // [상위89-1] 「입점 문의」 한 줄 누름 셈
 import NC_ROSTER from '@/data/advertisers.nolcool.json'; // [놀쿨70-1] 카드 그림 설명(alt)에 명단의 닉네임·번호를 쓰는 쪽(altFull · 일산룸 쪽) — 프리렌더 withPageCard 와 같은 줄을 찾는다
 
 const VenueSeoContent = lazy(() => import('@/components/venue/VenueSeoContent'));
@@ -106,6 +107,12 @@ export default function VenueDetailPage({
   // [놀쿨70-1] 이 쪽이 적힌 명단 줄(프리렌더 withPageCard 와 같은 찾기) — altFull 인 카드는 alt 에 가게 이름·닉네임·번호(pageCardAlt 한 곳)
   const heroAdRow = heroCard ? (NC_ROSTER as { advertisers: { shop: string; nickname: string; phone: string; pages: string[] }[] }).advertisers.find((a) => a.pages.some((p) => pageKey(p) === pageKey(detailPath))) : undefined;
 
+  // [상위89-1 · 2026-12-13] 「입점 문의」 한 줄(제목 아래 · 맨 아래)을 누르면 바닥글 문의 띠로 내려간다 — 어느 자리에서 눌렀는지 센다
+  const goOwnerInquiry = (from: 'venue_top' | 'venue_bottom') => {
+    trackEvent('inquiry_click', { from });
+    document.getElementById('owner-inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   return (
     <div className="bg-neon-bg">
       {/* JSON-LD (NightClub/BarOrPub + BreadcrumbList + FAQPage) is emitted by SSR prerender-seo.mjs.
@@ -131,6 +138,22 @@ export default function VenueDetailPage({
         cardFile={heroCard ? heroCard.file : undefined}
         cardAlt={heroCard ? pageCardAlt(heroCard, heroAdRow) : undefined}
       />
+
+      {/* [상위89-1 · 2026-12-13] 가게를 운영하는 분의 길 — 제목 바로 아래 작은 한 줄(길 걷기 ⑥ · 지도 서비스의 「이 가게의 주인이신가요?」 자리).
+          예약담당이 걸린 쪽에는 두지 않는다(그 쪽은 손님이 담당에게 가는 길이 먼저다). 주소(#)는 바꾸지 않고 바닥글 문의 띠로 내려간다 */}
+      {!(isAdVenue(venue) || isPageOnlyAd(venue) || !!heroCard) && (
+        <div className="mx-auto max-w-[1200px] px-4 pt-2 sm:px-6">
+          <button
+            type="button"
+            data-owner-inquiry="top"
+            onClick={() => goOwnerInquiry('venue_top')}
+            className="text-sm underline underline-offset-4"
+            style={{ minHeight: 48, padding: '10px 0', color: '#6D28D9', lineHeight: 1.6, textAlign: 'left' }}
+          >
+            이 가게를 운영하시나요? 입점 문의
+          </button>
+        </div>
+      )}
 
       {/* [놀쿨12-2 · 13:18-4] 같은 가게 둘째 쪽 — 주소는 그대로 두고 같은 가게임을 밝혀 본 쪽으로 잇는다(목록·숫자에는 본 쪽만) */}
       {venue.sameAs && !topContent && (() => {
@@ -333,15 +356,15 @@ export default function VenueDetailPage({
       {/* ═══ 13. 폐업/오정보 신고 — 작고 눈에 띄지 않게 (시즌64) ═══ */}
       <section className="mx-auto max-w-[1200px] px-4 pb-8 sm:px-6">
         <div className="text-center">
-          {/* 가게 사장님이 문의 띠(바닥글)로 바로 가게 — 주소(#)는 바꾸지 않는다 (2026-12-13 길 걷기) */}
+          {/* 가게를 운영하는 분이 문의 띠(바닥글)로 바로 가게 — 주소(#)는 바꾸지 않는다 (2026-12-13 길 걷기) */}
           <div>
             <button
               type="button"
-              onClick={() => document.getElementById('owner-inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              onClick={() => goOwnerInquiry('venue_bottom')}
               className="text-base underline underline-offset-4"
               style={{ minHeight: 44, padding: '8px 12px', color: '#7C3AED', lineHeight: 1.7 }}
             >
-              이 가게 사장님이신가요? 사장님 문의
+              이 가게를 운영하시나요? 입점 문의
             </button>
           </div>
           <button

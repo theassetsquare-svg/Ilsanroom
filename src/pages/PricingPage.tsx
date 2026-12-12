@@ -3,18 +3,19 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import KakaoIdCopy from '@/components/feedback/KakaoIdCopy';
 
 export default function PricingPage() {
-  useDocumentMeta('업소 등록 안내', '업소 상황·지역·규모에 맞춰 단가를 협의 후 안내합니다. 일률적인 요금표 없이 필요한 노출만 선택. 카카오톡 besta12로 상세 문의.');
+  // [상위89-1 · 2026-12-13] 미리 그린 제목 · 설명(scripts/prerender-seo.mjs '/pricing')과 같은 글 — 사람과 로봇이 같은 제목을 본다
+  useDocumentMeta('입점 조건 안내 — 정해진 표 없이 가게마다 따로 상담합니다', '놀쿨은 정해진 표를 두지 않습니다. 가게의 지역·업종·규모를 듣고 가게마다 따로 상담해서 안내합니다. 문의는 카카오톡으로 받습니다.');
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
-      <NcH1 className="text-2xl font-bold text-center mb-2" style={{ color: '#111' }}>업주 요금제 안내</NcH1>
+      <NcH1 className="text-2xl font-bold text-center mb-2" style={{ color: '#111' }}>입점 조건 안내</NcH1>
       <p className="text-center text-sm mb-10" style={{ color: '#555' }}>
         놀쿨은 지역, 업종, 규모에 따라 최적화된 요금제를 제안드립니다.
       </p>
 
       {/* 문의 길 — 맨 위에서도 바로 (2026-12-13 길 걷기: 다 읽어도 누를 곳이 없었다) */}
       <div className="rounded-2xl p-5 text-center mb-8" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)' }}>
-        <p className="text-base font-bold text-white mb-2" style={{ lineHeight: 1.7 }}>사장님 문의는 카카오톡으로</p>
+        <p className="text-base font-bold text-white mb-2" style={{ lineHeight: 1.7 }}>입점 문의는 카카오톡으로</p>
         <KakaoIdCopy />
       </div>
 

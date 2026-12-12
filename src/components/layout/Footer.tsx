@@ -87,7 +87,7 @@ export default function Footer() {
             BUSINESS INQUIRY
           </p>
           <p className="text-lg font-bold text-white mb-1">
-            사장님 문의
+            입점 문의
           </p>
           {/* 아이디를 누르면 복사 — 글자뿐이라 눌러서 문의할 길이 없었다 (2026-12-13 길 걷기) */}
           <div className="mt-3">

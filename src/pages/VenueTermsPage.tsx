@@ -1,5 +1,6 @@
 import NcH1 from '@/components/seo/NcH1';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import KakaoIdCopy from '@/components/feedback/KakaoIdCopy';
 
 const sections = [
   {
@@ -136,7 +137,7 @@ const sections = [
 ];
 
 export default function VenueTermsPage() {
-  useDocumentMeta('업소 등록 및 게재 약관', '업소 게재 조건·환불 정책·삭제 기준 명시. 신청 절차, 콘텐츠 검수 기준, 부적절 게시물 처리, 분쟁 시 환불·중재 절차까지. 사장님 등록 전 반드시 읽으세요.');
+  useDocumentMeta('업소 등록 및 게재 약관', '업소 게재 조건·환불 정책·삭제 기준 명시. 신청 절차, 콘텐츠 검수 기준, 부적절 게시물 처리, 분쟁 시 환불·중재 절차까지. 가게 등록 전에 반드시 읽으세요.');
   return (
     <div className="min-h-screen bg-neon-bg text-neon-text">
       <div className="mx-auto max-w-4xl px-4 py-16">
@@ -159,19 +160,16 @@ export default function VenueTermsPage() {
         {/* CTA for venue owners */}
         <div className="mb-10 rounded-2xl border border-violet-500/20 bg-neon-primary-light/5 p-6 md:p-8">
           <h2 className="mb-3 text-lg font-bold text-neon-primary-light">
-            매장 사장님이신가요?
+            가게를 운영하시나요?
           </h2>
-          <p className="mb-4 text-sm leading-relaxed text-neon-text">
-            놀쿨에 매장을 입점하고 더 많은 고객에게 다가가세요. 기본 게시는
-            무료이며, 프리미엄 기능을 이용하여 더 높은 노출 효과를 얻을 수
-            있습니다. 신청 전 아래 규정을 반드시 확인해 주세요.
+          <p className="mb-4 text-base leading-relaxed text-neon-text">
+            놀쿨에 가게를 올리고 싶으시면 카카오톡으로 문의해 주세요. 신청하시기
+            전에 아래 규정을 먼저 확인해 주세요.
           </p>
-          <a
-            href="mailto:business@neon.com"
-            className="inline-flex rounded-xl bg-neon-primary px-6 py-2.5 text-sm font-medium text-neon-text transition hover:bg-neon-primary-light"
-          >
-            입점 문의하기
-          </a>
+          {/* [상위89-1 · 2026-12-13] 「입점 문의하기」가 우리 것이 아닌 메일 주소(neon.com)로 가고 있었다 → 실제 문의 창구(카카오톡 아이디 복사)로 */}
+          <div className="text-neon-text-muted">
+            <KakaoIdCopy statusColor="inherit" align="start" />
+          </div>
         </div>
 
         {/* Sections */}
@@ -235,12 +233,12 @@ export default function VenueTermsPage() {
 
         {/* Footer contact */}
         <div className="mt-12 rounded-xl border border-neon-border bg-neon-surface p-6 text-center">
-          <p className="text-sm text-neon-text-muted">
-            매장 입점 관련 문의:{" "}
-            <span className="font-medium text-neon-primary-light">
-              business@neon.com
-            </span>
+          <p className="mb-3 text-base text-neon-text-muted" style={{ lineHeight: 1.7 }}>
+            매장 입점 관련 문의는 카카오톡으로 받습니다.
           </p>
+          <div className="text-neon-text-muted">
+            <KakaoIdCopy statusColor="inherit" />
+          </div>
         </div>
       </div>
     </div>

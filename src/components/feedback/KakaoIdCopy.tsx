@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackKakaoCopy } from '@/lib/visitor-tracker';
 
 const KAKAO_ID = 'besta12';
 
@@ -20,6 +21,7 @@ export default function KakaoIdCopy({ statusColor = 'rgba(255,255,255,0.9)', ali
     try {
       await navigator.clipboard.writeText(KAKAO_ID);
       setState('copied');
+      trackKakaoCopy(); // [상위89-1] 단추 복사는 copy 이벤트가 안 나 문의가 0번으로 세였다 — 직접 센다(아이디 값은 안 실음)
     } catch {
       // 권한이 없거나 오래된 브라우저 — 옛 방식으로 한 번 더
       try {
@@ -33,6 +35,7 @@ export default function KakaoIdCopy({ statusColor = 'rgba(255,255,255,0.9)', ali
         const ok = document.execCommand('copy');
         document.body.removeChild(ta);
         setState(ok ? 'copied' : 'failed');
+        if (ok) trackKakaoCopy();
       } catch {
         setState('failed');
       }

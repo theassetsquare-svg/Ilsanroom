@@ -3,35 +3,39 @@ import { Link } from '../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 /**
- * 사장님 데모 화면 — 가짜 통계/후기 일괄 제거.
- * 실제 어드민 화면 캡처/짧은 영상이 준비되는 대로 다시 게시한다.
+ * 가게 관리 화면 미리보기 — 가짜 통계/후기 일괄 제거.
+ * 실제 화면 갈무리/짧은 영상이 준비되는 대로 다시 게시한다.
+ * [상위89-1 · 2026-12-13] 없는 화면을 있는 것처럼 적은 제목 · 설명을 사실대로 고쳤다(가짜 0).
+ *   공개 쪽에 있던 「관리자 진입」 단추는 뺐다 — 가게를 올리려는 분이 누르면 로그인 화면에서 막힌다(운영자는 /admin 주소로 직접 간다).
  */
 export default function DemoPage() {
   useDocumentMeta(
-    '업주 화면 미리보기 — 데모 정비 중',
-    '사장님이 보는 어드민 미리보기. 실제 화면 캡처로 교체 작업 중입니다. 입점 안내는 가격 페이지에서 확인하세요.'
+    '가게 관리 화면, 지금 볼 수 있나요? 아직 열지 않았습니다',
+    '가게 관리 화면 미리보기는 지금 볼 수 없습니다. 지어낸 예시 숫자로 꾸민 화면을 내렸고, 실제 화면이 준비되면 이 쪽에 올립니다. 입점 신청은 카카오톡 문의로 받습니다.'
   );
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-      <NcH1 className="text-2xl font-extrabold text-neon-text mb-3">업주 화면 미리보기</NcH1>
+      <NcH1 className="text-2xl font-extrabold text-neon-text mb-3">가게 관리 화면 미리보기</NcH1>
       <p className="text-sm text-neon-text-muted mb-6 leading-relaxed">
-        실제 어드민 화면 캡처와 동일한 데모로 교체 중입니다.
+        가게 관리 화면 미리보기는 지금 볼 수 없습니다.
         <br />
-        가짜 데이터 대신 실제 환경을 보여드리기 위한 정비 단계입니다.
+        지어낸 예시 숫자로 꾸민 화면을 내렸고, 실제 화면이 준비되면 이 쪽에 올립니다.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
-          to="/pricing"
-          className="rounded-full bg-neon-primary px-5 py-2 text-sm font-semibold text-white"
+          to="/onboarding"
+          className="inline-flex items-center rounded-full bg-neon-primary px-5 py-2 text-sm font-semibold text-white"
+          style={{ minHeight: 48 }}
         >
-          입점 안내
+          입점 신청 안내
         </Link>
         <Link
-          to="/admin"
-          className="rounded-full border border-neon-border px-5 py-2 text-sm text-neon-text"
+          to="/venue-terms"
+          className="inline-flex items-center rounded-full border border-neon-border px-5 py-2 text-sm text-neon-text"
+          style={{ minHeight: 48 }}
         >
-          관리자 진입
+          게재 약관
         </Link>
       </div>
     </div>

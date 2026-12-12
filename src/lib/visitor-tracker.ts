@@ -16,7 +16,9 @@ type EventType =
   // [놀쿨11-5] 회원 루프 — signup_start(가입 버튼) · signup(=GA4 sign_up · 가입 완료) · save(찜) · vote(주간 투표) · notify_optin(알림 켬) · share_click(=GA4 share)
   | 'signup_start' | 'save' | 'vote' | 'notify_optin'
   // [12-11 구글애즈 전환] kakao_copy = 사장님 문의 카톡 아이디(besta12) 복사
-  | 'kakao_copy';
+  | 'kakao_copy'
+  // [상위89-1 · 2026-12-13] inquiry_click = 가게 쪽의 「입점 문의」 한 줄을 누름(from: venue_top · venue_bottom) — 문의 띠까지 내려간 사람 수(그 뒤 복사는 kakao_copy)
+  | 'inquiry_click';
 
 /* ── GA4(gtag) 전달 대상 이벤트 → GA4 권장 이벤트명 매핑 ──
  * 의미 있는 행동만 GA4로도 보냄(스크롤/체류/뷰는 GA4 향상측정이 이미 수집).
@@ -31,6 +33,7 @@ const GA4_EVENT_NAME: Partial<Record<EventType, string>> = {
   // [놀쿨11-5] 가입 시작·찜·투표·알림 동의 — 전부 send() 게이트 뒤
   signup_start: 'signup_start', save: 'save', vote: 'vote', notify_optin: 'notify_optin',
   kakao_copy: 'kakao_copy',
+  inquiry_click: 'inquiry_click',
 };
 
 /* ── 구글애즈 전환 — [12-11 대표님 「작업해」] ──
@@ -229,6 +232,9 @@ export function setTrackerUser(userId: string | null, email?: string | null) {
   if (email && ADMIN_EMAILS.includes(email)) {
     trackingDisabled = true;
     try { localStorage.setItem('nc_admin_skip', '1'); } catch {}
+    // [상위89-1] 이 방문의 남은 자동 이벤트(향상측정 스크롤 · 주소 바뀜)도 GA4 「Internal Traffic」 필터가 걸러 내게 —
+    //   다음 방문부터는 index.html 이 config 앞에서 같은 표시를 건다.
+    try { (window as any).gtag?.('set', { traffic_type: 'internal' }); } catch {}
   }
 }
 
@@ -271,6 +277,22 @@ function send(eventType: EventType, opts?: { dwellMs?: number; meta?: Record<str
 /* ── 외부 트리거용 — 가입/공유/포스트 등 전환 이벤트 ── */
 export function trackEvent(eventType: EventType, meta?: Record<string, any>) {
   send(eventType, { meta, once: false });
+}
+
+/* ── 카톡 아이디 복사 전환 — 복사 단추(KakaoIdCopy)와 손으로 긁어 복사가 한 곳을 거친다 ──
+ *  [상위89-1 · 2026-12-13] 복사 단추는 navigator.clipboard.writeText 를 써서 문서의 copy 이벤트가 나지 않는다
+ *  → 단추를 눌러 복사한 문의가 0번으로 세였다. 단추가 trackKakaoCopy() 를 직접 부른다.
+ *  옛 브라우저 길(execCommand)은 copy 이벤트도 함께 나므로 2초 안의 겹침은 한 번으로 센다. 아이디 값은 싣지 않는다. */
+let lastKakaoCopyAt = 0;
+function sendKakaoCopy() {
+  const now = Date.now();
+  if (now - lastKakaoCopyAt < 2000) return;
+  lastKakaoCopyAt = now;
+  send('kakao_copy', { meta: { page: currentPath || normalizePath(window.location.pathname) }, once: false });
+}
+export function trackKakaoCopy() {
+  if (typeof window === 'undefined') return;
+  sendKakaoCopy();
 }
 
 function onScroll() {
@@ -341,6 +363,6 @@ export function installVisitorTracker() {
   // ── 카톡 아이디 복사 전환 — 바닥글 · 글 속 「카톡 besta12」를 손으로 긁어 복사한 경우(복사한 글자는 싣지 않음)
   document.addEventListener('copy', () => {
     const sel = String(window.getSelection?.() || '');
-    if (sel.includes('besta12')) send('kakao_copy', { meta: { page: currentPath || normalizePath(window.location.pathname) }, once: false });
+    if (sel.includes('besta12')) sendKakaoCopy();
   }, true);
 }
