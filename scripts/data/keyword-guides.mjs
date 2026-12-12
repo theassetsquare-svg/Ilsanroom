@@ -8,6 +8,7 @@
 //   · 지키는 것: 없는 손님 후기 · 가 본 척하는 이야기 · 없는 가게 · 지어낸 사실 0 / 돈 낱말(만원 · 입장료 · 가성비 · 시세 · 가격대) 0 / 「유흥」 0 / 전화번호 0(광고문의 = 카톡 besta12)
 //   · 가게마다 다른 것(흐름 · 분위기)은 「가게마다 다르다」를 붙여 일반 이야기로만 쓴다
 
+import { KEYWORD_GUIDES_2 } from './keyword-guides-2.mjs'; // [지역 키워드 나머지 · 2026-12-13] 놀쿨에 없던 지역 키워드 쪽
 const enc = (s) => encodeURIComponent(s);
 const R = (ko, cat) => (cat ? `/region/${enc(ko)}/${cat}/` : `/region/${enc(ko)}/`);
 
@@ -273,8 +274,9 @@ export const KEYWORD_GUIDES = [
     hubCat: 'hoppa',
     hubLink: '<h2>의정부에서 호빠를 찾는다면</h2><p>의정부는 아직 등록된 가게가 없지만, <a href="/region/%EC%9D%98%EC%A0%95%EB%B6%80/hoppa/">의정부호빠 이야기</a>에 서울 안 나가고 노는 밤이 어떤지 적어 두었어요.</p>',
   },
+  ...KEYWORD_GUIDES_2,
 ];
 
 // 이야기로 읽히는 쪽 — 몸통 순서를 섞지 않는다(scripts/uniq-variant.mjs reorder)
 export const storyKey = (route) => { let r = String(route || ''); try { r = decodeURIComponent(r); } catch { /* 그대로 */ } return r.replace(/\/+$/, ''); };
-export const STORY_ORDER_PATHS = new Set(['/region/강남/hoppa', '/region/부산/hoppa', '/region/부산 해운대/hoppa', '/clubs/itaewon', '/clubs/hongdae', '/rooms/nowon', '/region/의정부/hoppa']);
+export const STORY_ORDER_PATHS = new Set(['/region/강남/hoppa', '/region/부산/hoppa', '/region/부산 해운대/hoppa', '/clubs/itaewon', '/clubs/hongdae', '/rooms/nowon', '/region/의정부/hoppa', ...KEYWORD_GUIDES_2.map((g) => g.storyPath)]);
