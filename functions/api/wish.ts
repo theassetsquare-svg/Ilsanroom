@@ -35,6 +35,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 const DAILY_LIMIT = 5;
 const MAIL_DAILY_CAP = 20; // 하루 메일 한도 — 메일함과 다른 알림 메일(같은 Resend 한도)을 지킨다
+const mem = { day: '', n: 0 }; // DB 로 못 셀 때만 쓰는 임시 셈
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -73,7 +74,15 @@ async function mailWish(env: Env, url: string, key: string, since: string, kind:
     headers: { Prefer: 'count=exact' },
   }).catch(() => null);
   const today = Number((cnt?.headers.get('content-range') || '').split('/')[1]);
-  if (today > MAIL_DAILY_CAP) return false;
+  if (Number.isNaN(today)) {
+    // 표가 아직 없어 DB 로 못 셀 때 — 이 일꾼(isolate) 안에서만 세는 임시 한도(최선 노력)
+    const d = new Date().toISOString().slice(0, 10);
+    if (mem.day !== d) {
+      mem.day = d;
+      mem.n = 0;
+    }
+    if (++mem.n > MAIL_DAILY_CAP) return false;
+  } else if (today > MAIL_DAILY_CAP) return false;
 
   const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(5, 16).replace('T', ' ');
   let shown = pagePath || '';
