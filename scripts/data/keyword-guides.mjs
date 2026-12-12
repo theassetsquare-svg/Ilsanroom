@@ -271,3 +271,7 @@ export const KEYWORD_GUIDES = [
     hubLink: '<h2>의정부에서 호빠를 찾는다면</h2><p>의정부는 아직 등록된 가게가 없지만, <a href="/region/%EC%9D%98%EC%A0%95%EB%B6%80/hoppa/">의정부호빠 이야기</a>에 서울 안 나가고 노는 밤이 어떤지 적어 두었어요.</p>',
   },
 ];
+
+// 이야기로 읽히는 쪽 — 몸통 순서를 섞지 않는다(scripts/uniq-variant.mjs reorder)
+export const storyKey = (route) => { let r = String(route || ''); try { r = decodeURIComponent(r); } catch { /* 그대로 */ } return r.replace(/\/+$/, ''); };
+export const STORY_ORDER_PATHS = new Set(['/region/강남/hoppa', '/region/부산/hoppa', '/region/부산 해운대/hoppa', '/clubs/itaewon', '/clubs/hongdae', '/rooms/nowon', '/region/의정부/hoppa']);
