@@ -1,5 +1,6 @@
 import { Link } from '../ui/SafeLink';
 import WishBar from '../feedback/WishBar';
+import KakaoIdCopy from '../feedback/KakaoIdCopy';
 
 const categoryLinks = [
   { href: '/clubs', label: '클럽' },
@@ -75,6 +76,7 @@ export default function Footer() {
 
         {/* ★ 광고문의 배너 — 깔끔하고 세련되게 ★ */}
         <div
+          id="owner-inquiry"
           className="mb-10 rounded-2xl px-6 py-7 text-center"
           style={{
             background: 'linear-gradient(135deg, #7C3AED 0%, #8B5CF6 40%, #A78BFA 100%)',
@@ -87,18 +89,10 @@ export default function Footer() {
           <p className="text-lg font-bold text-white mb-1">
             사장님 문의
           </p>
-          <div className="flex items-center justify-center gap-2 mt-3 mb-4">
-            <span
-              className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-base font-bold"
-              style={{ backgroundColor: '#FEE500', color: '#191600', letterSpacing: '0.02em' }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 10.9c0 2.78 1.86 5.22 4.66 6.6l-.96 3.56c-.08.3.26.54.52.37l4.26-2.82c.49.06.99.09 1.52.09 5.52 0 10-3.58 10-7.9S17.52 3 12 3z" fill="#191600"/></svg>
-              besta12
-            </span>
+          {/* 아이디를 누르면 복사 — 글자뿐이라 눌러서 문의할 길이 없었다 (2026-12-13 길 걷기) */}
+          <div className="mt-3">
+            <KakaoIdCopy />
           </div>
-          <p className="text-xs" style={{ color: 'rgba(255,255,255,0.6)' }}>
-            카카오톡으로 편하게 문의하세요
-          </p>
         </div>
 
         {/* 링크 그리드 */}

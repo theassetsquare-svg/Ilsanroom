@@ -1,5 +1,6 @@
 import NcH1 from '@/components/seo/NcH1';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import KakaoIdCopy from '@/components/feedback/KakaoIdCopy';
 
 export default function PricingPage() {
   useDocumentMeta('업소 등록 안내', '업소 상황·지역·규모에 맞춰 단가를 협의 후 안내합니다. 일률적인 요금표 없이 필요한 노출만 선택. 카카오톡 besta12로 상세 문의.');
@@ -10,6 +11,12 @@ export default function PricingPage() {
       <p className="text-center text-sm mb-10" style={{ color: '#555' }}>
         놀쿨은 지역, 업종, 규모에 따라 최적화된 요금제를 제안드립니다.
       </p>
+
+      {/* 문의 길 — 맨 위에서도 바로 (2026-12-13 길 걷기: 다 읽어도 누를 곳이 없었다) */}
+      <div className="rounded-2xl p-5 text-center mb-8" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)' }}>
+        <p className="text-base font-bold text-white mb-2" style={{ lineHeight: 1.7 }}>사장님 문의는 카카오톡으로</p>
+        <KakaoIdCopy />
+      </div>
 
       {/* 안내 카드 */}
       <div className="rounded-2xl border p-8 mb-8 text-center" style={{ borderColor: '#E5E7EB', backgroundColor: '#FFFFFF' }}>
@@ -74,7 +81,9 @@ export default function PricingPage() {
       {/* 문의 CTA */}
       <div className="rounded-2xl p-8 text-center mb-6" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #EC4899 100%)' }}>
         <p className="text-lg font-bold text-white mb-1">요금제·입점 문의</p>
-        <p className="text-3xl font-black text-white mb-3">카카오톡 besta12</p>
+        <div className="mt-2 mb-3">
+          <KakaoIdCopy />
+        </div>
         <p className="text-sm text-white/80 mb-4">
           업소 상황에 맞는 최적 요금제를 안내드리겠습니다.<br />
           부담 없이 문의해주세요.

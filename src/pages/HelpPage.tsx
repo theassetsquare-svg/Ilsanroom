@@ -15,6 +15,7 @@ import {
   Store,
 } from "lucide-react";
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import KakaoIdCopy from '@/components/feedback/KakaoIdCopy';
 
 interface FaqItem {
   question: string;
@@ -312,9 +313,9 @@ export default function HelpPage() {
               <MessageCircle className="mt-0.5 h-6 w-6 shrink-0 text-neon-primary-light" />
               <div>
                 <h3 className="text-sm font-semibold">사장님 문의 카톡</h3>
-                <p className="mt-1 text-xs text-neon-text-muted">
-                  카카오톡 ID: besta12
-                </p>
+                <div className="mt-2 text-neon-text-muted">
+                  <KakaoIdCopy statusColor="inherit" align="start" />
+                </div>
                 <p className="mt-0.5 text-xs text-neon-text-subtle">
                   문의 및 상담
                 </p>

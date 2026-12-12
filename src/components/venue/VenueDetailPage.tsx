@@ -333,6 +333,17 @@ export default function VenueDetailPage({
       {/* ═══ 13. 폐업/오정보 신고 — 작고 눈에 띄지 않게 (시즌64) ═══ */}
       <section className="mx-auto max-w-[1200px] px-4 pb-8 sm:px-6">
         <div className="text-center">
+          {/* 가게 사장님이 문의 띠(바닥글)로 바로 가게 — 주소(#)는 바꾸지 않는다 (2026-12-13 길 걷기) */}
+          <div>
+            <button
+              type="button"
+              onClick={() => document.getElementById('owner-inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="text-base underline underline-offset-4"
+              style={{ minHeight: 44, padding: '8px 12px', color: '#7C3AED', lineHeight: 1.7 }}
+            >
+              이 가게 사장님이신가요? 사장님 문의
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => setReportOpen(true)}
