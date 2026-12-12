@@ -5,14 +5,16 @@
  * Body (JSON): { kind, text, path?, fingerprint, hp? }
  *
  * 막는 것:
+ *   0. Origin 이 우리 주소가 아니면 거절(다른 사이트의 폼 · 단순 봇)
  *   1. Honeypot: hp 가 채워져 있으면 저장 없이 성공처럼 답한다(봇)
  *   2. kind 화이트리스트 · 글 5~1000자
  *   3. 하루 5건 — 기기(fingerprint) · IP 해시 따로 센다
  *   4. 같은 기기가 같은 글을 또 보내면 저장 없이 성공처럼 답한다
  * 저장: site_wishes — service_role 로만 넣는다(손님은 읽기 · 쓰기 모두 불가).
  *   IP 는 그날만 통하는 HMAC 해시로 바꿔 넣는다(원래 IP 저장 0).
- * 메일: 저장한 글을 관리자 메일(NOTIFICATION_EMAIL)로도 보낸다 — 대표님 2026-12-13 04:57
- *   「사람들이 쓴글을 구글메일로 보내」. 하루 20통까지(넘으면 저장만). 메일이 실패해도 접수는 성공.
+ * 메일: 받은 글을 관리자 메일(NOTIFICATION_EMAIL)로 보낸다 — 대표님 2026-12-13 04:57
+ *   「사람들이 쓴글을 구글메일로 보내」. 하루 20통까지(넘으면 저장만).
+ * 접수 성공 = 저장과 메일 가운데 하나라도 된 것(표가 아직 없거나 DB 가 안 돼도 메일로 글을 살린다).
  *
  * 환경: SUPABASE_URL(선택), SUPABASE_SERVICE_KEY(필수), RESEND_API_KEY · NOTIFICATION_EMAIL(메일용)
  */
@@ -64,14 +66,14 @@ async function dayHash(secret: string, ip: string) {
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
 
-// 저장한 글을 관리자 메일로 보낸다. IP · 기기 이름은 메일에 넣지 않는다.
+// 받은 글을 관리자 메일로 보낸다(보냈으면 true). IP · 기기 이름은 메일에 넣지 않는다.
 async function mailWish(env: Env, url: string, key: string, since: string, kind: string, text: string, pagePath: string | null) {
-  if (!env.RESEND_API_KEY || !env.NOTIFICATION_EMAIL) return;
+  if (!env.RESEND_API_KEY || !env.NOTIFICATION_EMAIL) return false;
   const cnt = await sb(url, key, `/site_wishes?created_at=gte.${since}&select=id&limit=1`, {
     headers: { Prefer: 'count=exact' },
-  });
-  const today = Number((cnt.headers.get('content-range') || '').split('/')[1]);
-  if (today > MAIL_DAILY_CAP) return;
+  }).catch(() => null);
+  const today = Number((cnt?.headers.get('content-range') || '').split('/')[1]);
+  if (today > MAIL_DAILY_CAP) return false;
 
   const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(5, 16).replace('T', ' ');
   let shown = pagePath || '';
@@ -102,6 +104,7 @@ async function mailWish(env: Env, url: string, key: string, since: string, kind:
     }),
   });
   if (!res.ok) console.error('wish mail failed:', res.status);
+  return res.ok;
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
@@ -109,7 +112,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const key = context.env.SUPABASE_SERVICE_KEY;
   if (!key) return json({ error: '지금은 보낼 수 없어요. 잠시 후 다시 해 주세요.' }, 503);
 
-  // JSON 만 받는다 — 다른 사이트의 폼이 대신 보내는 것을 막는다
+  // 우리 쪽 화면에서 JSON 으로 보낸 것만 받는다 — 다른 사이트의 폼 · 단순 봇이 대신 보내는 것을 막는다
+  const origin = context.request.headers.get('Origin') || '';
+  if (!origin || !origin.endsWith('//' + new URL(context.request.url).host)) {
+    return json({ error: '잘못된 요청 형식' }, 403);
+  }
   if (!(context.request.headers.get('content-type') || '').includes('application/json')) {
     return json({ error: '잘못된 요청 형식' }, 400);
   }
@@ -145,34 +152,34 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const ipHash = await dayHash(key, ip);
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const [fpRes, ipRes] = await Promise.all([
-    sb(url, key, `/site_wishes?fingerprint=eq.${encodeURIComponent(fingerprint)}&created_at=gte.${since}&select=body&limit=${DAILY_LIMIT}`),
-    sb(url, key, `/site_wishes?ip_hash=eq.${ipHash}&created_at=gte.${since}&select=id&limit=${DAILY_LIMIT}`),
+    sb(url, key, `/site_wishes?fingerprint=eq.${encodeURIComponent(fingerprint)}&created_at=gte.${since}&select=body&limit=${DAILY_LIMIT}`).catch(() => null),
+    sb(url, key, `/site_wishes?ip_hash=eq.${ipHash}&created_at=gte.${since}&select=id&limit=${DAILY_LIMIT}`).catch(() => null),
   ]);
   const tooMany = json({ error: '하루에 다섯 번까지 보낼 수 있어요. 내일 또 적어 주세요.', code: 'rate_limit' }, 429);
-  if (fpRes.ok) {
+  if (fpRes?.ok) {
     const rows = (await fpRes.json()) as Array<{ body: string }>;
     if (rows.some((r) => r.body === text)) return json({ ok: true });
     if (rows.length >= DAILY_LIMIT) return tooMany;
   }
-  if (ipRes.ok) {
+  if (ipRes?.ok) {
     const rows = (await ipRes.json()) as unknown[];
     if (rows.length >= DAILY_LIMIT) return tooMany;
   }
 
-  // 5) 저장
+  // 5) 저장 — 표가 아직 없거나 DB 가 잠깐 안 돼도 6)의 메일로 글을 살린다
   const ins = await sb(url, key, '/site_wishes', {
     method: 'POST',
     headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ kind, body: text, page_path: pagePath, fingerprint, ip_hash: ipHash }),
+  }).catch(() => null);
+  const saved = !!ins?.ok;
+
+  // 6) 메일
+  const mailed = await mailWish(context.env, url, key, since, kind, text, pagePath).catch((e) => {
+    console.error('wish mail error:', (e as Error)?.message);
+    return false;
   });
-  if (!ins.ok) return json({ error: '저장하지 못했어요. 잠시 후 다시 해 주세요.' }, 500);
 
-  // 6) 메일 — 답을 늦추지 않게 뒤에서 보낸다
-  context.waitUntil(
-    mailWish(context.env, url, key, since, kind, text, pagePath).catch((e) =>
-      console.error('wish mail error:', (e as Error)?.message),
-    ),
-  );
-
+  if (!saved && !mailed) return json({ error: '보내지 못했어요. 잠시 후 다시 해 주세요.' }, 500);
   return json({ ok: true });
 };
