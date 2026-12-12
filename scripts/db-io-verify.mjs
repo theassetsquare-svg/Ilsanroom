@@ -29,14 +29,13 @@ console.log('bot post status', b.status);
 try {
   await exec(`DROP TABLE IF EXISTS public._diag_verify; CREATE TABLE public._diag_verify(k text, v text); ALTER TABLE public._diag_verify ENABLE ROW LEVEL SECURITY; REVOKE ALL ON public._diag_verify FROM anon, authenticated;
     INSERT INTO public._diag_verify SELECT 'index', indexname FROM pg_indexes WHERE schemaname='public' AND tablename IN ('page_events','web_vitals_rum');
-    INSERT INTO public._diag_verify SELECT 'rum_since', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}';
-    INSERT INTO public._diag_verify SELECT 'rum_check_rows', count(*)::text FROM public.web_vitals_rum WHERE page='/__check';
+    INSERT INTO public._diag_verify SELECT 'rum_since', count(*)::text FROM public.web_vitals_rum WHERE metric_name IN ('LCP','CLS','INP','FCP','TTFB') AND created_at > '${SINCE}';
+    INSERT INTO public._diag_verify SELECT 'rum_check_rows', count(*)::text FROM public.web_vitals_rum WHERE metric_name IN ('LCP','CLS','INP','FCP','TTFB') AND created_at > '${SINCE}' AND page='/__check';
     INSERT INTO public._diag_verify SELECT 'pe_since', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}';
     INSERT INTO public._diag_verify SELECT 'pe_views_since', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}' AND event_type='view';
     INSERT INTO public._diag_verify SELECT 'minutes_since', round(extract(epoch from now() - '${SINCE}'::timestamptz)/60)::text;
-    INSERT INTO public._diag_verify SELECT 'rum_same_window_yesterday', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
+    INSERT INTO public._diag_verify SELECT 'rum_same_window_yesterday', count(*)::text FROM public.web_vitals_rum WHERE metric_name IN ('LCP','CLS','INP','FCP','TTFB') AND created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
     INSERT INTO public._diag_verify SELECT 'pe_same_window_yesterday', count(*)::text FROM public.page_events WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < now() - interval '1 day';
-    INSERT INTO public._diag_verify SELECT 'rum_last_24h_before', count(*)::text FROM public.web_vitals_rum WHERE created_at > '${SINCE}'::timestamptz - interval '1 day' AND created_at < '${SINCE}';
     NOTIFY pgrst, 'reload schema';`);
   let rows = null;
   for (let i = 0; i < 8 && !Array.isArray(rows); i++) {
