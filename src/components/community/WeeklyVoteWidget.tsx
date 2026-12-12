@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { createClient } from '@/lib/supabase';
 import { trackEvent } from '@/lib/visitor-tracker';
 import { loginHref } from '@/lib/auth-return';
-import { venues } from '@/data/venues';
+import type { Venue } from '@/types';
 import { popularity, isRanked, popScore, hasPopularityData, POPULARITY_UPDATED_AT } from '@/lib/popularity';
 
 /**
@@ -25,12 +25,20 @@ export default function WeeklyVoteWidget() {
   const [busy, setBusy] = useState(false);
 
   // 인기 점수 상위 2곳 — popularity JSON 이 다시 계산될 때마다 poll_key 가 바뀐다
-  const top2 = hasPopularityData()
-    ? venues
+  //   [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01] 가게 장부(압축 94KB)를 정적으로 묶으면 홈·매거진 첫 화면 짐이 된다 → 붙은 뒤 따로 받는다
+  const [top2, setTop2] = useState<Venue[]>([]);
+  useEffect(() => {
+    if (!hasPopularityData()) return;
+    let cancelled = false;
+    import('@/data/venues').then(({ venues }) => {
+      if (cancelled) return;
+      setTop2(venues
         .filter(v => v.status !== 'closed_or_unclear' && !v.sameAs && isRanked(v.slug))
         .sort((a, b) => popScore(b.slug) - popScore(a.slug))
-        .slice(0, 2)
-    : [];
+        .slice(0, 2));
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   const pollKey = `weekly-top2-${POPULARITY_UPDATED_AT}`;
 
   useEffect(() => {

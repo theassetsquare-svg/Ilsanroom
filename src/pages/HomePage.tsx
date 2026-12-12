@@ -24,7 +24,8 @@ const RecentlyUpdatedWidget = lazy(() => import('@/components/widgets/RecentlyUp
 const LiveStats = lazy(() => import('@/components/live/LiveStats'));
 const FreshPostsZone = lazy(() => import('@/components/home/FreshPostsZone'));
 const StreakBadge = lazy(() => import('@/components/home/StreakBadge'));
-import { articles as magazineArticles } from '@/data/magazine-articles';
+// [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01] 매거진 장부(압축 105KB)는 첫 화면 짐에서 뺐다 — 맨 아래 「놀쿨 매거진」 3칸만 쓰므로 한가할 때 따로 받는다
+type MagazineTeaser = { id: string; title: string; excerpt: string; date: string; tag: string };
 import { useAuth } from '@/hooks/useAuth';
 import { useCommunityActive } from '@/hooks/useCommunityActive';
 import { popularity, popularityOrder } from '@/lib/popularity';
@@ -269,10 +270,20 @@ export default function HomePage() {
   const catCounts = VENUES_BY_CATEGORY;
 
   // === Magazine teasers (실제 발행일 최신순 3개) — 배열순 대신 date 정렬로 신선 콘텐츠 노출 ===
-  const magazineTeasers = useMemo(
-    () => [...magazineArticles].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3),
-    [],
-  );
+  const [magazineTeasers, setMagazineTeasers] = useState<MagazineTeaser[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => import('@/data/magazine-articles').then((m) => {
+      if (cancelled) return;
+      setMagazineTeasers([...m.articles].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3));
+    }).catch(() => {});
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (h: number) => void };
+    const id = typeof w.requestIdleCallback === 'function' ? w.requestIdleCallback(load) : window.setTimeout(load, 300);
+    return () => {
+      cancelled = true;
+      if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(id); else window.clearTimeout(id);
+    };
+  }, []);
 
   // 가짜 실시간 접속자 카운터 제거 — 출처 검증 불가 (놀쿨 신뢰 규칙)
 

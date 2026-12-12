@@ -1243,7 +1243,7 @@ function generateVenueSsrBody(v, allVenues) {
     // 같은 지역(우선) → 부족하면 같은 업종. 작은 지역 클럽은 전역 클럽 풀을 공유 →
     // 두 페이지가 같은 6곳을 뽑으면 앵커 리스트가 거대한 공유 지문이 된다.
     // slug 시드 셔플로 페이지마다 거의 겹치지 않는 6곳을 뽑는다(상관 제거).
-    const sameRegion = allVenues.filter(vv => vv.slug !== v.slug && vv.regionKo === v.regionKo);
+    const sameRegion = allVenues.filter(vv => vv.slug !== v.slug && vv.regionKo === v.regionKo && !(v.slug === 'dapsimnimiraclenight' && vv.slug === 'dapsimnidontellmamanight')); // [12-11] 미라클 쪽에 옛 이름 링크 0
     const sameCat = allVenues.filter(vv => vv.slug !== v.slug && vv.regionKo !== v.regionKo && vv.cat === v.cat);
     const seededShuffle = (arr, seed) => {
       const a = arr.slice();
@@ -1325,9 +1325,7 @@ function generateVenueSsrBody(v, allVenues) {
   if (v.slug === 'dapsimnidontellmamanight') {
     html += `<section><h2>답십리 나이트 같이 보기</h2><p>이 홀은 잠시 영업을 쉰 뒤 <a href="/nights/dapsimnimiraclenight/">답십리미라클나이트</a>라는 새 이름으로 2026년 8월 13일 고미술로 99에서 재오픈했다. 새 간판의 최신 소식과 예약 안내는 미라클 페이지에서 확인하면 된다.</p></section>`;
   }
-  if (v.slug === 'dapsimnimiraclenight') {
-    html += `<section><h2>답십리 나이트 비교 안내</h2><p>여기는 예전 <a href="/nights/dapsimnidontellmamanight/">답십리돈텔마마나이트</a>가 미라클이라는 새 이름으로 다시 문을 연 곳이다. 옛 이름 시절 이야기가 궁금하면 돈텔마마 페이지도 같이 보면 된다.</p></section>`;
-  }
+  // [대표님 2026-12-11 11:28 「돈텔마마나이트는 전부 삭제, 답십리미라클나이트로 변경」] 미라클 쪽에서는 옛 이름 쪽으로 가는 안내·링크를 두지 않는다
 
   // 일산명월관요정 → 일산요정 정보 가이드 역방향 내부링크 (양방향 연결, 고립 페이지 방지)
   if (v.slug === 'ilsanmyeongwolgwanyojeong') {

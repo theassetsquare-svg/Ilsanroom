@@ -49,8 +49,21 @@ function drain() {
   }
 }
 
+// [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01 「클릭하자마자 들어가게」] 손가락이 닿는 순간 그 쪽 프로그램 묶음도 미리 받는다
+//   (App.tsx 가 preloadRoute 를 여기에 걸어 준다 — 서로 import 하지 않게 걸쇠로만 잇는다)
+let routePreloader: ((pathname: string) => unknown) | null = null;
+export function setRoutePreloader(fn: (pathname: string) => unknown) { routePreloader = fn; }
+function warmRoute(href: string) {
+  if (!routePreloader || typeof window === 'undefined') return;
+  try {
+    const u = new URL(href, window.location.href);
+    if (u.origin === window.location.origin) routePreloader(u.pathname);
+  } catch { /* 주소를 못 읽으면 그냥 둔다 */ }
+}
+
 function prefetch(href: string) {
   if (typeof window === 'undefined') return;
+  warmRoute(href);
   if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
   if (/^https?:\/\//i.test(href) && !href.includes(window.location.host)) return;
   if (isDynamicSkip(href)) return;

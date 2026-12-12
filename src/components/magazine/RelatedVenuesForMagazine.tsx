@@ -1,7 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
-import { venues as allVenues } from '@/data/venues';
 
 /**
  * 매거진 글 → 관련 venue 자동 추천 (cross-link).
@@ -93,6 +92,13 @@ interface Props {
 }
 
 export default function RelatedVenuesForMagazine({ articleTitle, articleExcerpt = '', articleTag = '' }: Props) {
+  // [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01] 가게 장부(압축 94KB)는 글 첫 화면 짐에서 뺐다 — 글 맨 아래 추천칸이라 붙은 뒤 따로 받는다
+  const [allVenues, setAllVenues] = useState<Venue[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    import('@/data/venues').then((m) => { if (!cancelled) setAllVenues(m.venues); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   const matched = useMemo((): Venue[] => {
     const text = `${articleTitle} ${articleExcerpt}`;
     const active = allVenues.filter(v => v.status !== 'closed_or_unclear' && !v.sameAs);
@@ -117,7 +123,7 @@ export default function RelatedVenuesForMagazine({ articleTitle, articleExcerpt 
     }
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 5).map(s => s.v);
-  }, [articleTitle, articleExcerpt, articleTag]);
+  }, [allVenues, articleTitle, articleExcerpt, articleTag]);
 
   if (matched.length === 0) return null;
 

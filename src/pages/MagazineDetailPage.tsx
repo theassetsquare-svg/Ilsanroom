@@ -1,12 +1,11 @@
 import NcH1 from '@/components/seo/NcH1';
-import { useRef } from 'react';
+import { useRef, lazy, Suspense } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Link } from '../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { articles as localArticles } from '@/data/magazine-articles';
 import { useArticle, useArticles } from '@/hooks/useMagazine';
 import ShareButton from '@/components/ui/ShareButton';
-import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { ReadTimeEstimate, MidContentHook, ReadFinishCount, ReadCompletionReward, ReadingMilestone } from '@/components/engagement/ReadingEngagement';
 import RelatedVenuesForMagazine from '@/components/magazine/RelatedVenuesForMagazine';
@@ -15,6 +14,8 @@ import WeeklyVoteWidget from '@/components/community/WeeklyVoteWidget';
 import { sanitizeHtml } from '@/lib/sanitize-html';
 import { splitHtmlParagraphs, josa } from '@/lib/text-format';
 import { MAGAZINE_OG } from '@/lib/venue-file-ver';
+// [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01] 전화 알약은 가게 장부(압축 94KB)로 번호를 맞춰 보므로, 글 첫 화면 짐에서 빼고 붙은 뒤 따로 받는다(검사 동작은 그대로)
+const StickyPhoneBar = lazy(() => import('@/components/venue/StickyPhoneBar'));
 
 export default function MagazineDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -255,11 +256,13 @@ export default function MagazineDetailPage() {
       <ReadingMilestone containerRef={containerRef} />
 
       {/* ═══ Sticky 전화바 — phone 필드 있는 글만 표시 ═══ */}
-      <StickyPhoneBar
-        phone={(article as { phone?: string }).phone}
-        staffName={(article as { staffName?: string }).staffName}
-        venueName={(article as { venueName?: string }).venueName || article.title}
-      />
+      <Suspense fallback={null}>
+        <StickyPhoneBar
+          phone={(article as { phone?: string }).phone}
+          staffName={(article as { staffName?: string }).staffName}
+          venueName={(article as { venueName?: string }).venueName || article.title}
+        />
+      </Suspense>
     </div>
   );
 }

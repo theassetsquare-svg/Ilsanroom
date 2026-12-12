@@ -1,23 +1,43 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState, createElement, type ComponentType } from 'react';
+import { Routes, Route, Navigate, useLocation, matchPath } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
+import { setRoutePreloader } from './components/ui/SafeLink';
 import AdminLayout from './layouts/AdminLayout';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { RewardToastProvider } from './components/community/RewardToast';
 import { installVisitorTracker, trackPageView } from './lib/visitor-tracker';
 import { installMonthlyEvent } from './lib/monthly-event';
 
-/* chunk load 실패 시 자동 재시도 (배포 후 구 chunk 404 대응) */
-function lazyRetry(factory: () => Promise<any>) {
-  return lazy(() =>
-    factory().catch(() => {
-      // 1회 재시도 후에도 실패하면 새로고침
-      return factory().catch(() => {
-        window.location.reload();
-        return { default: () => null };
-      });
-    })
-  );
+/* chunk load 실패 시 자동 재시도 (배포 후 구 chunk 404 대응)
+ * [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01 「클릭하자마자 들어가게」]
+ *   preload() 로 그 쪽 묶음을 미리 받아 두면, 이미 받은 쪽은 lazy 를 거치지 않고 바로 그린다
+ *   → 프리렌더 화면 → 빙글빙글(Suspense 대기) → 진짜 화면 순서에서 가운데 빙글빙글이 빠진다.
+ *   (React 공식 문서 lazy: 「미리 import 를 시작해 두면 기다림이 줄어든다」 · web.dev rendering-on-the-web: 서버 화면을 빈 화면으로 바꾸지 않기) */
+type Preloadable = ComponentType<any> & { preload: () => Promise<unknown> };
+function lazyRetry(factory: () => Promise<any>): Preloadable {
+  let loaded: { default: ComponentType<any> } | null = null;
+  let pending: Promise<any> | null = null;
+  const load = () => {
+    if (!pending) {
+      pending = factory()
+        .catch(() =>
+          // 1회 재시도 후에도 실패하면 새로고침
+          factory().catch(() => {
+            window.location.reload();
+            return { default: () => null };
+          }),
+        )
+        .then((m) => { loaded = m; return m; });
+    }
+    return pending;
+  };
+  const Lazy = lazy(load);
+  function RoutePage(props: any) {
+    // 처음 그릴 때 이미 받아져 있으면 그 모양 그대로(바뀌지 않게 한 번만 정한다 — 중간에 바뀌면 쪽이 새로 그려져 상태가 날아간다)
+    const [Direct] = useState(() => (loaded ? loaded.default : null));
+    return Direct ? createElement(Direct, props) : createElement(Lazy, props);
+  }
+  return Object.assign(RoutePage, { preload: load });
 }
 
 /* ── Pages (lazy-loaded with retry) ── */
@@ -121,6 +141,28 @@ const RegionLandingPage = lazyRetry(() => import('./pages/seo/RegionLandingPage'
 const RegionCategoryPage = lazyRetry(() => import('./pages/seo/RegionCategoryPage'));
 const TagPage = lazyRetry(() => import('./pages/seo/TagPage'));
 const NearStationPage = lazyRetry(() => import('./pages/seo/NearStationPage'));
+
+/* [놀쿨 첫 화면 속도] 들어온 주소의 쪽 묶음을 main.tsx 가 React 를 붙이기 전에 미리 받는다(손님이 많이 들어오는 쪽들 · 주소를 바꾸는 코드 아님 — 읽기만) */
+const ROUTE_PRELOAD: [string, Preloadable][] = [
+  ['/', HomePage],
+  ['/clubs', ClubsPage], ['/clubs/:region', RegionalClubsPage], ['/clubs/:region/:slug', ClubDetailPage],
+  ['/nights', NightsPage], ['/nights/:slug', NightDetailPage],
+  ['/lounges', LoungesPage], ['/lounges/:slug', LoungeDetailPage],
+  ['/rooms', RoomsPage], ['/rooms/:region', RegionalRoomsPage], ['/rooms/:region/:slug', RoomDetailPage],
+  ['/yojeong', YojeongPage], ['/yojeong/:region', RegionalYojeongPage], ['/yojeong/:region/:slug', YojeongDetailPage],
+  ['/hoppa', HoppaPage], ['/hoppa/:slug', HoppaDetailPage],
+  ['/magazine', MagazinePage], ['/magazine/:id', MagazineDetailPage],
+  ['/guide', GuidePage], ['/guide/ilsan-yojeong', IlsanYojeongGuidePage],
+  ['/ranking', RankingPage], ['/community', CommunityPage], ['/search', SearchPage],
+  ['/best/:category', BestCategoryPage], ['/new/:category', NewCategoryPage],
+  ['/region/:region', RegionLandingPage], ['/region/:region/:category', RegionCategoryPage],
+  ['/tag/:tag', TagPage], ['/near/:station', NearStationPage],
+];
+export function preloadRoute(pathname: string): Promise<unknown> | null {
+  const hit = ROUTE_PRELOAD.find(([pattern]) => matchPath({ path: pattern, end: true }, pathname));
+  return hit ? hit[1].preload() : null;
+}
+setRoutePreloader(preloadRoute);
 
 function PageLoading() {
   return (

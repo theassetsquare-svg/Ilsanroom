@@ -164,13 +164,7 @@ export default function NightDetailPage() {
       />
     )
     : isDapsimnriMiracle
-      ? (
-        <DapsimniCrossLinkCard
-          to="/nights/dapsimnidontellmamanight"
-          title="예전 이름은 답십리돈텔마마나이트"
-          desc="돈텔마마가 잠시 쉬었다가 미라클이라는 새 이름으로 재오픈했다. 옛 이름 시절 이야기는 돈텔마마 페이지에서"
-        />
-      )
+      ? undefined // [대표님 2026-12-11 11:28] 미라클 쪽에는 옛 이름 안내 카드를 두지 않는다
       : isDaejeonSeven
         ? <DaejeonSevenHeaderSection />
         : undefined;
