@@ -28,6 +28,54 @@ export const PAGE_ART = {
   },
 };
 
+
+/* [7개 키워드 1순위 · 대표님 2026-12-13 10:13 · 작업지 C1] 이 7쪽은 그 쪽만의 새 그림 4장(사람 = 한국 사람 · 글자 0 · 잔 · 불빛 · 미러볼 0).
+ * 옛 공용 남자 그림 · mood-* 분위기 그림은 이 쪽에서 쓰지 않는다. 문의 안내 카드는 글자 그림이라 4장 셈에 넣지 않는다. */
+export const PAGE_ART_SETS = {
+  '/region/강남/hoppa/': [
+    { file: 'nolcool-region-gangnam-hoppa-1', alt: '강남역 사거리와 테헤란로 빌딩 야경 앞에서 웃는 정장 차림 한국 남자 그림', caption: '강남 밤거리에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-gangnam-hoppa-2', alt: '강남 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '강남 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-gangnam-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '강남 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-gangnam-hoppa-4', alt: '강남 밤거리에서 손님을 택시로 배웅하는 한국 남자 그림', caption: '강남 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/region/부산/hoppa/': [
+    { file: 'nolcool-region-busan-hoppa-1', alt: '부산 서면 밤거리와 광안대교 앞에서 웃는 정장 차림 한국 남자 그림', caption: '부산 밤거리에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-busan-hoppa-2', alt: '부산 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '부산 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-busan-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '부산 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-busan-hoppa-4', alt: '부산 밤거리에서 손님을 택시로 배웅하는 한국 남자 그림', caption: '부산 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/region/의정부/hoppa/': [
+    { file: 'nolcool-region-uijeongbu-hoppa-1', alt: '의정부역 앞 밤거리 앞에서 웃는 정장 차림 한국 남자 그림', caption: '의정부 밤거리에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-uijeongbu-hoppa-2', alt: '의정부 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '의정부 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-uijeongbu-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '의정부 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-uijeongbu-hoppa-4', alt: '의정부 밤거리에서 손님을 택시로 배웅하는 한국 남자 그림', caption: '의정부 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/region/부산 해운대/hoppa/': [
+    { file: 'nolcool-region-haeundae-hoppa-1', alt: '해운대 해변 산책로 밤, 마린시티 불빛을 뒤로 웃는 정장 차림 한국 남자 그림', caption: '해운대 해변 산책로의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-haeundae-hoppa-2', alt: '해운대 호빠 룸 문 앞에서 여자 손님 셋을 맞는 한국 남자 그림', caption: '해운대 호빠 룸 문 앞의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-haeundae-hoppa-3', alt: '룸에서 탬버린을 흔들며 노래하는 한국 남자와 웃는 여자 손님들 그림', caption: '해운대 호빠 룸에서 탬버린을 흔들며 노는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-haeundae-hoppa-4', alt: '해운대역 앞 밤길에서 손님을 택시로 배웅하는 한국 남자 그림', caption: '해운대역 앞에서 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/rooms/nowon/': [
+    { file: 'nolcool-rooms-nowon-1', alt: '룸 테이블에 과일 안주를 놓는 블랙 터틀넥 원피스 차림 웨이브 머리 한국 여자 그림', caption: '노원 룸 테이블을 차리는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-rooms-nowon-2', alt: '룸 입구에서 고개 숙여 인사하는 블랙 칵테일 드레스 차림 포니테일 한국 여자 그림', caption: '노원 룸 입구의 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-rooms-nowon-3', alt: '룸 문을 열고 손님을 안내하는 베이지 트위드 원피스 차림 올림머리 한국 여자 그림', caption: '노원 룸으로 손님을 안내하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-rooms-nowon-4', alt: '노원역 앞 밤거리를 친구와 나란히 걷는 와인색 니트 원피스 차림 한국 여자 그림', caption: '노원역 앞 밤거리를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/clubs/itaewon/': [
+    { file: 'nolcool-clubs-itaewon-1', alt: '클럽 루프톱에서 야경을 보는 카키 트렌치 원피스 차림 단발머리 한국 여자 그림', caption: '이태원 클럽 루프톱의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-itaewon-2', alt: '클럽 바 앞에서 친구에게 손을 흔드는 블랙 슬립 드레스 위 가죽 재킷 차림 웨이브 머리 한국 여자 그림', caption: '이태원 클럽 바 앞에서 친구를 만나는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-itaewon-3', alt: '클럽 VIP 테이블에서 친구들과 웃으며 손뼉 치는 레드 블레이저 원피스 차림 포니테일 한국 여자 그림', caption: '이태원 클럽 테이블에서 친구들과 노는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-itaewon-4', alt: '이태원 언덕길 밤에 택시를 기다리며 웃는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림', caption: '이태원 언덕길의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+  '/clubs/hongdae/': [
+    { file: 'nolcool-clubs-hongdae-1', alt: '클럽 입구 줄에서 친구와 웃는 카키 트렌치 원피스 차림 웨이브 머리 한국 여자 그림', caption: '홍대 클럽 입구 줄을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-hongdae-2', alt: '클럽 계단에 기대어 웃는 블랙 슬립 드레스 위 가죽 재킷 차림 포니테일 한국 여자 그림', caption: '홍대 클럽 계단에서 쉬는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-hongdae-3', alt: '클럽 DJ 부스 앞에서 두 손을 들고 춤추는 레드 블레이저 원피스 차림 한국 여자 그림', caption: '홍대 클럽 DJ 부스 앞을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-hongdae-4', alt: '홍대 걷고싶은거리 밤에 택시를 기다리며 웃는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림', caption: '홍대 걷고싶은거리의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+  ],
+};
+
 const key = (route) => { let r = String(route || ''); try { r = decodeURIComponent(r); } catch { /* 그대로 */ } return r === '/' ? '/' : r.replace(/\/*$/, '/'); };
 export const pageArtOf = (route) => PAGE_ART[key(route)] || null;
 
@@ -112,6 +160,7 @@ const PLAIN = /^\/(privacy|privacy-promise|terms|disclaimer|venue-terms|legal|st
 const objJosa = (w) => { const c = (w || '').trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '을' : '를'; };
 export const pageArtSetOf = (route) => {
   const k = key(route);
+  if (PAGE_ART_SETS[k]) return PAGE_ART_SETS[k];
   const theme = artThemeOf(k);
   const ms = THEME_MOTIFS[theme];
   const h = hashOf(k);
@@ -180,6 +229,6 @@ export const pageTopArtOf = (route) => {
   const k = key(route);
   if (k === '/' || PLAIN.test(k) || NO_TOP.test(k)) return null;
   const set = pageArtSetOf(k);
-  if (!set.length || !/(lady|host|gate|tea)-v1$/.test(set[0].file)) return null;
+  if (!set.length || !(PAGE_ART_SETS[k] || /(lady|host|gate|tea)-v1$/.test(set[0].file))) return null;
   return { hero: set[0], moods: [] };
 };

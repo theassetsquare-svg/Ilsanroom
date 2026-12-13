@@ -2410,9 +2410,19 @@ const REGIONAL_COPY_OVERRIDE = {
     desc: '성안길 청주클럽 슈퍼문 — 게스트 라인업·드레스코드·부킹 문화·첫방문 매너까지 실측 정보만 모았다. 홍대 DJ 격주 셋에 맞춰 오늘 밤 동선 여기서 정하자.',
   },
 };
+// [7개 키워드 1순위 · 대표님 2026-12-13 10:13 · 작업지 C2 · C3] 이태원클럽 · 홍대클럽 첫 두 줄(제목 · 주소는 그대로)
+const REGIONAL_DESC_ONLY = {
+  'club:itaewon': '이태원클럽은 음악 장르가 가게마다 또렷해서, 오늘 듣고 싶은 음악 하나만 정하면 고르기 쉬워요. 놀쿨에 실린 여섯 곳을 분위기 · 옷차림 · 처음 갈 때 알아 둘 것으로 나눠 적었어요.',
+  'club:hongdae': '홍대클럽은 인디 공연 같은 밤과 EDM으로 뛰는 밤이 한 동네에 같이 있어요. 놀쿨에 실린 버뮤다 · 도깨비 · 메이드 · 퍼시픽 네 곳을 처음 가는 사람 눈으로 견줘 적었어요.',
+};
 function regionalTitleDesc(cat, region, regionKo, count, allNames) {
   const ov = REGIONAL_COPY_OVERRIDE[`${cat}:${regionKo}`];
   if (ov) return ov;
+  const dOnly = REGIONAL_DESC_ONLY[`${cat}:${region}`];
+  if (dOnly) { const base = regionalTitleDescBase(cat, region, regionKo, count, allNames); return { ...base, desc: dOnly }; }
+  return regionalTitleDescBase(cat, region, regionKo, count, allNames);
+}
+function regionalTitleDescBase(cat, region, regionKo, count, allNames) {
   const m = (REGIONAL_SIG[cat] || {})[region];
   if (cat === 'club') {
     const tail = m ? m.tail : `${count}곳 비교 한눈에 정리되는 핫스팟`;
