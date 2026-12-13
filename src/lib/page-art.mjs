@@ -212,6 +212,8 @@ export const insertPageArts = (body, route) => {
   let heroAt = pos[0];
   const ai = body.search(/<(section|div)\b[^>]*data-skel="answer"/);
   if (ai >= 0) { const tag = body.slice(ai + 1, ai + 4) === 'div' ? '</div>' : '</section>'; const ce = body.indexOf(tag, ai); if (ce > ai && ce < endIdx) heroAt = ce + tag.length; }
+  // [7개 키워드 · 2026-12-13 · 작업지 C1 「첫 그림은 첫 문단 아래 · 문의 카드는 4장에 안 셈」] 7쪽은 첫 답의 첫 문단 바로 뒤(문의 카드 앞)
+  if (pageFirstArtOf(route) && ai >= 0) { const pe = body.indexOf('</p>', ai); if (pe > ai && pe + 4 < heroAt) heroAt = pe + 4; }
   const hero = arts[0];
   const midArts = arts.slice(1, 1 + mids.length);
   const gal = arts.slice(1 + mids.length);
