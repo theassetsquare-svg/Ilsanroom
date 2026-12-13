@@ -609,6 +609,8 @@ input[type="text"]::-ms-reveal {
 .nc-ssr-adopted .nc-meta{opacity:.7;font-size:14px}
 /* [놀쿨 12-13 01:01 말씀 「똑같은 이미지는 넣지말라고」] 맨 위 사람 그림(PageTopArt)이 있으면 아래 본문의 같은 사람 그림은 숨긴다 — 한 쪽 안에서 같은 그림 0. 크롤러(JS 없음)는 본문 그림 1장을 그대로 본다. */
 main:has([data-page-top-art]) .nc-ssr-adopted .nc-page-art-hero{display:none}
+/* [7개 키워드 · 2026-12-13] 첫 문단 밑 그림(FirstParaArt)이 화면에 있으면 아래 본문의 같은 첫 그림은 숨긴다 — 같은 그림 0 · 크롤러는 본문 그림 1장을 그대로 본다. */
+main:has([data-kw-first-art]) .nc-ssr-adopted .nc-page-art-hero{display:none}
 .nc-ssr-adopted .nc-rank{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font-size:12px}
 .nc-ssr-adopted .nc-rank-note{font-size:13px;opacity:.7}
 .nc-ssr-adopted .ssr-breadcrumb ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}

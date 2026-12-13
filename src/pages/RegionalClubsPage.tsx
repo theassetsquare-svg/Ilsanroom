@@ -10,6 +10,12 @@ import { getVenuesByCategoryAndRegion } from '@/data/venues';
 import type { Venue } from '@/types';
 import { CategoryHero, FeaturedVenueCard, BrowseOtherCategories, BottomFinishCounter, ListMidHook, TopPicksMini } from '@/components/venue/CategoryListingEngagement';
 import { RelatedMagazine } from '@/components/venue/CategoryExtras';
+import FirstParaArt from '@/components/seo/FirstParaArt';
+// [7개 키워드 · 2026-12-13 · 작업지 C2 · C3] 이태원 · 홍대 화면 첫 두 줄(설명 칸과 같은 글 · scripts/prerender-seo.mjs REGIONAL_DESC_ONLY)
+const CLUB_HOOK: Record<string, string> = {
+  itaewon: '이태원클럽은 음악 장르가 가게마다 또렷해서, 오늘 듣고 싶은 음악 하나만 정하면 고르기 쉬워요. 놀쿨에 실린 여섯 곳을 분위기 · 옷차림 · 처음 갈 때 알아 둘 것으로 나눠 적었어요.',
+  hongdae: '홍대클럽은 인디 공연 같은 밤과 EDM으로 뛰는 밤이 한 동네에 같이 있어요. 놀쿨에 실린 버뮤다 · 도깨비 · 메이드 · 퍼시픽 네 곳을 처음 가는 사람 눈으로 견줘 적었어요.',
+};
 
 
 const regionNames: Record<string, string> = {
@@ -81,12 +87,13 @@ export default function RegionalClubsPage() {
         <CategoryHero
           emoji="🎵"
           title={`${regionKo} 클럽`}
-          hook={`${regionKo} 지역의 댄스홀과 파티 공간 총정리. 음악 장르, 분위기, 연령대별로 비교해봐.`}
+          hook={CLUB_HOOK[region || ''] || `${regionKo} 지역의 댄스홀과 파티 공간 총정리. 음악 장르, 분위기, 연령대별로 비교해봐.`}
           venueCount={clubs.length}
           gradient="from-violet-600 via-purple-700 to-indigo-800"
           accentColor="violet"
         />
       </section>
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6"><FirstParaArt /></div>
 
       {/* Featured #1 */}
       {featured && (

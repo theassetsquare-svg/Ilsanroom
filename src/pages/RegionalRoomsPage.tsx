@@ -12,6 +12,7 @@ import type { Venue } from '@/types';
 import { CategoryHero, FeaturedVenueCard, BrowseOtherCategories, BottomFinishCounter, ListMidHook, TopPicksMini } from '@/components/venue/CategoryListingEngagement';
 import { RelatedMagazine } from '@/components/venue/CategoryExtras';
 import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
+import FirstParaArt from '@/components/seo/FirstParaArt';
 
 
 const regionNames: Record<string, string> = {
@@ -109,6 +110,7 @@ export default function RegionalRoomsPage() {
           accentColor="rose"
         />
       </section>
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6"><FirstParaArt /></div>
 
       {/* Featured #1 */}
       {featured && (

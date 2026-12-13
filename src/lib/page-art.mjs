@@ -225,8 +225,11 @@ export const insertPageArts = (body, route) => {
 // [놀쿨 12-11 13:52 말씀] 화면 맨 위(서론) 그림 — 사람 그림 1장 + 글자 없는 분위기 그림 3장.
 // 글자 그림(가게 이름 카드)은 그림 수에 넣지 않는다. 홈 · 약관 같은 일반 쪽 · 회원 쪽은 그리지 않는다.
 const NO_TOP = /^\/(login|signup|register|my|mypage|admin|search|compare|bookmarks|favorites|notifications|settings|auth|logout|write|edit)(\/|$)/;
+/** [7개 키워드 · 2026-12-13 · 작업지 C1 「첫 그림은 첫 문단 아래」] 7쪽은 맨 위 그림(PageTopArt) 대신 화면 첫 문단 바로 밑(FirstParaArt)에 첫 그림을 그린다. */
+export const pageFirstArtOf = (route) => { const s = PAGE_ART_SETS[key(route)]; return Array.isArray(s) && s.length ? s[0] : null; };
 export const pageTopArtOf = (route) => {
   const k = key(route);
+  if (pageFirstArtOf(k)) return null;
   if (k === '/' || PLAIN.test(k) || NO_TOP.test(k)) return null;
   const set = pageArtSetOf(k);
   if (!set.length || !(PAGE_ART_SETS[k] || /(lady|host|gate|tea)-v1$/.test(set[0].file))) return null;
