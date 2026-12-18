@@ -5,6 +5,8 @@
  *  - 파일 이름은 바꾸지 않는다(새 그림 = 새 이름 · /art 도 30일 캐시).
  * 키 = pageKey(끝 / 하나) · 값 = { file, alt, caption }
  */
+import { PAGE_SETS } from './page-art-sets.mjs';
+
 export const PAGE_ART = {
   '/yojeong/ilsan/ilsanmyeongwolgwanyojeong/': {
     file: 'ilsan-myeongwolgwan-tea-v1',
@@ -19,12 +21,12 @@ export const PAGE_ART = {
   '/nights/': {
     file: 'nights-lady-v1',
     alt: '보랏빛 무대 조명 아래 바 앞에서 잔을 든 검은 원피스 차림 여성의 수채 그림',
-    caption: '나이트 바 앞 저녁 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.',
+    caption: '나이트 바 앞 저녁 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.',
   },
   '/hoppa/': {
     file: 'hoppa-host-v1',
     alt: '금빛 조명 라운지에서 남색 정장을 입고 웃는 젊은 남성의 수채 그림',
-    caption: '호빠 라운지의 손님 맞이 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.',
+    caption: '호빠 라운지의 손님 맞이 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.',
   },
 };
 
@@ -126,9 +128,9 @@ export const PEOPLE_POOL = {
   nights: [],
   rooms: [],
   hoppa: [
-    { file: 'hoppa-man-champagne-v1', alt: '금빛 조명 바 카운터에서 샴페인 잔을 들고 웃는 남색 정장 차림 한국 남자 호스트 그림', caption: '호빠 바 카운터에서 손님과 건배하는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'hoppa-man-welcome-v1', alt: '붉은 커튼 입구에서 손짓하며 손님을 맞는 검은 정장 차림 한국 남자 그림', caption: '호빠 입구에서 처음 온 손님을 맞는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'hoppa-man-karaoke-v1', alt: '붉은 소파 룸에서 마이크를 들고 노래하는 회색 정장 차림 한국 남자 그림', caption: '호빠 룸에서 노래하며 자리를 띄우는 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'hoppa-man-champagne-v1', alt: '금빛 조명 바 카운터에서 샴페인 잔을 들고 웃는 남색 정장 차림 한국 남자 호스트 그림', caption: '호빠 바 카운터에서 손님과 건배하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'hoppa-man-welcome-v1', alt: '붉은 커튼 입구에서 손짓하며 손님을 맞는 검은 정장 차림 한국 남자 그림', caption: '호빠 입구에서 처음 온 손님을 맞는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'hoppa-man-karaoke-v1', alt: '붉은 소파 룸에서 마이크를 들고 노래하는 회색 정장 차림 한국 남자 그림', caption: '호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
   ],
   clubs: [],
   lounges: [],
@@ -153,6 +155,7 @@ export const artThemeOf = (route) => {
 };
 const hashOf = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
 // 업종 색 없는 일반 쪽(약관 등)은 서론도 분위기 그림
+const NO_TOP = /^\/(login|signup|register|my|mypage|admin|search|compare|bookmarks|favorites|notifications|settings|auth|logout|write|edit)(\/|$)/;
 const PLAIN = /^\/(privacy|privacy-promise|terms|disclaimer|venue-terms|legal|status|help|pricing|demo|referral|welcome)\/$/;
 
 /** 쪽 그림 묶음(4장 이상) — [0] = 서론, 나머지 = 중간 · 모음 */
@@ -161,6 +164,8 @@ const objJosa = (w) => { const c = (w || '').trim().slice(-1).charCodeAt(0); ret
 export const pageArtSetOf = (route) => {
   const k = key(route);
   if (PAGE_ART_SETS[k]) return PAGE_ART_SETS[k];
+  // 쪽만의 사람 그림 4장이 올라온 쪽은 그것만 쓴다(분위기 그림 0 · 다른 쪽과 겹침 0)
+  if (PAGE_SETS[k]) return PAGE_SETS[k];
   const theme = artThemeOf(k);
   const ms = THEME_MOTIFS[theme];
   const h = hashOf(k);
@@ -177,23 +182,30 @@ export const pageArtSetOf = (route) => {
   let hero = own || null;
   if (!hero && !PLAIN.test(k)) hero = HERO[theme] || (theme === 'clubs' || theme === 'rooms' || theme === 'lounges' || theme === 'city' || theme === 'magazine' ? HERO.nights : null);
   // 나이트 사람 그림을 다른 업종 쪽에 쓸 때 「나이트 바 앞」 설명이 틀리므로 업종 이름 없는 설명으로 바꾼다.
-  if (hero && !own && theme !== 'nights' && hero === HERO.nights) hero = { ...hero, caption: '바 앞에서 잔을 든 손님의 저녁 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.' };
+  if (hero && !own && theme !== 'nights' && hero === HERO.nights) hero = { ...hero, caption: '바 앞에서 잔을 든 손님의 저녁 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' };
   // [놀쿨 12-11 14:07 말씀 「이런 이미지는 넣지말라고 … 당장삭제해」] 직접 그린 분위기 그림(잔 · 등불 · 달 · 불빛 동그라미)은 쓰지 않는다.
   // 사람 그림만 남긴다. 13일 01시 뒤 제미나이 사람 그림이 오면 여기에 더한다. moods 는 다시 쓰지 않는다.
   // [지역 키워드 7개 · 대표님 2026-12-13 03:07 「그려넣는분위기 그림도 넣어 페이지에 맞는 그림/이미지/사진이면 되는거야」] 이 쪽들은 분위기 그림을 다시 넣어 4장 이상(사람 그림 + 분위기 그림 4)
   // [대표님 2026-12-13 03:07 · 05:28 「작업안해??」] 지역 키워드 7개 쪽에서 먼저 켠 것을 홈 빼고 모든 쪽으로 넓힘 — 쪽마다 사람 그림 1 + 쪽 업종에 맞는 분위기 그림 4 = 5장(한 쪽 안 같은 그림 0).
   //   대표님 PC 제미나이 사람 그림이 오면 분위기 그림 자리를 사람 그림으로 바꾼다.
   if (k === '/') return hero ? [hero] : [];
+  // 근처(/near/곳/) 쪽은 맨 위 그림 설명에 그 곳 이름을 넣어 쪽마다 다른 설명으로(같은 설명 반복 0)
+  const nearAt = /^\/near\/([^/]+)\/$/.exec(k);
+  if (hero && !own && nearAt) { let place = nearAt[1]; try { place = decodeURIComponent(place); } catch { /* 그대로 */ } hero = { ...hero, alt: `${place} 근처 ${hero.alt}`, caption: `${place} 근처 바 앞에서 잔을 든 손님의 저녁을 그린 그림입니다. 실제 가게 사진은 아닙니다.` }; }
   // 사람 그림 묶음이 있으면 쪽 주소로 정한 순서대로 먼저 넣고(맨 위 그림과 같은 파일 제외), 모자란 칸만 분위기 그림으로 채운다.
   const pool = (PEOPLE_POOL[POOL_OF[theme]] || []).filter((a) => !hero || a.file !== hero.file);
   const people = pool.length ? Array.from({ length: Math.min(pool.length, 4) }, (_, i) => pool[(h + i) % pool.length]) : [];
   // 사람 그림이 3장 이상이면 분위기 그림(잔 · 불빛 · 디스코 공)은 넣지 않는다 — 맨 위 그림 + 사람 그림 3장 이상 = 4장 이상.
-  const fill = hero && people.length >= 3 ? people : [...people, ...moods].slice(0, 4);
-  return hero ? [hero, ...fill] : fill;
+  // [대표님 2026-12-13 07:31 「놀쿨에도 내가 넣지 말라는 이미지 넣은거 알지?」] 직접 그린 분위기 그림(잔 · 불빛 · 디스코 공 · 레이저 · 네온 · 등불)은
+  //   어느 쪽에도 넣지 않는다(moods 는 만들기만 하고 쓰지 않음). 쪽마다 맞는 한국 사람 그림이 PC 제미나이에서 오면 그 쪽 그림으로 채운다.
+  //   회원 · 관리 · 검색 · 약관 같은 일반 쪽은 그림 0.
+  void moods;
+  if (PLAIN.test(k) || NO_TOP.test(k)) return [];
+  return hero ? [hero, ...people] : people;
 };
 
 /** 끝 그림 모음(2열) */
-export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="분위기 그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">분위기 그림 모음</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽의 분위기를 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
+export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">${arts[0] && /^nolcool-/.test(arts[0].file) ? esc(arts[0].alt.split(' — ')[0]) + ' 그림 모음' : '그림 모음'}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽에 맞게 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
 
 /** 쪽 본문(ssrBody)에 그림 4장 이상 넣기: 서론 1 · 중간(본문 묶음 사이) · 끝 모음 */
 export const insertPageArts = (body, route) => {
@@ -226,7 +238,6 @@ export const insertPageArts = (body, route) => {
 
 // [놀쿨 12-11 13:52 말씀] 화면 맨 위(서론) 그림 — 사람 그림 1장 + 글자 없는 분위기 그림 3장.
 // 글자 그림(가게 이름 카드)은 그림 수에 넣지 않는다. 홈 · 약관 같은 일반 쪽 · 회원 쪽은 그리지 않는다.
-const NO_TOP = /^\/(login|signup|register|my|mypage|admin|search|compare|bookmarks|favorites|notifications|settings|auth|logout|write|edit)(\/|$)/;
 /** [7개 키워드 · 2026-12-13 · 작업지 C1 「첫 그림은 첫 문단 아래」] 7쪽은 맨 위 그림(PageTopArt) 대신 화면 첫 문단 바로 밑(FirstParaArt)에 첫 그림을 그린다. */
 export const pageFirstArtOf = (route) => { const s = PAGE_ART_SETS[key(route)]; return Array.isArray(s) && s.length ? s[0] : null; };
 export const pageTopArtOf = (route) => {
@@ -234,6 +245,6 @@ export const pageTopArtOf = (route) => {
   if (pageFirstArtOf(k)) return null;
   if (k === '/' || PLAIN.test(k) || NO_TOP.test(k)) return null;
   const set = pageArtSetOf(k);
-  if (!set.length || !(PAGE_ART_SETS[k] || /(lady|host|gate|tea)-v1$/.test(set[0].file))) return null;
+  if (!set.length || !(PAGE_ART_SETS[k] || /((lady|host|gate|tea)-v1|^nolcool-.+-\d+)$/.test(set[0].file))) return null;
   return { hero: set[0], moods: [] };
 };
