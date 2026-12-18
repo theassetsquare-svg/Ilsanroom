@@ -3,7 +3,7 @@ import { pageTopArtOf } from '@/lib/page-art';
 
 /**
  * [놀쿨 12-11 13:52 말씀 「서론에 하나는 무조건 · 그 페이지에 맞는 사람 이미지 · 글자 이미지는 이미지가 아니야」]
- * 모든 쪽 화면 맨 위(본문 첫 자리)에 사람 그림 1장 + 글자 없는 분위기 그림 3장.
+ * 모든 쪽 화면 맨 위(본문 첫 자리)에 사람 그림(분위기 그림 0).
  * 나이트 · 클럽 · 룸 · 라운지 = 여성 · 호빠 = 남성 · 요정 = 한복 여성(src/lib/page-art.mjs HERO).
  * 홈 · 약관 같은 일반 쪽 · 회원 쪽은 그리지 않는다(pageTopArtOf 가 null).
  */
@@ -15,7 +15,7 @@ export default function PageTopArt() {
   if (!art) return null;
   const h = src(art.hero.file);
   return (
-    <section className="mx-auto max-w-[1200px] px-4 pt-3 sm:px-6" aria-label="이 쪽 분위기 그림" data-page-top-art>
+    <section className="mx-auto max-w-[1200px] px-4 pt-3 sm:px-6" aria-label="이 쪽 그림" data-page-top-art>
       <figure className="mx-auto m-0 max-w-[640px]">
         <picture>
           <source type="image/webp" srcSet={h.webp} sizes="(max-width:640px) 100vw, 640px" />
