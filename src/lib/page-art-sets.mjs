@@ -1,5 +1,27 @@
 /** 쪽마다 그 쪽만의 사람 그림 4장(대표님 12-13 07:33 · 07:35 · 07:38) — /home/user/scripts/gen_page_sets.py 로 만듦, 손으로 고치지 않기. 4장이 다 올라온 쪽만 들어 있다. */
 export const PAGE_SETS = {
+ "/yojeong/ilsan/ilsanmyeongwolgwanyojeong/": [
+  {
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-1",
+   "alt": "일산명월관요정 — 한옥 방 방석에 앉아 가야금을 타는 하늘색 한복 차림 한국 여자 그림",
+   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-2",
+   "alt": "일산명월관요정 — 매화 핀 한옥 방에서 현악기를 켜며 웃는 분홍 한복 차림 한국 여자 그림",
+   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-3",
+   "alt": "일산명월관요정 — 생선 · 전 · 잡채 · 떡이 오른 한상을 손님 상에 차리는 연두 한복 차림 한국 여자 그림",
+   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-4",
+   "alt": "일산명월관요정 — 낮은 상 앞에서 찻주전자로 차를 따르며 웃는 남색 한복 차림 한국 여자 그림",
+   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
  "/rooms/ilsan/ilsanroom/": [
   {
    "file": "nolcool-rooms-ilsan-ilsanroom-1",
