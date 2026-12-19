@@ -29,6 +29,11 @@ export const PAGE_SETS = {
  ],
  "/yojeong/ilsan/ilsanmyeongwolgwanyojeong/": [
   {
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-thumb",
+   "alt": "일산명월관요정 — 한옥 대청마루 기둥 옆에서 카메라를 보며 웃는 옥색 한복 차림 한국 여자 그림",
+   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
    "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-1",
    "alt": "일산명월관요정 — 한옥 방 방석에 앉아 가야금을 타는 하늘색 한복 차림 한국 여자 그림",
    "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
@@ -39,21 +44,12 @@ export const PAGE_SETS = {
    "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
   },
   {
-   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-3",
-   "alt": "일산명월관요정 — 생선 · 전 · 잡채 · 떡이 오른 한상을 손님 상에 차리는 연두 한복 차림 한국 여자 그림",
-   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
-  },
-  {
-   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-4",
-   "alt": "일산명월관요정 — 낮은 상 앞에서 찻주전자로 차를 따르며 웃는 남색 한복 차림 한국 여자 그림",
-   "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
-  },
-  {
    "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-5",
    "alt": "일산명월관요정 — 한옥 툇마루에서 다과상을 손님에게 건네며 웃는 살구색 한복 차림 한국 여자 그림",
    "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
   }
  ],
+
  "/rooms/ilsan/ilsanroom/": [
   {
    "file": "nolcool-rooms-ilsan-ilsanroom-1",
