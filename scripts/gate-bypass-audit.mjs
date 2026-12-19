@@ -158,6 +158,11 @@ const REGISTRY = {
     mutate: append('supabase/migrations/20260616_cleanup_dup_helper_comments.sql',
       '\nUPDATE posts SET comment_count = 0;'),
   },
+  'scripts/no-image-disclaimer-gate.mjs': {
+    phase: 'pre',
+    label: '그림 자료에 그림 밑 설명 글(그린 그림 · 가게 사진 아님) 다시 넣기 → 대표님 12-20 07:54 「앞으로 넣지마」',
+    mutate: append('src/lib/page-art.mjs', '// 일산룸 쪽에 맞춰 그린 그림입니다. 실제 가게 사진은 아닙니다.'),
+  },
   'scripts/auto-content-variety-gate.mjs': {
     phase: 'pre',
     label: 'auto-content 댓글풀을 단일행(seed_comment_pool?limit=1)으로 조회 → 동일 댓글 반복 버그 재유입',

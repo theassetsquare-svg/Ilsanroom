@@ -17,7 +17,6 @@ export default function FirstParaArt() {
         <source type="image/webp" srcSet={`/art/${f}-w600.webp 600w, /art/${f}-w1200.webp 1200w`} sizes="(max-width:600px) 100vw, 560px" />
         <img src={`/art/${f}.jpg`} alt={art.alt} width={1200} height={1200} loading="eager" fetchPriority="high" decoding="async" className="block w-full rounded-2xl bg-[#1b1b1b]" style={{ aspectRatio: '1 / 1', height: 'auto' }} />
       </picture>
-      <figcaption className="mt-1.5 text-[13px] leading-normal text-[#555]">{art.caption}</figcaption>
     </figure>
   );
 }
