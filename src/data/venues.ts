@@ -3928,7 +3928,7 @@ export const venues: Venue[] = [
     slug: 'bulgwangdonghobaknight',
     name: '불광동호박나이트',
     nameKo: '불광동호박나이트',
-    staffNickname: '손흥민',
+    staffNickname: '백마',
     staffPhone: '010-2221-1937',
     category: 'night' as VenueCategory,
     region: 'bulgwang',

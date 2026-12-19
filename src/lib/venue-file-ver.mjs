@@ -42,7 +42,7 @@ export const OG_FILE_VER = {
   seongnamshampoonight: '-u1',
   daejeonsevennight: '-u1',
   'changwon-lululalala': '-u1', // [놀쿨88-2 · 대표님 2026-11-22 01:00 「창원룰루랄라나이트 광고주 로또도 광고문의로 전부 수정」] 석 줄 광고문의 카드
-  bulgwangdonghobaknight: '-u1',
+  bulgwangdonghobaknight: '-u2', // [듀엣 2026-12-20 · 대표님 21:46 「백마라고」] 같은 번호 담당 = 백마 → 새 이름
 };
 
 /** 2026-08-22 전 업소 "가게이름" 1:1 og 썸네일 전환(generate-og-name11.mjs).
