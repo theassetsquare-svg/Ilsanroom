@@ -80,4 +80,4 @@ jobs:
           path: |
             dist/sitemap.xml
             dist/robots.txt
-          retention-days: 7
+          retention-days: 3

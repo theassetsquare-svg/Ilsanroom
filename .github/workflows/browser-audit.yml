@@ -90,7 +90,7 @@ jobs:
           path: |
             /tmp/browser-audit.json
             /tmp/browser-audit.txt
-          retention-days: 7
+          retention-days: 3
 
       - name: Send email alert (이슈 발견 시)
         if: always()

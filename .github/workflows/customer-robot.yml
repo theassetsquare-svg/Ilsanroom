@@ -79,7 +79,7 @@ jobs:
           name: robot-shots-${{ github.run_id }}
           path: /tmp/robot-shots/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
 
       - name: Commit results (monthly-inbox 축적 + 명부/기준선/체크포인트)
         if: always()

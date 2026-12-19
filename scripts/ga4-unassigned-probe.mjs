@@ -21,7 +21,9 @@ const m = (row, i) => Number(row.metricValues?.[i]?.value ?? 0);
 const chFilter = (group) => ({ filter: { fieldName: 'sessionDefaultChannelGroup', stringFilter: { value: group } } });
 const landUnknown = { orGroup: { expressions: [
   { filter: { fieldName: 'landingPage', stringFilter: { value: '(unknown)' } } },
-  { filter: { fieldName: 'landingPage', stringFilter: { value: '(not set)' } } },
+  // [GA 2027 초 바뀜 · 구글 안내 메일 2026-12-12 「empty field changes」] 빈 값이 「(not set)」 대신 "" 로 온다 — emptyFilter 는 둘 다 잡는다
+  //   공식: developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression#EmptyFilter
+  { filter: { fieldName: 'landingPage', emptyFilter: {} } },
 ] } };
 
 async function q(token, { dims, mets, filter, order = 0, limit = 25 }) {
