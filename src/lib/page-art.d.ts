@@ -1,4 +1,4 @@
-export interface PageArt { file: string; alt: string; caption: string }
+export interface PageArt { file: string; alt: string }
 export declare const artThemeOf: (route: string) => string;
 export declare const pageArtSetOf: (route: string) => PageArt[];
 export declare const pageFirstArtOf: (route: string) => PageArt | null;
