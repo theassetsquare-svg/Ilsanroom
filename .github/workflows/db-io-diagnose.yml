@@ -17,6 +17,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Probe (상태만 · 값 출력 0)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          for i in 1 2 3; do
+            curl -s -m 40 -o /dev/null -w "rest_tables %{http_code} %{time_total}s\n" -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" "$SUPABASE_URL/rest/v1/posts?select=id&limit=1" || true
+            curl -s -m 40 -o /dev/null -w "auth_health %{http_code} %{time_total}s\n" -H "apikey: $SUPABASE_SERVICE_KEY" "$SUPABASE_URL/auth/v1/health" || true
+            curl -s -m 40 -o /dev/null -w "nolcool_home %{http_code} %{time_total}s\n" https://nolcool.com/ || true
+            curl -s -m 40 -o /dev/null -w "nolcool_community %{http_code} %{time_total}s\n" https://nolcool.com/community/ || true
+            sleep 20
+          done
+          curl -s -m 20 https://status.supabase.com/api/v2/status.json | head -c 300; echo
       - name: Diagnose
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
