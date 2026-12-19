@@ -22,4 +22,4 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SINCE: '2026-12-12T23:42:54Z'
-        run: node scripts/db-io-verify.mjs
+        run: node scripts/db-io-diagnose.mjs

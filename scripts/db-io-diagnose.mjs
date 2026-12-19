@@ -36,6 +36,8 @@ const parts = {
     FROM (SELECT *, row_number() OVER (ORDER BY pg_relation_size(indexrelid) DESC) rn FROM pg_stat_user_indexes WHERE idx_scan=0 AND schemaname='public') s WHERE rn<=15`,
   conns: `SELECT 'conn_'||coalesce(usename,'?')||'_'||coalesce(state,'?'), count(*)::text FROM pg_stat_activity GROUP BY 1`,
   cron: `SELECT 'cron_'||jobid, concat_ws(' | ', schedule, active::text) FROM cron.job`,
+  rum_daily: `SELECT 'rum_day_'||d, count(*)::text FROM (SELECT (created_at AT TIME ZONE 'Asia/Seoul')::date d FROM public.web_vitals_rum WHERE metric_name IN ('LCP','CLS','INP','FCP','TTFB') AND created_at > now() - interval '9 days') x GROUP BY d`,
+  pe_daily: `SELECT 'pe_day_'||d, count(*)::text FROM (SELECT (created_at AT TIME ZONE 'Asia/Seoul')::date d FROM public.page_events WHERE created_at > now() - interval '9 days') x GROUP BY d`,
   bgwriter: `SELECT 'checkpoints', concat_ws(' | ', 'timed='||num_timed, 'req='||num_requested, 'buffers='||buffers_written, 'reset='||stats_reset) FROM pg_stat_checkpointer`,
 };
 
@@ -46,8 +48,12 @@ try {
     try { await execSql(`INSERT INTO public._diag_io (k, v) ${sel}`); }
     catch (e) { failed.push(`${name}: ${e.message.slice(0, 120)}`); }
   }
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/_diag_io?select=k,v&order=k`, { headers });
-  const rows = await res.json();
+  await execSql(`NOTIFY pgrst, 'reload schema';`);
+  let rows = null;
+  for (let i = 0; i < 8 && !Array.isArray(rows); i++) {
+    await new Promise((r) => setTimeout(r, 2500));
+    rows = await (await fetch(`${SUPABASE_URL}/rest/v1/_diag_io?select=k,v&order=k`, { headers })).json();
+  }
   console.log(`[DB_IO_DIAG] rows=${Array.isArray(rows) ? rows.length : 0}`);
   const mask = (t) => String(t ?? '').replace(/[\w.%+-]+@[\w.-]+/g, '[메일]').replace(/'[^']{24,}'/g, "'[값]'").replace(/\b[A-Za-z0-9_-]{32,}\b/g, '[값]');
   for (const r of (Array.isArray(rows) ? rows : [])) console.log(`${r.k}\t${mask(r.v)}`);
