@@ -1,9 +1,11 @@
 /**
  * [이미지 · 대표님 2026-12-11 01:04 · 01:12 「놀쿨 메인페이지 모든 페이지 그 페이지에 맞는 이미지를 넣으라고」]
  * 쪽마다 그 쪽에 맞는 그림 한 장(본문 첫 단락 묶음 바로 앞). 그림 안 글자 0 · 정사각 1200 · 가벼운 판 webp 600/1200.
- *  - 그림 = 무료 생성(vidIQ · 상업 사용 허용 약관 https://vidiq.com/terms/ · 확인 2026-12-11) — 실제 가게 사진이 아님을 그림 밑에 밝힌다.
+ *  - 그림 = 무료 생성(vidIQ · 상업 사용 허용 약관 https://vidiq.com/terms/ · 확인 2026-12-11).
+ *  - [대표님 2026-12-20 07:54 「이미지밑에 … 그린그림입니다 실제가게사진은 아닙니다 등등 이런글은 넣지 말라고 … 전부다 삭제하고 앞으로 넣지마」]
+ *    그림 밑 설명 글(「그렸다」 · 「가게 사진이 아니다」 같은 말) 0 — scripts/no-image-disclaimer-gate.mjs 가 빌드에서 막는다.
  *  - 파일 이름은 바꾸지 않는다(새 그림 = 새 이름 · /art 도 30일 캐시).
- * 키 = pageKey(끝 / 하나) · 값 = { file, alt, caption }
+ * 키 = pageKey(끝 / 하나) · 값 = { file, alt }
  */
 import { PAGE_SETS } from './page-art-sets.mjs';
 
@@ -11,7 +13,6 @@ export const PAGE_ART = {
   '/yojeong/ilsan/ilsanmyeongwolgwanyojeong/': {
     file: 'ilsan-myeongwolgwan-tea-v1',
     alt: '한옥 방에서 한복 입은 여성이 손님 상에 차를 따르는 수묵 담채 그림',
-    caption: '코스 끝 순서인 다도를 떠올려 그린 그림입니다. 실제 가게 사진은 아닙니다.',
   },
 };
 
@@ -20,46 +21,46 @@ export const PAGE_ART = {
  * 옛 공용 남자 그림 · mood-* 분위기 그림은 이 쪽에서 쓰지 않는다. 문의 안내 카드는 글자 그림이라 4장 셈에 넣지 않는다. */
 export const PAGE_ART_SETS = {
   '/region/강남/hoppa/': [
-    { file: 'nolcool-region-gangnam-hoppa-1', alt: '강남역 사거리와 테헤란로 빌딩 야경 앞에서 웃는 정장 차림 한국 남자 그림', caption: '강남 밤거리에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-gangnam-hoppa-2', alt: '강남 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '강남 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-gangnam-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '강남 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-gangnam-hoppa-4', alt: '강남 밤 산책길에서 손님 일행에게 인사하며 배웅하는 정장 차림 한국 남자 그림', caption: '강남 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-gangnam-hoppa-1', alt: '강남역 사거리와 테헤란로 빌딩 야경 앞에서 웃는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-gangnam-hoppa-2', alt: '강남 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-gangnam-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림' },
+    { file: 'nolcool-region-gangnam-hoppa-4', alt: '강남 밤 산책길에서 손님 일행에게 인사하며 배웅하는 정장 차림 한국 남자 그림' },
   ],
   '/region/부산/hoppa/': [
-    { file: 'nolcool-region-busan-hoppa-1', alt: '부산 서면 밤거리와 광안대교 앞에서 웃는 정장 차림 한국 남자 그림', caption: '부산 밤거리에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-busan-hoppa-2', alt: '부산 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '부산 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-busan-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '부산 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-busan-hoppa-4', alt: '부산 공원길에서 손을 흔들며 손님을 배웅하는 정장 차림 한국 남자 그림', caption: '부산 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-busan-hoppa-1', alt: '부산 서면 밤거리와 광안대교 앞에서 웃는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-busan-hoppa-2', alt: '부산 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-busan-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림' },
+    { file: 'nolcool-region-busan-hoppa-4', alt: '부산 공원길에서 손을 흔들며 손님을 배웅하는 정장 차림 한국 남자 그림' },
   ],
   '/region/의정부/hoppa/': [
-    { file: 'nolcool-region-uijeongbu-hoppa-1', alt: '산 능선이 보이는 의정부 밤 광장에서 웃는 정장 차림 한국 남자 그림', caption: '의정부 밤 광장에서 손님을 기다리는 호스트를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-uijeongbu-hoppa-2', alt: '의정부 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림', caption: '의정부 호빠 룸 입구의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-uijeongbu-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림', caption: '의정부 호빠 룸에서 노래하며 자리를 띄우는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-uijeongbu-hoppa-4', alt: '의정부 밤 골목에서 손님 일행에게 인사하며 배웅하는 한국 남자 그림', caption: '의정부 호빠를 나서는 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-uijeongbu-hoppa-1', alt: '산 능선이 보이는 의정부 밤 광장에서 웃는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-uijeongbu-hoppa-2', alt: '의정부 호빠 룸 입구에서 손님을 맞는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-uijeongbu-hoppa-3', alt: '룸에서 노래하는 한국 남자와 손뼉 치는 여자 손님들 그림' },
+    { file: 'nolcool-region-uijeongbu-hoppa-4', alt: '의정부 밤 골목에서 손님 일행에게 인사하며 배웅하는 한국 남자 그림' },
   ],
   '/region/부산 해운대/hoppa/': [
-    { file: 'nolcool-region-haeundae-hoppa-1', alt: '해운대 해변 산책로 밤, 마린시티 불빛을 뒤로 웃는 정장 차림 한국 남자 그림', caption: '해운대 해변 산책로의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-haeundae-hoppa-2', alt: '해운대 호빠 룸 문 앞에서 여자 손님 셋을 맞는 한국 남자 그림', caption: '해운대 호빠 룸 문 앞의 첫 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-haeundae-hoppa-3', alt: '룸에서 탬버린을 흔들며 노래하는 한국 남자와 웃는 여자 손님들 그림', caption: '해운대 호빠 룸에서 탬버린을 흔들며 노는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-region-haeundae-hoppa-4', alt: '해운대 해변 산책로에서 손님 일행을 배웅하는 한국 남자 그림', caption: '해운대 해변 산책로에서 손님을 배웅하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-region-haeundae-hoppa-1', alt: '해운대 해변 산책로 밤, 마린시티 불빛을 뒤로 웃는 정장 차림 한국 남자 그림' },
+    { file: 'nolcool-region-haeundae-hoppa-2', alt: '해운대 호빠 룸 문 앞에서 여자 손님 셋을 맞는 한국 남자 그림' },
+    { file: 'nolcool-region-haeundae-hoppa-3', alt: '룸에서 탬버린을 흔들며 노래하는 한국 남자와 웃는 여자 손님들 그림' },
+    { file: 'nolcool-region-haeundae-hoppa-4', alt: '해운대 해변 산책로에서 손님 일행을 배웅하는 한국 남자 그림' },
   ],
   '/rooms/nowon/': [
-    { file: 'nolcool-rooms-nowon-1', alt: '룸 테이블에 과일 안주를 놓는 블랙 터틀넥 원피스 차림 웨이브 머리 한국 여자 그림', caption: '노원 룸 테이블을 차리는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-rooms-nowon-2', alt: '룸 입구에서 고개 숙여 인사하는 블랙 칵테일 드레스 차림 포니테일 한국 여자 그림', caption: '노원 룸 입구의 인사를 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-rooms-nowon-3', alt: '룸 문을 열고 손님을 안내하는 베이지 트위드 원피스 차림 올림머리 한국 여자 그림', caption: '노원 룸으로 손님을 안내하는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-rooms-nowon-4', alt: '밤 공원 산책길을 친구와 나란히 걷는 와인색 니트 원피스 차림 한국 여자 그림', caption: '노원에서 모임을 마치고 걷는 밤길을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-rooms-nowon-1', alt: '룸 테이블에 과일 안주를 놓는 블랙 터틀넥 원피스 차림 웨이브 머리 한국 여자 그림' },
+    { file: 'nolcool-rooms-nowon-2', alt: '룸 입구에서 고개 숙여 인사하는 블랙 칵테일 드레스 차림 포니테일 한국 여자 그림' },
+    { file: 'nolcool-rooms-nowon-3', alt: '룸 문을 열고 손님을 안내하는 베이지 트위드 원피스 차림 올림머리 한국 여자 그림' },
+    { file: 'nolcool-rooms-nowon-4', alt: '밤 공원 산책길을 친구와 나란히 걷는 와인색 니트 원피스 차림 한국 여자 그림' },
   ],
   '/clubs/itaewon/': [
-    { file: 'nolcool-clubs-itaewon-1', alt: '클럽 루프톱에서 야경을 보는 카키 트렌치 원피스 차림 단발머리 한국 여자 그림', caption: '이태원 클럽 루프톱의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-itaewon-2', alt: '건물 입구 계단에서 친구에게 손을 흔드는 블랙 슬립 드레스 위 가죽 재킷 차림 웨이브 머리 한국 여자 그림', caption: '이태원 클럽 입구에서 친구를 만나는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-itaewon-3', alt: '소파 자리에서 친구들과 웃으며 손뼉 치는 레드 블레이저 원피스 차림 포니테일 한국 여자 그림', caption: '이태원 클럽 자리에서 친구들과 노는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-itaewon-4', alt: '이태원 언덕 계단길을 웃으며 걸어 내려오는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림', caption: '이태원 언덕길의 밤을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-itaewon-1', alt: '클럽 루프톱에서 야경을 보는 카키 트렌치 원피스 차림 단발머리 한국 여자 그림' },
+    { file: 'nolcool-clubs-itaewon-2', alt: '건물 입구 계단에서 친구에게 손을 흔드는 블랙 슬립 드레스 위 가죽 재킷 차림 웨이브 머리 한국 여자 그림' },
+    { file: 'nolcool-clubs-itaewon-3', alt: '소파 자리에서 친구들과 웃으며 손뼉 치는 레드 블레이저 원피스 차림 포니테일 한국 여자 그림' },
+    { file: 'nolcool-clubs-itaewon-4', alt: '이태원 언덕 계단길을 웃으며 걸어 내려오는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림' },
   ],
   '/clubs/hongdae/': [
-    { file: 'nolcool-clubs-hongdae-1', alt: '클럽 입구 줄에서 친구와 웃는 카키 트렌치 원피스 차림 웨이브 머리 한국 여자 그림', caption: '홍대 클럽 입구 줄을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-hongdae-2', alt: '클럽 계단에 기대어 웃는 블랙 슬립 드레스 위 가죽 재킷 차림 포니테일 한국 여자 그림', caption: '홍대 클럽 계단에서 쉬는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-hongdae-3', alt: '친구들과 두 손을 들고 춤추는 레드 블레이저 원피스 차림 한국 여자 그림', caption: '홍대 클럽에서 춤추는 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
-    { file: 'nolcool-clubs-hongdae-4', alt: '공원 거리 공연을 구경하며 웃는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림', caption: '홍대 공원의 거리 공연을 그린 그림입니다. 실제 가게 사진은 아닙니다.' },
+    { file: 'nolcool-clubs-hongdae-1', alt: '클럽 입구 줄에서 친구와 웃는 카키 트렌치 원피스 차림 웨이브 머리 한국 여자 그림' },
+    { file: 'nolcool-clubs-hongdae-2', alt: '클럽 계단에 기대어 웃는 블랙 슬립 드레스 위 가죽 재킷 차림 포니테일 한국 여자 그림' },
+    { file: 'nolcool-clubs-hongdae-3', alt: '친구들과 두 손을 들고 춤추는 레드 블레이저 원피스 차림 한국 여자 그림' },
+    { file: 'nolcool-clubs-hongdae-4', alt: '공원 거리 공연을 구경하며 웃는 흰 셔츠 원피스와 롱부츠 차림 한국 여자 그림' },
   ],
 };
 
@@ -68,7 +69,7 @@ export const pageArtOf = (route) => PAGE_ART[key(route)] || null;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** 본문에 넣을 그림 한 칸(HTML). 첫 화면 아래라 늦게 받는다(loading=lazy). */
-export const pageArtHtml = (art, hero = false) => `<figure class="nc-page-art${hero ? ' nc-page-art-hero' : ''}" style="margin:0 0 20px;max-width:560px"><picture><source type="image/webp" srcset="/art/${art.file}-w600.webp 600w, /art/${art.file}-w1200.webp 1200w" sizes="(max-width:600px) 100vw, 560px"><img src="/art/${art.file}.jpg" alt="${esc(art.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;background:#1b1b1b"></picture><figcaption style="margin:6px 0 0;font-size:13px;color:#555;line-height:1.5">${esc(art.caption)}</figcaption></figure>`;
+export const pageArtHtml = (art, hero = false) => `<figure class="nc-page-art${hero ? ' nc-page-art-hero' : ''}" style="margin:0 0 20px;max-width:560px"><picture><source type="image/webp" srcset="/art/${art.file}-w600.webp 600w, /art/${art.file}-w1200.webp 1200w" sizes="(max-width:600px) 100vw, 560px"><img src="/art/${art.file}.jpg" alt="${esc(art.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;background:#1b1b1b"></picture></figure>`;
 
 /* ───────────────────────────────────────────────────────────────────────────
  * [이미지 · 대표님 2026-12-11 13:03 · 13:05 「모든 페이지에 4개 이상 · 서론에 하나는 무조건」]
@@ -105,7 +106,7 @@ const THEME_MOTIFS = {
   magazine: ['glasses', 'bokeh', 'neon', 'disco', 'skyline'],
 };
 /* [대표님 2026-12-13 06:09 「허락했어」 · 06:00 「이미지는 모두 한국사람으로」] PC 제미나이로 만드는 한국 사람 그림 묶음(약 40장) 자리.
- *  그림이 오면 종류별 배열에 { file, alt, caption } 를 더하기만 하면 된다 — 쪽마다 사람 그림이 분위기 그림보다 먼저 들어간다(한 쪽 안 같은 그림 0).
+ *  그림이 오면 종류별 배열에 { file, alt } 를 더하기만 하면 된다 — 쪽마다 사람 그림이 분위기 그림보다 먼저 들어간다(한 쪽 안 같은 그림 0).
  *  계획: /mnt/project-files/nolcool-art/그림_채우기_계획_2026-12-13.md (나이트 여자 8 · 룸·요정 여자 6 · 호빠 남자 8 · 클럽 8 · 라운지 4 · 매거진 6). */
 // [대표님 2026-12-13 07:03 「호빠니깐 한국남자 이미지로 넣어야지 그페이지하고 키워드에 맞는 이미지 … 지금같은 이미지는 절대로 넣지마」] 호빠 = 한국 남자 그림만.
 export const PEOPLE_POOL = {
@@ -139,8 +140,6 @@ const NO_TOP = /^\/(login|signup|register|my|mypage|admin|search|compare|bookmar
 const PLAIN = /^\/(privacy|privacy-promise|terms|disclaimer|venue-terms|legal|status|help|pricing|demo|referral|welcome)\/$/;
 
 /** 쪽 그림 묶음(4장 이상) — [0] = 서론, 나머지 = 중간 · 모음 */
-// 받침이 있으면 '을', 없으면 '를'
-const objJosa = (w) => { const c = (w || '').trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '을' : '를'; };
 export const pageArtSetOf = (route) => {
   const k = key(route);
   if (PAGE_ART_SETS[k]) return PAGE_ART_SETS[k];
@@ -156,22 +155,21 @@ export const pageArtSetOf = (route) => {
   const moods = picked.map((m) => ({
     file: `mood-${theme}-${m}-v1`,
     alt: `${MOTIF_TEXT[m][0]} — ${word} 분위기 그림`,
-    caption: `${word} ${MOTIF_TEXT[m][1]}${objJosa(MOTIF_TEXT[m][1])} 그린 그림입니다. 실제 가게 사진은 아닙니다.`,
   }));
   const own = PAGE_ART[k];
   let hero = own || null;
   if (!hero && !PLAIN.test(k)) hero = HERO[theme] || (theme === 'clubs' || theme === 'rooms' || theme === 'lounges' || theme === 'city' || theme === 'magazine' ? HERO.nights : null);
   // 나이트 사람 그림을 다른 업종 쪽에 쓸 때 「나이트 바 앞」 설명이 틀리므로 업종 이름 없는 설명으로 바꾼다.
-  if (hero && !own && theme !== 'nights' && hero === HERO.nights) hero = { ...hero, caption: '바 앞에서 잔을 든 손님의 저녁 모습을 그린 그림입니다. 실제 가게 사진은 아닙니다.' };
+  if (hero && !own && theme !== 'nights' && hero === HERO.nights) hero = { ...hero };
   // [놀쿨 12-11 14:07 말씀 「이런 이미지는 넣지말라고 … 당장삭제해」] 직접 그린 분위기 그림(잔 · 등불 · 달 · 불빛 동그라미)은 쓰지 않는다.
   // 사람 그림만 남긴다. 13일 01시 뒤 제미나이 사람 그림이 오면 여기에 더한다. moods 는 다시 쓰지 않는다.
   // [지역 키워드 7개 · 대표님 2026-12-13 03:07 「그려넣는분위기 그림도 넣어 페이지에 맞는 그림/이미지/사진이면 되는거야」] 이 쪽들은 분위기 그림을 다시 넣어 4장 이상(사람 그림 + 분위기 그림 4)
   // [대표님 2026-12-13 03:07 · 05:28 「작업안해??」] 지역 키워드 7개 쪽에서 먼저 켠 것을 홈 빼고 모든 쪽으로 넓힘 — 쪽마다 사람 그림 1 + 쪽 업종에 맞는 분위기 그림 4 = 5장(한 쪽 안 같은 그림 0).
   //   대표님 PC 제미나이 사람 그림이 오면 분위기 그림 자리를 사람 그림으로 바꾼다.
   if (k === '/') return hero ? [hero] : [];
-  // 근처(/near/곳/) 쪽은 맨 위 그림 설명에 그 곳 이름을 넣어 쪽마다 다른 설명으로(같은 설명 반복 0)
+  // 근처(/near/곳/) 쪽은 맨 위 그림 대체 글(alt)에 그 곳 이름을 넣어 쪽마다 다르게(같은 글 반복 0)
   const nearAt = /^\/near\/([^/]+)\/$/.exec(k);
-  if (hero && !own && nearAt) { let place = nearAt[1]; try { place = decodeURIComponent(place); } catch { /* 그대로 */ } hero = { ...hero, alt: `${place} 근처 ${hero.alt}`, caption: `${place} 근처 바 앞에서 잔을 든 손님의 저녁을 그린 그림입니다. 실제 가게 사진은 아닙니다.` }; }
+  if (hero && !own && nearAt) { let place = nearAt[1]; try { place = decodeURIComponent(place); } catch { /* 그대로 */ } hero = { ...hero, alt: `${place} 근처 ${hero.alt}` }; }
   // 사람 그림 묶음이 있으면 쪽 주소로 정한 순서대로 먼저 넣고(맨 위 그림과 같은 파일 제외), 모자란 칸만 분위기 그림으로 채운다.
   const pool = (PEOPLE_POOL[POOL_OF[theme]] || []).filter((a) => !hero || a.file !== hero.file);
   const people = pool.length ? Array.from({ length: Math.min(pool.length, 4) }, (_, i) => pool[(h + i) % pool.length]) : [];
@@ -185,7 +183,7 @@ export const pageArtSetOf = (route) => {
 };
 
 /** 끝 그림 모음(2열) */
-export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">${arts[0] && /^nolcool-/.test(arts[0].file) ? esc(arts[0].alt.split(' — ')[0]) + ' 그림 모음' : '그림 모음'}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div><p style="margin:8px 0 0;font-size:13px;color:#555;line-height:1.5">이 쪽에 맞게 그린 그림입니다. 실제 가게 사진은 아닙니다.</p></section>`;
+export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">${arts[0] && /^nolcool-/.test(arts[0].file) ? esc(arts[0].alt.split(' — ')[0]) + ' 그림 모음' : '그림 모음'}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div></section>`;
 
 /** 쪽 본문(ssrBody)에 그림 4장 이상 넣기: 서론 1 · 중간(본문 묶음 사이) · 끝 모음 */
 export const insertPageArts = (body, route) => {
