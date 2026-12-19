@@ -14,7 +14,10 @@ async function execSql(query) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/exec_sql`, { method: 'POST', headers, body: JSON.stringify({ query }) });
   const t = await res.text();
   let j; try { j = JSON.parse(t); } catch { j = { raw: t }; }
-  if (!res.ok || j?.success === false) throw new Error(String(j?.error || j?.message || t).slice(0, 300));
+  if (!res.ok || j?.success === false) {
+    const title = (t.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
+    throw new Error(`status=${res.status} ${title} ${String(j?.error || j?.message || '').slice(0, 200)} ${title ? '' : t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 300)}`);
+  }
   return j;
 }
 
