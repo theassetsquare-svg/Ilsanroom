@@ -1676,7 +1676,9 @@ HOME_CATS.forEach(c => {
 });
 const homeAllRegions = [...new Set(LISTED.map(v => v.regionKo))];
 homeSsr += `<h2>지역별 나이트라이프</h2>`;
-homeSsr += `<p>서비스 지역: ${homeAllRegions.map(r => escHtml(r)).join(', ')}. 각 지역의 클럽·나이트·라운지·룸을 카테고리에서 비교해보세요.</p>`;
+// [듀엣 2026-12-20 · 구글 스팸 정책 「키워드 몰아넣기」 예 — 페이지가 노리는 도시 · 지역 이름을 늘어놓은 글 덩어리]
+//   지역 이름 29개를 한 문장에 늘어놓던 것을 그 지역 쪽으로 가는 링크 목록으로 바꾼다(사람이 눌러 가는 길 · 글 덩어리 0).
+homeSsr += `<p>가고 싶은 동네를 누르면 그 지역의 클럽 · 나이트 · 라운지 · 룸을 한 쪽에서 비교할 수 있어요.</p><ul>${homeAllRegions.map(r => `<li><a href="/region/${encodeURIComponent(r)}/">${escHtml(r)}</a></li>`).join('')}</ul>`;
 // R2-2 H2 강화 + R2-1 FAQ 본문 노출 (AI Overview 인용 강화)
 homeSsr += `<h2>자주 묻는 질문</h2>`;
 homeSsr += `<dl>`;
