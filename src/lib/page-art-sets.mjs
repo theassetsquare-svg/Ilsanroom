@@ -29,7 +29,7 @@ export const PAGE_SETS = {
  ],
  "/yojeong/ilsan/ilsanmyeongwolgwanyojeong/": [
   {
-   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-thumb",
+   "file": "nolcool-yojeong-ilsan-ilsanmyeongwolgwanyojeong-6",
    "alt": "일산명월관요정 — 한옥 대청마루 기둥 옆에서 카메라를 보며 웃는 옥색 한복 차림 한국 여자 그림",
    "caption": "일산명월관요정 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
   },
