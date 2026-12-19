@@ -126,6 +126,11 @@ const REGION_B = () => 'dist/region/용인/index.html';
 // ─────────────────────────────────────────────────────────────────────────────
 const REGISTRY = {
   // ── pre-build (src) ──
+  'scripts/artifact-retention-gate.mjs': {
+    phase: 'pre',
+    label: '워크플로 결과물 보관 기간을 30일로 늘림 → 3일 이하 게이트가 잡아야 함',
+    mutate: replaceAll('.github/workflows/live-audit.yml', 'retention-days: 3', 'retention-days: 30'),
+  },
   'scripts/nolcool-readability-gate.mjs': {
     phase: 'pre',
     label: 'description 을 분할 없이 <p>{full} 로 직접 렌더',
