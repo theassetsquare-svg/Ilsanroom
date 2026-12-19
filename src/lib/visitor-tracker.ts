@@ -238,6 +238,8 @@ export function setTrackerUser(userId: string | null, email?: string | null) {
   }
 }
 
+const DB_SKIP_EVENTS = new Set<string>(['scroll_25', 'scroll_75', 'scroll_90', 'time_10s', 'time_30s', 'time_60s', 'time_180s']);
+
 function send(eventType: EventType, opts?: { dwellMs?: number; meta?: Record<string, any>; once?: boolean }) {
   if (typeof window === 'undefined') return;
   // 관리자/봇/개발 트래픽 차단 — 진짜 방문자 데이터만 남김
@@ -269,6 +271,11 @@ function send(eventType: EventType, opts?: { dwellMs?: number; meta?: Record<str
     device_type: attr.device_type,
     meta: opts?.meta ?? null,
   };
+  // 2026-12-20 — 슈퍼베이스 「Disk IO 예산」 경고(12-19 다시 옴) 대응.
+  // DB_SKIP_EVENTS 7개는 GA4 에는 그대로 보내고, 데이터베이스에는 쓰지 않는다.
+  // 데이터베이스를 읽는 곳(방문 분석 · 체류시간 감시 · 바닥 쪽 진단 · 노스스타 점검)은
+  // view · exit · scroll_50 · scroll_100 · share_click · signup 등만 쓰고 이 7개는 읽지 않는다.
+  if (DB_SKIP_EVENTS.has(eventType)) return;
   const supabase = createClient();
   if (!supabase) return;
   supabase.from('page_events').insert(payload).then(() => {}, () => {});
