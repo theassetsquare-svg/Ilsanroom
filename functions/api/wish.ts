@@ -2,7 +2,7 @@
  * 바라는 점 · 불편한 점 접수 (2026-12-13)
  * 대표님 2026-12-13 03:49: 「사람들이 사이트에 와서 원하는거 불편한거등등 사람들 의견을 받을수 있게 넣으라고」
  * POST /api/wish
- * Body (JSON): { kind, text, path?, fingerprint, hp? }
+ * Body (JSON): { kind, text, path?, fingerprint, hp?, consent? } — kind 'story'(나이트 사연)는 consent === true 일 때만 받는다
  *
  * 막는 것:
  *   0. Origin 이 우리 주소가 아니면 거절(다른 사이트의 폼 · 단순 봇)
@@ -32,7 +32,11 @@ const KIND_LABEL: Record<string, string> = {
   want: '이런 게 있으면 좋겠어요',
   wrong_info: '정보가 틀려요',
   other: '그 밖',
+  story: '나이트 사연',
 };
+// 나이트 사연(2026-12-20): 표(site_wishes)의 kind 칸은 넷만 받으므로 'other' 로 넣고 글 앞에 표를 붙인다(표 고침 0).
+const STORY_TAG = '[사연 · 이야기로 써도 됨] ';
+const STORY_MAX = 950;
 const DAILY_LIMIT = 5;
 const MAIL_DAILY_CAP = 20; // 하루 메일 한도 — 메일함과 다른 알림 메일(같은 Resend 한도)을 지킨다
 const mem = { day: '', n: 0 }; // DB 로 못 셀 때만 쓰는 임시 셈
@@ -95,6 +99,7 @@ async function mailWish(env: Env, url: string, key: string, since: string, kind:
     '<div style="font-family:sans-serif;font-size:16px;line-height:1.7;color:#111">',
     '<p><b>놀쿨에 손님이 글을 남겼습니다.</b></p>',
     `<p>종류: ${esc(KIND_LABEL[kind])}<br>`,
+    kind === 'story' ? '이야기로 써도 됨: 예(손님이 직접 표시함 · 실제 이름 · 얼굴은 쓰지 않기로 안내함)<br>' : '',
     pagePath ? `쓴 쪽: <a href="https://nolcool.com${esc(pagePath)}">${esc(shown)}</a><br>` : '',
     `받은 때: ${kst} (한국 시각)</p>`,
     `<p style="white-space:pre-wrap;border-left:4px solid #7C3AED;padding:8px 12px;background:#F5F3FF">${esc(text)}</p>`,
@@ -108,7 +113,7 @@ async function mailWish(env: Env, url: string, key: string, since: string, kind:
     body: JSON.stringify({
       from: '놀쿨 <onboarding@resend.dev>',
       to: [env.NOTIFICATION_EMAIL],
-      subject: `[놀쿨] 손님 글 — ${KIND_LABEL[kind]} · ${kst}`,
+      subject: kind === 'story' ? `[놀쿨] 손님 사연 — 나이트 사연 · ${kst}` : `[놀쿨] 손님 글 — ${KIND_LABEL[kind]} · ${kst}`,
       html,
     }),
   });
@@ -154,6 +159,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const len = Array.from(text).length;
   if (len < 5) return json({ error: '다섯 글자 이상 적어 주세요.' }, 400);
   if (len > 1000) return json({ error: '1,000자 안으로 적어 주세요.' }, 400);
+  if (kind === 'story') {
+    if (len > STORY_MAX) return json({ error: `사연은 ${STORY_MAX}자 안으로 적어 주세요.` }, 400);
+    if (body?.consent !== true) return json({ error: '「유튜브 · 놀쿨에 이야기로 써도 됩니다」에 표시해 주세요.' }, 400);
+  }
+  const dbKind = kind === 'story' ? 'other' : kind;
+  const dbBody = kind === 'story' ? STORY_TAG + text : text;
   if (fingerprint.length < 8) return json({ error: '잘못된 요청 형식' }, 400);
 
   // 3) 하루 5건 + 4) 같은 글
@@ -167,7 +178,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const tooMany = json({ error: '하루에 다섯 번까지 보낼 수 있어요. 내일 또 적어 주세요.', code: 'rate_limit' }, 429);
   if (fpRes?.ok) {
     const rows = (await fpRes.json()) as Array<{ body: string }>;
-    if (rows.some((r) => r.body === text)) return json({ ok: true });
+    if (rows.some((r) => r.body === dbBody)) return json({ ok: true });
     if (rows.length >= DAILY_LIMIT) return tooMany;
   }
   if (ipRes?.ok) {
@@ -179,7 +190,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const ins = await sb(url, key, '/site_wishes', {
     method: 'POST',
     headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({ kind, body: text, page_path: pagePath, fingerprint, ip_hash: ipHash }),
+    body: JSON.stringify({ kind: dbKind, body: dbBody, page_path: pagePath, fingerprint, ip_hash: ipHash }),
   }).catch(() => null);
   const saved = !!ins?.ok;
 
