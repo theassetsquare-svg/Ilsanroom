@@ -68,8 +68,9 @@ export const cardSrc = (slug) => `/og/${listCardBase(slug)}-w600.webp`;
  *  매거진 쪽: og:image 만 MAGAZINE_OG 의 파일(public/og/<값>.jpg). 그림은 scripts/generate-og-name11.mjs 가 그린다.
  *  (2026-11-11 구글72-1: 부산 나이트 매거진 두 쪽은 대표님 말씀으로 광고문의 카드가 됐다 — 아래 PAGE_CARD · 이 명단의 4줄 카드는 가게 쪽 둘뿐) */
 export const OG_OWN_PAGE_VER = {
-  busanmulnight: '-u1a',
-  busanyeonsandongmulnight: '-u1a',
+  // [듀엣 2026-12-20 · 대표님 12-20 02:19] 광고주 백마로 바뀜 → 새 이름(-u2 · /og 30일 캐시라 같은 이름에 다른 그림 0)
+  busanmulnight: '-u2',
+  busanyeonsandongmulnight: '-u2',
   // [놀쿨33-1 · 대표님 2026-10-06 17:01] 신림그랑프리나이트 광고주 쌍코피 — 자기 쪽만 4줄 판(-v9) · 목록은 -v8(3줄) 그대로
   sinlimgrandprixnight: '-u1a',
   // [일산74-1 · 대표님 2026-11-11 13:2x] 일산명월관요정 줄을 뺐다(일산 담당 광고 해지) — 자기 쪽도 목록과 같은 3줄 판(-v11 · 광고문의) · [일산76-1 · 대표님 2026-11-13] 다시 광고주 — 자기 쪽 카드는 아래 PAGE_CARD(광고 카드 · 쪽으로 묶음)라 이 표에는 넣지 않는다
