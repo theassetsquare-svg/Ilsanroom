@@ -115,5 +115,120 @@ export const PAGE_SETS = {
    "alt": "일산룸 — 룸 조명 스위치를 돌리며 뒤돌아 웃는 에메랄드색 원피스 차림 한국 여자 그림",
    "caption": "일산룸 쪽에 맞춰 그린 그림입니다. 실제 가게 사진은 아닙니다."
   }
- ]
+ ],
+ "/nights/busanmulnight/": [
+  {
+   "file": "nolcool-nights-busanmulnight-1",
+   "alt": "부산물나이트 — 네이비 원피스를 입고 카메라를 보며 웃는 한국 여자 얼굴 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanmulnight-2",
+   "alt": "밝은 홀에서 어깨 너머로 돌아보며 웃는 네이비 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanmulnight-3",
+   "alt": "밤 번화가 길에 서서 카메라를 보는 네이비 원피스와 높은 구두 차림 한국 여자 전신 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanmulnight-4",
+   "alt": "밤거리를 걷다가 뒤돌아보며 웃는 네이비 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanmulnight-5",
+   "alt": "넓은 홀 바닥에서 한 팔을 들고 춤추듯 웃는 네이비 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
+ "/nights/busanyeonsandongmulnight/": [
+  {
+   "file": "nolcool-nights-busanyeonsandongmulnight-1",
+   "alt": "부산연산동물나이트 — 버건디 원피스를 입고 카메라를 보며 웃는 한국 여자 얼굴 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanyeonsandongmulnight-2",
+   "alt": "라이브 무대가 있는 큰 홀에서 어깨 너머로 웃는 버건디 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanyeonsandongmulnight-3",
+   "alt": "번화가 한가운데 서서 카메라를 보는 버건디 원피스와 높은 구두 차림 한국 여자 전신 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanyeonsandongmulnight-4",
+   "alt": "번화가를 걷다가 뒤돌아보며 웃는 버건디 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-busanyeonsandongmulnight-5",
+   "alt": "밴드 무대 앞 큰 홀에서 한 팔을 들고 웃는 버건디 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
+ "/nights/sinlimgrandprixnight/": [
+  {
+   "file": "nolcool-nights-sinlimgrandprixnight-1",
+   "alt": "신림그랑프리나이트 — 에메랄드 원피스를 입고 카메라를 보며 웃는 한국 여자 얼굴 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-sinlimgrandprixnight-2",
+   "alt": "밴드가 연주하는 무대 앞에서 어깨 너머로 웃는 에메랄드 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-sinlimgrandprixnight-3",
+   "alt": "밤거리에 서서 카메라를 보는 에메랄드 원피스와 높은 구두 차림 한국 여자 전신 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-sinlimgrandprixnight-4",
+   "alt": "밤거리를 걷다가 뒤돌아보며 웃는 에메랄드 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-sinlimgrandprixnight-5",
+   "alt": "밴드 무대 앞 홀에서 한 팔을 들고 춤추는 에메랄드 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
+ "/nights/daejeononenight/": [
+  {
+   "file": "nolcool-nights-daejeononenight-1",
+   "alt": "대전원나이트 — 블랙 원피스를 입고 카메라를 보며 웃는 한국 여자 얼굴 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-daejeononenight-3",
+   "alt": "밤거리에 서서 머리를 넘기며 웃는 블랙 원피스와 높은 구두 차림 한국 여자 전신 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-daejeononenight-4",
+   "alt": "밤거리를 걷다가 뒤돌아보며 웃는 블랙 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
+ "/nights/dapsimnimiraclenight/": [
+  {
+   "file": "nolcool-nights-dapsimnimiraclenight-1",
+   "alt": "답십리미라클나이트 — 화이트 원피스를 입고 카메라를 보며 웃는 한국 여자 얼굴 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-dapsimnimiraclenight-2",
+   "alt": "밝은 홀 입구에서 어깨 너머로 돌아보며 웃는 화이트 원피스 차림 한국 여자 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  },
+  {
+   "file": "nolcool-nights-dapsimnimiraclenight-3",
+   "alt": "밤 골목길에 서서 카메라를 보는 화이트 원피스와 높은 구두 차림 한국 여자 전신 그림",
+   "caption": "이 쪽에 맞춰 뮤즈(AI)로 그린 그림입니다. 실제 가게 사진은 아닙니다."
+  }
+ ],
 };
