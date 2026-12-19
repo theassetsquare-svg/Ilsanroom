@@ -7,10 +7,20 @@
       "phone": "010-2221-1937",
       "pages": [
         "/nights/busanmulnight/",
-        "/nights/busanyeonsandongmulnight/"
+        "/nights/busanyeonsandongmulnight/",
+        "/magazine/busan-night-guide/",
+        "/magazine/busan-nightlife-roundup/",
+        "/tag/부산나이트/",
+        "/tag/부산 연산동나이트/",
+        "/region/부산/nights/",
+        "/region/부산 연산동/",
+        "/region/부산 연산동/nights/"
       ],
+      "fixedBar": true,
+      "barSkip": ["/nights/busanmulnight/", "/nights/busanyeonsandongmulnight/"],
+      "titleWords": ["부산나이트", "부산물나이트", "부산연산동"],
       "since": "2026-12-20",
-      "근거": "대표님 2026-12-20 02:19 「1번창은 부산연산동물나이트 백마 작업하고」 · 작업 나눔표 2026-12-20 3절 1 「부산연산동물나이트 광고주 = 백마 010 2221 1937 · 옛 광고주 이름 · 번호는 어디에도 남기지 않는다 · 「부산물나이트」 이름 페이지는 이름과 주소를 그대로」. 매거진 두 쪽(busan-night-guide · busan-nightlife-roundup)은 2026-11-11 말씀대로 광고문의 카드."
+      "근거": "대표님 2026-12-20 02:19 「1번창은 부산연산동물나이트 백마 작업하고」 · 작업 나눔표 2026-12-20 3절 1 「부산연산동물나이트 광고주 = 백마 010 2221 1937 · 옛 광고주 이름 · 번호는 어디에도 남기지 않는다 · 「부산물나이트」 이름 페이지는 이름과 주소를 그대로」. 매거진 두 쪽(busan-night-guide · busan-nightlife-roundup)은 2026-11-11 말씀대로 광고문의 카드. · 대표님 2026-12-20 07:06 KST 「부산물나이트/부산연산동물나이트/부산나이트 전부다 광고주 백마로 하라고」 → 제목에 부산나이트 · 부산물나이트 · 부산연산동이 든 쪽 9곳 전부 백마 카드 · 고정 전화바(가게 쪽 둘은 StickyPhoneBar 가 맡아 barSkip)"
     },
     {
       "shop": "신림그랑프리나이트",

@@ -28,7 +28,6 @@ const ROWS = [
   { slug: 'ilsanmyeongwolgwanyojeong', shop: '일산명월관요정', cat: 'yojeong', region: 'ilsan', regionKo: '일산' },
   { slug: 'ilsanroom', shop: '일산룸', cat: 'room', region: 'ilsan', regionKo: '일산' },
   { slug: 'pajuyadangskydomenight', shop: '파주야당스카이돔나이트', cat: 'night', region: 'paju', regionKo: '파주' },
-  { slug: 'bulgwangdonghobaknight', shop: '불광동호박나이트', cat: 'night', region: 'bulgwang', regionKo: '불광' },
   { slug: 'sinlimgrandprixnight', shop: '신림그랑프리나이트', cat: 'night', region: 'sinlim', regionKo: '신림' },
   { slug: 'cheongdamh2onight', shop: '청담H2O나이트', cat: 'night', region: 'cheongdam', regionKo: '청담' },
   { slug: 'dapsimnimiraclenight', shop: '답십리미라클나이트', cat: 'night', region: 'dapsimni', regionKo: '답십리' }, // [놀쿨88-2 · 대표님 2026-12-06 01:05] 유재석 = 네이버 · 구글 · AI 전부 나오게 → 홈 진열장에도

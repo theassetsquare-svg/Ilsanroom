@@ -42,7 +42,7 @@ export const OG_FILE_VER = {
   seongnamshampoonight: '-u1',
   daejeonsevennight: '-u1',
   'changwon-lululalala': '-u1', // [놀쿨88-2 · 대표님 2026-11-22 01:00 「창원룰루랄라나이트 광고주 로또도 광고문의로 전부 수정」] 석 줄 광고문의 카드
-  bulgwangdonghobaknight: '-u1',
+  bulgwangdonghobaknight: '-u3', // [듀엣 · 대표님 2026-12-20 07:05 「불광동호박나이트는 광고문의로」] 담당 줄 뺌 → 3줄 광고문의 카드 새 이름
 };
 
 /** 2026-08-22 전 업소 "가게이름" 1:1 og 썸네일 전환(generate-og-name11.mjs).
@@ -186,10 +186,15 @@ export const PAGE_CARD = {
   '/region/부산 해운대/hoppa/': { file: 'region-busan-haeundae-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '해운대호빠', hue: 190, google: true, variant: 'right' }, // split 은 보통 가게 카드와 거리 10 → right
   '/region/부산/hoppa/': { file: 'region-busan-hoppa-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산호빠', hue: 310, google: true, variant: 'low' },
   '/rooms/gangnam/': { file: 'rooms-gangnam-inquiry-card-v1-u1', kind: 'inquiry', shop: '강남룸', hue: 255, google: true, variant: 'right-low' }, // [강남룸 광고문의 쪽 · 대표님 2026-12-13 01:01] 강남 룸 가게 0곳 안내 쪽의 광고문의 카드
-  // [구글72-1 · 대표님 2026-11-11 08:38 「이거두개 페이지에서 부산물나이트 따봉 전화번호 삭제하고 광고문의 카톡 besta12 로 넣어」] 부산 나이트 매거진 두 쪽 = 광고문의 카드(3줄 · 번호 0)
-  //   첫 줄 = 그 쪽 주제(제목에 든 글자 그대로) · 옛 4줄 카드와 다른 새 이름(같은 이름에 다른 그림 0 — /og/* 30일 캐시) · 색조·배치를 달리 적어 서로 다른 그림
-  '/magazine/busan-night-guide/': { file: 'magazine-busan-night-guide-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산 나이트 3곳', hue: 45, google: true, variant: 'mid' },
-  '/magazine/busan-nightlife-roundup/': { file: 'magazine-busan-nightlife-roundup-inquiry-card-v1-u1', kind: 'inquiry', shop: '부산 나이트라이프 총정리', hue: 235, google: true, variant: 'left-low' },
+  // [듀엣 · 대표님 2026-12-20 07:06 「부산물나이트/부산연산동물나이트/부산나이트 전부다 광고주 백마로 하라고」] 제목에 부산나이트 · 부산물나이트 · 부산연산동이 든 쪽 = 백마 광고 카드(가게 이름 / 백마 / 번호)
+  //   (11-11 구글72-1 의 매거진 두 쪽 광고문의 카드는 옛 광고주 때 것 — 그림 파일은 30일 캐시라 public/og 에 그대로 두고 부르는 쪽만 바꿈) · 새 이름 · 색조 · 배치를 쪽마다 달리
+  '/magazine/busan-night-guide/': { file: 'magazine-busan-night-guide-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 45, google: true, altFull: true, variant: 'mid' },
+  '/magazine/busan-nightlife-roundup/': { file: 'magazine-busan-nightlife-roundup-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 235, google: true, altFull: true, variant: 'left-low' },
+  '/tag/부산나이트/': { file: 'tag-busan-night-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 300, google: true, altFull: true, variant: 'right-top' },
+  '/tag/부산 연산동나이트/': { file: 'tag-busan-yeonsandong-night-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 130, google: true, altFull: true, variant: 'left-top' },
+  '/region/부산/nights/': { file: 'region-busan-nights-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 15, google: true, altFull: true, variant: 'right' },
+  '/region/부산 연산동/': { file: 'region-busan-yeonsandong-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 260, google: true, altFull: true, variant: 'left-split-low' },
+  '/region/부산 연산동/nights/': { file: 'region-busan-yeonsandong-nights-baekma-card-v1-u1', kind: 'ad', shop: '부산물나이트', hue: 190, google: true, altFull: true, variant: 'low' },
   // [나머지86-1 · 대표님 2026-11-22 01:00 · 02:01 · 07:25 「놀쿨사이트 먼저 대전원나이트 광고주 … 썸네일이미지하고 번호 넣으라고」] 제목에 「대전원나이트」·「대전나이트」가 든 쪽 넷 + 대전 지역 모음 쪽 = 대전원나이트 광고 카드(4줄 · 명단 src/data/advertisers.nolcool.json 「대전원나이트」 줄)
   //   가게 쪽(/nights/daejeononenight/)도 이 표가 맡는다(첫 그림 · og:image = 이 카드 · 목록에 실리는 가게 카드는 위 OG_FILE_VER 의 3줄 판 그대로) · 새 파일 이름(*-call-card-v1 · /og/* 30일 캐시) · 색조·배치는 다섯 장 다 적어 서로 다른 그림
   '/nights/daejeononenight/': { file: 'daejeononenight-call-card-v3-u1', kind: 'ad', shop: '대전원나이트', hue: 22, google: true, altFull: true, variant: 'uni' },
