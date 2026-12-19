@@ -96,7 +96,7 @@ async function main() {
 
   // 🚪 입구: top landing pages
   const land = await pageReport(token, '28daysAgo', 'today', 'landingPage');
-  const entries = land.ok ? parseRows(land.body).filter((r) => r.path !== '(not set)').slice(0, 12) : [];
+  const entries = land.ok ? parseRows(land.body).filter((r) => r.path && r.path !== '(not set)') /* GA 2027: 빈 값 = "" */.slice(0, 12) : [];
 
   // 🔎 검색 수요: search / search_no_result 이벤트 + customEvent:search_term
   //   search_no_result = 사용자가 찾았지만 사이트에 없는 페이지 = 만들 페이지 1순위.
