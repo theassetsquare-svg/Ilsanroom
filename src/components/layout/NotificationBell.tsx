@@ -32,7 +32,7 @@ export default function NotificationBell() {
   useEffect(() => {
     if (!user) return;
     getUnreadCount().then(setUnread);
-    const timer = setInterval(() => getUnreadCount().then(setUnread), 60000);
+    const timer = setInterval(() => { if (!document.hidden) getUnreadCount().then(setUnread); }, 60000); // 2026-12-20 탭이 안 보이면 묻지 않음
     return () => clearInterval(timer);
   }, [user]);
 

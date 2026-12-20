@@ -56,12 +56,16 @@ export default function FreshPostsZone() {
       }
     };
     load();
-    const id = setInterval(load, REFRESH_MS);
+    // 2026-12-20 — 탭이 뒤로 가 있으면(안 보이면) 데이터베이스를 묻지 않음 · 다시 보이면 바로 한 번
+    const id = setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
+    const onVis = () => { if (!document.hidden) load(); };
+    document.addEventListener('visibilitychange', onVis);
     const tickId = setInterval(() => setTick((t) => t + 1), 30000);
     return () => {
       alive = false;
       clearInterval(id);
       clearInterval(tickId);
+      document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
 

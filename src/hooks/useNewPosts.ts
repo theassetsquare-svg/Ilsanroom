@@ -54,6 +54,7 @@ function startPolling(user: any, pathname: string) {
   if (pollingTimer) clearInterval(pollingTimer);
   if (!user) return;
   pollingTimer = setInterval(() => {
+    if (typeof document !== 'undefined' && document.hidden) return; // 2026-12-20 탭이 안 보이면 묻지 않음
     fetchNewPosts(lastUser, lastPathname);
   }, 60_000);
 }
