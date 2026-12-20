@@ -13,6 +13,7 @@ import { CategoryHero, FeaturedVenueCard, BrowseOtherCategories, BottomFinishCou
 import { RelatedMagazine } from '@/components/venue/CategoryExtras';
 import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
 import FirstParaArt from '@/components/seo/FirstParaArt';
+import NcH1 from '@/components/seo/NcH1';
 
 
 const regionNames: Record<string, string> = {
@@ -88,6 +89,8 @@ export default function RegionalRoomsPage() {
       <div className="bg-neon-bg">
         <section className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
           <Breadcrumb items={[{ label: '룸', href: '/rooms' }, { label: regionKo }]} />
+          {/* [7키워드 · 2026-12-20] 가게 0곳 쪽도 화면 h1 하나(프리렌더 제목 글자) — 없으면 그린 뒤 쪽에 h1 0 */}
+          <NcH1 className="mt-4 text-2xl font-bold text-neon-text">{regionKo}룸</NcH1>
         </section>
       </div>
     );

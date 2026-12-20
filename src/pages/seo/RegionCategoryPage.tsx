@@ -105,7 +105,12 @@ export default function RegionCategoryPage() {
 
   // [지역 키워드 · 2026-12-13] 등록 가게가 0곳인 지역×업종(지금 의정부 호빠) — 「0곳 · 없습니다」를 그리지 않는다.
   //   이 주소의 글은 프리렌더 안내 쪽(scripts/data/keyword-guides.mjs)이 SsrArticle 자리에 그대로 실린다.
-  if (filtered.length === 0) return <div className="mx-auto max-w-4xl px-4 py-8" />;
+  if (filtered.length === 0) return (
+    <div className="mx-auto max-w-4xl px-4 py-8">
+      {/* [7키워드 · 2026-12-20] 가게 0곳 쪽도 화면 h1 하나(프리렌더 제목 글자) — 빈 div 만 그리면 React 가 #root 를 갈아끼울 때 프리렌더 h1 이 사라져 쪽에 h1 0 */}
+      <NcH1 className="mb-6 text-2xl font-bold">{decodedRegion} {catKo}</NcH1>
+    </div>
+  );
 
   const hubAd = HUB_AD_BY_ROUTE[`/region/${encodeURIComponent(decodedRegion)}/${category || ''}`];
 
