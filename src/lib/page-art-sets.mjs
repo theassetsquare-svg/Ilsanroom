@@ -456,5 +456,173 @@ export const PAGE_SETS = {
    "file": "nolcool-tag-20372-4",
    "alt": "밤 강변 길에 선 가죽 재킷과 주름 치마 차림 한국 여자 그림"
   }
+ ],
+ "/clubs/yongsan/": [
+  {
+   "file": "nolcool-clubs-yongsan-1",
+   "alt": "용산 클럽 — 클럽 네온 아래 낮게 묶은 머리 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongsan-2",
+   "alt": "클럽 플로어에 선 차콜 니트 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongsan-3",
+   "alt": "한강 다리가 보이는 밤 강변에 선 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongsan-4",
+   "alt": "밤 강변길을 걸으며 뒤돌아보는 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongsan-5",
+   "alt": "조명이 쏟아지는 플로어에서 손을 들고 춤추는 한국 여자 그림"
+  }
+ ],
+ "/clubs/nowon/": [
+  {
+   "file": "nolcool-clubs-nowon-1",
+   "alt": "노원 클럽 — 노원역 밤거리에서 웃는 긴 생머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-nowon-2",
+   "alt": "DJ 부스 앞에 선 흰 블라우스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-nowon-3",
+   "alt": "밤거리에 선 흰 블라우스와 검정 치마 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-nowon-4",
+   "alt": "노원 밤거리를 걷는 한국 여자 그림"
+  }
+ ],
+ "/rooms/gangnam/": [
+  {
+   "file": "nolcool-rooms-gangnam-1",
+   "alt": "강남룸 — 룸 소파 옆에서 웃는 올림머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-gangnam-2",
+   "alt": "룸 소파에 앉은 크림색 정장 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-gangnam-3",
+   "alt": "룸 안에 선 크림색 정장과 실크 블라우스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-rooms-gangnam-4",
+   "alt": "강남역 밤거리에 선 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-rooms-gangnam-5",
+   "alt": "빨강 조명 룸에 선 크림색 정장 차림 한국 여자 그림"
+  }
+ ],
+ "/guide/": [
+  {
+   "file": "nolcool-guide-1",
+   "alt": "유흥 처음 안내 — 밤 번화가에서 웃는 베이지 트렌치 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-guide-2",
+   "alt": "넓은 홀 플로어에 선 포니테일 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-guide-3",
+   "alt": "밤 번화가에 선 트렌치 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-guide-4",
+   "alt": "밤거리를 옆으로 걷는 포니테일 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-guide-5",
+   "alt": "파란 조명 홀에서 춤추는 트렌치 원피스 차림 한국 여자 그림"
+  }
+ ],
+ "/lounges/": [
+  {
+   "file": "nolcool-lounges-1",
+   "alt": "라운지 — 라운지 로비에서 웃는 긴 머리 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-lounges-2",
+   "alt": "라운지 로비에 선 카멜 니트 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-lounges-4",
+   "alt": "밤거리에 선 니트 원피스와 롱부츠 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-lounges-5",
+   "alt": "금색 조명 라운지 입구에서 손님을 맞는 한국 여자 그림"
+  }
+ ],
+ "/hoppa/": [
+  {
+   "file": "nolcool-hoppa-1",
+   "alt": "호빠 — 밤 번화가에서 웃는 쉼표 머리 한국 남자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-hoppa-2",
+   "alt": "라운지 입구에 선 올리브 재킷 차림 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-hoppa-3",
+   "alt": "올리브 재킷과 검정 터틀넥 차림 한국 남자 전신 그림"
+  },
+  {
+   "file": "nolcool-hoppa-4",
+   "alt": "밤거리를 걷는 올리브 재킷 차림 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-hoppa-5",
+   "alt": "가게 문 앞에서 손님을 맞는 한국 남자 그림"
+  }
+ ],
+ "/yojeong/": [
+  {
+   "file": "nolcool-yojeong-1",
+   "alt": "요정 — 한옥 골목에서 웃는 한복 차림 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-yojeong-2",
+   "alt": "한옥 방 낮은 상 앞에 앉은 한복 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-yojeong-3",
+   "alt": "한옥 돌담길에 선 미색 저고리와 청록 치마 한복 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-yojeong-4",
+   "alt": "치마를 펼치며 도는 한복 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-yojeong-5",
+   "alt": "한옥 방 안에 선 한복 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/rooms/": [
+  {
+   "file": "nolcool-rooms-1",
+   "alt": "룸 — 네온 밤거리에서 웃는 단발 보브 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-2",
+   "alt": "룸 소파 옆에 선 가죽 재킷 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-3",
+   "alt": "밤 번화가에 선 가죽 재킷과 미디 스커트 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-rooms-4",
+   "alt": "밤거리에서 뒤돌아보는 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-5",
+   "alt": "분홍 조명 룸에 선 가죽 재킷 차림 한국 여자 전신 그림"
+  }
  ]
 };
