@@ -456,5 +456,121 @@ export const PAGE_SETS = {
    "file": "nolcool-tag-20372-4",
    "alt": "밤 강변 길에 선 가죽 재킷과 주름 치마 차림 한국 여자 그림"
   }
+ ],
+ "/clubs/seoul/": [
+  {
+   "file": "nolcool-clubs-seoul-1",
+   "alt": "서울 클럽 — 클럽 입구 계단 앞에서 웃는 머스터드 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-seoul-3",
+   "alt": "남산타워가 보이는 밤거리에 선 머스터드 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-seoul-4",
+   "alt": "서울 밤거리에서 뒤돌아보는 머스터드 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-seoul-5",
+   "alt": "불 켜진 클럽 입구 계단에 선 노란 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/clubs/uijeongbu/": [
+  {
+   "file": "nolcool-clubs-uijeongbu-1",
+   "alt": "의정부 클럽 — 파란 클럽 조명 아래 웃는 곱슬 긴 머리 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-clubs-uijeongbu-2",
+   "alt": "파란 네온 클럽에서 뒤돌아 웃는 버건디 니트 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-uijeongbu-3",
+   "alt": "밤 번화가에 선 버건디 니트 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-uijeongbu-5",
+   "alt": "넓은 클럽 플로어에서 한 손을 든 버건디 원피스 차림 한국 여자 그림"
+  }
+ ],
+ "/clubs/yongin/": [
+  {
+   "file": "nolcool-clubs-yongin-1",
+   "alt": "용인 클럽 — 빨간 조명 클럽 입구 앞에서 웃는 긴 웨이브 머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongin-2",
+   "alt": "클럽 입구 계단에서 뒤돌아 웃는 라벤더 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongin-3",
+   "alt": "밤 번화가에 선 라벤더 미디 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongin-4",
+   "alt": "밤 보행자 거리에서 뒤돌아보는 라벤더 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-yongin-5",
+   "alt": "빨간 조명 클럽 입구 앞에 선 라벤더 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/clubs/incheon/": [
+  {
+   "file": "nolcool-clubs-incheon-1",
+   "alt": "인천 클럽 — 밤 테라스에서 웃는 자두색 랩 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-incheon-2",
+   "alt": "분홍 보라 네온 클럽에서 뒤돌아 웃는 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-incheon-3",
+   "alt": "구월동 밤 인도에 선 자두색 랩 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-clubs-incheon-4",
+   "alt": "밤 큰길을 걸으며 뒤돌아보는 자두색 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-clubs-incheon-5",
+   "alt": "분홍 조명 라운지 클럽에 선 보라 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/rooms/busan-haeundae/haeundaegoguryeo/": [
+  {
+   "file": "nolcool-rooms-busan-haeundae-haeundaegoguryeo-1",
+   "alt": "해운대고구려 — 금색 조명 복도에서 웃는 민트 새틴 블라우스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-busan-haeundae-haeundaegoguryeo-2",
+   "alt": "룸 입구 복도 나무 벽에 기대 웃는 민트 블라우스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-rooms-busan-haeundae-haeundaegoguryeo-3",
+   "alt": "마린시티 밤 바닷가에 선 민트 블라우스와 흰 바지 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-rooms-busan-haeundae-haeundaegoguryeo-4",
+   "alt": "해운대 밤 해변길을 걷는 민트 블라우스 차림 한국 여자 그림"
+  }
+ ],
+ "/nights/cheongdamh2onight/": [
+  {
+   "file": "nolcool-nights-cheongdamh2onight-1",
+   "alt": "청담H2O나이트 — 밝은 조명 아래 웃는 앞머리 긴 생머리 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-nights-cheongdamh2onight-2",
+   "alt": "넓은 홀에서 뒤돌아 웃는 에메랄드 새틴 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheongdamh2onight-3",
+   "alt": "청담동 밤거리에 선 에메랄드 새틴 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-cheongdamh2onight-5",
+   "alt": "밝은 대리석 라운지에 선 에메랄드 원피스 차림 한국 여자 전신 그림"
+  }
  ]
 };
