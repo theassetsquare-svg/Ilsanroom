@@ -41,6 +41,8 @@ const parts = {
   cron: `SELECT 'cron_'||jobid, concat_ws(' | ', schedule, active::text) FROM cron.job`,
   rum_daily: `SELECT 'rum_day_'||d, count(*)::text FROM (SELECT (created_at AT TIME ZONE 'Asia/Seoul')::date d FROM public.web_vitals_rum WHERE metric_name IN ('LCP','CLS','INP','FCP','TTFB') AND created_at > now() - interval '9 days') x GROUP BY d`,
   pe_daily: `SELECT 'pe_day_'||d, count(*)::text FROM (SELECT (created_at AT TIME ZONE 'Asia/Seoul')::date d FROM public.page_events WHERE created_at > now() - interval '9 days') x GROUP BY d`,
+  pe_types_after_fix2: `SELECT 'pe_type_after_'||event_type, count(*)::text FROM public.page_events WHERE created_at > '2026-12-20T00:00:00Z' GROUP BY event_type`,
+  pe_types_before_fix2: `SELECT 'pe_type_1219_'||event_type, count(*)::text FROM public.page_events WHERE created_at > '2026-12-18T15:00:00Z' AND created_at < '2026-12-19T15:00:00Z' GROUP BY event_type`,
   bgwriter: `SELECT 'checkpoints', concat_ws(' | ', 'timed='||num_timed, 'req='||num_requested, 'buffers='||buffers_written, 'reset='||stats_reset) FROM pg_stat_checkpointer`,
 };
 
