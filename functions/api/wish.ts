@@ -48,8 +48,14 @@ function json(body: unknown, status = 200) {
   });
 }
 
+// DB 가 느리거나 멈춰도(디스크 IO 한도 등) 손님 화면이 1분씩 「보내는 중…」에 걸리지 않게,
+// 그리고 6)의 메일이 꼭 나가게 — DB 한 번 묻기는 4초, 메일 보내기는 8초까지만 기다린다.
+const SB_TIMEOUT_MS = 4000;
+const MAIL_TIMEOUT_MS = 8000;
+
 function sb(url: string, key: string, path: string, init: RequestInit = {}) {
   return fetch(`${url}/rest/v1${path}`, {
+    signal: AbortSignal.timeout(SB_TIMEOUT_MS),
     ...init,
     headers: {
       apikey: key,
@@ -108,6 +114,7 @@ async function mailWish(env: Env, url: string, key: string, since: string, kind:
     '</div>',
   ].join('');
   const res = await fetch('https://api.resend.com/emails', {
+    signal: AbortSignal.timeout(MAIL_TIMEOUT_MS),
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` },
     body: JSON.stringify({
@@ -177,12 +184,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   ]);
   const tooMany = json({ error: '하루에 다섯 번까지 보낼 수 있어요. 내일 또 적어 주세요.', code: 'rate_limit' }, 429);
   if (fpRes?.ok) {
-    const rows = (await fpRes.json()) as Array<{ body: string }>;
+    const rows = (await fpRes.json().catch(() => [])) as Array<{ body: string }>;
     if (rows.some((r) => r.body === dbBody)) return json({ ok: true });
     if (rows.length >= DAILY_LIMIT) return tooMany;
   }
   if (ipRes?.ok) {
-    const rows = (await ipRes.json()) as unknown[];
+    const rows = (await ipRes.json().catch(() => [])) as unknown[];
     if (rows.length >= DAILY_LIMIT) return tooMany;
   }
 
