@@ -456,5 +456,213 @@ export const PAGE_SETS = {
    "file": "nolcool-tag-20372-4",
    "alt": "밤 강변 길에 선 가죽 재킷과 주름 치마 차림 한국 여자 그림"
   }
+ ],
+ "/nights/seongnamshampoonight/": [
+  {
+   "file": "nolcool-nights-seongnamshampoonight-1",
+   "alt": "성남샴푸나이트 — 야외 라이브 무대 앞에서 웃는 라벤더 원피스 차림 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-nights-seongnamshampoonight-2",
+   "alt": "밴드 무대 앞 거리에서 고개를 기울인 라벤더 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-seongnamshampoonight-4",
+   "alt": "밤거리 무대 옆에서 뒤돌아 웃는 라벤더 롱원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-seongnamshampoonight-5",
+   "alt": "라이브 밴드 앞에 선 라벤더 플리츠 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/nights/pyeongtaekhobaknight/": [
+  {
+   "file": "nolcool-nights-pyeongtaekhobaknight-1",
+   "alt": "평택호박나이트 — 밤거리에서 미소 짓는 흰 셔츠 차림 포니테일 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-pyeongtaekhobaknight-2",
+   "alt": "초록 조명 댄스홀에서 고개를 기울인 흰 셔츠 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-pyeongtaekhobaknight-3",
+   "alt": "밤 인도에 선 흰 셔츠와 네이비 와이드팬츠 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-pyeongtaekhobaknight-4",
+   "alt": "밤 인도에서 뒤돌아 웃는 흰 셔츠와 네이비 팬츠 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-pyeongtaekhobaknight-5",
+   "alt": "초록 무대 조명 홀에서 한 팔을 들고 춤추는 한국 여자 그림"
+  }
+ ],
+ "/nights/incheonarabiannight/": [
+  {
+   "file": "nolcool-nights-incheonarabiannight-1",
+   "alt": "인천아라비안나이트 — 민트 분홍 조명 라운지에서 웃는 와인색 원피스 차림 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-nights-incheonarabiannight-2",
+   "alt": "무대가 있는 댄스홀에서 미소 짓는 와인색 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-incheonarabiannight-3",
+   "alt": "밤 상가 앞 인도에 두 손을 모으고 선 와인색 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-incheonarabiannight-4",
+   "alt": "밤 인도에서 뒤돌아 웃는 와인색 미디 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-incheonarabiannight-5",
+   "alt": "거울 벽 홀에서 팔을 올리고 포즈를 잡은 와인색 원피스 차림 한국 여자 그림"
+  }
+ ],
+ "/nights/bucheonmeritnight/": [
+  {
+   "file": "nolcool-nights-bucheonmeritnight-1",
+   "alt": "부천메리트나이트 — 라이브 밴드 바 테이블에 앉아 웃는 검은 재킷 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheonmeritnight-3",
+   "alt": "네온 거리 인도에 선 검은 미니 재킷 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheonmeritnight-4",
+   "alt": "밤 인도에서 뒤돌아 웃는 검은 재킷 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheonmeritnight-5",
+   "alt": "나무 무대가 있는 라이브 홀 앞에 선 검은 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/nights/bucheongoraenight/": [
+  {
+   "file": "nolcool-nights-bucheongoraenight-1",
+   "alt": "부천고래나이트 — 밝은 홀에서 활짝 웃는 흰 원피스 차림 긴 생머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheongoraenight-2",
+   "alt": "밝은 홀에서 옆으로 서서 웃는 흰 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheongoraenight-3",
+   "alt": "밤 상가 거리에 선 흰 미니 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheongoraenight-4",
+   "alt": "밤 인도에서 뒤돌아 웃는 흰 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-bucheongoraenight-5",
+   "alt": "사람들이 춤추는 홀에 선 흰 원피스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/nights/ansanhitnight/": [
+  {
+   "file": "nolcool-nights-ansanhitnight-1",
+   "alt": "안산히트나이트 — 푸른 조명 앞에서 고개를 기울여 웃는 민트 블라우스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-ansanhitnight-2",
+   "alt": "무대가 있는 댄스홀에서 웃는 민트 블라우스와 흰 바지 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-ansanhitnight-3",
+   "alt": "밤 상가 거리에서 머리를 넘기며 선 민트 블라우스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-ansanhitnight-4",
+   "alt": "네온 거리에서 뒤돌아 웃는 민트 블라우스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-ansanhitnight-5",
+   "alt": "파란 무대 조명 홀에서 팔을 올린 민트 블라우스 차림 한국 여자 전신 그림"
+  }
+ ],
+ "/nights/cheonanstardomnight/": [
+  {
+   "file": "nolcool-nights-cheonanstardomnight-1",
+   "alt": "천안스타돔나이트 — 붉은 조명 라이브 홀에서 미소 짓는 초록 새틴 드레스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonanstardomnight-2",
+   "alt": "밴드 무대 앞에서 뒤돌아 웃는 초록 새틴 드레스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonanstardomnight-3",
+   "alt": "밤 인도에 선 초록 새틴 드레스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonanstardomnight-4",
+   "alt": "밤 상가 거리에서 뒤돌아 웃는 초록 드레스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonanstardomnight-5",
+   "alt": "라이브 밴드 홀에서 팔을 올리고 춤추는 초록 드레스 차림 한국 여자 그림"
+  }
+ ],
+ "/nights/cheonankoreanight/": [
+  {
+   "file": "nolcool-nights-cheonankoreanight-1",
+   "alt": "천안코리아나이트 — 보라 조명 댄스홀에서 웃는 코랄 차림 단발 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonankoreanight-2",
+   "alt": "보라 조명 홀에서 고개를 기울여 웃는 코랄 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonankoreanight-3",
+   "alt": "밤 상가 인도에 선 코랄 롱원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonankoreanight-4",
+   "alt": "밤거리를 걸으며 웃는 분홍 롱원피스 차림 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-cheonankoreanight-5",
+   "alt": "보라 조명 플로어에서 팔을 들고 춤추는 주황 롱원피스 차림 한국 여자 그림"
+  }
+ ],
+ "/nights/daejeonsevennight/": [
+  {
+   "file": "nolcool-nights-daejeonsevennight-1",
+   "alt": "대전세븐나이트 — 분홍 무대 조명 홀에서 미소 짓는 하늘색 니트 차림 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonsevennight-3",
+   "alt": "밤 인도에 선 하늘색 니트 투피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonsevennight-4",
+   "alt": "밤 인도에서 뒤돌아 웃는 하늘색 니트 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonsevennight-5",
+   "alt": "사람들이 춤추는 무대 홀에 선 하늘색 니트 롱스커트 차림 한국 여자 그림"
+  }
+ ],
+ "/nights/daejeonbongmyeongnight/": [
+  {
+   "file": "nolcool-nights-daejeonbongmyeongnight-1",
+   "alt": "대전봉명나이트 — 초록 파랑 조명 밴드 무대 앞에서 웃는 네이비 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonbongmyeongnight-2",
+   "alt": "라이브 밴드 무대 앞에서 뒤돌아 웃는 네이비 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonbongmyeongnight-3",
+   "alt": "밤 인도에서 두 손을 모으고 선 네이비 원피스 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonbongmyeongnight-4",
+   "alt": "밤거리를 걸으며 뒤돌아 웃는 네이비 플레어 원피스 차림 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-nights-daejeonbongmyeongnight-5",
+   "alt": "초록 조명 라이브 무대 앞에 선 네이비 원피스 차림 한국 여자 전신 그림"
+  }
  ]
 };
