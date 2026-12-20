@@ -435,8 +435,9 @@ for (const p of ['/best/yojeong', '/new/lounges', `/tag/${encodeURIComponent('�
 // ② /region 한글×업종 쌍둥이(영문 허브와 같은 리스트·같은 title head — GSC 실측상 영문 쪽만 색인됨):
 //    canonical을 색인된 영문 허브로 통합 + sitemap 제외. 페이지 자체는 유지(내부 링크 막다른길 0).
 //    [7키워드 · 2026-12-20] 홍대 더함 — 12-13 google.co.kr(pws=0) 「홍대클럽」에서 /clubs/hongdae 5위 · /region/홍대/clubs 22위로 같은 가게 4곳 목록이 순위를 나눠 가짐 → 영문 허브 하나로 모은다.
+//    [구글 공식 문서 전 쪽 점검 · 2026-12-20] 청담 · 인천 · 대전 · 청주 · 압구정 · 용인 더함 — 빌드본에서 /region/○/clubs 와 /clubs/영문 이 같은 가게 목록(같은 쪽 두 주소). 구글 「중복 URL 통합」 문서대로 rel=canonical 하나로.
 const CANONICAL_MERGE_TO = {};
-for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', 'nowon'], ['의정부', 'uijeongbu'], ['부천', 'bucheon'], ['이태원', 'itaewon'], ['용산', 'yongsan'], ['서울', 'seoul'], ['홍대', 'hongdae']]) {
+for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', 'nowon'], ['의정부', 'uijeongbu'], ['부천', 'bucheon'], ['이태원', 'itaewon'], ['용산', 'yongsan'], ['서울', 'seoul'], ['홍대', 'hongdae'], ['청담', 'cheongdam'], ['인천', 'incheon'], ['대전', 'daejeon'], ['청주', 'cheongju'], ['압구정', 'apgujeong'], ['용인', 'yongin']]) {
   CANONICAL_MERGE_TO[`/region/${encodeURIComponent(ko)}/clubs`] = `/clubs/${en}`;
 }
 // [놀쿨 상위노출 12-11] 일산 요정 · 일산 룸은 가게가 한 곳씩이라 목록 쪽(/yojeong/ilsan · /rooms/ilsan)이 가게 쪽과 같은 사실 · 같은 키워드로 순위를 나눠 가졌다
@@ -1301,7 +1302,7 @@ function generateVenueSsrBody(v, allVenues) {
   }
   if (v.nearbyStation) {
     const stName = v.nearbyStation.match(/([^\s]+역)/)?.[1] || v.nearbyStation.split(' ')[0];
-    if (stName) {
+    if (stName && venues.filter((x) => x.nearbyStation && (x.nearbyStation.match(/([^\s]+역)/)?.[1] || x.nearbyStation.split(' ')[0]) === stName).length >= 2) { // [구글 점검 12-20] 가게 1곳뿐인 역 쪽은 noindex — 자기 자신만 실린 쪽으로 보내지 않는다
       html += `<section><h2>역 근처 업소</h2><p><a href="/near/${encodeURIComponent(stName)}/">${escHtml(stName)} 근처 업소 모아보기</a></p></section>`;
     }
   }
@@ -3108,7 +3109,11 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
   regionVenues.forEach(rv => { const ck = catLabelMap[rv.cat] || rv.cat; if (!byCat[ck]) byCat[ck] = []; byCat[ck].push(rv); });
   // 시즌88 — desc도 실제 멤버 업종만 노출(전체 6업종 나열 X) → 지역마다 고유
   const regionDescCats = Object.keys(byCat).join('·');
-  const desc = `${regionKo} ${regionDescCats} ${regionVenues.length}곳 통합 정리. ${regionTopNames} 등 인기 업소 후기·분위기·전화번호를 한눈에 비교. 처음 가는 사람도 후회 없이 고르는 ${regionKo} 가이드.`;
+  // [구글 공식 문서 전 쪽 점검 · 2026-12-20] 설명 끝 두 문장이 49쪽 같은 틀이었다(구글 스니펫 문서: 쪽마다 다른 설명 · 틀로 만들면 쪽 사실로 다르게).
+  //   틀 꼬리 대신 그 지역 첫 가게의 가까운 역(가게 장부 사실)을 넣는다. 역이 없으면 업종 · 가게 수만.
+  const _rv0 = regionVenues[0];
+  const _rvSt = _rv0 && _rv0.nearbyStation ? _rv0.nearbyStation : '';
+  const desc = `${regionKo} ${regionDescCats} ${regionVenues.length}곳 — ${regionTopNames}${regionVenues.length > 1 ? ' 등' : ''}.${_rvSt ? ` ${shortLabelFn(_rv0)}${eunNeun(shortLabelFn(_rv0))} ${_rvSt}에서 가깝다.` : ''} 분위기·후기·전화번호를 한 쪽에서 견줘 보고 고르자.`;
   let ssrBody = `<h1>${escHtml(title)}</h1>`;
   ssrBody += aggAnswerBlock(regionVenues, regionKo, p);
   ssrBody += `<p>${escHtml(desc)}</p>`;
@@ -3315,6 +3320,9 @@ const NEAR_COPY_OVERRIDE = {
 for (const [st, stVenues] of Object.entries(stationVenues)) {
   const p = `/near/${encodeURIComponent(st)}`;
   const nearOv = NEAR_COPY_OVERRIDE[st];
+  // [구글 공식 문서 전 쪽 점검 · 2026-12-20] 가게 1곳뿐인 역 쪽(41쪽)은 「역 이름만 바꾼 쪽 → 가게 하나로 보냄」 꼴 = 구글 스팸 정책의 도어웨이 예.
+  //   태그 쪽 규칙(1곳 = noindex · 사이트맵 제외 · 주소 그대로)과 같게 한다. 2곳 이상 역 쪽은 그대로 색인.
+  if (stVenues.length === 1) noIndexPathsSet.add(p);
   // 시즌88 — title 접미부 회전(전 역 동일 접미부 지문 해체)
   let title; // [놀쿨11-2] 창고 제목 — stTopNames·stDescCats 뒤에서 만든다
   // 시즌172 — 역명이 venue 접두어에 포함되면 suffix만 노출 (밀도 희석)
