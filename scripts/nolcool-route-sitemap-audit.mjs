@@ -37,7 +37,7 @@ const exempt = new Set([
   // noindex 내부 검색 페이지 (sitemap 제외 의도적)
   '/search',
   // Navigate 리디렉트 (실제 페이지 없음)
-  '/price', '/for-business', '/demo', '/lead', '/lead/room', '/lead/club', '/lead/night', '/lead/host', '/pricing', '/case-studies', '/testimonials', '/status', '/privacy', '/terms', // [2026-12-21] sitemap 저가치 제외와 동기화
+  '/price', '/for-business', '/demo', '/lead', '/lead/room', '/lead/club', '/lead/night', '/lead/host', '/lead/nightlife-guide', '/lead/quiz', '/lead/weekly-hot', '/pricing', '/case-studies', '/testimonials', '/status', '/privacy', '/terms', // [2026-12-21] sitemap 저가치 제외와 동기화
 ]);
 const missing = staticRoutes
   .filter(r => !exempt.has(r))
