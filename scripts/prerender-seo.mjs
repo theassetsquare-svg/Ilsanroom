@@ -434,8 +434,9 @@ const noIndexPathsSet = new Set(['/login', '/profile', '/dashboard', '/analytics
 for (const p of ['/best/yojeong', '/new/lounges', `/tag/${encodeURIComponent('강남청담클럽')}`, `/near/${encodeURIComponent('의정부중앙')}`, `/near/${encodeURIComponent('중앙')}`]) noIndexPathsSet.add(p);
 // ② /region 한글×업종 쌍둥이(영문 허브와 같은 리스트·같은 title head — GSC 실측상 영문 쪽만 색인됨):
 //    canonical을 색인된 영문 허브로 통합 + sitemap 제외. 페이지 자체는 유지(내부 링크 막다른길 0).
+//    [7키워드 · 2026-12-20] 홍대 더함 — 12-13 google.co.kr(pws=0) 「홍대클럽」에서 /clubs/hongdae 5위 · /region/홍대/clubs 22위로 같은 가게 4곳 목록이 순위를 나눠 가짐 → 영문 허브 하나로 모은다.
 const CANONICAL_MERGE_TO = {};
-for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', 'nowon'], ['의정부', 'uijeongbu'], ['부천', 'bucheon'], ['이태원', 'itaewon'], ['용산', 'yongsan'], ['서울', 'seoul']]) {
+for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', 'nowon'], ['의정부', 'uijeongbu'], ['부천', 'bucheon'], ['이태원', 'itaewon'], ['용산', 'yongsan'], ['서울', 'seoul'], ['홍대', 'hongdae']]) {
   CANONICAL_MERGE_TO[`/region/${encodeURIComponent(ko)}/clubs`] = `/clubs/${en}`;
 }
 // [놀쿨 상위노출 12-11] 일산 요정 · 일산 룸은 가게가 한 곳씩이라 목록 쪽(/yojeong/ilsan · /rooms/ilsan)이 가게 쪽과 같은 사실 · 같은 키워드로 순위를 나눠 가졌다
