@@ -31,7 +31,10 @@ jobs:
           done
           curl -s -m 20 https://status.supabase.com/api/v2/status.json | head -c 300; echo
           curl -s -m 30 https://nolcool.com/ -o home.html
-          found=0; for f in $(grep -o '/assets/[A-Za-z0-9._-]*\.js' home.html | sort -u); do curl -s -m 30 "https://nolcool.com$f" | grep -q '"scroll_25","scroll_75","scroll_90","time_10s"' && { echo "new_tracker_live $f"; found=1; }; done; echo "new_tracker_found=$found"
+          found=0; for f in $(grep -o '/assets/[A-Za-z0-9._-]*\.js' home.html | sort -u); do curl -s -m 30 "https://nolcool.com$f" > c.js; grep -q '"scroll_25","scroll_75","scroll_90","time_10s"' c.js && { echo "new_tracker_live $f"; found=1; }; done; echo "new_tracker_found=$found"
+          fz=0; for f in $(grep -o '/assets/[A-Za-z0-9._-]*\.js' home.html | sort -u); do curl -s -m 30 "https://nolcool.com$f" > c.js; for g in $(grep -o '[A-Za-z0-9._-]*\.js' c.js | sort -u | head -200); do :; done; done
+          for f in $(curl -s -m 30 https://nolcool.com/ | grep -o '/assets/[A-Za-z0-9._-]*\.js' | sort -u); do curl -s -m 30 "https://nolcool.com$f" | grep -o 'assets/[A-Za-z0-9._-]*\.js\|[A-Za-z0-9_-]*-[A-Za-z0-9_-]\{8\}\.js' ; done | sed 's#^assets/##' | sort -u > chunks.txt
+          for c in $(cat chunks.txt); do curl -s -m 20 "https://nolcool.com/assets/$c" > k.js; if grep -q '꿀팁' k.js && grep -q '모임' k.js && grep -q 'visibilitychange' k.js; then echo "fresh_posts_fix_live $c"; fz=1; fi; done; echo "fresh_posts_fix_found=$fz"
       - name: Diagnose
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
