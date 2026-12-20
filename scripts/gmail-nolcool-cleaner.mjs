@@ -18,6 +18,8 @@
  *   - 유형별(제목 시그니처)로 묶어 최신 1통 보존, 과거 중복분 = TRASH (자기수렴형 경보 공통).
  *   - 해결 완료 보고(✅) 메일은 보존 기간 14일 — 그 후 TRASH.
  *   - 알 수 없는 [놀쿨 유형은 보수적으로 전부 보존.
+ *   - ★제목에 「사연」이 들면 유형을 나누기 전에 보존 — 휴지통 0(대표님 2026-12-20 지시서 바뀜 258 「사연 = 남김」).
+ *     손님이 「나이트 사연 보내기」로 보낸 글이다. 뒤에 경보 유형이 늘어도 사연은 지우지 않는다.
  *
  * 입력 JSON 형식: [{ "id": "...", "subject": "...", "sender": "...", "date": "ISO8601", "labelIds": ["..."] }]
  *   (labelIds는 선택 — 없으면 제목 조건만으로 판별)
@@ -63,6 +65,7 @@ const threads = JSON.parse(readFileSync(inputPath, 'utf8'));
 
 const stats = { total: threads.length, tasProtected: 0, skippedNonNolcool: 0 };
 const byType = new Map();
+const storyKeep = [];
 
 for (const t of threads) {
   const sender = (t.sender || '').toLowerCase();
@@ -71,6 +74,7 @@ for (const t of threads) {
   const isNolcool = (subject.includes('[놀쿨') || (t.labelIds || []).includes(NOLCOOL_LABEL))
     && sender.includes(NOLCOOL_SENDER);                                     // 자물쇠 ① — 2중 조건
   if (!isNolcool) { stats.skippedNonNolcool++; continue; }
+  if (/사연/.test(subject)) { storyKeep.push({ ...t, why: '사연 — 휴지통 0' }); continue; } // 유형 나누기 전에 보존
   const type = classify(subject);
   if (!byType.has(type)) byType.set(type, []);
   byType.get(type).push(t);
@@ -78,7 +82,7 @@ for (const t of threads) {
 
 const now = Date.now();
 const trash = [];
-const keep = [];
+const keep = [...storyKeep];
 
 for (const [type, list] of byType) {
   list.sort((a, b) => new Date(b.date) - new Date(a.date)); // 최신 우선
