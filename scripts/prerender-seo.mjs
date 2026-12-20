@@ -3243,7 +3243,7 @@ for (const [tag, tagVenues] of Object.entries(allTags)) {
   // noindex + sitemap/IndexNow 제외(색인 요청 안 함)로 thin 묶음이 venue를 약화시키지 않게 한다.
   // 2개 이상 실제로 묶이는 tag만 색인 가치 유지. 페이지 자체는 항상 생성(venue→tag 링크 막다른길 0).
   const single = tagVenues.length === 1;
-  if (single) noIndexPathsSet.add(p);
+  noIndexPathsSet.add(p); // [2026-12-21 대표 지시] 태그 전쪽 NOINDEX 유지 — 상위노출 보호, 대표는 지역·업종 쪽
   // 시즌88 — title 접미부도 key로 회전(전 태그 동일 접미부 지문 해체 + 후미 5어절 차별화)
   const _tagCatsT = [...new Set(tagVenues.map(tv => catLabelMap[tv.cat] || tv.cat))].join('·');
   // [놀쿨11-2] 색인 대상(2곳 이상) 태그만 창고에서 고유 제목. 단일 태그(noindex)는 옛 회전 틀을 그대로 등록만(충돌 셈 제외).
@@ -3389,7 +3389,7 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
 sitemapXml += `  <url><loc>${BASE_URL}/</loc><lastmod>${lastmodFor('/')}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n`;
 // Static pages (비공개 페이지 제외, trailing slash 추가)
 for (const pg of staticPages) {
-  if (noIndexPathsSet.has(pg.path)) continue;
+  if (sitemapSkipPath(pg.path)) continue;
   const freq = pg.path.startsWith('/community') ? 'daily' : 'weekly';
   const pri = categoryPaths.has(pg.path) ? '0.9' : pg.path.startsWith('/community') ? '0.7' : '0.7';
   sitemapXml += `  <url><loc>${BASE_URL}${pg.path}/</loc><lastmod>${lastmodFor(pg.path)}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority>${imgXml(pg.path)}</url>\n`;
@@ -3422,7 +3422,7 @@ for (const a of magazineArticles) {
 // Dynamic SEO pages (best, new, region, tag, near)
 // 파트2 — noindex 지정·canonical 통합 페이지는 sitemap 제외 (색인 신호 일관성)
 for (const dp of dynamicPages) {
-  if (noIndexPathsSet.has(dp) || CANONICAL_MERGE_TO[dp]) continue;
+  if (sitemapSkipPath(dp) || CANONICAL_MERGE_TO[dp]) continue;
   sitemapXml += `  <url><loc>${BASE_URL}${dp}/</loc><lastmod>${lastmodFor(dp)}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority>${imgXml(dp)}</url>\n`;
 }
 sitemapXml += `</urlset>`;
@@ -3746,7 +3746,7 @@ async function submitIndexNow() {
   // 홈 + 정적 페이지
   allUrls.push(`${BASE_URL}/`);
   for (const pg of staticPages) {
-    if (!noIndexPathsSet.has(pg.path)) allUrls.push(`${BASE_URL}${pg.path}/`);
+    if (!sitemapSkipPath(pg.path)) allUrls.push(`${BASE_URL}${pg.path}/`);
   }
   // 지역별 페이지
   for (const [cat, regions] of Object.entries(regionsByCategory)) {
