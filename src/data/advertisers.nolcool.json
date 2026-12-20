@@ -70,7 +70,7 @@
         "/nights/daejeononenight/",
         "/magazine/daejeon-night-guide/",
         "/region/대전/nights/",
-        "/tag/대전나이트/",
+        "/tag/대전나이트/", "/tag/대전원나이트/",
         "/region/대전/"
       ],
       "fixedBar": true,
@@ -89,7 +89,7 @@
         "/guide/ilsan-yojeong/",
         "/magazine/ilsan-myeongwolgwan-guide/",
         "/region/일산/yojeong/",
-        "/tag/일산요정/",
+        "/tag/일산요정/", "/tag/일산명월관/", "/tag/일산명월관요정/",
         "/yojeong/",
         "/new/yojeong/",
         "/best/yojeong/",
@@ -136,7 +136,7 @@
       "phone": "010-8156-6558",
       "pages": [
         "/nights/dapsimnimiraclenight/",
-        "/region/답십리/nights/",
+        "/region/답십리/nights/", "/tag/답십리미라클나이트/", "/tag/답십리나이트/",
         "/region/답십리/"
       ],
       "fixedBar": true,
