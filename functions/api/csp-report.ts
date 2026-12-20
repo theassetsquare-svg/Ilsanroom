@@ -63,7 +63,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             apikey: context.env.SUPABASE_SERVICE_KEY,
             Authorization: `Bearer ${context.env.SUPABASE_SERVICE_KEY}`,
             'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=minimal',
+            // 2026-12-20 — 같은 위반이 또 오면 고쳐 쓰지 않고 건너뜀(디스크 쓰기 줄이기 · last_seen 은 아무 곳도 읽지 않음)
+            Prefer: 'resolution=ignore-duplicates,return=minimal',
           },
           body: JSON.stringify(rows),
         },

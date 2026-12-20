@@ -143,7 +143,7 @@ export default function Header() {
     let alive = true;
     const tick = () => { getUnreadCount().then((c) => { if (alive) setNotifUnread(c); }); };
     tick();
-    const id = window.setInterval(tick, 60000);
+    const id = window.setInterval(() => { if (!document.hidden) tick(); }, 60000); // 2026-12-20 탭이 안 보이면 묻지 않음
     return () => { alive = false; window.clearInterval(id); };
   }, [user]);
 
