@@ -22,7 +22,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          for i in 1 2 3; do
+          for i in 1; do
             curl -s -m 40 -o /dev/null -w "rest_tables %{http_code} %{time_total}s\n" -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" "$SUPABASE_URL/rest/v1/posts?select=id&limit=1" || true
             curl -s -m 40 -o /dev/null -w "auth_health %{http_code} %{time_total}s\n" -H "apikey: $SUPABASE_SERVICE_KEY" "$SUPABASE_URL/auth/v1/health" || true
             curl -s -m 40 -o /dev/null -w "nolcool_home %{http_code} %{time_total}s\n" https://nolcool.com/ || true
@@ -30,6 +30,8 @@ jobs:
             sleep 20
           done
           curl -s -m 20 https://status.supabase.com/api/v2/status.json | head -c 300; echo
+          curl -s -m 30 https://nolcool.com/ -o home.html
+          found=0; for f in $(grep -o '/assets/[A-Za-z0-9._-]*\.js' home.html | sort -u); do curl -s -m 30 "https://nolcool.com$f" | grep -q '"scroll_25","scroll_75","scroll_90","time_10s"' && { echo "new_tracker_live $f"; found=1; }; done; echo "new_tracker_found=$found"
       - name: Diagnose
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
