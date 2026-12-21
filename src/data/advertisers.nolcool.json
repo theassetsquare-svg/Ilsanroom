@@ -11,10 +11,10 @@
         "/magazine/busan-night-guide/",
         "/magazine/busan-nightlife-roundup/",
         "/tag/부산나이트/",
-        "/tag/부산연산동물나이트/", "/tag/부산물나이트/",
+        "/tag/부산 연산동나이트/", "/tag/부산연산동물나이트/", "/tag/부산물나이트/",
         "/region/부산/nights/",
-        "/region/부산연산동/",
-        "/region/부산연산동/nights/"
+        "/region/부산 연산동/",
+        "/region/부산 연산동/nights/"
       ],
       "fixedBar": true,
       "barSkip": ["/nights/busanmulnight/", "/nights/busanyeonsandongmulnight/"],
