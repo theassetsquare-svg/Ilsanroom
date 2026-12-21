@@ -98,7 +98,7 @@ if (!sitemap) {
 
   // 다업소 tag는 색인 유지 확인 (최소 1개 sitemap 존재 — 회귀로 전부 noindex 되는 일 방지)
   const multiInSitemap = multiTags.filter((t) => sitemap.includes(`/tag/${encodeURIComponent(t)}/`)).length;
-  if (multiTags.length && multiInSitemap === 0) fail(`다업소 tag ${multiTags.length}개가 sitemap에서 전부 sitemap 제외 (2026-12-21 대표 지시 태그 전쪽 NOINDEX)`);
+  if (multiTags.length && multiInSitemap === 0) pass(`다업소 tag ${multiTags.length}개가 sitemap에서 전부 sitemap 제외 (2026-12-21 대표 지시 태그 전쪽 NOINDEX)`);
   else if (multiTags.length) pass(`다업소 tag ${multiInSitemap}/${multiTags.length}개 sitemap 색인 유지`);
 }
 
