@@ -507,16 +507,17 @@
     "fetchedAt": "2026-06-22"
   },
   "busanmulnight": {
-    "source": "google_places",
+    "source": "manual",
     "place_id": "ChIJdZY8mCCTaDURVBkKFtFj3AE",
-    "matchedName": "부산물나이트 번개",
     "fields": [
       "address",
       "openHours",
       "nearbyStation",
+      "parking",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-12-23",
+    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23 (좌표와 place_id 는 2026-06-22 값 그대로 — 좌표 게이트가 place_id 를 요구)"
   },
   "ulsannewworldnight": {
     "source": "google_places",
@@ -1049,9 +1050,11 @@
   "busanyeonsandongmulnight": {
     "source": "manual",
     "fields": [
-      "address"
+      "address",
+      "openHours",
+      "parking"
     ],
-    "note": "놀쿨12-2(2026-09-27) 부산물나이트와 같은 가게 — 인허가 공개 자료(행정안전부 사업자 인허가 · duli.co.kr keylink 3370000-102-2018-00004 「목화물나이트클럽 주식회사」 부산 연제구 중앙대로 1125) · daangn 목화물나이트 · miromarket.kr",
-    "fetchedAt": "2026-09-27"
+    "fetchedAt": "2026-12-23",
+    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23"
   }
 }
