@@ -29,7 +29,7 @@ export default function RecentVenuesBar() {
       <div className="mx-auto max-w-[1200px] px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-xs font-bold text-[#111]">
-            최근 본 업소 <span className="text-[#8B5CF6]">{items.length}</span>
+            최근 본 업소 <span className="text-[#7C3AED]">{items.length}</span>
           </h2>
           <button
             type="button"

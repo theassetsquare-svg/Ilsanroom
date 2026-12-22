@@ -142,7 +142,7 @@ export default function ReviewsPage() {
         <div className="mb-6">
           <Link to="/community" className="mb-2 inline-block text-sm text-neon-text-muted hover:text-neon-primary-light">← 커뮤니티</Link>
           <NcH1 className="text-3xl font-bold">업소후기</NcH1>
-          <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+          <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
             다녀온 가게를 별점과 한 줄 평으로 남기는 곳입니다.
           </p>
           <div className="mt-2"><PageLiveCounter pageName="후기 읽는 중" baseCount={28} /></div>

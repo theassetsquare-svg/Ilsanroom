@@ -95,7 +95,7 @@ export default function CommunityPage() {
                 <>
                   <div className="h-8 w-px" style={{ backgroundColor: '#E5E7EB' }} />
                   <div className="flex flex-col items-center">
-                    <span className="text-2xl sm:text-3xl font-black" style={{ color: '#8B5CF6' }}>
+                    <span className="text-2xl sm:text-3xl font-black" style={{ color: '#7C3AED' }}>
                       {totalPosts.toLocaleString()}
                     </span>
                     <span className="text-xs mt-1" style={{ color: '#595959' }}>누적 글</span>
@@ -134,7 +134,7 @@ export default function CommunityPage() {
             <span className="text-xs" style={{ color: '#595959' }}>운영자가 직접 남기는 안내입니다</span>
           </div>
           <p className="text-base font-bold mb-1.5" style={{ color: '#111' }}>
-            지금 놀쿨에 등록된 업소 <span style={{ color: '#8B5CF6' }}>{REGISTERED_VENUE_COUNT.toLocaleString()}곳</span> — 다녀온 곳, 첫 후기 주인공이 되어보세요
+            지금 놀쿨에 등록된 업소 <span style={{ color: '#7C3AED' }}>{REGISTERED_VENUE_COUNT.toLocaleString()}곳</span> — 다녀온 곳, 첫 후기 주인공이 되어보세요
           </p>
           <p className="text-sm mb-4" style={{ color: '#555', lineHeight: 1.7 }}>
             「운영팀」 표시가 붙은 글은 놀쿨이 쓴 안내 글이고, 나머지는 회원이 직접 씁니다. 지어낸 후기는 싣지 않습니다. 다녀온 업소가 있다면 솔직한 한 줄이 다음 사람에게 가장 큰 도움이 됩니다.

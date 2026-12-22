@@ -41,7 +41,7 @@ export default function InlineJoinCard({ context }: { context: 'roulette' | 'bes
       </button>
       <div className="mt-2 flex items-center justify-between">
         <p className="text-[11px]" style={{ color: '#999' }}>익명 닉네임 자동 · 본명 노출 X</p>
-        <Link to="/login" className="text-[11px] font-medium" style={{ color: '#8B5CF6' }}>다른 방법으로 가입 →</Link>
+        <Link to="/login" className="text-[11px] font-medium" style={{ color: '#7C3AED' }}>다른 방법으로 가입 →</Link>
       </div>
     </div>
   );

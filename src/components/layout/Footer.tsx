@@ -102,7 +102,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {categoryLinks.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#8B5CF6]" style={{ color: '#555' }}>
+                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#7C3AED]" style={{ color: '#555' }}>
                     {link.label}
                   </Link>
                 </li>
@@ -115,7 +115,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {communityLinks.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#8B5CF6]" style={{ color: '#555' }}>
+                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#7C3AED]" style={{ color: '#555' }}>
                     {link.label}
                   </Link>
                 </li>
@@ -128,7 +128,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {infoLinks.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#8B5CF6]" style={{ color: '#555' }}>
+                  <Link to={link.href} className="inline-flex items-center min-w-[44px] text-sm py-1.5 -my-1.5 px-1 -mx-1 transition-colors hover:text-[#7C3AED]" style={{ color: '#555' }}>
                     {link.label}
                   </Link>
                 </li>
@@ -137,7 +137,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <Link to="/" className="inline-flex items-center text-xl text-[#8B5CF6] py-2 -my-2 px-1 -mx-1 min-h-[44px]">
+            <Link to="/" className="inline-flex items-center text-xl text-[#7C3AED] py-2 -my-2 px-1 -mx-1 min-h-[44px]">
               <span style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
             </Link>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: '#555' }}>
@@ -145,7 +145,7 @@ export default function Footer() {
             </p>
             <p className="mt-3 text-sm" style={{ color: '#555' }}>
               구글 · ChatGPT · Gemini에서<br />
-              <span className="text-[#8B5CF6]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>"놀쿨"</span> 검색하세요
+              <span className="text-[#7C3AED]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>"놀쿨"</span> 검색하세요
             </p>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function Footer() {
                 <h4 className="mb-2 text-xs font-bold" style={{ color: '#6D28D9' }}>{region}</h4>
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   {links.map((link) => (
-                    <Link key={link.href} to={link.href} className="inline-block text-xs px-2 py-2 -mx-1 -my-2 transition-colors hover:text-[#8B5CF6]" style={{ color: '#555' }}>
+                    <Link key={link.href} to={link.href} className="inline-block text-xs px-2 py-2 -mx-1 -my-2 transition-colors hover:text-[#7C3AED]" style={{ color: '#555' }}>
                       {link.label}
                     </Link>
                   ))}

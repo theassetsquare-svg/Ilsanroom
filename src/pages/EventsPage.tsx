@@ -94,7 +94,7 @@ export default function EventsPage() {
             <ul className="flex flex-wrap gap-2">
               {categoryLinks.map((c) => (
                 <li key={c.to}>
-                  <Link to={c.to} className="inline-flex items-center rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-[#8B5CF6] hover:border-[#8B5CF6]/40 hover:text-[#7C3AED]">
+                  <Link to={c.to} className="inline-flex items-center rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-[#7C3AED] hover:border-[#8B5CF6]/40 hover:text-[#6D28D9]">
                     {c.label}
                   </Link>
                 </li>
@@ -115,7 +115,7 @@ export default function EventsPage() {
                     <p className="text-xs text-[#555] line-clamp-2 mb-1" style={{ lineHeight: '1.6' }}>{e.desc}</p>
                     <p className="text-xs text-[#999]">{e.venue} · {e.region} · {e.time}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#8B5CF6]/10 px-2.5 py-1 text-xs font-bold text-[#8B5CF6] self-start">{e.category}</span>
+                  <span className="shrink-0 rounded-full bg-[#8B5CF6]/10 px-2.5 py-1 text-xs font-bold text-[#7C3AED] self-start">{e.category}</span>
                 </div>
               ))}
             </div>

@@ -94,7 +94,7 @@ export default function HiddenPage() {
                 >
                   <span className="text-4xl block mb-3">🔒</span>
                   <p className="text-sm font-bold text-[#111] mb-1">{gem.region} {gem.category}</p>
-                  <p className="text-xs text-[#8B5CF6]">터치해서 공개하기</p>
+                  <p className="text-xs text-[#7C3AED]">터치해서 공개하기</p>
                 </button>
               ) : (
                 /* 공개된 카드 */
@@ -109,7 +109,7 @@ export default function HiddenPage() {
                   <h2 className="text-xl font-bold text-[#111] mb-2">{gem.name}</h2>
                   <p className="text-sm font-medium mb-3" style={{ color: '#D97706' }}>{gem.hook}</p>
                   <p className="text-sm text-[#555] leading-relaxed" style={{ lineHeight: '1.7' }}>{gem.reason}</p>
-                  <p className="mt-4 text-sm font-bold text-[#8B5CF6]">자세히 보기 →</p>
+                  <p className="mt-4 text-sm font-bold text-[#7C3AED]">자세히 보기 →</p>
                 </Link>
               )}
 

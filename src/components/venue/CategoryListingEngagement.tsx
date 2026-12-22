@@ -121,7 +121,7 @@ export function ListMidHook({ index }: { index: number }) {
   return (
     <div className="col-span-full flex items-center gap-3 py-3">
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#8B5CF6]/20 to-transparent" />
-      <span className="flex items-center gap-1.5 rounded-full bg-[#8B5CF6]/5 border border-[#8B5CF6]/10 px-4 py-2 text-xs font-bold text-[#8B5CF6] whitespace-nowrap">
+      <span className="flex items-center gap-1.5 rounded-full bg-[#8B5CF6]/5 border border-[#8B5CF6]/10 px-4 py-2 text-xs font-bold text-[#7C3AED] whitespace-nowrap">
         <span>👇</span> {hook}
       </span>
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#8B5CF6]/20 to-transparent" />

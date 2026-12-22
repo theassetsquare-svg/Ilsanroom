@@ -420,7 +420,7 @@ export default function SearchPage() {
         {queryParam && (
           <div className="mb-4">
             <h2 className="text-lg font-bold text-gray-900">
-              <span className="text-[#8B5CF6]">"{queryParam}"</span> 검색 결과
+              <span className="text-[#7C3AED]">"{queryParam}"</span> 검색 결과
             </h2>
             <div className="mt-1 flex items-center gap-3">
               <span className="text-xs text-gray-500">총 {total}개</span>
@@ -536,5 +536,5 @@ function highlightMatch(text: string, query: string): string {
   const safe = escapeHtml(text);
   if (!query.trim()) return safe;
   const escaped = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return safe.replace(new RegExp(`(${escaped})`, 'gi'), '<strong class="text-[#8B5CF6]">$1</strong>');
+  return safe.replace(new RegExp(`(${escaped})`, 'gi'), '<strong class="text-[#7C3AED]">$1</strong>');
 }

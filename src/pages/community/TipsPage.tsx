@@ -120,7 +120,7 @@ export default function TipsPage() {
           <div className="flex items-center justify-between">
             <div>
               <NcH1 className="text-3xl font-bold">꿀팁</NcH1>
-              <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+              <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
                 "이거 모르고 갔다가 후회한 사람 한둘이 아님"
               </p>
               <div className="mt-2"><PageLiveCounter pageName="꿀팁 읽는 중" baseCount={22} /></div>

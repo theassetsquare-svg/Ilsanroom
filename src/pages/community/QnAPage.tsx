@@ -118,7 +118,7 @@ export default function QnAPage() {
         <div className="mb-8">
           <Link to="/community" className="mb-2 inline-block text-sm text-neon-text-muted hover:text-neon-primary-light">← 커뮤니티</Link>
           <NcH1 className="text-3xl font-bold">오늘어디갈까</NcH1>
-          <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+          <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
             "금요일 밤 강남 vs 홍대, 정답 알려줄 사람 손?"
           </p>
           <div className="mt-2"><PageLiveCounter pageName="질문 보는 중" baseCount={31} /></div>

@@ -80,7 +80,7 @@ export default function RelatedMagazineForVenue({ venue }: Props) {
             style={{ borderColor: '#E5E7EB' }}
           >
             <div className="flex items-start gap-3">
-              <span className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6' }}>{a.tag}</span>
+              <span className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ backgroundColor: '#F3F0FF', color: '#7C3AED' }}>{a.tag}</span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold leading-tight" style={{ color: '#111' }}>{a.title}</p>
                 <p className="text-xs mt-1 line-clamp-2" style={{ color: '#555' }}>{a.excerpt}</p>

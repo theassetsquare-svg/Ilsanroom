@@ -793,7 +793,7 @@ export default function AdminPage() {
           {/* 주요 지표 */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
             {[
-              { label: '전체 글', count: posts.length, color: '#8B5CF6' },
+              { label: '전체 글', count: posts.length, color: '#7C3AED' },
               { label: '갤러리 클립', count: clips.length, color: '#F59E0B' },
               { label: '전체 댓글', count: comments.length, color: '#3B82F6' },
               { label: '차단 사용자', count: bannedEmails.length, color: '#EF4444' },

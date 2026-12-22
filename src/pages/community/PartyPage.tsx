@@ -184,7 +184,7 @@ export default function PartyRecruitPage() {
               ← 커뮤니티
             </Link>
             <NcH1 className="text-3xl font-bold">파티모임</NcH1>
-            <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+            <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
               "혼자 가기 심심할 때, 여기서 동행 구하면 끝"
             </p>
             <div className="mt-2"><PageLiveCounter pageName="모임 보는 중" baseCount={46} /></div>

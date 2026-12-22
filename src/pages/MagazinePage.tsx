@@ -40,7 +40,7 @@ export default function MagazinePage() {
               <h2 className="text-2xl sm:text-3xl font-black leading-tight mb-4 group-hover:text-[#C4B5FD] transition-colors" style={{ color: '#FFFFFF' }}>{featured.title}</h2>
               <p className="text-base leading-relaxed line-clamp-3" style={{ lineHeight: '1.8', color: 'rgba(255,255,255,0.6)' }}>{featured.excerpt}</p>
               <div className="mt-6 flex items-center gap-2">
-                <span className="text-sm font-bold group-hover:text-[#C4B5FD] transition-colors" style={{ color: '#8B5CF6' }}>읽으러 가기 →</span>
+                <span className="text-sm font-bold group-hover:text-[#C4B5FD] transition-colors" style={{ color: '#7C3AED' }}>읽으러 가기 →</span>
               </div>
             </div>
           </Link>
@@ -60,11 +60,11 @@ export default function MagazinePage() {
               <Link to={`/magazine/${a.id}`} className="block group">
                 <article className="rounded-2xl border bg-white p-5 transition hover:shadow-lg hover:border-[#8B5CF6]/30" style={{ borderColor: '#E5E7EB', minHeight: 180 }}>
                   <span className="rounded-full bg-[#8B5CF6]/10 px-2.5 py-0.5 text-xs font-bold" style={{ color: '#5B21B6' }}>{a.tag}</span>
-                  <h3 className="mt-3 text-sm font-bold leading-snug line-clamp-2 group-hover:text-[#8B5CF6] transition-colors" style={{ color: '#111' }}>{a.title}</h3>
+                  <h3 className="mt-3 text-sm font-bold leading-snug line-clamp-2 group-hover:text-[#7C3AED] transition-colors" style={{ color: '#111' }}>{a.title}</h3>
                   <p className="mt-2 text-xs line-clamp-3 leading-relaxed" style={{ color: '#555' }}>{a.excerpt}</p>
                   <div className="mt-3 flex items-center justify-between text-xs" style={{ color: '#595959' }}>
                     <span>{a.date}</span>
-                    <span className="text-[#8B5CF6] font-medium opacity-0 group-hover:opacity-100 transition-opacity">읽기 →</span>
+                    <span className="text-[#7C3AED] font-medium opacity-0 group-hover:opacity-100 transition-opacity">읽기 →</span>
                   </div>
                 </article>
               </Link>

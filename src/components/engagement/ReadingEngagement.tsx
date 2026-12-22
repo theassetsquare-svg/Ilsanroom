@@ -14,7 +14,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 export function ReadTimeEstimate({ charCount, className }: { charCount: number; className?: string }) {
   const minutes = Math.max(1, Math.ceil(charCount / 500));
   return (
-    <span className={`inline-flex items-center gap-1 text-xs text-[#8B5CF6] font-medium ${className || ''}`}>
+    <span className={`inline-flex items-center gap-1 text-xs text-[#7C3AED] font-medium ${className || ''}`}>
       <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
@@ -48,7 +48,7 @@ export function MidContentHook({ seed, variant }: { seed?: string; variant?: num
   return (
     <div className="my-6 flex items-center gap-3">
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#8B5CF6]/20 to-transparent" />
-      <span className="flex items-center gap-1.5 px-2 text-xs font-bold text-[#8B5CF6] whitespace-nowrap">
+      <span className="flex items-center gap-1.5 px-2 text-xs font-bold text-[#7C3AED] whitespace-nowrap">
         {hook.emoji} {hook.text}
       </span>
       <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#8B5CF6]/20 to-transparent" />
@@ -167,7 +167,7 @@ export function ReadCompletionReward({
         <div className="rounded-2xl border border-[#8B5CF6]/20 bg-gradient-to-br from-[#F3F0FF] via-white to-[#FAFAFE] p-6 animate-fade-in">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-lg">🎉</span>
-            <p className="text-sm font-bold text-[#8B5CF6]">덧붙인 정보</p>
+            <p className="text-sm font-bold text-[#7C3AED]">덧붙인 정보</p>
           </div>
           {children}
         </div>
@@ -216,7 +216,7 @@ export function MidContentQuiz({
             <div className="relative z-10 flex items-center justify-between px-4 py-2.5">
               <span className="text-sm text-[#111]">{opt}</span>
               {selected === i && (
-                <span className="text-xs font-bold text-[#8B5CF6]">선택함</span>
+                <span className="text-xs font-bold text-[#7C3AED]">선택함</span>
               )}
             </div>
           </button>
@@ -234,7 +234,7 @@ export function NextSectionTeaser({ text, emoji }: { text: string; emoji?: strin
   return (
     <div className="my-4 flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6]/5 to-transparent py-2 px-4 border-l-3 border-[#8B5CF6]/30">
       <span className="text-sm">{emoji || '👇'}</span>
-      <p className="text-xs font-medium text-[#8B5CF6]">{text}</p>
+      <p className="text-xs font-medium text-[#7C3AED]">{text}</p>
     </div>
   );
 }

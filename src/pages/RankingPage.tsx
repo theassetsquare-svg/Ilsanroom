@@ -285,7 +285,7 @@ function VoteSection() {
             <p className="text-5xl mb-3">🎉</p>
             <p className="text-sm font-bold mb-1" style={{ color: '#111' }}>이번 달 투표 완료!</p>
             <p className="text-xs" style={{ color: '#999' }}>6개 카테고리 전부 투표했어. 다음 달 1일에 다시 투표할 수 있어</p>
-            <p className="text-xs font-bold mt-2" style={{ color: '#8B5CF6' }}>매월 1일에 투표가 새로 시작됩니다</p>
+            <p className="text-xs font-bold mt-2" style={{ color: '#7C3AED' }}>매월 1일에 투표가 새로 시작됩니다</p>
           </div>
         ) : (
           <>
@@ -357,7 +357,7 @@ function VoteSection() {
             </button>
 
             {submitted && (
-              <p className="text-xs text-center mt-2 font-medium" style={{ color: '#8B5CF6' }}>
+              <p className="text-xs text-center mt-2 font-medium" style={{ color: '#7C3AED' }}>
                 투표 완료! 이번 달 {catLabel[voteCat]} 1위에 반영됐어
               </p>
             )}
@@ -518,7 +518,7 @@ export default function RankingPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                    {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>예약담당</span>}
+                    {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#7C3AED', backgroundColor: '#F3F0FF' }}>예약담당</span>}
                   </div>
                   <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                 </div>
@@ -558,7 +558,7 @@ export default function RankingPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                        {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#8B5CF6', backgroundColor: '#F3F0FF' }}>예약담당</span>}
+                        {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#7C3AED', backgroundColor: '#F3F0FF' }}>예약담당</span>}
                       </div>
                       <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                     </div>
@@ -582,7 +582,7 @@ export default function RankingPage() {
 
         {/* 안내 */}
         <div className="mt-8 rounded-xl bg-gray-50 p-4">
-          <p className="text-xs font-bold mb-1" style={{ color: '#8B5CF6' }}>랭킹·투표 기준 안내</p>
+          <p className="text-xs font-bold mb-1" style={{ color: '#7C3AED' }}>랭킹·투표 기준 안내</p>
           <ul className="text-xs space-y-1" style={{ color: '#555' }}>
             <li><strong>리스트 정렬:</strong> 갱신일까지 28일 동안 실제 조회·전화 문의·검색 유입 가중 점수{hasPopularityData() ? ` (마지막 갱신 ${POPULARITY_UPDATED_AT})` : ' — 데이터가 쌓이는 대로 자동 전환, 그 전까지는 최신 등록순'}. 표본 미달 업소는 순위 없이 최신 등록순으로만 표시.</li>
             <li><strong>투표 랭킹:</strong> 회원 직접 투표. 카테고리별 월 1표. 매월 1일 시즌 초기화.</li>
@@ -595,7 +595,7 @@ export default function RankingPage() {
             순위에 없는 가게도 있습니다.
             숨은 명소 페이지에서 더 둘러보세요.
           </p>
-          <Link to="/hidden" className="inline-flex items-center gap-1 text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED] mt-2">
+          <Link to="/hidden" className="inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9] mt-2">
             숨은 명소 보기 →
           </Link>
         </ReadCompletionReward>

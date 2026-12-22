@@ -18,7 +18,7 @@ import { PostListSkeleton } from '@/components/ui/Skeleton';
    ══════════════════════════════════════════════ */
 
 const CATEGORIES = [
-  { id: 'all', label: '전체', icon: '🔥', color: '#8B5CF6' },
+  { id: 'all', label: '전체', icon: '🔥', color: '#7C3AED' },
   { id: 'female', label: '여성조각', icon: '👩', color: '#EC4899' },
   { id: 'male', label: '남성조각', icon: '👨', color: '#3B82F6' },
   { id: 'partner', label: '제휴조각', icon: '🏷️', color: '#F59E0B' },
@@ -129,7 +129,7 @@ function getTimeUntil(meetDate?: string, meetTime?: string, createdAt?: string):
 }
 
 function SectionHeader({ title }: { title: string }) {
-  return <div className="flex items-center gap-2 mb-2 mt-5 first:mt-0"><div className="h-px flex-1 bg-gray-200" /><span className="text-xs font-bold px-2" style={{ color: '#8B5CF6' }}>{title}</span><div className="h-px flex-1 bg-gray-200" /></div>;
+  return <div className="flex items-center gap-2 mb-2 mt-5 first:mt-0"><div className="h-px flex-1 bg-gray-200" /><span className="text-xs font-bold px-2" style={{ color: '#7C3AED' }}>{title}</span><div className="h-px flex-1 bg-gray-200" /></div>;
 }
 
 /* 시드 난수 접속자 카운터 제거 (놀쿨 신뢰 규칙) */
@@ -341,7 +341,7 @@ export default function JogakPage() {
           <div>
             <NcH1 className="text-2xl font-black" style={{ color: '#111' }}>조각 모임</NcH1>
             <div className="mt-1 flex items-center gap-3">
-              <p className="text-sm font-bold" style={{ color: '#8B5CF6' }}>
+              <p className="text-sm font-bold" style={{ color: '#7C3AED' }}>
                 "오늘 밤 같이 갈 사람, 지금 바로 구해"
               </p>
               <LiveCounter />
@@ -593,7 +593,7 @@ export default function JogakPage() {
                       <span>{post.date}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      {post.comments > 0 && <span className="text-xs font-bold" style={{ color: '#8B5CF6' }}>댓글 {post.comments}</span>}
+                      {post.comments > 0 && <span className="text-xs font-bold" style={{ color: '#7C3AED' }}>댓글 {post.comments}</span>}
                     </div>
                   </div>
                 </div>
@@ -620,7 +620,7 @@ export default function JogakPage() {
                     {/* 한마디 */}
                     {post.message && (
                       <div className="rounded-lg p-3 mb-3" style={{ backgroundColor: '#F3F0FF' }}>
-                        <p className="text-xs font-bold mb-1" style={{ color: '#8B5CF6' }}>조각에게 한마디</p>
+                        <p className="text-xs font-bold mb-1" style={{ color: '#7C3AED' }}>조각에게 한마디</p>
                         <p className="text-sm leading-relaxed" style={{ color: '#333', whiteSpace: 'pre-wrap' }}>{post.message}</p>
                       </div>
                     )}
@@ -637,7 +637,7 @@ export default function JogakPage() {
                           <Link
                             to={`/messages?to=${post.authorId}&name=${encodeURIComponent(post.author)}`}
                             className="flex items-center justify-center rounded-lg py-2.5 px-4 text-sm font-bold border-2 transition active:scale-[0.98]"
-                            style={{ borderColor: '#8B5CF6', color: '#8B5CF6' }}
+                            style={{ borderColor: '#8B5CF6', color: '#7C3AED' }}
                           >
                             쪽지
                           </Link>
@@ -669,7 +669,7 @@ export default function JogakPage() {
                                     <span className="text-xs" style={{ color: '#9CA3AF' }}>{nickname} · {c.created_at?.slice(5, 10)}</span>
                                     {user && (
                                       <button onClick={() => { setReplyTo(replyTo?.id === c.id ? null : { id: c.id, nickname }); setReplyText(''); }}
-                                        className="text-xs font-medium" style={{ color: '#8B5CF6' }}>
+                                        className="text-xs font-medium" style={{ color: '#7C3AED' }}>
                                         {replyTo?.id === c.id ? '취소' : '답글'}
                                       </button>
                                     )}
@@ -689,7 +689,7 @@ export default function JogakPage() {
                                 </div>
                                 {children.map((ch: any) => (
                                   <div key={ch.id} className="rounded-lg px-3 py-2 ml-6 mt-1" style={{ backgroundColor: '#F9FAFB', borderLeft: '3px solid #8B5CF6' }}>
-                                    <p className="text-sm" style={{ color: '#111' }}><span className="text-xs font-medium mr-1" style={{ color: '#8B5CF6' }}>↳</span>{ch.content}</p>
+                                    <p className="text-sm" style={{ color: '#111' }}><span className="text-xs font-medium mr-1" style={{ color: '#7C3AED' }}>↳</span>{ch.content}</p>
                                     <span className="text-xs" style={{ color: '#9CA3AF' }}>{ch.users?.nickname || '익명'} · {ch.created_at?.slice(5, 10)}</span>
                                   </div>
                                 ))}

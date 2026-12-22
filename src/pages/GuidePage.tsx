@@ -141,7 +141,7 @@ export default function GuidePage() {
                   <div className="animate-fade-in">
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       <div className="rounded-xl bg-gray-50 p-4 border border-gray-100">
-                        <h3 className="text-xs font-bold text-[#8B5CF6] mb-2 flex items-center gap-1">👔 복장 규정</h3>
+                        <h3 className="text-xs font-bold text-[#7C3AED] mb-2 flex items-center gap-1">👔 복장 규정</h3>
                         <p className="text-sm text-[#555]" style={{ lineHeight: '1.7' }}>{g.dress}</p>
                       </div>
                       <div className="rounded-xl bg-gray-50 p-4 border border-gray-100">

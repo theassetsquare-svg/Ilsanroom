@@ -38,7 +38,7 @@ export default function MagazineDetailPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <p className="text-lg font-bold mb-4" style={{ color: '#111' }}>글을 찾을 수 없습니다</p>
-        <Link to="/magazine" className="text-sm" style={{ color: '#8B5CF6' }}>매거진으로 돌아가기</Link>
+        <Link to="/magazine" className="text-sm" style={{ color: '#7C3AED' }}>매거진으로 돌아가기</Link>
       </div>
     );
   }
@@ -67,7 +67,7 @@ export default function MagazineDetailPage() {
       <div className="bg-gradient-to-b from-[#F8F6FF] via-white to-white border-b border-gray-100">
         <div className="mx-auto max-w-3xl px-4 py-8">
           {/* 뒤로가기 */}
-          <button onClick={() => navigate(-1)} className="text-sm mb-6 flex items-center gap-1 text-[#8B5CF6] hover:text-[#7C3AED] transition" style={{ minHeight: 44 }}>
+          <button onClick={() => navigate(-1)} className="text-sm mb-6 flex items-center gap-1 text-[#7C3AED] hover:text-[#6D28D9] transition" style={{ minHeight: 44 }}>
             ← 매거진
           </button>
 
@@ -105,7 +105,7 @@ export default function MagazineDetailPage() {
         {/* 목차 — 섹션 3개 이상 글만 (완독 레버) */}
         {showToc && (
           <nav aria-label="목차" className="mb-8 rounded-2xl border p-4 sm:p-5" style={{ borderColor: '#E9E4FF', background: '#FAF9FF' }}>
-            <p className="text-xs font-bold mb-3" style={{ color: '#8B5CF6' }}>이 글의 순서 · {sectionTitles.length}개 섹션</p>
+            <p className="text-xs font-bold mb-3" style={{ color: '#7C3AED' }}>이 글의 순서 · {sectionTitles.length}개 섹션</p>
             <ol className="space-y-1">
               {sectionTitles.map((t, i) => (
                 <li key={i}>
@@ -115,7 +115,7 @@ export default function MagazineDetailPage() {
                     className="flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition hover:bg-[#F3F0FF]"
                     style={{ color: '#333', minHeight: 36 }}
                   >
-                    <span className="shrink-0 text-xs font-bold" style={{ color: '#8B5CF6' }}>{i + 1}</span>
+                    <span className="shrink-0 text-xs font-bold" style={{ color: '#7C3AED' }}>{i + 1}</span>
                     <span className="font-medium">{t}</span>
                   </button>
                 </li>
@@ -144,7 +144,7 @@ export default function MagazineDetailPage() {
             같은 글자(article.answer)를 그대로 두고 자리만 옮김 · 프리렌더(크롤러 HTML)의 직답 자리는 그대로 */}
         {article.answer && (
           <div className="mb-8 rounded-2xl border-l-4 p-4 sm:p-5" style={{ borderColor: '#8B5CF6', backgroundColor: '#F8F6FF' }}>
-            <p className="text-[11px] font-bold mb-1.5" style={{ color: '#8B5CF6' }}>한눈에 정리</p>
+            <p className="text-[11px] font-bold mb-1.5" style={{ color: '#7C3AED' }}>한눈에 정리</p>
             <p className="text-[15px] font-medium" style={{ color: '#222', lineHeight: '1.8' }}>{article.answer}</p>
           </div>
         )}
@@ -209,7 +209,7 @@ export default function MagazineDetailPage() {
           </p>
           <Link
             to="/community"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]"
           >
             커뮤니티 후기 보기 →
           </Link>
@@ -240,7 +240,7 @@ export default function MagazineDetailPage() {
                   style={{ borderColor: '#E5E7EB' }}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6' }}>{a.tag}</span>
+                    <span className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ backgroundColor: '#F3F0FF', color: '#7C3AED' }}>{a.tag}</span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold truncate" style={{ color: '#111' }}>{a.title}</p>
                       <p className="text-xs mt-1 line-clamp-2" style={{ color: '#555' }}>{a.excerpt}</p>

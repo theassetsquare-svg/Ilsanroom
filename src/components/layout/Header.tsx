@@ -80,7 +80,7 @@ function NotificationDropdown({ notifs, posts, onClose, onMarkRead }: { notifs: 
     >
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
         <span className="text-sm font-bold text-[#111]">알림</span>
-        <button onClick={() => { onMarkRead(); onClose(); }} className="text-xs text-[#8B5CF6] font-medium" style={{ minHeight: 44 }}>모두 읽음</button>
+        <button onClick={() => { onMarkRead(); onClose(); }} className="text-xs text-[#7C3AED] font-medium" style={{ minHeight: 44 }}>모두 읽음</button>
       </div>
       {notifs.length === 0 && posts.length === 0 ? (
         <div className="px-4 py-8 text-center text-sm text-gray-400">알림이 없습니다</div>
@@ -110,7 +110,7 @@ function NotificationDropdown({ notifs, posts, onClose, onMarkRead }: { notifs: 
               className="w-full text-left flex items-start gap-3 px-4 py-3 active:bg-gray-100 hover:bg-gray-50 transition border-b border-gray-50 last:border-0"
               style={{ minHeight: 56, touchAction: 'manipulation' }}
             >
-              <span className="shrink-0 mt-0.5 inline-flex items-center rounded-md bg-[#F3F0FF] px-1.5 py-0.5 text-[10px] font-bold text-[#8B5CF6]">
+              <span className="shrink-0 mt-0.5 inline-flex items-center rounded-md bg-[#F3F0FF] px-1.5 py-0.5 text-[10px] font-bold text-[#7C3AED]">
                 {CATEGORY_LABELS[p.category] || p.category}
               </span>
               <div className="min-w-0 flex-1">
@@ -121,7 +121,7 @@ function NotificationDropdown({ notifs, posts, onClose, onMarkRead }: { notifs: 
           ))}
         </div>
       )}
-      <Link to="/community" onClick={() => { onMarkRead(); onClose(); }} className="block text-center text-sm font-medium text-[#8B5CF6] py-3 border-t border-gray-100 active:bg-gray-100 hover:bg-gray-50 transition">
+      <Link to="/community" onClick={() => { onMarkRead(); onClose(); }} className="block text-center text-sm font-medium text-[#7C3AED] py-3 border-t border-gray-100 active:bg-gray-100 hover:bg-gray-50 transition">
         커뮤니티 전체보기
       </Link>
     </div>
@@ -205,7 +205,7 @@ export default function Header() {
                 </svg>
               </button>
               <Link to="/" className="flex items-center">
-                <span className="text-xl tracking-wide text-[#8B5CF6]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
+                <span className="text-xl tracking-wide text-[#7C3AED]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
               </Link>
             </div>
 
@@ -218,7 +218,7 @@ export default function Header() {
                     key={tab.href}
                     to={tab.href}
                     className={`relative px-5 py-2 text-sm font-medium transition-colors whitespace-nowrap rounded-lg ${
-                      active ? 'text-[#8B5CF6] font-bold bg-[#F3F0FF]' : 'text-[#555] hover:text-[#111] hover:bg-gray-50'
+                      active ? 'text-[#7C3AED] font-bold bg-[#F3F0FF]' : 'text-[#555] hover:text-[#111] hover:bg-gray-50'
                     }`}
                     style={{ minHeight: 40 }}
                   >
@@ -305,7 +305,7 @@ export default function Header() {
                 </svg>
               </button>
               <Link to="/" className="flex items-center">
-                <span className="text-xl tracking-wide text-[#8B5CF6]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
+                <span className="text-xl tracking-wide text-[#7C3AED]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
               </Link>
             </div>
             <div className="flex items-center gap-0.5">
@@ -379,7 +379,7 @@ export default function Header() {
                   key={tab.href}
                   to={tab.href}
                   className={`relative shrink-0 px-4 py-2 text-sm font-medium transition whitespace-nowrap ${
-                    active ? 'text-[#8B5CF6] font-bold' : 'text-[#777]'
+                    active ? 'text-[#7C3AED] font-bold' : 'text-[#777]'
                   }`}
                   style={{ minHeight: 40 }}
                 >
@@ -407,7 +407,7 @@ export default function Header() {
           >
             {/* Menu header */}
             <div className="flex h-12 items-center justify-between px-4 border-b border-gray-100">
-              <span className="text-lg text-[#8B5CF6]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
+              <span className="text-lg text-[#7C3AED]" style={{ fontWeight: 300, letterSpacing: '0.05em' }}>놀쿨</span>
               <button
                 onClick={() => setMenuOpen(false)}
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-[#555] active:bg-gray-100"
@@ -452,7 +452,7 @@ export default function Header() {
 
             {/* Category links */}
             <div className="px-2 py-3">
-              <p className="px-3 pb-2 text-xs font-bold text-[#8B5CF6] uppercase tracking-wider">카테고리</p>
+              <p className="px-3 pb-2 text-xs font-bold text-[#7C3AED] uppercase tracking-wider">카테고리</p>
               {menuCategories.map((item) => (
                 <Link
                   key={item.href}
@@ -471,7 +471,7 @@ export default function Header() {
 
             {/* Features */}
             <div className="px-2 py-3">
-              <p className="px-3 pb-2 text-xs font-bold text-[#8B5CF6] uppercase tracking-wider">즐길거리</p>
+              <p className="px-3 pb-2 text-xs font-bold text-[#7C3AED] uppercase tracking-wider">즐길거리</p>
               {menuFeatures.map((item) => (
                 <Link
                   key={item.label}

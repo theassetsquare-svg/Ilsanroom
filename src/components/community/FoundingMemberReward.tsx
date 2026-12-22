@@ -42,7 +42,7 @@ export default function FoundingMemberReward({ show, onClose }: { show: boolean;
         onClick={e => e.stopPropagation()}
       >
         <div className="text-4xl">🎉</div>
-        <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>첫 기여 감사합니다</p>
+        <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>첫 기여 감사합니다</p>
         <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-white">
           <span className="text-base">🛡️</span>
           <span className="text-lg font-black">창립멤버 {memberNo.toLocaleString()}번</span>
