@@ -4508,5 +4508,23 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-hotel-resort-landmark-clubs-3-5",
    "alt": "서울 야경 테라스의 버건디 슬림 원피스 한국 여자 전신 그림"
   }
+ ],
+ "/magazine/local-metro-hoppa-guide/": [
+  {
+   "file": "nolcool-magazine-local-metro-hoppa-guide-1",
+   "alt": "지방 광역시 호빠 2색 — 호텔 복도 속 베이지 정장 웨이브 머리 한국 남자 클로즈업 그림"
+  },
+  {
+   "file": "nolcool-magazine-local-metro-hoppa-guide-2",
+   "alt": "밤 도심 거리에서 손 내미는 베이지 정장 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-magazine-local-metro-hoppa-guide-3",
+   "alt": "밤 거리 인도에 선 베이지 정장 한국 남자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-local-metro-hoppa-guide-5",
+   "alt": "밝은 복도에서 안내하는 베이지 정장 한국 남자 전신 그림"
+  }
  ]
 };
