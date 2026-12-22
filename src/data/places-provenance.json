@@ -9,11 +9,12 @@
     ],
     "place_id": "ChIJN1s8t2RfezUR3JTDnaXGb-w",
     "matchedName": "인덕원국빈관나이트",
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 2101707068 · 2026-10-11 · naver-watch data/shops/indeogwon-gukbingwan.json"
   },
   "daejeononenight": {
     "source": "manual",
-    "note": "게이트 도입 전 기존 입력",
+    "note": "게이트 도입 전 기존 입력 / 영업시간 = 기존 입력(평일 일~목 20:00~02:30 / 주말 금·토 20:00~03:30)을 요일 빼고 시각만으로 옮김 — 2026-12-23",
     "fields": [
       "openHours",
       "address",
@@ -70,14 +71,14 @@
     ],
     "place_id": "ChIJEz6f0nmdfDURhr1YQIhaeMQ",
     "matchedName": "강서호박나이트",
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/gangseo-hobak.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "ilsan-hwajung-tunnel": {
     "source": "manual",
-    "note": "게이트 도입 전 기존 입력",
+    "note": "게이트 도입 전 기존 입력 / 영업시간 뺌(2026-12-23): 게이트 도입 전 손입력 「금~토 20:00~04:00」 — 출처가 없고 같은 값이 세 곳에 똑같이 들어 있었음 · 확인되면 넣음",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
@@ -87,10 +88,9 @@
   },
   "ilsan-mul-night": {
     "source": "manual",
-    "note": "게이트 도입 전 기존 입력",
+    "note": "게이트 도입 전 기존 입력 / 영업시간 뺌(2026-12-23): 게이트 도입 전 손입력 「금~토 20:00~04:00」 — 출처가 없고 같은 값이 세 곳에 똑같이 들어 있었음 · 확인되면 넣음",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation"
     ]
   },
@@ -114,7 +114,8 @@
     ],
     "place_id": "ChIJeVqG-ZHNaDURlXaQLTtNyI0",
     "matchedName": "창원룰루랄라나이트",
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "naver_place · 2026-09-03 · naver-watch data/shops/changwon-lululala.json"
   },
   "daegubabambanight": {
     "source": "manual",
@@ -159,11 +160,11 @@
     "matchedName": "상봉동한국관 나이트 WT쌍둥이",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 11214797 · 2026-10-11 · naver-watch data/shops/sangbong-hangukgwan.json"
   },
   "suyushampoonight": {
     "source": "google_places",
@@ -171,11 +172,11 @@
     "matchedName": "수유 샴푸나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23): 구글 지도 장소 값(2026-06-22)이 요일마다 들쭉날쭉(오후 5시 전에 여는 날이 있음) — 나이트 영업시간으로 믿기 어려워 싣지 않음 · 확인되면 넣음"
   },
   "doksangukbingwannight": {
     "source": "google_places",
@@ -187,7 +188,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "yeongdeungpoterminalnight": {
     "source": "google_places",
@@ -199,7 +201,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "nowonhobaknight": {
     "source": "google_places",
@@ -207,11 +210,11 @@
     "matchedName": "노원호박나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/nowon-hobak.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "gildongchancenight": {
     "source": "google_places",
@@ -219,11 +222,11 @@
     "matchedName": "찬스나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 1296660070 · 2026-10-11 · naver-watch data/shops/gildong-chance.json"
   },
   "ilsanshampoonight": {
     "source": "google_places",
@@ -231,11 +234,11 @@
     "matchedName": "일산샴푸나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 7938504 · 2026-10-11 · naver-watch data/shops/ilsan-shampoo.json"
   },
   "pajuyadangskydomenight": {
     "source": "google_places",
@@ -243,11 +246,11 @@
     "matchedName": "파주야당스카이돔나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/paju-skydome.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "gimpohobaknight": {
     "source": "google_places",
@@ -259,7 +262,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "gimposomenight": {
     "source": "google_places",
@@ -282,7 +286,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "suwonchancenight": {
     "source": "google_places",
@@ -290,11 +295,11 @@
     "matchedName": "수원찬스돔나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 943144800 · 2026-10-11 · naver-watch data/shops/suwon-chancedome.json"
   },
   "suwonkoreanight": {
     "source": "google_places",
@@ -302,11 +307,11 @@
     "matchedName": "수원코리아나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/suwon-korea.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "osanhobaknight": {
     "source": "google_places",
@@ -314,11 +319,11 @@
     "matchedName": "오산호박나이트클럽",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "seongnamgukbingwannight": {
     "source": "google_places",
@@ -330,7 +335,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "seongnamshampoonight": {
     "source": "google_places",
@@ -338,11 +344,11 @@
     "matchedName": "샴푸나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 114399593 · 2026-10-11 · naver-watch data/shops/seongnam-shampoo.json"
   },
   "pyeongtaekhobaknight": {
     "source": "google_places",
@@ -366,7 +372,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "bucheonmeritnight": {
     "source": "google_places",
@@ -378,7 +385,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "ansanhitnight": {
     "source": "google_places",
@@ -386,11 +394,11 @@
     "matchedName": "히트나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "cheonanstardomnight": {
     "source": "google_places",
@@ -398,10 +406,10 @@
     "matchedName": "천안스타돔나이트W.T오빠",
     "fields": [
       "address",
-      "openHours",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 26428802 · 2026-10-11 · naver-watch data/shops/cheonan-stardome.json"
   },
   "cheonankoreanight": {
     "source": "google_places",
@@ -413,7 +421,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "daejeonsevennight": {
     "source": "google_places",
@@ -421,10 +430,10 @@
     "matchedName": "대전세븐나이트클럽",
     "fields": [
       "address",
-      "openHours",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/daejeon-seven.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "daejeonbongmyeongnight": {
     "source": "google_places",
@@ -436,7 +445,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "daejeonhangukgwannight": {
     "source": "google_places",
@@ -455,10 +465,10 @@
     "matchedName": "청주 호박나이트",
     "fields": [
       "address",
-      "openHours",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "kakao_map 17529995 · 2026-10-11 · naver-watch data/shops/cheongju-hobak.json"
   },
   "seosanhobaknight": {
     "source": "google_places",
@@ -466,10 +476,10 @@
     "matchedName": "서산호박나이트",
     "fields": [
       "address",
-      "openHours",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/seosan-hobak.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "daeguhangukgwannight": {
     "source": "google_places",
@@ -481,7 +491,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "daegutotoganight": {
     "source": "google_places",
@@ -500,24 +511,24 @@
     "matchedName": "부산아시아드나이트 곰",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/busan-asiad.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "busanmulnight": {
     "source": "manual",
     "place_id": "ChIJdZY8mCCTaDURVBkKFtFj3AE",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "parking",
       "geo"
     ],
     "fetchedAt": "2026-12-23",
-    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23 (좌표와 place_id 는 2026-06-22 값 그대로 — 좌표 게이트가 place_id 를 요구)"
+    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23 (좌표와 place_id 는 2026-06-22 값 그대로 — 좌표 게이트가 place_id 를 요구)",
+    "hoursFrom": "kakao_map 40099525 · 2026-12-23 · naver-watch docs/정리/백마_놀쿨두쪽_틀린대목_확인된사실_2026-12-23.md(목화물나이트클럽 · 구글 가게 카드는 19:00~03:00 으로 달리 적힘)"
   },
   "ulsannewworldnight": {
     "source": "google_places",
@@ -536,11 +547,11 @@
     "matchedName": "울산챔피언나이트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "gwangjusangmunight": {
     "source": "google_places",
@@ -551,7 +562,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/gwangju-sangmu.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "gwangjutotonight": {
     "source": "google_places",
@@ -562,7 +574,8 @@
       "openHours",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "gwangjuallnight": {
     "source": "google_places",
@@ -574,7 +587,8 @@
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 = 구글 지도 장소 값(2026-06-22)에서 요일을 빼고 시각만(요일마다 다르면 가장 늦게 여는 시각 · 가장 일찍 닫는 시각) · 쉬는 날 줄(월) 뺌 — 대표님 2026-10-19 「나이트는 쉬는 날이 없어 · 시각만」 · 2026-12-23 듀엣"
   },
   "gangnamclub-peak": {
     "source": "google_places",
@@ -684,11 +698,11 @@
     "matchedName": "수원 호빠 비스트",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "busanhoppa-menz": {
     "source": "google_places",
@@ -696,11 +710,11 @@
     "matchedName": "맨즈",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-22"
+    "fetchedAt": "2026-06-22",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "busanhoppa-aura": {
     "source": "google_places",
@@ -729,12 +743,11 @@
     "place_id": "ChIJO3eDMbOTaDURfOKMMM11vhE",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
     "fetchedAt": "2026-12-23",
-    "note": "카카오맵 장소 2018981388 · 구글 지도 대조 2026-12-23 (주소 · 층 · 역 = 카카오맵 화면 · 좌표 = 카카오맵 값이 구글 플러스코드 544W+MQ 칸 안 · 영업시간 = 구글 지도 · place_id = 마린시티3로 23 장소)"
+    "note": "카카오맵 장소 2018981388 · 구글 지도 대조 2026-12-23 (주소 · 층 · 역 = 카카오맵 화면 · 좌표 = 카카오맵 값이 구글 플러스코드 544W+MQ 칸 안 · place_id = 마린시티3로 23 장소) · 영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "gangnamjuliananight": {
     "source": "google_places",
@@ -753,11 +766,11 @@
     "matchedName": "신림그랑프리클럽",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-23"
+    "fetchedAt": "2026-06-23",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/sillim-grandprix.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "bucheongoraenight": {
     "source": "google_places",
@@ -765,11 +778,11 @@
     "matchedName": "고래나이트클럽",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-23"
+    "fetchedAt": "2026-06-23",
+    "hoursFrom": "kakao_map 936464293 · 2026-10-11 · naver-watch data/shops/bucheon-gorae.json"
   },
   "daeguhobaknight": {
     "source": "google_places",
@@ -777,11 +790,11 @@
     "matchedName": "호박나이트클럽",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-23"
+    "fetchedAt": "2026-06-23",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/daegu-hobak.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "gumihobaknight": {
     "source": "google_places",
@@ -877,11 +890,11 @@
     "matchedName": "깐따삐야 여성전용",
     "fields": [
       "address",
-      "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-23"
+    "fetchedAt": "2026-06-23",
+    "note": "영업시간 뺌(2026-12-23 · 대표님 05:01): 구글 지도 장소 값(2026-06-22)이 「24시간 영업」 — 믿기 어려워 싣지 않음 · 확인되면 hoursFrom 과 함께 넣음"
   },
   "daejeonhoppa-eclipse": {
     "source": "google_places",
@@ -948,7 +961,8 @@
       "openHours"
     ],
     "matchedName": "미라클 나이트클럽",
-    "fetchedAt": "2026-08-22"
+    "fetchedAt": "2026-08-22",
+    "hoursFrom": "naver_place · 2026-09-03 · naver-watch data/shops/dapsimni-miracle.json"
   },
   "cheongdamh2onight": {
     "source": "manual",
@@ -957,7 +971,8 @@
       "address",
       "openHours"
     ],
-    "fetchedAt": "2026-09-27"
+    "fetchedAt": "2026-09-27",
+    "hoursFrom": "owner_confirmed · 2026-10-19 · naver-watch data/shops/cheongdam.json(대표님 확인 — 요일 빼고 시각만)"
   },
   "gurihobaknight": {
     "source": "manual",
@@ -973,7 +988,8 @@
     "fields": [
       "address"
     ],
-    "fetchedAt": "2026-09-27"
+    "fetchedAt": "2026-09-27",
+    "hoursFrom": "kakao_map 1996102168 · 2026-10-11 · naver-watch data/shops/jeju.json"
   },
   "gangnamclub-jack": {
     "source": "manual",
@@ -1055,6 +1071,7 @@
       "parking"
     ],
     "fetchedAt": "2026-12-23",
-    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23"
+    "note": "카카오맵 장소 40099525 · 1번 창 표 대조 2026-12-23 · (앞 기록) 놀쿨12-2(2026-09-27) 부산물나이트와 같은 가게 — 인허가 공개 자료(행정안전부 사업자 인허가 · duli.co.kr keylink 3370000-102-2018-00004 「목화물나이트클럽 주식회사」 부산 연제구 중앙대로 1125) · daangn 목화물나이트 · miromarket.kr",
+    "hoursFrom": "kakao_map 40099525 · 2026-12-23 · naver-watch docs/정리/백마_놀쿨두쪽_틀린대목_확인된사실_2026-12-23.md(목화물나이트클럽 · 구글 가게 카드는 19:00~03:00 으로 달리 적힘)"
   }
 }
