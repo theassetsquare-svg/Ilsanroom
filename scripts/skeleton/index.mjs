@@ -56,7 +56,7 @@ function factsTable(type, ctx) {
   if (type === 'venue') {
     push('업종', f.cat); push('지역', f.region); push('가까운 역', f.station); push('영업시간', f.hours); push('입장 기준', f.ageGroup);
     push('드레스코드', f.dressCode); push('추천 시간', f.bestTime); push('주차', f.parking); if (f.features && f.features.length) push('특징', f.features.slice(0, 6).join(' · '));
-    if (f.staffNickname && f.staffPhone) push('예약담당', `${f.staffNickname} ${f.staffPhone}`);
+    if (f.staffNickname && f.staffPhone) push('예약담당', f.staffPhoneHidden ? f.staffNickname : `${f.staffNickname} ${f.staffPhone}`);
   } else if (type === 'magazine') { push('분류', f.tag); push('작성일', f.date); push('작성', '놀쿨 편집'); }
   else { push('업소 수', f.n ? `${f.n}곳` : ''); push('업종', f.cats); push('지역', f.regions); push('가까운 역', f.stations); }
   if (!rows.length) return '';

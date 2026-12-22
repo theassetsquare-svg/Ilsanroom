@@ -521,8 +521,9 @@ function insertEventNote(html, routePath) {
   if (!e) return html;
   const note = EVENT_NOTES[pageKey(routePath)];
   if (!note) throw new Error(`[행사 안내] scripts/data/event-notes.mjs 에 글이 없다: ${routePath}`);
-  const { ad, telAttrs, btnInner } = e;
-  const box = `<section class="nc-event-note" aria-label="행사 안내 글" style="border:1px solid #d4d4d4;border-radius:14px;padding:14px;margin:0 0 16px;max-width:420px"><h2 style="margin:0 0 8px;font-size:18px">행사 안내</h2><p style="margin:0 0 8px;font-weight:700">${escHtml(eventSentence(ad.event))}</p><p style="margin:0 0 8px">${escHtml(note.note)}</p><p style="margin:0 0 4px;font-size:14px">${escHtml(ad.event.age)}</p><a ${telAttrs} class="${EVENT_CLS.btn}" style="color:#fff;text-decoration:none">${btnInner}</a></section>`;
+  const { ad } = e;
+  // [번호 3곳 · 2026-12-23] 번호 글자는 맨 위 행사 칸 · 본문 카드 한 곳 · 고정 바에만 — 여기는 같은 전화 링크를 글자로
+  const box = `<section class="nc-event-note" aria-label="행사 안내 글" style="border:1px solid #d4d4d4;border-radius:14px;padding:14px;margin:0 0 16px;max-width:420px"><h2 style="margin:0 0 8px;font-size:18px">행사 안내</h2><p style="margin:0 0 8px;font-weight:700">${escHtml(eventSentence(ad.event))}</p><p style="margin:0 0 8px">${escHtml(note.note)}</p><p style="margin:0 0 4px;font-size:14px">${escHtml(ad.event.age)}</p><a href="tel:${escHtml(ad.phone.replace(/\D/g, ''))}" class="${EVENT_CLS.btn}" style="color:#fff;text-decoration:none"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="${EVENT_CLS.icon}"><path d="${PHONE_ICON_D}"/></svg><span>${escHtml(ad.nickname)}에게 전화하기</span></a></section>`;
   for (const re of [/<section class="nc-ad-card[\s\S]*?<\/section>/, /<p class="ssr-phone"[\s\S]*?<\/p>/]) if (re.test(html)) return html.replace(re, (m) => m + box);
   throw new Error(`[행사 안내] 넣을 자리를 못 찾음: ${routePath}`);
 }
@@ -1025,7 +1026,7 @@ function venueSkel(v) {
   const checkedAt = prov && /^\d{4}-\d{2}-\d{2}$/.test(String(prov.fetchedAt || '')) && String(prov.fetchedAt) <= BUILD_DATE_KST ? String(prov.fetchedAt) : '';
   const CHECKED_KO = { address: ['주소', v.address], openHours: ['영업시간', v.openHours], nearbyStation: ['가까운 역', v.nearbyStation] };
   const checkedFields = checkedAt ? (prov.fields || []).filter((k) => CHECKED_KO[k] && CHECKED_KO[k][1]).map((k) => CHECKED_KO[k][0]) : [];
-  return { type: 'venue', h1Type: 'venue', venue: v, facts: { name: v.nameKo, region: v.regionKo, cat: catKo, station, hours: v.openHours, ageGroup: v.ageGroup, dressCode: v.dressCode, bestTime: v.bestTime, parking: v.parking, features: v.features, staffNickname: v.staffNickname, staffPhone: v.staffPhone, factsHeading: `${v.nameKo} 기본 정보`, checkedAt, checkedFields }, summary };
+  return { type: 'venue', h1Type: 'venue', venue: v, facts: { name: v.nameKo, region: v.regionKo, cat: catKo, station, hours: v.openHours, ageGroup: v.ageGroup, dressCode: v.dressCode, bestTime: v.bestTime, parking: v.parking, features: v.features, staffNickname: v.staffNickname, staffPhone: v.staffPhone, staffPhoneHidden: !!eventAdOf(venueHref(v)), factsHeading: `${v.nameKo} 기본 정보`, checkedAt, checkedFields }, summary };
 }
 
 /**
