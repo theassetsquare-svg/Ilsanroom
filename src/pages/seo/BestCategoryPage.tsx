@@ -86,7 +86,7 @@ export default function BestCategoryPage() {
       </div>
       {showRanks && recent.length > 0 && (
         <div className="mt-8">
-          <p className="mb-3 text-xs font-bold text-gray-400">최신 등록순 — 조회 데이터가 쌓이는 중이라 순위 없이 보여드려요</p>
+          <p className="mb-3 text-xs font-bold text-gray-600">최신 등록순 — 조회 데이터가 쌓이는 중이라 순위 없이 보여드려요</p>
           <div className="space-y-4">
             {recent.map((v) => (
               <Link key={v.id} to={getHref(v)} className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
@@ -103,9 +103,9 @@ export default function BestCategoryPage() {
       {BEST_BODY[catKey] && (
         <section className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6 space-y-3">
           <h2 className="text-base font-bold text-gray-900">{BEST_BODY[catKey].sub}</h2>
-          <p className="text-sm leading-relaxed text-gray-700">{BEST_BODY[catKey].lead}</p>
+          <p className="text-base leading-[1.7] text-gray-700">{BEST_BODY[catKey].lead}</p>
           {BEST_BODY[catKey].paras.map((p, i) => (
-            <p key={i} className="text-sm leading-relaxed text-gray-700">{p}</p>
+            <p key={i} className="text-base leading-[1.7] text-gray-700">{p}</p>
           ))}
         </section>
       )}
