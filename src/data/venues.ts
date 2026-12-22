@@ -2118,7 +2118,7 @@ export const venues: Venue[] = [
     openHours: '',
     tags: ['강남청담클럽', '유토피아'],
     district: '강남',
-    liquorInfo: '수요일 레이디스 프로모션 시 제공되는 스파클링 와인이 여성 손님 유입의 핵심이고, 아이보리 소파에 앉아 즐기는 위스키 소다 세팅이 분위기와 조화를 이룬다.',
+    liquorInfo: '아이보리 소파에 앉아 즐기는 위스키 소다 세팅이 분위기와 조화를 이룬다.',
     boothInfo: '',
   },
   {

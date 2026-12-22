@@ -1302,7 +1302,7 @@ function generateVenueSsrBody(v, allVenues) {
   }
   if (v.nearbyStation) {
     const stName = v.nearbyStation.match(/([^\s]+역)/)?.[1] || v.nearbyStation.split(' ')[0];
-    if (stName && venues.filter((x) => x.nearbyStation && (x.nearbyStation.match(/([^\s]+역)/)?.[1] || x.nearbyStation.split(' ')[0]) === stName).length >= 2) { // [구글 점검 12-20] 가게 1곳뿐인 역 쪽은 noindex — 자기 자신만 실린 쪽으로 보내지 않는다
+    if (stName && (stName === '중동' || venues.filter((x) => x.nearbyStation && (x.nearbyStation.match(/([^\s]+역)/)?.[1] || x.nearbyStation.split(' ')[0]) === stName).length >= 2)) { // [구글 점검 12-20] 가게 1곳뿐인 역 쪽은 noindex — 자기 자신만 실린 쪽으로 보내지 않는다
       html += `<section><h2>역 근처 업소</h2><p><a href="/near/${encodeURIComponent(stName)}/">${escHtml(stName)} 근처 업소 모아보기</a></p></section>`;
     }
   }
@@ -2304,7 +2304,7 @@ const CROSS_SIG = {
   },
   room: {
     '일산':   { tail: '협상엔 백색광, 모임엔 앰버 톤 맞추는 자리', sig: 'LED 디밍으로 협상 테이블엔 백색광, 모임 자리엔 앰버 톤을 맞추는 룸', seed: '일산 룸 1곳 — 양주 라인 실장이 룸 맞춰주는 자리' },
-    '부산 해운대': { tail: '광안대교 야경 끼고 룸 잡는 코스',  sig: '광안대교 야경을 끼고 룸 잡는 코스' },
+    '부산 해운대': { tail: '마린시티에서 독립 칸 룸 잡는 코스',  sig: '마린시티에서 독립 칸 룸을 잡는 코스' },
   },
   lounge: {
     '압구정': { tail: '로데오 칵테일바 조용한 만남 자리',     sig: '로데오 칵테일바에서 조용한 만남이 가능한 자리' },
@@ -3322,7 +3322,7 @@ for (const [st, stVenues] of Object.entries(stationVenues)) {
   const nearOv = NEAR_COPY_OVERRIDE[st];
   // [구글 공식 문서 전 쪽 점검 · 2026-12-20] 가게 1곳뿐인 역 쪽(41쪽)은 「역 이름만 바꾼 쪽 → 가게 하나로 보냄」 꼴 = 구글 스팸 정책의 도어웨이 예.
   //   태그 쪽 규칙(1곳 = noindex · 사이트맵 제외 · 주소 그대로)과 같게 한다. 2곳 이상 역 쪽은 그대로 색인.
-  if (stVenues.length === 1) noIndexPathsSet.add(p);
+  if (stVenues.length === 1 && st !== '중동') noIndexPathsSet.add(p); // 중동 = 이미 색인 허용이던 쪽 — 2026-12-23 동백 정정으로 1곳이 됨
   // 시즌88 — title 접미부 회전(전 역 동일 접미부 지문 해체)
   let title; // [놀쿨11-2] 창고 제목 — stTopNames·stDescCats 뒤에서 만든다
   // 시즌172 — 역명이 venue 접두어에 포함되면 suffix만 노출 (밀도 희석)
