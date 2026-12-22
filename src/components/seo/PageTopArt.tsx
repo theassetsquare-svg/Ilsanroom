@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { pageTopArtOf } from '@/lib/page-art';
+import { eventBannerOf } from '@/lib/event-banner';
 
 /**
  * [놀쿨 12-11 13:52 말씀 「서론에 하나는 무조건 · 그 페이지에 맞는 사람 이미지 · 글자 이미지는 이미지가 아니야」]
@@ -25,7 +26,7 @@ export default function PageTopArt() {
             width={1200}
             height={900}
             loading="eager"
-            fetchPriority="high"
+            fetchPriority={eventBannerOf(pathname) ? undefined : 'high'} // 행사 그림이 맨 위인 쪽은 그 그림 하나만 먼저 받는다
             decoding="async"
             className="block w-full rounded-2xl bg-[#1b1b1b] object-cover"
             style={{ aspectRatio: '4 / 3', objectPosition: '50% 22%', height: 'auto' }}

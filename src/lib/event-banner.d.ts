@@ -7,3 +7,7 @@ export declare const EVENT_BANNER: Record<string, EventBanner>;
 export declare const eventBannerOf: (route: string) => EventBanner | null;
 export declare const eventBannerSrc: (file: string) => { jpg: string; w600: string; w1200: string };
 export declare const eventBannerAlt: (event: EventInfo, nick: string, shop?: string) => string;
+export declare const eventSentence: (event: EventInfo) => string;
+export declare const PHONE_ICON_D: string;
+export declare const EVENT_CLS: Record<'ssrWrap' | 'wrap' | 'grid' | 'imgLink' | 'img' | 'text' | 'age' | 'left' | 'btn' | 'icon', string>;
+export declare const EVENT_IMG_SIZES: string;

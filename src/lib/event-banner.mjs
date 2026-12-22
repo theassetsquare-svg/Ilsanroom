@@ -38,3 +38,27 @@ export const eventBannerSrc = (file) => ({
 /** 그림 대신 읽히는 글 — 그림 뜻 한 문장(번호는 넣지 않는다 · 번호는 바로 옆 글과 전화 링크에 있다) */
 export const eventBannerAlt = (event, nick, shop) =>
   `${event.head} ${event.lines.join(' ')} — ${shop || event.shopLabel} ${nick} 예약 전화 안내 그림`;
+
+/** 그림 속 말을 글자로도 적는 한 문장(명단 event.head + event.lines 를 이은 것 — 그림과 같은 글자) */
+export const eventSentence = (event) => `${event.head} ${event.lines.join(' ')}`;
+
+/** 전화 표시(글자 대신 그리는 선 하나) — 행사 칸 단추와 닉네임 있는 고정 전화바가 같이 쓴다 */
+export const PHONE_ICON_D = 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z';
+
+/**
+ * 첫 화면 행사 칸의 모양 — 프리렌더(scripts/prerender-seo.mjs)와 화면(PageEventBanner.tsx)이 같은 클래스를 쓴다(갈아끼울 때 흔들림 0).
+ *   바깥 여백만 다르다: 프리렌더 첫 화면은 위 여백 88px 안에서, 화면은 main 위 여백(92px · PC 56px) 안에서 시작하므로 두 값이 같은 높이에 오게 맞췄다(휴대폰 104px · PC 68px).
+ */
+export const EVENT_CLS = {
+  ssrWrap: 'mt-4 md:-mt-5 mb-4',
+  wrap: 'mx-auto max-w-[1200px] px-4 pt-3',
+  grid: 'mx-auto grid max-w-[980px] gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] sm:items-center sm:gap-6',
+  imgLink: 'block',
+  img: 'block h-auto w-full rounded-xl bg-[#1b1b1b] aspect-[3/2]',
+  text: 'break-keep text-[17px] font-bold leading-relaxed text-[#111]',
+  age: 'mt-1 text-sm text-[#444]',
+  left: 'mt-1 h-6 text-sm leading-6 text-[#111]',
+  btn: 'mt-1 flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#15803D] px-4 text-lg font-bold text-white hover:bg-[#166534]',
+  icon: 'h-5 w-5 shrink-0',
+};
+export const EVENT_IMG_SIZES = '(max-width:640px) 100vw, 560px';

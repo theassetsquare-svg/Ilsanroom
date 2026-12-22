@@ -37,6 +37,7 @@ const REGISTERED_PHONES = new Set(
 const HIDE_STICKY_VENUES = new Set([
   '일산명월관요정', // 전용 하단 고정 전화 바(IlsanMyeongwolgwanCallBar) 사용 → 플로팅 필 중복 방지
   '대전세븐나이트', // 전용 하단 고정 전화 바(DaejeonSevenFixedBar) 사용 → 중복 방지
+  '부산물나이트', '부산연산동물나이트', // [놀쿨92-1] 틀의 고정 전화바(PageAdBar · 닉네임 + 번호)가 뜬다 → 바 두 개 0
 ]);
 
 export default function StickyPhoneBar({ phone, staffName, venueName }: StickyPhoneBarProps) {

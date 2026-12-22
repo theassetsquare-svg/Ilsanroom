@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+import { eventBannerOf } from '@/lib/event-banner';
 import NcH1 from '@/components/seo/NcH1';
 import { cardOwnJpg, cardOwnLight, pageCardJpg, pageCardLight } from '@/lib/venue-file-ver'; // [놀쿨26-1] 가게 자기 쪽 판(놀쿨 명단 가게는 4줄 -v9 · 그 밖은 목록과 같은 판) · [놀쿨34-1] og:image 와 같은 jpg 파일 + 같은 카드의 가벼운 판
 
@@ -20,6 +22,7 @@ interface VenueHeroProps {
  * → React 가 첫 화면을 다시 그려도 그보다 큰 요소가 없어 첫 화면 그리기(LCP)가 자바스크립트 뒤로 밀리지 않는다(web.dev/articles/optimize-lcp).
  */
 export default function VenueHero({ name, staffNickname, isAd, regionLabel, slug, cardFile, cardAlt }: VenueHeroProps) {
+  const { pathname } = useLocation();
   return (
     <section className="border-b border-neon-border bg-neon-bg">
       <div className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
@@ -34,7 +37,7 @@ export default function VenueHero({ name, staffNickname, isAd, regionLabel, slug
               width={1200}
               height={1200}
               loading="eager"
-              fetchPriority="high"
+              fetchPriority={eventBannerOf(pathname) ? undefined : 'high'} // [놀쿨92-1] 행사 그림이 맨 위인 쪽은 그 그림만 먼저 받는다
               decoding="async"
               className="block w-full rounded-xl bg-[#111]"
               style={{ maxWidth: 300, aspectRatio: '1 / 1', height: 'auto' }}

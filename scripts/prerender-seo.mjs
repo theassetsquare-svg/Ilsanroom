@@ -11,6 +11,7 @@ import { execSync } from 'child_process';
 import { provinceOf, localityOf } from './lib/region-admin.mjs';
 import { ogVer, ogOwnVer, MAGAZINE_OG, pageCardOf, pageKey, pageCardAlt, adNameLine, catOgFile } from '../src/lib/venue-file-ver.mjs';
 import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword-guides.mjs'; import { hubStoryList } from './data/keyword-guides-2.mjs'; // [지역 키워드 7개 · 2026-12-13] 호빠 허브 셋 넓히기 · 노원룸 · 의정부호빠 안내 쪽
+import { EVENT_BANNER_W, EVENT_BANNER_H, EVENT_CLS, EVENT_IMG_SIZES, PHONE_ICON_D, eventBannerAlt, eventBannerOf, eventBannerSrc, eventSentence } from '../src/lib/event-banner.mjs'; import { EVENT_NOTES } from './data/event-notes.mjs'; // [놀쿨92-1 · 대표님 12-23 02:17] 행사 그림 · 「행사 안내」 칸 — 화면(PageEventBanner.tsx)과 같은 표
 import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
 import { isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
@@ -383,7 +384,8 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
     //   <img src> 는 og:image 파일 그대로(수집기가 읽는 주소) · webp 를 아는 브라우저는 가벼운 판을 받는다(같은 그림 · 같은 치수).
     //   실측(10-07 · 느린 4G · CPU 4배): jpg 만 내주면 첫 화면이 0.4~0.7초 늦어졌다(85~127KB 가 모양 파일과 내려받기를 나눠 씀) → 가벼운 판을 같이 내주면 고치기 전 수준.
     const heroLight = heroWebp ? String(heroWebp.src).replace(BASE_URL, '') : '';
-    const heroImgEl = `<img src="${escHtml(heroPath)}" alt="${escHtml(heroAltText)}" width="${heroDims.w}" height="${heroDims.h}" fetchpriority="high" decoding="async" style="${heroStyle}">`;
+    const eventHero = eventHeroHtml(canonicalWithSlash); // [놀쿨92-1] 행사 그림이 맨 위인 쪽은 그 그림만 먼저 받는다(fetchpriority 하나)
+    const heroImgEl = `<img src="${escHtml(heroPath)}" alt="${escHtml(heroAltText)}" width="${heroDims.w}" height="${heroDims.h}"${eventHero ? '' : ' fetchpriority="high"'} decoding="async" style="${heroStyle}">`;
     const heroImgTag = heroImgSrc
       ? `${heroAdMark}${heroLight ? `<picture><source type="image/webp" srcset="${escHtml(heroLight)}">${heroImgEl}</picture>` : heroImgEl}`
       : '';
@@ -406,7 +408,7 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
         `<nav class="nc-cat-tabs" aria-label="업종" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${Object.entries(catMap).map(([k, c]) => `<a href="/${c.path}/" style="padding:6px 12px;border:1px solid #ddd;border-radius:999px;font-size:14px;color:#111;text-decoration:none">${c.labelKo}</a>`).join('')}</nav>` +
         `<nav class="nc-region-quick" aria-label="지역 바로가기" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-size:14px">${regions.map((r) => `<a href="/region/${encodeURIComponent(r)}/" style="color:#333;text-decoration:none">${escHtml(r)}</a>`).join('<span aria-hidden="true">·</span>')}<a href="/new/clubs/" style="color:#333;text-decoration:none">신규 입점</a><span aria-hidden="true">·</span><a href="/vs/" style="color:#333;text-decoration:none">주간 투표</a></nav>`;
     }
-    const heroBlock = `<div class="${_pt.heroClass} ssr-hero" data-r="${_pt.heroVariant}" style="max-width:1200px;margin:0 auto;padding:88px 16px 24px;min-height:240px">${homeTop}${_pt.heroVariant === 'title-top' ? _h1 + heroImgTag : heroImgTag + _h1}<p style="margin:0;color:#444;font-size:16px;line-height:1.65;max-width:720px">${heroDesc}</p></div>`;
+    const heroBlock = `<div class="${_pt.heroClass} ssr-hero" data-r="${_pt.heroVariant}" style="max-width:1200px;margin:0 auto;padding:88px 16px 24px;min-height:240px">${homeTop}${eventHero}${_pt.heroVariant === 'title-top' ? _h1 + heroImgTag : heroImgTag + _h1}<p style="margin:0;color:#444;font-size:16px;line-height:1.65;max-width:720px">${heroDesc}</p></div>`;
     // 본문 안 h1 은 hero 가 맡으므로 h2 로 낮춘다(쪽당 H1 1개)
     const bodyNoH1 = ssrBody.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, '<h2$1>$2</h2>');
     const mainStart = bodyNoH1.indexOf('<main id="main-content">');
@@ -490,6 +492,38 @@ const NC_PAGE_CARD_ADS = (() => { try { return JSON.parse(fs.readFileSync('src/d
 //   본문 카드 그림은 loading="eager"(첫 화면 안의 그림은 지연 0) · og:image alt 도 같은 글자 · JSON-LD(#business · CollectionPage) image = 그 쪽에 보이는 카드 주소 · 광고주 쪽만 telephone(명단 번호 · +82 꼴) ·
 //   사이트맵 <image:image>(5절 imgXml 이 아래 표를 읽음). google 표시가 없는 쪽(일산 9 등 다른 창 몫)은 글자 하나 바뀌지 않는다.
 const SITEMAP_IMAGE_BY_ROUTE = {};
+// [놀쿨92-1 · 대표님 2026-12-23 02:17 「사이트들어가자마자 … 한눈에 들어오게」] 행사 그림 — 표(src/lib/event-banner.mjs)와 명단(event 칸)이 둘 다 있는 쪽만. 그 밖의 쪽은 빈 글자.
+//   그림 파일이 없으면 멈춘다(배선-자산 불일치를 조용히 넘기지 않는다). 번호 · 닉네임 · 문장은 명단 값 그대로.
+function eventAdOf(routePath) {
+  const banner = eventBannerOf(routePath);
+  if (!banner) return null;
+  const key = pageKey(routePath);
+  const ad = NC_PAGE_CARD_ADS.find((x) => x.event && (x.pages || []).some((p) => pageKey(p) === key));
+  if (!ad) return null;
+  const src = eventBannerSrc(banner.file);
+  for (const f of Object.values(src)) if (!fs.existsSync(path.join('public', f))) throw new Error(`[행사 그림] 파일 없음: public${f} (${routePath}) — node scripts/generate-event-banner.mjs 로 먼저 그린다`);
+  const telAttrs = `href="tel:${escHtml(ad.phone.replace(/\D/g, ''))}" aria-label="${escHtml(`${ad.nickname} ${ad.phone} 전화 걸기`)}"`;
+  const btnInner = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="${EVENT_CLS.icon}"><path d="${PHONE_ICON_D}"/></svg><span>${escHtml(ad.nickname)}</span><span>${escHtml(ad.phone)}</span>`;
+  return { ad, banner, src, telAttrs, btnInner };
+}
+function eventHeroHtml(routePath) {
+  const e = eventAdOf(routePath);
+  if (!e) return '';
+  const { ad, banner, src, telAttrs, btnInner } = e;
+  const img = `<picture><source type="image/webp" srcset="${src.w600} 600w, ${src.w1200} 1200w" sizes="${EVENT_IMG_SIZES}"><img src="${src.jpg}" alt="${escHtml(eventBannerAlt(ad.event, ad.nickname, banner.shop))}" width="${EVENT_BANNER_W}" height="${EVENT_BANNER_H}" fetchpriority="high" decoding="async" class="${EVENT_CLS.img}"></picture>`;
+  return `<section class="${EVENT_CLS.ssrWrap}" aria-label="행사 안내" data-page-event><div class="${EVENT_CLS.grid}"><a ${telAttrs} class="${EVENT_CLS.imgLink}">${img}</a><div><p class="${EVENT_CLS.text}">${escHtml(eventSentence(ad.event))}</p><p class="${EVENT_CLS.age}">${escHtml(ad.event.age)}</p><div class="${EVENT_CLS.left}"></div><a ${telAttrs} class="${EVENT_CLS.btn}">${btnInner}</a></div></div></section>`;
+}
+/** 본문의 「행사 안내」 칸 — 연락처 카드 바로 뒤(카드가 없는 가게 쪽은 직답 칸의 전화 줄 뒤). 자리를 못 찾으면 멈춘다. */
+function insertEventNote(html, routePath) {
+  const e = eventAdOf(routePath);
+  if (!e) return html;
+  const note = EVENT_NOTES[pageKey(routePath)];
+  if (!note) throw new Error(`[행사 안내] scripts/data/event-notes.mjs 에 글이 없다: ${routePath}`);
+  const { ad, telAttrs, btnInner } = e;
+  const box = `<section class="nc-event-note" aria-label="행사 안내 글" style="border:1px solid #d4d4d4;border-radius:14px;padding:14px;margin:0 0 16px;max-width:420px"><h2 style="margin:0 0 8px;font-size:18px">행사 안내</h2><p style="margin:0 0 8px;font-weight:700">${escHtml(eventSentence(ad.event))}</p><p style="margin:0 0 8px">${escHtml(note.note)}</p><p style="margin:0 0 4px;font-size:14px">${escHtml(ad.event.age)}</p><a ${telAttrs} class="${EVENT_CLS.btn}" style="color:#fff;text-decoration:none">${btnInner}</a></section>`;
+  for (const re of [/<section class="nc-ad-card[\s\S]*?<\/section>/, /<p class="ssr-phone"[\s\S]*?<\/p>/]) if (re.test(html)) return html.replace(re, (m) => m + box);
+  throw new Error(`[행사 안내] 넣을 자리를 못 찾음: ${routePath}`);
+}
 function withPageCard(meta, pc, routePath) {
   if (!fs.existsSync(path.join('public', 'og', `${pc.file}.jpg`))) return meta; // 그림이 없으면 넣지 않는다(배선-자산 불일치 안전핀 · page-gate 가 막는다)
   const key = pageKey(routePath);
@@ -569,7 +603,7 @@ function writePage(routePath, meta) {
     meta = { ...meta, h1, ssrBody: meta.ssrBody ? applySkeleton(type, meta.ssrBody, { ...sk, route: routePath, answer: sk.answer || meta.description || '', answerCard: meta.answerCard || '', faqPairs, catLabel: catLabelMap, venueHref, popRank: POP_RANK, next: buildNext(type, sk, routePath) }) : meta.ssrBody };
     // [이미지 · 대표님 2026-12-11 「모든 페이지 그 페이지에 맞는 이미지」] 쪽 그림(src/lib/page-art.mjs) — 첫 본문 묶음(data-skel="body") 바로 앞에 한 장
     // [이미지 · 대표님 13:03 「모든 페이지 4개 이상 · 서론 하나는 무조건」] 서론 1 + 본문 중간 + 끝 모음(src/lib/page-art.mjs insertPageArts)
-    if (meta.ssrBody) meta = { ...meta, ssrBody: insertPageArts(meta.ssrBody, routePath) };
+    if (meta.ssrBody) meta = { ...meta, ssrBody: insertEventNote(insertPageArts(meta.ssrBody, routePath), routePath) };
     // FAQPage JSON-LD = 화면 문답(dl) — 생성기 회전 질문과 LD 질문이 다르면 LD 를 화면 쪽으로 맞춘다(구글 「보이지 않는 콘텐츠 마크업 금지」)
     if (meta.ssrBody && Array.isArray(meta.jsonLdList)) {
       const faqBlock = (meta.ssrBody.match(/data-skel="faq"[\s\S]*?(?=<section data-skel="summary"|<nav data-skel="next"|<\/article>)/) || [''])[0];
@@ -1222,6 +1256,7 @@ function generateVenueSsrBody(v, allVenues) {
   if (v.liquorInfo) html += `<dt>${pickN(['양주는 어떤가요?', '주류 구성이 궁금해요', '술은 뭐가 있나요?', '주종은요?', '어떤 양주가 나오나요?', '주류 라인업이 어떻게 되나요?', '술 종류를 알고 싶어요', '양주 셀렉션은 어떤가요?', '주류는 어떻게 갖춰져 있나요?', '마실 수 있는 술은요?', '양주 구성이 어떤지 궁금해요', '술 라인은 어떤가요?'], 2)}</dt><dd>${escHtml(v.liquorInfo.slice(0, 180))}</dd>`;
   if (v.roomInfo) html += `<dt>${pickN(['자리·룸 구성은요?', '룸은 어떻게 돼 있나요?', '좌석 구성이 궁금해요', '공간은 어떤가요?', '자리는 어떻게 나뉘나요?', '룸이 몇 개나 있나요?', '홀과 룸 구성이 궁금해요', '테이블 배치는 어떤가요?', '앉을 자리는 어떻게 되나요?', '공간 구성을 알려 주세요', '룸 규모가 어떻게 되나요?', '좌석은 어떤 식인가요?'], 3)}</dt><dd>${escHtml(v.roomInfo.slice(0, 180))}</dd>`;
   html += `<dt>${pickN(['예약은요?', '예약은 어떻게 하나요?', '문의는 어디로 하나요?', '예약 방법이 궁금해요', '자리를 미리 잡을 수 있나요?', '예약 문의는 누구에게 하나요?', '전화로 예약되나요?', '예약 절차가 어떻게 되나요?', '방문 전 연락은 어디로 하나요?', '예약 없이 가도 되나요?', '예약 접수는 어떻게 하나요?', '문의 창구가 어디예요?'], 5)}</dt><dd>${pickN(['담당자에게 직접 문의하면 된다.', '담당자에게 바로 연락하면 된다.', '담당자 연락처로 문의하면 된다.', '담당자에게 전화로 확인하면 된다.', '담당자와 통화해 자리를 잡으면 된다.', '담당자 번호로 연락해 확인하면 된다.', '담당자에게 미리 문의해 두면 된다.', '담당자 연락처로 예약을 넣으면 된다.', '담당자에게 물어보면 바로 안내받는다.', '담당자 쪽으로 문의하면 정리된다.', '담당자에게 연락해 두는 편이 편하다.', '담당자와 사전에 확인하면 된다.'], 9)}${staff ? ' 담당: ' + staff + '.' : ''}</dd>`;
+  for (const [q, a] of EVENT_NOTES[pageKey(venueHref(v))]?.faq || []) html += `<dt>${escHtml(q)}</dt><dd>${escHtml(a)}</dd>`; // [놀쿨92-1] 행사 문답(부산 두 쪽)
   html += `</dl></section>`;
 
   // 후기 — 가공 후기 미게시(신뢰 규칙), 회원 글 링크만 (짧게·변형, offset decorrelate)
