@@ -4526,5 +4526,23 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-local-metro-hoppa-guide-5",
    "alt": "밝은 복도에서 안내하는 베이지 정장 한국 남자 전신 그림"
   }
+ ],
+ "/magazine/paju-hwajeong-night-guide/": [
+  {
+   "file": "nolcool-magazine-paju-hwajeong-night-guide-1",
+   "alt": "파주·화정 나이트 2곳 — 파란 밤 도심 보도 돌 벤치에 앉은 블랙 니트 원피스 긴 생머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-paju-hwajeong-night-guide-2",
+   "alt": "강변 야경 앞 나무 데크의 블랙 니트 원피스 긴 생머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-paju-hwajeong-night-guide-3",
+   "alt": "파란 불빛 고층 빌딩가 보도의 블랙 니트 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-paju-hwajeong-night-guide-5",
+   "alt": "강변 야경 루프탑 나무 데크의 블랙 니트 미디 원피스 한국 여자 전신 그림"
+  }
  ]
 };
