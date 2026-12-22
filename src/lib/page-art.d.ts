@@ -7,4 +7,4 @@ export declare const insertPageArts: (body: string, route: string) => string;
 export declare const PAGE_ART: Record<string, PageArt>;
 export declare const pageArtOf: (route: string) => PageArt | null;
 export declare const pageArtHtml: (art: PageArt, hero?: boolean) => string;
-export declare const pageArtGalleryHtml: (arts: PageArt[]) => string;
+export declare const pageArtGalleryHtml: (arts: PageArt[], name?: string) => string;

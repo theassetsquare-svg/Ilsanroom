@@ -183,7 +183,7 @@ export const pageArtSetOf = (route) => {
 };
 
 /** 끝 그림 모음(2열) */
-export const pageArtGalleryHtml = (arts) => `<section class="nc-art-gallery" aria-label="그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">${arts[0] && /^nolcool-/.test(arts[0].file) ? esc(arts[0].alt.split(' — ')[0]) + ' 그림 모음' : '그림 모음'}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div></section>`;
+export const pageArtGalleryHtml = (arts, name = '') => `<section class="nc-art-gallery" aria-label="그림 모음" style="margin:24px 0"><h2 style="font-size:18px;margin:0 0 10px">${name ? esc(name) + ' 그림 모음' : '그림 모음'}</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${arts.map((a) => `<figure style="margin:0"><picture><source type="image/webp" srcset="/art/${a.file}-w600.webp 600w, /art/${a.file}-w1200.webp 1200w" sizes="(max-width:600px) 50vw, 280px"><img src="/art/${a.file}.jpg" alt="${esc(a.alt)}" width="1200" height="1200" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;background:#1b1b1b"></picture></figure>`).join('')}</div></section>`;
 
 /** 쪽 본문(ssrBody)에 그림 4장 이상 넣기: 서론 1 · 중간(본문 묶음 사이) · 끝 모음 */
 export const insertPageArts = (body, route) => {
@@ -208,6 +208,7 @@ export const insertPageArts = (body, route) => {
   const midArts = arts.slice(1, 1 + mids.length);
   const gal = arts.slice(1 + mids.length);
   const ins = [{ at: heroAt, html: pageArtHtml(hero, true) }, ...mids.filter((_, i) => midArts[i]).map((p, i) => ({ at: p, html: pageArtHtml(midArts[i]) }))];
+  // 끝 모음 제목은 「그림 모음」 하나로(그림 설명 글이 제목으로 길게 나오지 않게 · 가게 이름을 또 넣으면 키워드 밀도 게이트 3% 넘음 — 구글 키워드 반복 금지)
   if (gal.length) ins.push({ at: endIdx, html: pageArtGalleryHtml(gal) });
   ins.sort((a, b) => b.at - a.at);
   let out = body; for (const x of ins) out = out.slice(0, x.at) + x.html + out.slice(x.at);
