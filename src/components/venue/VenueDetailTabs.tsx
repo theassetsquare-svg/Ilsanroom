@@ -27,8 +27,9 @@ const ALL_TABS = ['기본정보', '양주·룸', '리뷰', '이벤트'] as const
 export default function VenueDetailTabs({ venue, faqs, categoryLabel }: VenueDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<string>('기본정보');
   const hasEvent = !!getVenueEvent(venue.slug);
-  // 양주 자료(liquorInfo)가 빈 가게 — 탭은 「룸」으로만 보이고, 룸 자료도 비면 탭을 뺀다
-  const TABS = ALL_TABS.filter(t => (t !== '이벤트' || hasEvent) && (t !== '양주·룸' || venue.liquorInfo || venue.roomInfo));
+  // 양주 자료(liquorInfo)가 빈 가게 — 탭은 그대로 두고 이름만 「룸」(클럽 · 라운지는 「자리」)으로 보인다 · 양주 카드는 아래에서 자료가 있을 때만
+  const TABS = hasEvent ? ALL_TABS : ALL_TABS.filter(t => t !== '이벤트');
+  const liquorTabLabel = venue.liquorInfo ? '양주·룸' : ['club', 'lounge'].includes(venue.category) ? '자리' : '룸';
 
   return (
     <div>
@@ -45,7 +46,7 @@ export default function VenueDetailTabs({ venue, faqs, categoryLabel }: VenueDet
                   : 'border-transparent text-neon-text-muted hover:text-neon-text hover:border-neon-border'
               }`}
             >
-              {tab === '양주·룸' && !venue.liquorInfo ? '룸' : tab}
+              {tab === '양주·룸' ? liquorTabLabel : tab}
             </button>
           ))}
         </div>
