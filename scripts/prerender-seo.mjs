@@ -1514,6 +1514,12 @@ function getHookingTitle(nameKo, venue) {
   return `${nameKo} — 실시간 후기와 비교 정보`;
 }
 
+// [제목 1차 묶음 · 2026-12-23] seo-hooks.ts 의 FIXED_DESCRIPTIONS — 화면(getHookingDescription)과 같은 글자
+function getFixedDescription(nameKo) {
+  const m = seoHooksSrc.match(new RegExp(`'desc:${nameKo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}':\\s*'([^']+)'`));
+  return m ? m[1] : '';
+}
+
 const venues = parseVenues();
 // [놀쿨 상위노출 · 2026-12-11 · 대표님 「키워드마다 대표 쪽 하나」] 「○○호빠」 태그 쪽 → 그 지역 호빠 허브로 canonical(301 없음 · 주소 그대로)
 //   같은 키워드를 태그 쪽과 허브 쪽이 나눠 가져 순위가 갈렸다(서치콘솔 28일 「장안동호빠」 = 놀쿨 쪽 7개로 쪼개짐).
@@ -1685,7 +1691,7 @@ const CAT_GUIDE_BLURBS = {
 };
 // ── 홈페이지: WebSite + Organization JSON-LD ──
 // 홈 SSR 강화: H2×6 카테고리 + 각 카테고리 TOP 5 + 지역 분포
-let homeSsr = `<h1>놀쿨 — 전국 ${OPEN_N}곳의 밤을 한눈에</h1>`; // [놀쿨86-1 · 2026-11-22] 대표님 05:48 — 「20년 굴러본 사람」(그런 사람 자료 0)을 빼고 회사 소개 글투로
+let homeSsr = `<h1>놀쿨 — 오늘 밤 어디 갈지, ${OPEN_N}곳에서 고른다</h1>`; // [놀쿨86-1 · 2026-11-22] 대표님 05:48 — 「20년 굴러본 사람」(그런 사람 자료 0)을 빼고 회사 소개 글투로
 homeSsr += `<p>놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${OPEN_N}곳을 업종과 지역으로 나눠 정리한 정보 플랫폼입니다. 업종을 고르고 지역을 누르면 후보가 좁혀지고, 가게 페이지를 열면 소개와 특징이 같은 순서로 나옵니다. 주소가 등록된 곳은 찾아가는 길도 함께 보여 줍니다.</p>`;
 // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장의 글자판 — 카드 그림은 화면(React)에만 싣고 여기는 가게 이름 링크만(번호 · 닉네임 0)
 //   (명단 광고주의 카드는 그 명단 쪽에서만 싣는다는 page-gate 규칙 그대로 — 홈 정적 판에 카드 그림 0)
@@ -1742,7 +1748,7 @@ const HOME_FAQ_JSONLD = {
 };
 writePage('/', {
   skel: { type: 'guide', h1Type: 'home', facts: { n: OPEN_N } },
-  title: `놀쿨 — 전국 ${OPEN_N}곳의 밤을 한눈에`,
+  title: `놀쿨 — 오늘 밤 어디 갈지, ${OPEN_N}곳에서 고른다`,
   description: `놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${OPEN_N}곳의 정보를 모은 플랫폼입니다. 가게마다 소개와 특징을 같은 순서로 정리했습니다. 마음에 드는 곳은 놀쿨 링크로 보내 함께 갈 사람과 고르세요.`,
   jsonLdList: [WEBSITE_JSONLD, ORG_JSONLD, HOME_FAQ_JSONLD],
   ssrBody: homeSsr
@@ -2684,7 +2690,7 @@ for (const v of venues) {
   // 시즌180 — 공용 훅 prefix 폐기: 카테고리 공용 3문구가 venue 수십 곳 desc 머리에 반복돼
   // SERP 스니펫 첫 20자가 전부 동일(n-gram 5회 초과 + 순위 대비 저CTR 실측). venue 고유
   // shortDesc(answer-first)가 곧 후킹 — React(useDocumentMeta) desc와도 동일해진다.
-  const desc = truncateDesc(`${v.nameKo} — ${descBase}`, 150);
+  const desc = getFixedDescription(v.nameKo) || truncateDesc(`${v.nameKo} — ${descBase}`, 150);
 
   // Route path depends on category
   let routePath;

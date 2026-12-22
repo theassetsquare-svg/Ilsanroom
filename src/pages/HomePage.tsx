@@ -140,7 +140,7 @@ const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, r
 /* ══════════════════════════════════════════════════════ */
 
 export default function HomePage() {
-  useDocumentMeta(`놀쿨 — 전국 ${VENUES_TOTAL_OPEN}곳의 밤을 한눈에`, `놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${VENUES_TOTAL_OPEN}곳의 정보를 모은 플랫폼입니다. 가게마다 소개와 특징을 같은 순서로 정리했습니다. 마음에 드는 곳은 놀쿨 링크로 보내 함께 갈 사람과 고르세요.`); // [놀쿨86-1 · 2026-11-22] = scripts/prerender-seo.mjs 의 홈 제목 · 설명
+  useDocumentMeta(`놀쿨 — 오늘 밤 어디 갈지, ${VENUES_TOTAL_OPEN}곳에서 고른다`, `놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${VENUES_TOTAL_OPEN}곳의 정보를 모은 플랫폼입니다. 가게마다 소개와 특징을 같은 순서로 정리했습니다. 마음에 드는 곳은 놀쿨 링크로 보내 함께 갈 사람과 고르세요.`); // [놀쿨86-1 · 2026-11-22] = scripts/prerender-seo.mjs 의 홈 제목 · 설명
   const { user } = useAuth();
   // 파트2.5 정직화 — 홈 커뮤니티 섹션 자동 스위치(실제 7일 회원 글 임계값 이상일 때만 노출)
   const { active: communityActive } = useCommunityActive();

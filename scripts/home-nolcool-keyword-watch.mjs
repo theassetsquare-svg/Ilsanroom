@@ -12,7 +12,7 @@
  *   7) "놀쿨" body 밀도 ≤3.5% (스터핑 상한)
  *   8) "놀쿨" body 등장 ≥10회
  *   9) 후킹 5축 ≥1축 (title 또는 desc)
- *  10) 디테일 토큰 (곳의 밤을 한눈에·같은 순서로·찾아가는 길) 모두 등장
+ *  10) 디테일 토큰 (오늘 밤 어디 갈지·같은 순서로·찾아가는 길) 모두 등장
  *  11) JSON-LD WebSite 존재
  *  12) JSON-LD Organization 존재
  *  13) canonical = https://nolcool.com/
@@ -25,7 +25,7 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const TO = process.env.NOTIFICATION_EMAIL || 'theassetsquare@gmail.com';
 const URL = 'https://nolcool.com/';
 const KEYWORD = '놀쿨';
-const DETAIL_TOKENS = ['곳의 밤을 한눈에', '같은 순서로', '찾아가는 길']; // [놀쿨86-1 · 2026-11-22] 새 홈 문구(제목 · 설명 · 첫 문단)에 실제로 있는 낱말
+const DETAIL_TOKENS = ['오늘 밤 어디 갈지', '같은 순서로', '찾아가는 길']; // [놀쿨86-1 · 2026-11-22] 새 홈 문구(제목 · 설명 · 첫 문단)에 실제로 있는 낱말
 
 function fetchHtml(url) {
   /* 시즌168 — 일시적 5xx/timeout 1회 재시도 (false-positive 메일 방지) */
