@@ -1,19 +1,16 @@
 {
  "_설명": "scripts/title-f-rules-audit.mjs 가 실패로 거는 쪽(고친 묶음). 묶음을 올릴 때마다 보탠다.",
  "paths": [
-  "/nights/busanyeonsandongmulnight/",
-  "/nights/busanmulnight/",
   "/region/부산/nights/",
   "/region/부산 연산동/nights/",
   "/magazine/busan-night-guide/",
   "/magazine/busan-nightlife-roundup/",
-  "/nights/dapsimnimiraclenight/",
   "/new/nights/",
   "/new/clubs/",
   "/new/hoppa/",
   "/new/rooms/",
   "/new/yojeong/",
-  "/nights/",
-  "/"
- ]
+  "/nights/"
+ ],
+ "_미룸": "지킴 스크립트가 붙은 3쪽(부산연산동물나이트 · 부산물나이트 · 홈)은 3번 창이 넣은 뒤 보탠다 · 답십리미라클나이트는 제목만 바꿨다(설명이 가게이름으로 시작 — 가게 쪽 설명 틀은 다음 묶음)"
 }

@@ -147,6 +147,8 @@ import { transformSsr, pageTokens } from './uniq-variant.mjs';
 import { applyProse, PROSE_STATS } from './uniq-prose.mjs';
 // [놀쿨11-2] 제목 창고(소원 엔진 제목 자리 하나) · 완독 뼈대 엔진
 import { makeTitle, registerFixed, report as titleBankReport } from './lib/title-bank.mjs'; // [놀쿨34-1 · C5] H1 = 제목 글자 그대로 — makeH1(제목과 다른 문구)은 더 부르지 않는다
+// [제목 묶음 · 대표님 2026-12-23 01:39 「모든페이지 후킹제목으로 전부다 수정」] data/title-rewrite/*.json — 주소별 새 제목 · 설명. 틀로 만드는 쪽(/new/ · /region/<지역>/<업종>)이 여기를 먼저 본다(「1곳 · 2곳」 0 · 꼬리 겹침 0). 가게 · 매거진 · 정적 쪽은 저마다의 소스 줄에서 고친다
+const TITLE_REWRITE = Object.fromEntries(fs.readdirSync('data/title-rewrite').filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(fs.readFileSync(`data/title-rewrite/${f}`, 'utf8')).pages || []).filter((r) => r.via === 'json').map((r) => [r.path.replace(/\/$/, ''), r]));
 import { applySkeleton, skelTypeOf } from './skeleton/index.mjs';
 import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 // [놀쿨16-1] 4 키워드 허브(강남호빠·장안동호빠·건대호빠) 고유 og 카드 — 목록 한 곳 data/hub-og-cards.json(그림은 gen-category-og.mjs 가 만든다)
@@ -1535,7 +1537,7 @@ let pageCount = 0;
 const staticPages = [
   // Category listing pages
   { path: '/clubs', title: `클럽 ${CAT_N.club}곳 — 강남·홍대·이태원, 입장 전 드레스코드부터`, desc: `클럽이 처음이라면 입구에서 막히는 옷차림부터 알아 두세요. 놀쿨 클럽 페이지에는 ${CAT_N.club}곳의 소개와 함께 게이트 오픈 시간, 새벽 피크, VIP 테이블과 플로어의 차이를 정리했습니다.` }, // [놀쿨86-1 · 2026-11-22] 「10년 MD가 … 갈 곳만 추렸으니」(그런 사람 자료 0)를 뺐다 · src/pages/ClubsPage.tsx 와 같은 글
-  { path: '/nights', title: `나이트 부킹이 처음이라면 — 진행 순서와 자리 고르는 법, ${CAT_N.night}곳 목록`, desc: `나이트에 처음 가면 자리 안내부터 부킹, 정산까지 순서가 낯섭니다. 홀과 부스의 차이, 거절할 때 쓰는 한마디, 귀가 동선을 전국 ${CAT_N.night}곳 목록과 함께 담았습니다.` }, // [놀쿨86-1 · 2026-11-22] 「10년 웨이터 · 10년 짠밥」(그런 사람 자료 0)을 뺐다 · src/pages/NightsPage.tsx 와 같은 글
+  { path: '/nights', title: '나이트 부킹이 처음이라면 — 7분에 읽는 순서와 자리', desc: `나이트에 처음 가면 자리 안내부터 부킹, 정산까지 순서가 낯섭니다. 홀과 부스의 차이, 거절할 때 쓰는 한마디, 귀가 동선을 전국 ${CAT_N.night}곳 목록과 함께 담았습니다.` }, // [놀쿨86-1 · 2026-11-22] 「10년 웨이터 · 10년 짠밥」(그런 사람 자료 0)을 뺐다 · src/pages/NightsPage.tsx 와 같은 글
   { path: '/lounges', title: '조용히 대화하는 라운지 — 데이트와 접대 자리, 어디에 앉을까', desc: `바 자리는 한두 명, 소파석은 넷 이상, 창가는 야경을 볼 때 어울립니다. 놀쿨 라운지 페이지에서 좌석 고르는 법과 가게 ${CAT_N.lounge}곳의 소개를 함께 보세요.` }, // [놀쿨86-1 · 2026-11-22] 「10년 실장 · 10년 본 라운지 실장」(그런 사람 자료 0)을 뺐다 · src/pages/LoungesPage.tsx 와 같은 글
   { path: '/rooms', title: '사진과 다를까 걱정되는 룸 첫 예약 — 영업시간과 위치부터 확인', desc: '룸은 일행끼리만 쓰는 방입니다. 가게마다 상세 페이지에 적힌 소개를 먼저 읽어 보세요.' }, // [놀쿨86-1 · 2026-11-22] 제목의 「10년 실장이 까드림」(그런 사람 자료 0)을 뺐다 · 이 쪽은 본문-너무김 옛 빚이 있어 옛 판보다 길어지지 않게 썼다 · src/pages/RoomsPage.tsx 와 같은 글
   { path: '/yojeong', title: '요정 한정식 코스와 국악 — 거래처 첫 접대 전에 챙길 예약 예절', desc: '요정은 한정식 코스를 받으며 국악을 듣는 전통 접대 공간입니다. 예약 예절과 일산명월관요정의 계절 15첩 상차림, 방 15개 구성을 모았습니다.' }, // [놀쿨86-1 · 2026-11-22] 이 쪽은 본문-너무김 옛 빚이 있어 옛 판보다 길어지지 않게 썼다 · src/pages/YojeongPage.tsx 와 같은 글
@@ -2232,7 +2234,7 @@ const CROSS_SIG = {
     '안산':   { tail: '중앙역 단골이 합석 빠르다 찍은 곳',     sig: '중앙역 단골이 합석 빠르기로 찍어둔 곳' },
     '천안':   { tail: '신부동 단골 합석 회전 도는 자리',       sig: '신부동 단골 합석 회전이 꾸준히 도는 자리' },
     '청주':   { tail: '성안길 웨이터가 합석 바로 잡아주는 라인', sig: '성안길 웨이터가 합석을 바로 잡아주는 라인' },
-    '부산':   { tail: '서면 새벽 합석 가장 활발한 거점',       sig: '서면 새벽 시간 합석이 가장 활발한 거점' },
+    '부산':   { tail: '연산역이냐 온천장역이냐',               sig: '연산역 5분 정통 댄스홀과 온천장역 5분 홀 두 곳으로 갈린다' }, // [제목 1차 묶음 · 2026-12-23] 옛 「서면 새벽 합석 거점」은 실린 두 곳(연산 · 동래)과 안 맞았다
     '울산':   { tail: '삼산동 토박이 합석 빠른 라인',           sig: '삼산동 토박이 합석이 빠르게 붙는 라인' },
     '일산':   { tail: '호수공원 코스 끝에 합석 잡는 자리',     sig: '호수공원 산책 코스 끝에 합석 잡는 자리' },
     '청담':   { tail: '명품거리 멤버십 부킹 비공개 라인',       sig: '명품거리 멤버십 손님만 아는 비공개 부킹 라인' },
@@ -2254,7 +2256,7 @@ const CROSS_SIG = {
     '구미':   { tail: '원평동 단골 합석 자주 붙는 라인',       sig: '원평동 단골 합석이 자주 붙는 라인' },
     '제주':   { tail: '시청 일대 관광객 섞여 합석 도는 거점',   sig: '시청 일대 관광객까지 섞여 합석 도는 거점' },
     '창원':   { tail: '상남동 피크에 합석 몰리는 자리',         sig: '상남동 피크 시간 합석이 몰리는 자리' },
-    '부산 연산동': { tail: '라이브 무대 끼고 합석 도는 거점',   sig: '라이브 무대를 끼고 합석이 도는 거점' },
+    '부산 연산동': { tail: '200명 홀에 밴드가 서는 곳',         sig: '200명이 들어가는 홀에 밴드 라이브 무대가 서는 곳' }, // [제목 1차 묶음 · 2026-12-23] 가게 쪽 사실만
     '상봉동': { tail: '망우로 동북권 합석 도는 코스',           sig: '망우로 일대 동북권 합석이 도는 코스' },
     '답십리': { tail: '장한평 단골 합석 빠른 자리',             sig: '장한평 단골 합석이 빠르게 붙는 자리' },
     '영등포': { tail: '타임스퀘어 끼고 합석 피크 도는 라인',     sig: '타임스퀘어를 끼고 합석 피크가 도는 라인' },
@@ -3058,9 +3060,10 @@ for (const [catKey, catInfo] of Object.entries(catMap)) {
   const catVenues = venues.filter(vv => vv.cat === catKey);
   if (catVenues.length === 0) continue;
   const p = `/new/${catInfo.path}`;
-  const title = makeTitle('new', p, { cat: catInfo.labelKo, n: catVenues.length, top: catVenues[0] ? catVenues[0].nameKo : '' }); // [놀쿨11-2] 창고
+  const rwN = TITLE_REWRITE[p]; // [제목 묶음] 쪽별 새 제목 · 설명이 있으면 그것(없는 업종은 창고)
+  const title = rwN ? registerFixed(p, rwN.title.replace('{n}', String(catVenues.length))) : makeTitle('new', p, { cat: catInfo.labelKo, n: catVenues.length, top: catVenues[0] ? catVenues[0].nameKo : '' }); // [놀쿨11-2] 창고
   const newNames = catVenues.slice(0, 3).map(vv => vv.nameKo).join(', ');
-  const desc = `새로 오픈한 ${catInfo.labelKo} 어디 있지? 최근 신규 입점 ${catVenues.length}곳 — ${newNames} 등 강남 홍대 이태원 일산 부산 수원 신생 핫스팟. 손님 적고 매니저 응대 좋은 오픈 직후 시점 놓치지 말고 바로 확인.`;
+  const desc = rwN && rwN.desc ? rwN.desc : `새로 실린 ${catInfo.labelKo} ${catVenues.length}곳 — ${newNames} 등. 곳마다 위치와 특징을 한 줄씩 확인하고 가까운 동네부터 고르세요.`; // [제목 묶음 · 2026-12-23] 옛 틀 문장(「강남 홍대 … 신생 핫스팟 · 손님 적고 매니저 응대 좋은 오픈 직후」)은 근거가 없어 뺐다
   // 시즌88 — 동일 템플릿 문단 제거 → 멤버 실데이터 본문 + 허브-메시(막다른길 0)
   const newShort = (vv) => { const parts = (vv.nameKo || '').split(/\s+/); return parts.length > 1 ? parts.slice(1).join(' ') : vv.nameKo; };
   const newRegionList = [...new Set(catVenues.map(vv => vv.regionKo))].slice(0, 8);
@@ -3161,10 +3164,11 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
     const cp = `/region/${encodeURIComponent(regionKo)}/${catInfo.path}`;
     const crossNames = crossVenues.slice(0, 3).map(cv => { const ps = (cv.nameKo || '').split(/\s+/); return ps.length > 1 ? ps.slice(1).join(' ') : cv.nameKo; }).join(', ');
     const xs = (CROSS_SIG[catKey] || {})[regionKo];
-    const ct0 = xs
+    const rwX = TITLE_REWRITE[`/region/${regionKo}/${catInfo.path}`]; // [제목 묶음] 쪽별 새 제목 · 설명이 있으면 그것
+    const ct0 = rwX ? rwX.title.replace('{n}', String(crossVenues.length)) : xs
       ? `${regionKo} ${catInfo.labelKo} ${crossVenues.length}곳 — ${xs.tail}`
       : `${regionKo} ${catInfo.labelKo} ${crossVenues.length}곳 — 한눈에 비교하고 고르기`;
-    const cd0 = xs
+    const cd0 = rwX && rwX.desc ? rwX.desc : xs
       ? `${regionKo}에서 ${catInfo.labelKo} 어디가 진짜야? ${xs.sig}. ${crossNames} 등 ${crossVenues.length}곳 분위기·후기·매니저·드레스코드·전화번호·예약 팁까지 한 페이지에서 바로 확인. 헛걸음 전에 비교하고 가자.`
       : `${regionKo}에서 ${catInfo.labelKo} 어디가 진짜야? ${crossNames} 등 ${crossVenues.length}곳 분위기·후기·평점·매니저·드레스코드·전화번호·영업시간·예약 팁까지 한 페이지에서 바로 확인. 헛걸음 전에 비교하고 가자.`;
     // [구글69-1] 덮어쓰기 허브(hoppa 5쪽) — 제목·설명·직답은 HUB_OVERRIDE · 꼬리·가게 수가 어긋나면 빌드를 세운다
