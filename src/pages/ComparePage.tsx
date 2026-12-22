@@ -157,7 +157,7 @@ export default function ComparePage() {
               {selectedVenues.map((v) => (
                 <div key={v.id} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                   <Link to={getCategoryHref(v)}>
-                    <h3 className="text-lg font-bold text-[#8B5CF6] hover:text-[#7C3AED] mb-2 transition-colors">{v.nameKo}</h3>
+                    <h3 className="text-lg font-bold text-[#7C3AED] hover:text-[#6D28D9] mb-2 transition-colors">{v.nameKo}</h3>
                   </Link>
                   {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
 
@@ -188,7 +188,7 @@ export default function ComparePage() {
 
                   <button
                     onClick={() => vote(v.id)}
-                    className="mt-6 w-full rounded-xl border-2 border-[#8B5CF6]/30 py-2.5 text-sm font-bold text-[#8B5CF6] transition-all hover:bg-[#7C3AED] hover:text-white active:scale-95"
+                    className="mt-6 w-full rounded-xl border-2 border-[#8B5CF6]/30 py-2.5 text-sm font-bold text-[#7C3AED] transition-all hover:bg-[#7C3AED] hover:text-white active:scale-95"
                     style={{ minHeight: 44 }}
                   >
                     여기가 더 낫다 {votes[v.id] ? `(${votes[v.id]}표)` : ''}
@@ -221,7 +221,7 @@ export default function ComparePage() {
               표로 비교되지 않는 것: <strong>실장의 센스, 웨이터 서비스, 그날의 분위기.</strong>
               이런 부분은 가게에 직접 물어보는 편이 정확합니다.
             </p>
-            <Link to="/community" className="inline-flex items-center gap-1 text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED] mt-2">
+            <Link to="/community" className="inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9] mt-2">
               커뮤니티 둘러보기 →
             </Link>
           </div>

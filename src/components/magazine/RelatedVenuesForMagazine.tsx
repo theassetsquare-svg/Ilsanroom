@@ -141,7 +141,7 @@ export default function RelatedVenuesForMagazine({ articleTitle, articleExcerpt 
           >
             <div className="flex items-center gap-1 mb-1">
               <span className="text-xs">{catEmoji[v.category]}</span>
-              <span className="text-[10px] font-medium" style={{ color: '#8B5CF6' }}>{catLabel[v.category]}</span>
+              <span className="text-[10px] font-medium" style={{ color: '#7C3AED' }}>{catLabel[v.category]}</span>
             </div>
             <p className="text-sm font-bold leading-tight" style={{ color: '#111' }}>{v.nameKo}</p>
             <p className="text-xs mt-1 truncate" style={{ color: '#888' }}>

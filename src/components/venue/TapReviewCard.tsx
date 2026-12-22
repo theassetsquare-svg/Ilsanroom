@@ -89,7 +89,7 @@ export default function TapReviewCard({ venue, onSubmitted }: { venue: Venue; on
     return (
       <>
         <div className="mb-5 rounded-2xl border border-gray-200 bg-white p-4 text-center">
-          <p className="text-sm font-bold" style={{ color: '#8B5CF6' }}>🙌 후기 감사합니다</p>
+          <p className="text-sm font-bold" style={{ color: '#7C3AED' }}>🙌 후기 감사합니다</p>
           <p className="mt-1 text-xs" style={{ color: '#999' }}>아래 목록에서 확인·수정할 수 있어요. 계정당 한 곳에 한 번이에요.</p>
         </div>
         <FoundingMemberReward show={reward} onClose={() => setReward(false)} />
@@ -115,7 +115,7 @@ export default function TapReviewCard({ venue, onSubmitted }: { venue: Venue; on
           </div>
           {GROUPS.map(g => (
             <div key={g.key} className="mt-4">
-              <p className="mb-1.5 text-xs font-bold" style={{ color: '#555' }}>{g.label}{g.required && <span style={{ color: '#8B5CF6' }}> *</span>}</p>
+              <p className="mb-1.5 text-xs font-bold" style={{ color: '#555' }}>{g.label}{g.required && <span style={{ color: '#7C3AED' }}> *</span>}</p>
               <div className="flex flex-wrap gap-2">
                 {g.opts.map(o => {
                   const on = picks[g.key as keyof Picks] === o;

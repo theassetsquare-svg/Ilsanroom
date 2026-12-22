@@ -39,7 +39,7 @@ export default function SiteActivityProof() {
           <>
             <div className="h-8 w-px" style={{ backgroundColor: '#E5E7EB' }} />
             <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black" style={{ color: '#8B5CF6' }}>
+              <span className="text-2xl sm:text-3xl font-black" style={{ color: '#7C3AED' }}>
                 {totalPhone.toLocaleString()}번
               </span>
               <span className="text-xs mt-1" style={{ color: '#595959' }}>가게에 전화 건 횟수</span>

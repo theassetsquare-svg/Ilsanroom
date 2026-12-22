@@ -90,7 +90,7 @@ export default function VSBattle() {
 
           {/* VS 뱃지 */}
           <div className="flex flex-col items-center">
-            <span className="text-lg font-black text-[#8B5CF6]">VS</span>
+            <span className="text-lg font-black text-[#7C3AED]">VS</span>
           </div>
 
           {/* B 선택지 */}
@@ -115,7 +115,7 @@ export default function VSBattle() {
 
         {/* 내 선택 안내 */}
         {hasVoted ? (
-          <p className="text-xs text-center font-medium text-[#8B5CF6]">
+          <p className="text-xs text-center font-medium text-[#7C3AED]">
             내 선택: <span className="font-bold">{hasVoted === 'a' ? battle.a : battle.b}</span>
           </p>
         ) : (

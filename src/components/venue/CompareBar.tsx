@@ -23,7 +23,7 @@ export default function CompareBar() {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-[11px] font-bold text-[#111]">비교 선택</span>
-            <span className="text-[11px] text-[#8B5CF6] font-bold">{items.length}/{max}</span>
+            <span className="text-[11px] text-[#7C3AED] font-bold">{items.length}/{max}</span>
             <button
               type="button"
               onClick={clear}

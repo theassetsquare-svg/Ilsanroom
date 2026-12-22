@@ -301,7 +301,7 @@ export default function HelpPage() {
               <Mail className="mt-0.5 h-6 w-6 shrink-0 text-neon-primary-light" />
               <div>
                 <h3 className="text-sm font-semibold" style={{ color: '#111' }}>메일 보내기</h3>
-                <p className="mt-1 text-xs" style={{ color: '#8B5CF6' }}>
+                <p className="mt-1 text-xs" style={{ color: '#7C3AED' }}>
                   qotjsdnr123@naver.com
                 </p>
                 <p className="mt-0.5 text-xs" style={{ color: '#555' }}>

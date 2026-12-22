@@ -133,8 +133,8 @@ export default function QuizPage() {
               랭킹에서 내 스타일에 맞는 곳을 찾아봐.
             </p>
             <div className="flex flex-wrap gap-3 mt-3">
-              <Link to="/ranking" className="text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]">랭킹 보기 →</Link>
-              <Link to="/guide" className="text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]">첫 방문 가이드 →</Link>
+              <Link to="/ranking" className="text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]">랭킹 보기 →</Link>
+              <Link to="/guide" className="text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]">첫 방문 가이드 →</Link>
             </div>
           </div>
         </ReadCompletionReward>

@@ -37,7 +37,7 @@ function postToStyle(post: Post): StylePost {
 
 /* 업종별 드레스코드 가이드 — 정적 콘텐츠로 첫 화면 임팩트 */
 const DRESS_GUIDE = [
-  { type: '클럽', ok: '깔끔한 셔츠, 슬랙스, 구두/운동화(깨끗한 것)', ng: '슬리퍼, 반바지, 트레이닝복', color: '#8B5CF6' },
+  { type: '클럽', ok: '깔끔한 셔츠, 슬랙스, 구두/운동화(깨끗한 것)', ng: '슬리퍼, 반바지, 트레이닝복', color: '#7C3AED' },
   { type: '라운지', ok: '스마트 캐주얼, 깔끔한 원피스/재킷', ng: '후드티, 찢어진 청바지, 모자', color: '#10B981' },
   { type: '나이트', ok: '정장 또는 세미정장, 구두 필수', ng: '운동화, 청바지, 반팔티', color: '#F59E0B' },
   { type: '요정', ok: '깔끔한 사복 OK, 편안한 복장 가능', ng: '지나치게 캐주얼한 복장', color: '#EC4899' },
@@ -107,7 +107,7 @@ export default function FashionPage() {
           <div className="flex items-center justify-between">
             <div>
               <NcH1 className="text-3xl font-bold">스타일 갤러리</NcH1>
-              <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+              <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
                 "입구에서 막힌 적 있으면 여기부터 읽어"
               </p>
               <div className="mt-2"><PageLiveCounter pageName="스타일 보는 중" baseCount={19} /></div>

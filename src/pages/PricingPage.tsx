@@ -66,15 +66,15 @@ export default function PricingPage() {
       {/* 입점 업소 현황 */}
       <div className="grid grid-cols-3 gap-3 mb-8">
         <div className="rounded-xl border p-4 text-center" style={{ borderColor: '#E5E7EB' }}>
-          <p className="text-2xl font-black" style={{ color: '#8B5CF6' }}>120</p>
+          <p className="text-2xl font-black" style={{ color: '#7C3AED' }}>120</p>
           <p className="text-xs" style={{ color: '#888' }}>등록 업소</p>
         </div>
         <div className="rounded-xl border p-4 text-center" style={{ borderColor: '#E5E7EB' }}>
-          <p className="text-2xl font-black" style={{ color: '#8B5CF6' }}>6개</p>
+          <p className="text-2xl font-black" style={{ color: '#7C3AED' }}>6개</p>
           <p className="text-xs" style={{ color: '#888' }}>업종 카테고리</p>
         </div>
         <div className="rounded-xl border p-4 text-center" style={{ borderColor: '#E5E7EB' }}>
-          <p className="text-2xl font-black" style={{ color: '#8B5CF6' }}>전국</p>
+          <p className="text-2xl font-black" style={{ color: '#7C3AED' }}>전국</p>
           <p className="text-xs" style={{ color: '#888' }}>서비스 지역</p>
         </div>
       </div>

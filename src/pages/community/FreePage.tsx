@@ -123,7 +123,7 @@ export default function FreeBoardPage() {
           <div>
             <Link to="/community" className="mb-2 inline-block text-sm text-neon-text-muted hover:text-neon-primary-light">← 커뮤니티</Link>
             <NcH1 className="text-3xl font-bold">자유게시판</NcH1>
-            <p className="mt-2 text-sm font-bold" style={{ color: '#8B5CF6' }}>
+            <p className="mt-2 text-sm font-bold" style={{ color: '#7C3AED' }}>
               "어젯밤 얘기 여기서 풀어. 읽다 보면 시간 녹는다."
             </p>
             <div className="mt-2"><PageLiveCounter pageName="이 게시판" baseCount={35} /></div>
@@ -180,7 +180,7 @@ export default function FreeBoardPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium" style={{ color: '#111' }}>
                       {post.title}
-                      {post.comments > 0 && <span className="ml-2 text-xs" style={{ color: '#8B5CF6' }}>[{post.comments}]</span>}
+                      {post.comments > 0 && <span className="ml-2 text-xs" style={{ color: '#7C3AED' }}>[{post.comments}]</span>}
                     </p>
                   </div>
                   <div className="flex shrink-0 gap-3 ml-4 text-xs" style={{ color: '#999' }}>

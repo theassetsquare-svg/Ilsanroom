@@ -84,9 +84,9 @@ export default function PrivacyPromisePage() {
         </div>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3 text-[13px]">
-          <Link to="/privacy" className="text-[#8B5CF6] hover:text-[#7C3AED] font-bold">개인정보처리방침 →</Link>
-          <Link to="/terms" className="text-[#8B5CF6] hover:text-[#7C3AED] font-bold">이용약관 →</Link>
-          <Link to="/" className="text-[#8B5CF6] hover:text-[#7C3AED] font-bold">홈으로 →</Link>
+          <Link to="/privacy" className="text-[#7C3AED] hover:text-[#6D28D9] font-bold">개인정보처리방침 →</Link>
+          <Link to="/terms" className="text-[#7C3AED] hover:text-[#6D28D9] font-bold">이용약관 →</Link>
+          <Link to="/" className="text-[#7C3AED] hover:text-[#6D28D9] font-bold">홈으로 →</Link>
         </div>
       </section>
     </div>

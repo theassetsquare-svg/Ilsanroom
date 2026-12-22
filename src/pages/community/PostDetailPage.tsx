@@ -210,7 +210,7 @@ export default function PostDetailPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <p className="text-lg font-bold mb-4" style={{ color: '#111' }}>글을 찾을 수 없습니다</p>
-        <Link to="/community" className="text-sm" style={{ color: '#8B5CF6' }}>커뮤니티로 돌아가기</Link>
+        <Link to="/community" className="text-sm" style={{ color: '#7C3AED' }}>커뮤니티로 돌아가기</Link>
       </div>
     );
   }
@@ -235,7 +235,7 @@ export default function PostDetailPage() {
           <div className="flex items-start justify-between">
             <div className="flex-1 min-w-0">
               {depth > 0 && comment.parent_id && (
-                <span className="text-xs font-medium mr-1" style={{ color: '#8B5CF6' }}>↳</span>
+                <span className="text-xs font-medium mr-1" style={{ color: '#7C3AED' }}>↳</span>
               )}
               <p className="text-sm leading-relaxed inline" style={{ color: '#111' }}>{comment.content}</p>
               <div className="flex items-center gap-2 mt-1">
@@ -249,7 +249,7 @@ export default function PostDetailPage() {
                       else { setReplyTo({ id: comment.id, nickname }); setReplyText(''); }
                     }}
                     className="text-xs font-medium"
-                    style={{ color: '#8B5CF6', minHeight: 24 }}
+                    style={{ color: '#7C3AED', minHeight: 24 }}
                   >
                     {isReplyTarget ? '취소' : '답글'}
                   </button>
@@ -301,7 +301,7 @@ export default function PostDetailPage() {
       {viewCount > 0 && (
       <div className="flex items-center gap-3 mb-4 rounded-lg px-4 py-2.5" style={{ backgroundColor: '#F3F0FF' }}>
         <span className="h-2 w-2 rounded-full bg-violet-500 animate-pulse" />
-        <span className="text-xs font-bold" style={{ color: '#8B5CF6' }}>
+        <span className="text-xs font-bold" style={{ color: '#7C3AED' }}>
           이 글을 {viewCount}명이 읽었어요
         </span>
         {comments.length > 0 && (
@@ -320,7 +320,7 @@ export default function PostDetailPage() {
           <AuthorBadge nickname={(post.users as any)?.nickname} isOfficial={!!(post as any).is_official} />
           <span>·</span>
           <span>{post.created_at?.slice(0, 10)}</span>
-          <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6' }}>{post.category}</span>
+          <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: '#F3F0FF', color: '#7C3AED' }}>{post.category}</span>
         </div>
         {user?.id === post.user_id && (
           <div className="flex items-center gap-2">
@@ -347,7 +347,7 @@ export default function PostDetailPage() {
       {jogakData && (
         <div className="rounded-xl border p-4 mb-4" style={{ borderColor: '#E5E7EB', backgroundColor: '#FAFAFA' }}>
           <div className="flex flex-wrap gap-2 mb-3">
-            {jogakData.region && <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6' }}>📍 {jogakData.region}</span>}
+            {jogakData.region && <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ backgroundColor: '#F3F0FF', color: '#7C3AED' }}>📍 {jogakData.region}</span>}
             {jogakData.venue && <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ backgroundColor: '#FEF3C7', color: '#92400E' }}>🏢 {jogakData.venue}</span>}
             {jogakData.meetDate && <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ backgroundColor: '#DBEAFE', color: '#1E40AF' }}>📅 {jogakData.meetDate} {jogakData.meetTime || ''}</span>}
             {jogakData.maxPeople && <span className="rounded-full px-2.5 py-0.5 text-xs" style={{ backgroundColor: '#D1FAE5', color: '#065F46' }}>👥 {jogakData.currentPeople || 1}/{jogakData.maxPeople}명</span>}
@@ -428,7 +428,7 @@ export default function PostDetailPage() {
           </button>
         </div>
       ) : (
-        <Link to="/login" className="block text-center text-sm font-medium py-3 mb-8" style={{ color: '#8B5CF6' }}>
+        <Link to="/login" className="block text-center text-sm font-medium py-3 mb-8" style={{ color: '#7C3AED' }}>
           로그인하고 댓글 달기
         </Link>
       )}
@@ -454,7 +454,7 @@ export default function PostDetailPage() {
               >
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6' }}>
+                    style={{ backgroundColor: '#F3F0FF', color: '#7C3AED' }}>
                     {catLabel[rp.category] || rp.category}
                   </span>
                   <span className="text-sm font-medium truncate" style={{ color: '#111' }}>{rp.title}</span>

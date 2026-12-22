@@ -109,7 +109,7 @@ export default function InfiniteRecommendLoop({ venues, popularVenues }: { venue
 
             {crossHook && bIdx % 2 === 0 && (
               <Link to={crossHook.href} className="mt-2 block rounded-xl bg-gradient-to-r from-[#F5F3FF] to-white border border-purple-100 p-3 active:bg-purple-50 transition text-center">
-                <p className="text-sm font-bold text-[#8B5CF6]">{catEmoji[crossHook.cat]} {crossHook.text} →</p>
+                <p className="text-sm font-bold text-[#7C3AED]">{catEmoji[crossHook.cat]} {crossHook.text} →</p>
               </Link>
             )}
 

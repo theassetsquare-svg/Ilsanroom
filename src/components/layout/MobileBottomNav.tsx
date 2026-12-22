@@ -109,7 +109,7 @@ export default function MobileBottomNav() {
         <div ref={notifRef} className="absolute bottom-full left-2 right-2 mb-1 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-[100]">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <span className="text-sm font-bold text-[#111]">새 글 알림</span>
-            <button onClick={() => { markAllRead(); setNotifOpen(false); }} className="text-xs text-[#8B5CF6] font-medium inline-flex items-center px-2 -mx-2" style={{ minHeight: 44 }}>모두 읽음</button>
+            <button onClick={() => { markAllRead(); setNotifOpen(false); }} className="text-xs text-[#7C3AED] font-medium inline-flex items-center px-2 -mx-2" style={{ minHeight: 44 }}>모두 읽음</button>
           </div>
           {newPosts.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm text-gray-400">새로운 글이 없습니다</div>
@@ -117,7 +117,7 @@ export default function MobileBottomNav() {
             <div className="max-h-[300px] overflow-y-auto">
               {newPosts.map((p) => (
                 <button key={p.id} onClick={() => handlePostClick(p)} className="w-full text-left flex items-start gap-3 px-4 py-3 active:bg-gray-50 transition border-b border-gray-50 last:border-0">
-                  <span className="shrink-0 mt-0.5 inline-flex items-center rounded-md bg-[#F3F0FF] px-1.5 py-0.5 text-[10px] font-bold text-[#8B5CF6]">
+                  <span className="shrink-0 mt-0.5 inline-flex items-center rounded-md bg-[#F3F0FF] px-1.5 py-0.5 text-[10px] font-bold text-[#7C3AED]">
                     {CATEGORY_LABELS[p.category] || p.category}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export default function MobileBottomNav() {
               ))}
             </div>
           )}
-          <Link to="/community" onClick={() => { markAllRead(); setNotifOpen(false); }} className="block text-center text-sm font-medium text-[#8B5CF6] py-3 border-t border-gray-100 active:bg-gray-50 transition">
+          <Link to="/community" onClick={() => { markAllRead(); setNotifOpen(false); }} className="block text-center text-sm font-medium text-[#7C3AED] py-3 border-t border-gray-100 active:bg-gray-50 transition">
             커뮤니티 전체보기
           </Link>
         </div>
@@ -146,7 +146,7 @@ export default function MobileBottomNav() {
                 key={tab.href}
                 onClick={() => setNotifOpen((v) => !v)}
                 className={`relative flex flex-col items-center justify-center gap-0.5 px-3 py-1 transition-colors ${
-                  isActive ? 'text-[#8B5CF6]' : 'text-gray-500'
+                  isActive ? 'text-[#7C3AED]' : 'text-gray-500'
                 }`}
                 style={{ minWidth: 48, minHeight: 44 }}
               >
@@ -164,7 +164,7 @@ export default function MobileBottomNav() {
               key={tab.href}
               to={href}
               className={`relative flex flex-col items-center justify-center gap-0.5 px-3 py-1 transition-colors ${
-                isActive ? 'text-[#8B5CF6]' : 'text-gray-500'
+                isActive ? 'text-[#7C3AED]' : 'text-gray-500'
               }`}
               style={{ minWidth: 48, minHeight: 44 }}
             >

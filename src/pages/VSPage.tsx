@@ -44,7 +44,7 @@ export default function VSPage() {
           <p className="text-sm text-[#555]" style={{ lineHeight: '1.7' }}>
             가게를 항목별로 견주려면 비교 페이지를 이용하세요.
           </p>
-          <Link to="/compare" className="inline-flex items-center gap-1 text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED] mt-2">
+          <Link to="/compare" className="inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9] mt-2">
             업소 비교하기 →
           </Link>
         </div>

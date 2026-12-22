@@ -44,7 +44,7 @@ function renderRichText(text: string): React.ReactNode[] {
   return parts.map((part, i) => {
     if (part.startsWith('#') || part.startsWith('@')) {
       return (
-        <span key={i} className="text-[#8B5CF6] font-medium cursor-pointer">
+        <span key={i} className="text-[#7C3AED] font-medium cursor-pointer">
           {part}
         </span>
       );
@@ -355,7 +355,7 @@ export default function GalleryPage() {
                         {clip.avatar_url ? (
                           <img src={clip.avatar_url} alt={`${clip.author} 프로필`} loading="lazy" width={36} height={36} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="text-sm font-bold text-[#8B5CF6]">{clip.author.charAt(0)}</span>
+                          <span className="text-sm font-bold text-[#7C3AED]">{clip.author.charAt(0)}</span>
                         )}
                       </div>
                     </div>
@@ -483,7 +483,7 @@ export default function GalleryPage() {
                       style={{ minHeight: 40 }}
                     />
                     {commentInputs[clip.id]?.trim() && (
-                      <button onClick={() => addComment(clip.id)} className="text-sm font-bold text-[#8B5CF6]" style={{ minHeight: 40 }}>
+                      <button onClick={() => addComment(clip.id)} className="text-sm font-bold text-[#7C3AED]" style={{ minHeight: 40 }}>
                         게시
                       </button>
                     )}
@@ -499,7 +499,7 @@ export default function GalleryPage() {
           <div className="text-center py-8 px-4 space-y-3 border-t border-gray-100">
             <ReadFinishCount pageName="클립 피드" baseCount={130} />
             <p className="text-xs text-[#999]">직접 올린 현장 사진만 모아놨다</p>
-            <Link to="/community" className="inline-flex items-center gap-1 text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]">
+            <Link to="/community" className="inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]">
               커뮤니티 더 보기
             </Link>
           </div>
@@ -746,7 +746,7 @@ function UploadModal({ onClose, onPosted }: { onClose: () => void; onPosted: () 
             onClick={handlePost}
             disabled={uploading || compressing || !file}
             className="text-sm font-bold disabled:opacity-40 active:scale-95 transition"
-            style={{ color: '#8B5CF6', minHeight: 44, minWidth: 44 }}
+            style={{ color: '#7C3AED', minHeight: 44, minWidth: 44 }}
           >
             공유
           </button>
@@ -790,7 +790,7 @@ function UploadModal({ onClose, onPosted }: { onClose: () => void; onPosted: () 
           {/* 앨범에서 선택 */}
           <button
             onClick={() => galleryRef.current?.click()}
-            className="w-full max-w-xs flex items-center justify-center gap-3 rounded-xl py-4 text-base font-bold border-2 border-[#8B5CF6] text-[#8B5CF6] mb-3 active:scale-[0.98] transition"
+            className="w-full max-w-xs flex items-center justify-center gap-3 rounded-xl py-4 text-base font-bold border-2 border-[#8B5CF6] text-[#7C3AED] mb-3 active:scale-[0.98] transition"
             style={{ minHeight: 52 }}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -845,7 +845,7 @@ function UploadModal({ onClose, onPosted }: { onClose: () => void; onPosted: () 
                   key={tag}
                   onClick={() => setCaption(prev => prev.endsWith(' ') || prev === '' ? prev + tag + ' ' : prev + ' ' + tag + ' ')}
                   className="rounded-full px-3 py-1.5 text-xs font-medium active:scale-95 transition"
-                  style={{ backgroundColor: '#F3F0FF', color: '#8B5CF6', minHeight: 44 }}
+                  style={{ backgroundColor: '#F3F0FF', color: '#7C3AED', minHeight: 44 }}
                 >
                   {tag}
                 </button>

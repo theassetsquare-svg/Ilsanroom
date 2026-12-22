@@ -95,7 +95,7 @@ export default function RelatedVenues30({ venue }: Props) {
           <Link
             to={`/best/${bestHubPath[venue.category]}/`}
             className="inline-block mt-3 rounded-full border px-4 py-2 text-xs font-bold transition hover:shadow-md"
-            style={{ borderColor: '#8B5CF6', color: '#8B5CF6' }}
+            style={{ borderColor: '#8B5CF6', color: '#7C3AED' }}
           >
             {catLabel[venue.category]} 인기 TOP 한눈에 보기 →
           </Link>
@@ -119,7 +119,7 @@ export default function RelatedVenues30({ venue }: Props) {
               >
                 <div className="flex items-center gap-1 mb-1">
                   <span className="text-xs">{catEmoji[v.category]}</span>
-                  <span className="text-[10px] font-medium" style={{ color: '#8B5CF6' }}>{catLabel[v.category]}</span>
+                  <span className="text-[10px] font-medium" style={{ color: '#7C3AED' }}>{catLabel[v.category]}</span>
                 </div>
                 <p className="text-sm font-bold truncate" style={{ color: '#111' }}>{v.nameKo}</p>
                 <p className="text-xs truncate" style={{ color: '#888' }}>{v.regionKo}</p>
@@ -136,7 +136,7 @@ export default function RelatedVenues30({ venue }: Props) {
         <button
           onClick={() => setExpanded(true)}
           className="w-full rounded-xl py-3 text-sm font-bold transition"
-          style={{ backgroundColor: '#F5F3FF', color: '#8B5CF6', border: '1px solid #E9E5FF', minHeight: 44 }}
+          style={{ backgroundColor: '#F5F3FF', color: '#7C3AED', border: '1px solid #E9E5FF', minHeight: 44 }}
         >
           {totalCards}개 업소 더 보기
         </button>

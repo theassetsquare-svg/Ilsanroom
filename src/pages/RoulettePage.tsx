@@ -49,8 +49,8 @@ export default function RoulettePage() {
               랭킹에서 다른 곳도 같이 비교해 봐.
             </p>
             <div className="flex flex-wrap gap-3 mt-3">
-              <Link to="/ranking" className="text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]">랭킹 확인 →</Link>
-              <Link to="/community" className="text-sm font-bold text-[#8B5CF6] hover:text-[#7C3AED]">후기 보기 →</Link>
+              <Link to="/ranking" className="text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]">랭킹 확인 →</Link>
+              <Link to="/community" className="text-sm font-bold text-[#7C3AED] hover:text-[#6D28D9]">후기 보기 →</Link>
             </div>
           </div>
         </ReadCompletionReward>

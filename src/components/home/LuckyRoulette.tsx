@@ -57,14 +57,14 @@ export default function LuckyRoulette({ openVenues }: { openVenues: Venue[] }) {
             className="mt-4 block rounded-xl bg-white border border-violet-200 p-4 text-left transition-all hover:shadow-md active:scale-[0.98]"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-[#8B5CF6]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-[#7C3AED]">
                 {result.nameKo.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-base font-bold text-[#111] truncate">{result.nameKo}</p>
                 <p className="text-xs text-[#555]">{result.regionKo} · {catLabel[result.category]}</p>
               </div>
-              <span className="text-[#8B5CF6] text-lg">→</span>
+              <span className="text-[#7C3AED] text-lg">→</span>
             </div>
           </Link>
         )}

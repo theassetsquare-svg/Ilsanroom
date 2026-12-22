@@ -289,7 +289,7 @@ export default function MessagesPage() {
             key={t}
             onClick={() => { setTab(t); setSearchParams({ tab: t }); }}
             className={`flex-1 py-3 text-sm font-bold text-center transition-colors relative ${
-              tab === t ? 'text-[#8B5CF6]' : 'text-gray-400 hover:text-gray-600'
+              tab === t ? 'text-[#7C3AED]' : 'text-gray-400 hover:text-gray-600'
             }`}
           >
             {t === 'received' ? '받은 쪽지' : '보낸 쪽지'}

@@ -71,7 +71,7 @@ export default function HelpfulVote({ contentKey }: { contentKey: string }) {
           className={`flex items-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-bold transition active:scale-[0.97] ${voted === 'up' ? 'border-[#8B5CF6] bg-[#F6F4FF] text-[#6D28D9]' : 'border-gray-200 bg-white text-[#555]'}`}
           style={{ minHeight: 44 }}
         >
-          👍 도움됐어요 <span style={{ color: '#8B5CF6' }}>{up}</span>
+          👍 도움됐어요 <span style={{ color: '#7C3AED' }}>{up}</span>
         </button>
         <button
           onClick={() => vote(false)}
