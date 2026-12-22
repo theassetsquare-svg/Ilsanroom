@@ -385,7 +385,7 @@ function VenueReviewSection({ venue }: { venue: Venue }) {
           <button
             onClick={() => setShowWrite(!showWrite)}
             className="rounded-xl px-4 py-2 text-sm font-bold text-white"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 44 }}
+            style={{ backgroundColor: '#7C3AED', minHeight: 44 }}
           >
             리뷰 쓰기
           </button>
@@ -393,7 +393,7 @@ function VenueReviewSection({ venue }: { venue: Venue }) {
           <Link
             to="/login"
             className="rounded-xl px-4 py-2 text-sm font-bold text-white"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 44 }}
+            style={{ backgroundColor: '#7C3AED', minHeight: 44 }}
           >
             로그인하고 리뷰 쓰기
           </Link>
@@ -452,7 +452,7 @@ function VenueReviewSection({ venue }: { venue: Venue }) {
             {submitError && <p className="mb-2 text-center text-sm" style={{ color: '#EF4444' }}>{submitError}</p>}
             <button onClick={handleSubmit} disabled={!text.trim() || rating === 0 || submitting}
               className="w-full rounded-xl py-4 text-base font-bold transition active:scale-[0.98] disabled:opacity-30"
-              style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 56 }}>
+              style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 56 }}>
               {submitting ? '저장 중...' : '리뷰 저장'}
             </button>
           </div>

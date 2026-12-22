@@ -277,7 +277,7 @@ export default function PostDetailPage() {
                 onClick={handleReply}
                 disabled={!replyText.trim() || submitting}
                 className="rounded-lg px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
-                style={{ backgroundColor: '#8B5CF6', minHeight: 40 }}
+                style={{ backgroundColor: '#7C3AED', minHeight: 40 }}
               >
                 {submitting ? '...' : '등록'}
               </button>
@@ -423,7 +423,7 @@ export default function PostDetailPage() {
             style={{ borderColor: '#E5E7EB', color: '#111', minHeight: 48 }} />
           <button onClick={handleComment} disabled={!commentText.trim() || submitting}
             className="rounded-xl px-5 py-3 text-sm font-bold text-white disabled:opacity-40"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}>
+            style={{ backgroundColor: '#7C3AED', minHeight: 48 }}>
             {submitting ? '...' : '등록'}
           </button>
         </div>
@@ -474,7 +474,7 @@ export default function PostDetailPage() {
         <p className="text-sm font-bold mb-3" style={{ color: '#111' }}>더 재미있는 글이 기다리고 있어요</p>
         <div className="flex items-center justify-center gap-3 flex-wrap">
           <Link to="/community" className="rounded-lg px-4 py-2 text-xs font-bold transition hover:opacity-80"
-            style={{ backgroundColor: '#8B5CF6', color: '#FFF', minHeight: 36 }}>
+            style={{ backgroundColor: '#7C3AED', color: '#FFF', minHeight: 36 }}>
             커뮤니티 홈
           </Link>
           <Link to="/community/jogak" className="rounded-lg px-4 py-2 text-xs font-bold transition hover:opacity-80"

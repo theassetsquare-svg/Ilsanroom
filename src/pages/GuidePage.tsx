@@ -203,7 +203,7 @@ export default function GuidePage() {
         {/* 완독자 수 + CTA */}
         <div className="mt-6 text-center space-y-4">
           <ReadFinishCount pageName="이 가이드" baseCount={180} />
-          <Link to="/community" className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] px-8 py-4 text-lg font-bold text-white shadow-lg shadow-purple-200 transition hover:bg-[#7C3AED]" style={{ minHeight: 52 }}>
+          <Link to="/community" className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-8 py-4 text-lg font-bold text-white shadow-lg shadow-purple-200 transition hover:bg-[#6D28D9]" style={{ minHeight: 52 }}>
             커뮤니티에서 추천받기 →
           </Link>
         </div>

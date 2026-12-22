@@ -83,7 +83,7 @@ export default function VSBattle() {
             <div className="relative z-10 flex flex-col items-center justify-center h-full py-3 px-2">
               <span className="text-sm font-bold text-[#111] text-center">{battle.a}</span>
               {hasVoted === 'a' && (
-                <span className="mt-2 rounded-full bg-[#8B5CF6] px-2 py-0.5 text-xs font-bold text-white">내 선택</span>
+                <span className="mt-2 rounded-full bg-[#7C3AED] px-2 py-0.5 text-xs font-bold text-white">내 선택</span>
               )}
             </div>
           </button>

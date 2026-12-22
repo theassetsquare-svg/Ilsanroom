@@ -32,6 +32,7 @@ import { popularity, popularityOrder } from '@/lib/popularity';
 import { sortVenues } from '@/lib/venue-order';
 import { RankingBasisInline } from '@/components/ui/RankingBasisNote';
 import WeeklyVoteWidget from '@/components/community/WeeklyVoteWidget';
+import { jogakIsPast } from '@/lib/jogak-time';
 
 /* ── Helpers ── */
 function getCategoryHref(category: string, slug: string, region: string) {
@@ -204,9 +205,14 @@ export default function HomePage() {
           .select('id, title, content, created_at, users!posts_user_id_fkey(nickname)')
           .eq('category', 'party')
           .order('created_at', { ascending: false })
-          .limit(4);
+          .limit(20);
         if (data && data.length > 0) {
-          setJogakList(data.map((p: any) => {
+          // [12-22] 날짜가 지난 모임(7월 1일 글이 「오늘 2시 · 모집중」으로 뜨던 것)은 모집중 목록에서 뺀다 — 글 · DB 줄은 그대로, 보이는 목록만
+          setJogakList(data.filter((p: any) => {
+            let q: any = {};
+            try { q = JSON.parse(p.content); } catch {}
+            return !jogakIsPast(q.meetDate, q.meetTime, p.created_at);
+          }).slice(0, 4).map((p: any) => {
             let parsed: any = {};
             try { parsed = JSON.parse(p.content); } catch {}
             return {
@@ -336,12 +342,12 @@ export default function HomePage() {
           {/* 6개 카테고리 — 큰 터치 영역 */}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {([
-              { key: 'club', emoji: '🎵', label: '클럽', desc: 'EDM·힙합', href: '/clubs', gradient: 'from-violet-500/90 to-indigo-600/90' },
-              { key: 'night', emoji: '🌙', label: '나이트', desc: '소셜댄스', href: '/nights', gradient: 'from-blue-500/90 to-purple-600/90' },
-              { key: 'lounge', emoji: '🍸', label: '라운지', desc: '분위기 좋은 바', href: '/lounges', gradient: 'from-amber-500/90 to-orange-600/90' },
-              { key: 'room', emoji: '🚪', label: '룸', desc: '프라이빗', href: '/rooms', gradient: 'from-rose-500/90 to-pink-600/90' },
-              { key: 'yojeong', emoji: '🏮', label: '요정', desc: '전통 한정식', href: '/yojeong', gradient: 'from-emerald-500/90 to-teal-600/90' },
-              { key: 'hoppa', emoji: '🥂', label: '호빠', desc: '여성 전용', href: '/hoppa', gradient: 'from-pink-500/90 to-rose-600/90' },
+              { key: 'club', emoji: '🎵', label: '클럽', desc: 'EDM·힙합', href: '/clubs', gradient: 'from-violet-600 to-indigo-700' },
+              { key: 'night', emoji: '🌙', label: '나이트', desc: '소셜댄스', href: '/nights', gradient: 'from-blue-600 to-purple-700' },
+              { key: 'lounge', emoji: '🍸', label: '라운지', desc: '분위기 좋은 바', href: '/lounges', gradient: 'from-amber-700 to-orange-800' },
+              { key: 'room', emoji: '🚪', label: '룸', desc: '프라이빗', href: '/rooms', gradient: 'from-rose-700 to-pink-800' },
+              { key: 'yojeong', emoji: '🏮', label: '요정', desc: '전통 한정식', href: '/yojeong', gradient: 'from-emerald-700 to-teal-800' },
+              { key: 'hoppa', emoji: '🥂', label: '호빠', desc: '여성 전용', href: '/hoppa', gradient: 'from-pink-700 to-rose-800' },
             ] as const).map(cat => (
               <Link
                 key={cat.key}
@@ -351,8 +357,8 @@ export default function HomePage() {
               >
                 <span className="text-xl sm:text-2xl mb-0.5">{cat.emoji}</span>
                 <span className="text-[13px] font-black text-white">{cat.label}</span>
-                <span className="text-[10px] text-white/60 mt-0.5 leading-tight">{cat.desc}</span>
-                <span className="absolute top-1 right-1.5 text-[9px] font-bold text-white/40">{catCounts[cat.key] || 0}</span>
+                <span className="text-[10px] text-white mt-0.5 leading-tight">{cat.desc}</span>
+                <span className="absolute top-1 right-1.5 text-[9px] font-bold text-white">{catCounts[cat.key] || 0}</span>
               </Link>
             ))}
           </div>
@@ -547,7 +553,7 @@ export default function HomePage() {
                 <div className="bg-gradient-to-br from-[#1a0533] to-[#2d1b69] px-4 py-3 flex items-center justify-between">
                   <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">{article.tag}</span>
                   {(Date.now() - new Date(article.date).getTime()) < 14 * 86400000 && (
-                    <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[9px] font-black text-white">NEW</span>
+                    <span className="rounded-full bg-rose-700 px-2 py-0.5 text-[9px] font-black text-white">NEW</span>
                   )}
                 </div>
                 <div className="p-3">

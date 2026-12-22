@@ -128,7 +128,7 @@ export default function SetupNicknamePage() {
           onClick={handleSubmit}
           disabled={loading || nickname.trim().length < 2}
           className="w-full rounded-xl py-3.5 text-sm font-bold text-white transition active:scale-[0.98] disabled:opacity-40"
-          style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+          style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
         >
           {loading ? '설정 중...' : '시작하기'}
         </button>

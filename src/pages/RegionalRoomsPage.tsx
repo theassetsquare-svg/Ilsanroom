@@ -156,7 +156,7 @@ export default function RegionalRoomsPage() {
               onClick={() => setActivePurpose(activePurpose === purpose ? null : purpose)}
               className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
                 activePurpose === purpose
-                  ? 'border-teal-500 bg-teal-500 text-white'
+                  ? 'border-teal-700 bg-teal-700 text-white'
                   : 'border-neon-border bg-white text-neon-text-muted hover:border-teal-300'
               }`}
               style={{ minHeight: 44 }}

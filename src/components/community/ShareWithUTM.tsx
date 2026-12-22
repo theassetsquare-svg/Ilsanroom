@@ -77,7 +77,7 @@ export default function ShareWithUTM({ postId, board, title }: ShareWithUTMProps
     <div className="flex flex-wrap items-center gap-2">
       <button
         onClick={handleFriendShare}
-        className="inline-flex items-center gap-1 rounded-lg bg-[#8B5CF6] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#7C3AED]"
+        className="inline-flex items-center gap-1 rounded-lg bg-[#7C3AED] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#6D28D9]"
       >
         {sent ? '✓ 보냈음' : '👋 친구한테'}
       </button>

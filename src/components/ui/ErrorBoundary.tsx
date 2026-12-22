@@ -21,7 +21,7 @@ function DefaultFallback({ onRetry }: { onRetry: () => void }) {
       <div className="flex gap-3">
         <button
           onClick={onRetry}
-          className="rounded-xl bg-[#8B5CF6] px-5 py-2 text-sm font-bold text-white active:scale-95"
+          className="rounded-xl bg-[#7C3AED] px-5 py-2 text-sm font-bold text-white active:scale-95"
         >
           새로고침
         </button>

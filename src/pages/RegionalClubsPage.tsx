@@ -130,7 +130,7 @@ export default function RegionalClubsPage() {
               onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)}
               className={`rounded-full border px-3 py-1 text-sm transition-colors ${
                 selectedGenre === genre
-                  ? 'border-purple-500 bg-purple-500 text-white'
+                  ? 'border-purple-700 bg-purple-700 text-white'
                   : 'border-neon-border bg-white text-neon-text-muted hover:border-purple-300'
               }`}
               style={{ minHeight: 44 }}

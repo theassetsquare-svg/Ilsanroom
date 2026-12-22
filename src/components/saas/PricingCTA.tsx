@@ -31,7 +31,7 @@ export default function PricingCTA({ planId, label, highlighted }: { planId: str
       <a
         href="/onboarding/"
         className="flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-colors"
-        style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+        style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
       >
         시작하기
       </a>

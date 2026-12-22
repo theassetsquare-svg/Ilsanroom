@@ -348,7 +348,7 @@ export default function SearchPage() {
                   </button>
                 )}
               </div>
-              <button type="submit" className="h-12 shrink-0 rounded-xl bg-[#8B5CF6] px-5 text-sm font-bold text-white shadow-lg shadow-purple-200 active:scale-95" style={{ minHeight: 48 }}>
+              <button type="submit" className="h-12 shrink-0 rounded-xl bg-[#7C3AED] px-5 text-sm font-bold text-white shadow-lg shadow-purple-200 active:scale-95" style={{ minHeight: 48 }}>
                 검색
               </button>
             </div>
@@ -404,7 +404,7 @@ export default function SearchPage() {
               <button key={cat.key} onClick={() => doSearch(queryParam, cat.key)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                   categoryParam === cat.key
-                    ? 'bg-[#8B5CF6] text-white shadow-md shadow-purple-200'
+                    ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-200'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
                 style={{ minHeight: 44 }}>

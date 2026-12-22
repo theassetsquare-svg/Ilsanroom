@@ -129,7 +129,7 @@ export default function FreeBoardPage() {
             <div className="mt-2"><PageLiveCounter pageName="이 게시판" baseCount={35} /></div>
           </div>
           <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold transition"
-            style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 44 }}>글쓰기</button>
+            style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 44 }}>글쓰기</button>
         </div>
 
         {/* 파트4 S2c — 주간 원터치 투표 (주제 = 실측 인기 데이터 자동 생성, 창작 0) */}
@@ -165,7 +165,7 @@ export default function FreeBoardPage() {
             <p className="text-base font-bold" style={{ color: '#111' }}>아직 글이 없어요</p>
             <p className="mt-2 text-sm" style={{ color: '#888' }}>이 게시판의 첫 글을 남겨보세요. 잡담이든 질문이든 환영이에요.</p>
             <button onClick={handleWriteClick} className="mt-5 rounded-xl px-6 py-3 text-sm font-bold transition"
-              style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 44 }}>첫 글 쓰기</button>
+              style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 44 }}>첫 글 쓰기</button>
           </section>
         )}
 
@@ -271,7 +271,7 @@ export default function FreeBoardPage() {
             <div className="fixed bottom-14 md:bottom-0 left-0 right-0 px-4 py-4 border-t z-40" style={{ backgroundColor: '#FFFFFF', borderColor: '#E5E7EB' }}>
               <button onClick={handleSubmit} disabled={submitting || !writeTitle.trim() || !writeContent.trim()}
                 className="w-full rounded-xl py-4 text-base font-bold transition active:scale-[0.98] disabled:opacity-30"
-                style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 56 }}>
+                style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 56 }}>
                 {submitting ? "등록 중..." : "글 저장"}
               </button>
             </div>
