@@ -724,16 +724,16 @@
     "fetchedAt": "2026-06-22"
   },
   "haeundaegoguryeo": {
-    "source": "google_places",
-    "place_id": "ChIJpbaahE2TaDUR6aZj2lrEETc",
-    "matchedName": "고구려룸",
+    "source": "manual",
+    "place_id": "ChIJO3eDMbOTaDURfOKMMM11vhE",
     "fields": [
       "address",
       "openHours",
       "nearbyStation",
       "geo"
     ],
-    "fetchedAt": "2026-06-23"
+    "fetchedAt": "2026-12-23",
+    "note": "카카오맵 장소 2018981388 · 구글 지도 대조 2026-12-23 (주소 · 층 · 역 = 카카오맵 화면 · 좌표 = 카카오맵 값이 구글 플러스코드 544W+MQ 칸 안 · 영업시간 = 구글 지도 · place_id = 마린시티3로 23 장소)"
   },
   "gangnamjuliananight": {
     "source": "google_places",
