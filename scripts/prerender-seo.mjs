@@ -384,8 +384,8 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
     //   <img src> 는 og:image 파일 그대로(수집기가 읽는 주소) · webp 를 아는 브라우저는 가벼운 판을 받는다(같은 그림 · 같은 치수).
     //   실측(10-07 · 느린 4G · CPU 4배): jpg 만 내주면 첫 화면이 0.4~0.7초 늦어졌다(85~127KB 가 모양 파일과 내려받기를 나눠 씀) → 가벼운 판을 같이 내주면 고치기 전 수준.
     const heroLight = heroWebp ? String(heroWebp.src).replace(BASE_URL, '') : '';
-    const eventHero = eventHeroHtml(canonicalWithSlash); // [놀쿨92-1] 행사 그림이 맨 위인 쪽은 그 그림만 먼저 받는다(fetchpriority 하나)
-    const heroImgEl = `<img src="${escHtml(heroPath)}" alt="${escHtml(heroAltText)}" width="${heroDims.w}" height="${heroDims.h}"${eventHero ? '' : ' fetchpriority="high"'} decoding="async" style="${heroStyle}">`;
+    const eventHero = eventHeroHtml(canonicalWithSlash); // [놀쿨92-1] 행사 그림이 있는 쪽 — HTML 차례는 대표 카드 먼저(쪽 게이트 G3: 첫 그림 = og:image) · 화면 차례는 행사 그림 먼저(아래 heroBlock 의 order:-1)
+    const heroImgEl = `<img src="${escHtml(heroPath)}" alt="${escHtml(heroAltText)}" width="${heroDims.w}" height="${heroDims.h}" fetchpriority="high" decoding="async" style="${heroStyle}">`;
     const heroImgTag = heroImgSrc
       ? `${heroAdMark}${heroLight ? `<picture><source type="image/webp" srcset="${escHtml(heroLight)}">${heroImgEl}</picture>` : heroImgEl}`
       : '';
@@ -408,7 +408,9 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
         `<nav class="nc-cat-tabs" aria-label="업종" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">${Object.entries(catMap).map(([k, c]) => `<a href="/${c.path}/" style="padding:6px 12px;border:1px solid #ddd;border-radius:999px;font-size:14px;color:#111;text-decoration:none">${c.labelKo}</a>`).join('')}</nav>` +
         `<nav class="nc-region-quick" aria-label="지역 바로가기" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-size:14px">${regions.map((r) => `<a href="/region/${encodeURIComponent(r)}/" style="color:#333;text-decoration:none">${escHtml(r)}</a>`).join('<span aria-hidden="true">·</span>')}<a href="/new/clubs/" style="color:#333;text-decoration:none">신규 입점</a><span aria-hidden="true">·</span><a href="/vs/" style="color:#333;text-decoration:none">주간 투표</a></nav>`;
     }
-    const heroBlock = `<div class="${_pt.heroClass} ssr-hero" data-r="${_pt.heroVariant}" style="max-width:1200px;margin:0 auto;padding:88px 16px 24px;min-height:240px">${homeTop}${eventHero}${_pt.heroVariant === 'title-top' ? _h1 + heroImgTag : heroImgTag + _h1}<p style="margin:0;color:#444;font-size:16px;line-height:1.65;max-width:720px">${heroDesc}</p></div>`;
+    // [놀쿨92-1 · G3] 제목 · 대표 카드 · 설명 묶음. 행사 칸이 있으면 이 묶음이 HTML 에서 먼저 오고, 화면에서는 행사 칸(order:-1)이 그 위에 보인다.
+    const _heroMain = `${_pt.heroVariant === 'title-top' ? _h1 + heroImgTag : heroImgTag + _h1}<p style="margin:0;color:#444;font-size:16px;line-height:1.65;max-width:720px">${heroDesc}</p>`;
+    const heroBlock = `<div class="${_pt.heroClass} ssr-hero" data-r="${_pt.heroVariant}" style="max-width:1200px;margin:0 auto;padding:88px 16px 24px;min-height:240px">${homeTop}${eventHero ? `<div style="display:flex;flex-direction:column"><div>${_heroMain}</div>${eventHero}</div>` : _heroMain}</div>`;
     // 본문 안 h1 은 hero 가 맡으므로 h2 로 낮춘다(쪽당 H1 1개)
     const bodyNoH1 = ssrBody.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, '<h2$1>$2</h2>');
     const mainStart = bodyNoH1.indexOf('<main id="main-content">');
@@ -511,7 +513,7 @@ function eventHeroHtml(routePath) {
   if (!e) return '';
   const { ad, banner, src, telAttrs, btnInner } = e;
   const img = `<picture><source type="image/webp" srcset="${src.w600} 600w, ${src.w1200} 1200w" sizes="${EVENT_IMG_SIZES}"><img src="${src.jpg}" alt="${escHtml(eventBannerAlt(ad.event, ad.nickname, banner.shop))}" width="${EVENT_BANNER_W}" height="${EVENT_BANNER_H}" fetchpriority="high" decoding="async" class="${EVENT_CLS.img}"></picture>`;
-  return `<section class="${EVENT_CLS.ssrWrap}" aria-label="행사 안내" data-page-event><div class="${EVENT_CLS.grid}"><a ${telAttrs} class="${EVENT_CLS.imgLink}">${img}</a><div><p class="${EVENT_CLS.text}">${escHtml(eventSentence(ad.event))}</p><p class="${EVENT_CLS.age}">${escHtml(ad.event.age)}</p><div class="${EVENT_CLS.left}"></div><a ${telAttrs} class="${EVENT_CLS.btn}">${btnInner}</a></div></div></section>`;
+  return `<section class="${EVENT_CLS.ssrWrap}" aria-label="행사 안내" data-page-event style="order:-1"><div class="${EVENT_CLS.grid}"><a ${telAttrs} class="${EVENT_CLS.imgLink}">${img}</a><div><p class="${EVENT_CLS.text}">${escHtml(eventSentence(ad.event))}</p><p class="${EVENT_CLS.age}">${escHtml(ad.event.age)}</p><div class="${EVENT_CLS.left}"></div><a ${telAttrs} class="${EVENT_CLS.btn}">${btnInner}</a></div></div></section>`;
 }
 /** 본문의 「행사 안내」 칸 — 연락처 카드 바로 뒤(카드가 없는 가게 쪽은 직답 칸의 전화 줄 뒤). 자리를 못 찾으면 멈춘다. */
 function insertEventNote(html, routePath) {
