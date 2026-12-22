@@ -1450,6 +1450,13 @@ function parseOpeningHours(str) {
   }
   const m2 = String(str).match(/^([월화수목금토일])\s*~\s*([월화수목금토일])\s+(.+)$/);
   if (m2) { const r = range(m2[3]); if (!r) return null; const keys = Object.keys(DAY); const a = keys.indexOf(m2[1]), b = keys.indexOf(m2[2]); if (a < 0 || b < a) return null; return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: keys.slice(a, b + 1).map((k) => DAY[k]), ...r }]; }
+  // [영업시간 바로잡기 · 2026-12-23 · 대표님 05:01] 나이트 영업시간 꼴 「오후 7시~새벽 4시 · 금·토는 새벽 5시까지」(대표님 2026-10-19 — 요일 빼고 시각만)를 구조화 데이터로
+  { const K = (lab, h, mi) => { let hh = +h; if ((lab === '오후' || lab === '저녁' || lab === '밤') && hh < 12) hh += 12; if ((lab === '새벽' || lab === '오전') && hh === 12) hh = 0; return `${String(hh).padStart(2, '0')}:${String(mi || 0).padStart(2, '0')}`; };
+    const T = '(오전|오후|저녁|밤|새벽)\\s*(\\d{1,2})시(?:\\s*(\\d{1,2})분)?';
+    const mk = String(str).trim().match(new RegExp(`^${T}\\s*~\\s*${T}(?:\\s*·\\s*금·토는\\s*${T}까지)?$`));
+    if (mk) { const opens = K(mk[1], mk[2], mk[3]); const closes = K(mk[4], mk[5], mk[6]);
+      if (!mk[7]) return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ALL, opens, closes }];
+      return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Sunday'], opens, closes }, { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'], opens, closes: K(mk[7], mk[8], mk[9]) }]; } }
   const r = range(String(str)); if (r) return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ALL, ...r }];
   return null;
 }
