@@ -7,7 +7,7 @@ import { Link } from '../../components/ui/SafeLink';
 const ADMIN_EMAILS = ['qotjsdnr123@naver.com'];
 
 export default function DashboardPage() {
-  useDocumentMeta('내 매장 현황판, 한 화면에서 확인', '방문자·전화 클릭·찜 추가·후기 작성 수·유입 지역 분포를 한 화면에서 확인. 사장님 전용 매장 현황 대시보드.');
+  useDocumentMeta('내 매장 현황판, 한 화면에서 확인', '방문자·전화 클릭·찜 추가·후기 작성 수·유입 지역 분포를 한 화면에서 확인. 가게 계정 전용 매장 현황 대시보드.');
   const { user, loading: authLoading } = useAuth();
   const isAdmin = user?.email && ADMIN_EMAILS.includes(user.email);
 
@@ -17,7 +17,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-neon-bg text-neon-text">
       <div className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="text-2xl font-bold">업주 대시보드</h1>
+        <h1 className="text-2xl font-bold">가게 대시보드</h1>
         <p className="mt-1 text-sm text-neon-text-muted">안녕하세요, 관리자님</p>
 
         <div className="mt-8 rounded-2xl border border-neon-border bg-neon-surface p-8 text-center">

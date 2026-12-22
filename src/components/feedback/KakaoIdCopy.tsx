@@ -11,7 +11,7 @@ type Props = {
 
 /**
  * 카카오톡 아이디를 눌러서 복사 (2026-12-13).
- * 휴대폰으로 걸어 본 결과 「사장님 문의 besta12」가 글자뿐이라 눌러서 문의할 길이 0개였다
+ * 휴대폰으로 걸어 본 결과 「광고문의 besta12」가 글자뿐이라 눌러서 문의할 길이 0개였다
  * → 외우지 않고 바로 붙여 넣게 한다.
  */
 export default function KakaoIdCopy({ statusColor = 'rgba(255,255,255,0.9)', align = 'center' }: Props) {

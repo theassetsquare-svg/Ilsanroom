@@ -66,7 +66,7 @@ export default function HomeAdShowcase() {
 
       <div className="mt-3 flex flex-col gap-3 rounded-xl border border-neon-border bg-neon-surface px-4 py-3 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-bold text-neon-text">사장님 가게도 이 자리에 올릴 수 있습니다</p>
+          <p className="text-[14px] font-bold text-neon-text">운영하시는 가게도 이 자리에 올릴 수 있습니다</p>
           <p className="mt-0.5 text-[12px] text-neon-text-muted">홈 진열장에 더해 가게 쪽 맨 위 카드와 전화 단추가 같이 들어갑니다</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">

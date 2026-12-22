@@ -15,7 +15,7 @@ type EventType =
   | 'scroll_90' | 'next_click' | 'compare_open' | 'search_use'
   // [놀쿨11-5] 회원 루프 — signup_start(가입 버튼) · signup(=GA4 sign_up · 가입 완료) · save(찜) · vote(주간 투표) · notify_optin(알림 켬) · share_click(=GA4 share)
   | 'signup_start' | 'save' | 'vote' | 'notify_optin'
-  // [12-11 구글애즈 전환] kakao_copy = 사장님 문의 카톡 아이디(besta12) 복사
+  // [12-11 구글애즈 전환] kakao_copy = 광고문의 카톡 아이디(besta12) 복사
   | 'kakao_copy'
   // [상위89-1 · 2026-12-13] inquiry_click = 가게 쪽의 「입점 문의」 한 줄을 누름(from: venue_top · venue_bottom) — 문의 띠까지 내려간 사람 수(그 뒤 복사는 kakao_copy)
   | 'inquiry_click';

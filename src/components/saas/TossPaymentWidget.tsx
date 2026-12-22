@@ -61,7 +61,7 @@ export default function TossPaymentWidget({ planId, onClose }: TossPaymentWidget
         amount,
         orderId,
         orderName: `놀쿨 ${planName} 플랜`,
-        customerName: '업주',
+        customerName: '가게 계정',
         successUrl: `${window.location.origin}/onboarding?payment=success&orderId=${orderId}`,
         failUrl: `${window.location.origin}/pricing?payment=fail`,
       });

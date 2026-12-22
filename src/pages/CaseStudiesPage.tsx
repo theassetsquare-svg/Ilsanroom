@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
       <p className="text-sm text-neon-text-muted mb-6 leading-relaxed">
         예약 문의 증감, 검색 노출 변화 같은 수치는
         <br />
-        1차 데이터(어드민 통계 캡처·사장님 확인서) 검증 후 공개합니다.
+        1차 데이터(어드민 통계 캡처·가게 확인서) 검증 후 공개합니다.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
