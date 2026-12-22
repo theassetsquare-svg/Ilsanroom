@@ -3,7 +3,7 @@
  * monthly-full-audit — 매달 말일 전 페이지 GSC+GA4+Clarity 전수 확인 + 자동해결 + 해결보고 1통
  *   ([놀쿨16-2] 대표님 2026-09-27 05:20 「매달 말일」 — 워크플로가 KST 28~31일 07:13 에 뜨고 말일 가드로 말일에만 이 스크립트를 부른다)
  *
- * 사장님 정책 (2026-07-12, 07-20 확장):
+ * 운영자 정책 (2026-07-12, 07-20 확장):
  *   - 문제 메일 X. "문제를 해결한 것"만 매달 말일 지메일 1통.
  *   - 해결할 문제가 없으면 메일 발송 안 함 (완전 침묵).
  *   - 사이트 피해 0: 읽기전용 API + 무해한 재크롤 신호(sitemap 재제출·IndexNow)만.
@@ -683,7 +683,7 @@ async function main() {
     resolved.push(`🆕 Anthropic 새 최고등급 모델 발견: ${modelUpgrade.current} → ${modelUpgrade.latest} — Claude Code에서 트리거 20개 + settings.json 자동 교체 필요`);
   }
 
-  /* 진단 데이터(8키워드·GA4 종합·세션깊이·설정)는 런 로그 전용 — 메일에 넣지 않는다 (사장님 정책 2026-07-12).
+  /* 진단 데이터(8키워드·GA4 종합·세션깊이·설정)는 런 로그 전용 — 메일에 넣지 않는다 (운영자 정책 2026-07-12).
    * 설정 이상도 로그만 남기고 침묵 — 메일은 오직 "해결한 것"만. */
   if (settingsIssues.length) for (const s of settingsIssues) console.warn(`⚙️ 설정 이상(로그만): ${s}`);
   axisCount += 2 /* Admin 보관·핵심이벤트 */ + 1 /* sitemap */ + 2 /* 랜딩 세션깊이 */ + 5 /* 북극성 28d */ + 4 /* 전28d 대비 */;
@@ -691,7 +691,7 @@ async function main() {
   void kwResult; void shallow; void ga; void strong;
 
   /* 5) 메일 — 문제를 해결한 것이 있을 때만 1통. 없으면 완전 침묵. */
-  if (!resolved.length) { console.log('✅ 해결 조치 0건 — 메일 침묵 (사장님 정책)'); return; }
+  if (!resolved.length) { console.log('✅ 해결 조치 0건 — 메일 침묵 (운영자 정책)'); return; }
   if (!RESEND_API_KEY) { console.log('RESEND_API_KEY 없음 — 메일 스킵'); return; }
 
   // Clarity UX 문제 요약 (rage/dead/quickback/JS오류 실수치가 있으면 메일에 첨부)

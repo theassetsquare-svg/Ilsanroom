@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 export const GA_PROPERTY = process.env.GA_PROPERTY_ID || 'properties/540830544';
 export const GA_MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID || 'G-W6VE6KHLLD';
 // 할당량/청구 프로젝트 override. SA 소속 프로젝트(theasset-gsc/447703608130)는
-// 사장님 접근 불가 → 사장님 소유 프로젝트로 Data API 사용량을 돌린다.
+// 운영자 접근 불가 → 운영자 소유 프로젝트로 Data API 사용량을 돌린다.
 // 그 프로젝트에 Data API 사용설정 + SA를 Service Usage Consumer 로 추가해야 작동.
 export const GA_QUOTA_PROJECT = process.env.GA_QUOTA_PROJECT || 'theassetsquare-search-console';
 // analytics.readonly = Data API 읽기, cloud-platform = quota project(x-goog-user-project) 지정 허용

@@ -2,7 +2,7 @@
 /**
  * [속성/안전] 진단 속성 분리 게이트 — NOLCOOL 외 속성 혼입을 빌드에서 영구 차단.
  *
- * 사장님 절대규칙: 일일 진단은 NOLCOOL 속성(GA4 properties/540830544 · GSC https://nolcool.com/)만 읽는다.
+ * 운영자 절대규칙: 일일 진단은 NOLCOOL 속성(GA4 properties/540830544 · GSC https://nolcool.com/)만 읽는다.
  * theassetsquare(sc-domain:theassetsquare.com) 등 타 속성 데이터가 섞이면 진단이 오염된다.
  * 본 게이트는 (A) 공용 인증 모듈의 기본 속성이 NOLCOOL인지, (B) 진단 스크립트에 타 속성 리터럴이
  * 박혀있지 않은지 정적으로 강제한다. 위반 시 배포 차단. (런타임 가드는 진단 스크립트 자체에도 있음 — 이중 방어)

@@ -2,7 +2,7 @@
 /**
  * clarity-daily-watch — 매일 21:00 KST Clarity 조기경보 (측정+판정만, 사이트 접촉 0)
  *
- * 사장님 정책 (2026-07-21):
+ * 운영자 정책 (2026-07-21):
  *   - 놀쿨 Clarity(xp3oiz8heq)만. theassetsquare(xm8xhrdjti) 0 접촉 — 토큰이 놀쿨 프로젝트 내장 + 응답 URL 전수 분리검증.
  *   - 이 스크립트는 읽기전용 측정+판정만. 코드 수정은 21:20 KST claude.ai 일일 루틴이
  *     이 런로그의 [FINDINGS_JSON]을 회수해 게이트 내에서만 처리 (월간 사이클과 동일 역할분리).

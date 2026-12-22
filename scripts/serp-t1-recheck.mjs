@@ -10,7 +10,7 @@
  *   2) URL Inspection API로 각 URL 색인 확인 (감시 N개만, 쿼터 부담 0)
  *   3) 색인 확인(verdict PASS) → 목록에서 제거 (워크플로가 커밋 → 다음 주부터 검사 제외)
  *   4) 아직 미색인 → IndexNow 재핑 (정직한 재크롤 신호, 조작 0)
- *   5) 메일은 "해결됐을 때만" 1통 (색인 확인 1건 이상) — 미해결·정상은 침묵 (사장님 정책)
+ *   5) 메일은 "해결됐을 때만" 1통 (색인 확인 1건 이상) — 미해결·정상은 침묵 (운영자 정책)
  *
  * 환경변수: GSC_SA_JSON / INDEXNOW_KEY / RESEND_API_KEY / NOTIFICATION_EMAIL
  */

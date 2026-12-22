@@ -2,7 +2,7 @@
 /**
  * 놀쿨 북극성 3대 지표 통합 자동 감사 (읽기 전용, 사이트 크롤 0 = 피해 0).
  *
- * 사장님이 가장 중요하다고 못박은 3가지를 매일 한 통에 모아 측정하고,
+ * 운영자가 가장 중요하다고 못박은 3가지를 매일 한 통에 모아 측정하고,
  * 목표 미달시에만 메일을 보낸다(개선되면 자동 침묵 = 자기수렴 루프).
  *
  *   ① 클릭률(CTR)        — Google Search Console searchanalytics (사이트 전체 + 저CTR 기회 페이지)
@@ -253,7 +253,7 @@ async function sendMail({ ctr, rd, bo, fails, weekly }) {
 
   const html = `<div style="font-family:sans-serif;max-width:760px;margin:0 auto;padding:20px">
     <h2 style="color:${fails ? '#DC2626' : '#7C3AED'}">[놀쿨 북극성] ${fails ? `3대 지표 ${fails}건 목표 미달` : '주간 요약'} (${kst().slice(0, 10)})</h2>
-    <p style="color:#6B7280;font-size:12px">사장님이 못박은 3가지를 매일 한 통에 자동 측정 — 목표 미달시만 발송(자기수렴). 모든 수치 읽기전용·진짜 방문자 기준.</p>
+    <p style="color:#6B7280;font-size:12px">운영자가 못박은 3가지를 매일 한 통에 자동 측정 — 목표 미달시만 발송(자기수렴). 모든 수치 읽기전용·진짜 방문자 기준.</p>
 
     <h3>① 클릭률 (CTR) — GSC 최근 28일 <span style="color:#9CA3AF;font-size:12px">(전 대비 = 직전 28일)</span></h3>
     ${ctr.ok && ctr.imp >= MIN_GSC_IMPRESSIONS
@@ -328,7 +328,7 @@ async function main() {
     }
   }
 
-  // 주간 요약(월요일)은 3대 지표가 전부 양호해도 계기판 1블록을 실어 보낸다(주간 리포트 = 사장님 요청).
+  // 주간 요약(월요일)은 3대 지표가 전부 양호해도 계기판 1블록을 실어 보낸다(주간 리포트 = 운영자 요청).
   if (fails === 0 && !weekly) {
     console.log('✅ 3대 지표 전부 목표 도달(또는 데이터 보류) · 계기판일 아님 — 메일 미발송(자기수렴)');
     return;

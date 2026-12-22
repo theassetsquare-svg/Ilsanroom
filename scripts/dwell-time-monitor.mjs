@@ -269,7 +269,7 @@ function buildEmail(a) {
     })()}
 
     ${(() => {
-      // 미달 자동 알림 섹션 — 카테고리별 가장 짧은 페이지 노출 → 사장님이 즉시 손볼 곳
+      // 미달 자동 알림 섹션 — 카테고리별 가장 짧은 페이지 노출 → 운영자가 즉시 손볼 곳
       const alerts = [];
       for (const [key, label] of [['venue_detail', 'venue 상세'], ['magazine', '매거진'], ['category_list', '카테고리 리스트']]) {
         const s = a.categoryStats[key];
@@ -307,7 +307,7 @@ function buildEmail(a) {
 }
 
 async function sendEmail(html, subject) {
-  // 2026-07-12 사장님 지시: 정보성 리포트 메일 금지 (북극성 ② 체류가 커버). 온디맨드 FORCE_EMAIL=1 만 발송.
+  // 2026-07-12 운영자 지시: 정보성 리포트 메일 금지 (북극성 ② 체류가 커버). 온디맨드 FORCE_EMAIL=1 만 발송.
   if (process.env.FORCE_EMAIL !== '1') { console.log('ℹ️ 정보성 리포트 — 메일 opt-in 아님, 콘솔만 (북극성 메일이 커버)'); return false; }
   if (!RESEND_API_KEY) { console.warn('::warning::RESEND_API_KEY 미설정 — 이메일 스킵'); return false; }
   const r = await fetch('https://api.resend.com/emails', {

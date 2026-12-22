@@ -126,7 +126,7 @@ const utilPages = [
   { file: 'quiz', title: '나이트라이프 MBTI', bg: '#EC4899' },
   { file: 'map', title: '지도', bg: '#1E3A5F' },
   { file: 'events', title: '이벤트', bg: '#D97706' },
-  { file: 'pricing', title: '업주 요금제', bg: '#7C3AED' },
+  { file: 'pricing', title: '가게 요금제', bg: '#7C3AED' },
   { file: 'safety', title: '안전 도구', bg: '#DC2626' },
   { file: '404', title: '404', bg: '#555555' },
 ];

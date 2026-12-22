@@ -4,7 +4,7 @@
  *
  * project 447703608130(theasset-gsc)에서 analyticsdata.googleapis.com 이 비활성.
  * SA(gsc-mcp@theasset-gsc)가 serviceusage.services.enable 권한을 가졌다면
- * 콘솔 없이 코드로 직접 켠다. 권한 없으면 403 → 사장님 콘솔 필요로 정직 표기.
+ * 콘솔 없이 코드로 직접 켠다. 권한 없으면 403 → 운영자 콘솔 필요로 정직 표기.
  *
  * cloud-platform 스코프 토큰 필요(SA 키는 스코프 제한 없음 → JWT claim 에서 지정).
  */
@@ -59,7 +59,7 @@ async function token(sa) {
     if (e.ok) console.log(`   ✅ enable 요청 성공: ${JSON.stringify(eb).slice(0, 200)}\n`);
     else {
       const reason = /PERMISSION_DENIED|permission/i.test(JSON.stringify(eb))
-        ? 'SA에 serviceusage.services.enable 권한 없음 — ★사장님이 콘솔에서 켜야 함'
+        ? 'SA에 serviceusage.services.enable 권한 없음 — ★운영자가 콘솔에서 켜야 함'
         : `HTTP ${e.status}`;
       console.log(`   ❌ enable 실패: ${reason}\n      raw: ${JSON.stringify(eb).slice(0, 300)}\n`);
     }

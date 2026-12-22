@@ -2,7 +2,7 @@
 /**
  * 놀쿨 GA4 연결 발견 (일회용/검증).
  *
- * 목적: 사장님이 GA4 속성에 서비스계정(gsc-mcp@theasset-gsc)을 뷰어로 추가한 뒤,
+ * 목적: 운영자가 GA4 속성에 서비스계정(gsc-mcp@theasset-gsc)을 뷰어로 추가한 뒤,
  *   이 SA 로 GA Admin/Data API 에 접근 가능한지 + 측정ID G-W6VE6KHLLD 의 숫자 속성ID 를
  *   자동 발견한다. 로컬엔 키가 없으므로 GitHub Actions(GSC_SA_JSON secret)에서 돈다.
  *
@@ -54,7 +54,7 @@ function diagnose(status, body) {
   const s = JSON.stringify(body);
   if (/SERVICE_DISABLED|has not been used|disabled/i.test(s)) {
     const api = s.match(/([a-z]+\.googleapis\.com)/i);
-    return `API 비활성 (${api ? api[1] : '해당 API'}) — ★사장님 1회: GCP 콘솔에서 활성화 필요`;
+    return `API 비활성 (${api ? api[1] : '해당 API'}) — ★운영자 1회: GCP 콘솔에서 활성화 필요`;
   }
   if (status === 403) return '권한 없음(403) — SA가 GA4 속성 뷰어로 안 들어갔거나 전파 지연';
   if (status === 401) return '인증 실패(401) — 토큰/키 문제';

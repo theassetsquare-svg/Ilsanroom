@@ -6,7 +6,7 @@
  *  · 주간 성공률 95% 미만 = 기존 경보(workflow-failure-monitor / daily-regression-digest)로 이미 커버 →
  *    신규 경보 채널 신설 금지. 이 스크립트는 "명부 생성"만(읽기 전용, 사이트 피해 0).
  *
- * 출력: reports/ops-healthboard.md (사장님/완결보고서용).
+ * 출력: reports/ops-healthboard.md (운영자/완결보고서용).
  * 실행: node scripts/ops-healthboard.mjs   (env 선택: GITHUB_TOKEN|GH_TOKEN, GH_REPO)
  */
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -60,9 +60,9 @@ const RESOLVED_BY_SERIES = [
 ];
 const HUMAN_NEEDED = [
   ['광고주 콘텐츠 본문 입력', 'venue 상세 본문은 100% 고유·실데이터라야 함 — SSR desc는 자동, 본문 창작은 사람(광고주/운영)'],
-  ['월간 대시보드 최종 판정(9/1 등)', '자동은 측정·처방 재료까지. GA4/GSC 수치의 사업적 판정은 사장님 몫'],
+  ['월간 대시보드 최종 판정(9/1 등)', '자동은 측정·처방 재료까지. GA4/GSC 수치의 사업적 판정은 운영자 몫'],
   ['첫 글·첫 댓글 답글', 'trg_notify_first_post → ops_alerts 큐. 사람 냄새 유지 위해 답글은 사람(운영팀)만 — 기계 사칭 금지'],
-  ['GCP/GA4 콘솔 1회 권한', 'serviceusage.enable 등 콘솔 권한은 코드 불가 — 사장님 1회 조치'],
+  ['GCP/GA4 콘솔 1회 권한', 'serviceusage.enable 등 콘솔 권한은 코드 불가 — 운영자 1회 조치'],
   ['광고주 예외 관리', '가격 노출 예외(대전원나이트 등) 등 개별 광고주 정책은 사람 판단'],
 ];
 

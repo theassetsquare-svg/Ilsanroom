@@ -23,7 +23,7 @@ const BOUNCE_HIGH = 0.75;        // 이탈률 이상이면 불만족 의심
 const ENGAGE_LOW = 0.35;         // 참여율 이하면 불만족 의심
 const DURATION_SHORT = 8;        // 평균 참여시간(초) 미만이면 너무 빨리 떠남
 // ★사이트 전체 "GA4 점수" = 참여율(engagementRate)×100 = 100-이탈율. 목표선 이상이면 양호.
-// 이하면 개선될 때까지 매일 메일 → 사장님이 다시 말 안 해도 점수가 목표에 닿을 때까지 자동 추적.
+// 이하면 개선될 때까지 매일 메일 → 운영자가 다시 말 안 해도 점수가 목표에 닿을 때까지 자동 추적.
 const TARGET_ENGAGE = 0.50;      // 참여율 50%(=이탈 50%) 이상이면 합격. 업계 "양호" 기준.
 
 function kst() {
@@ -62,7 +62,7 @@ async function main() {
   if (!token) { console.error('❌ GA 토큰 발급 실패 (GSC_SA_JSON 확인)'); process.exit(1); }
   console.log(`🔑 GA 인증 OK · 속성 ${GA_PROPERTY}`);
 
-  // ① 사이트 전체 headline — 현 7일 + 직전 7일 트렌드 (사장님이 보는 그 숫자를 자동화가 직접 측정)
+  // ① 사이트 전체 headline — 현 7일 + 직전 7일 트렌드 (운영자가 보는 그 숫자를 자동화가 직접 측정)
   const cur = await siteTotals(token, '7daysAgo', 'today');
   if (!cur.ok) {
     console.error(`❌ runReport 실패 — ${gaErrorReason(cur.r.status, cur.r.body)}`);
@@ -177,7 +177,7 @@ function channelTable(channels) {
 }
 
 async function sendReport({ cur, prevScore, score, ppsCur, rtActive, siteFail, leakPages, lowEngage, shortDwell, channels }) {
-  // 2026-07-12 사장님 지시: 정보성 리포트 메일 금지 (북극성 1통이 3대 지표 커버). 온디맨드 FORCE_EMAIL=1 만 발송.
+  // 2026-07-12 운영자 지시: 정보성 리포트 메일 금지 (북극성 1통이 3대 지표 커버). 온디맨드 FORCE_EMAIL=1 만 발송.
   if (process.env.FORCE_EMAIL !== '1') { console.log('ℹ️ 정보성 리포트 — 메일 opt-in 아님, 콘솔만 (북극성 메일이 커버)'); return; }
   if (!RESEND_API_KEY) { console.log('RESEND_API_KEY 없음 — 메일 skip'); return; }
   const trend = prevScore != null ? ` · 직전주 ${prevScore} (${score - prevScore >= 0 ? '+' : ''}${score - prevScore})` : '';

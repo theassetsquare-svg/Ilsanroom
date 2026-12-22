@@ -2,14 +2,14 @@
 /**
  * 놀쿨 일일 GSC+GA4 약점 진단 + 메일 리포트 (100% 읽기 전용 — 사이트·콘텐츠·광고주 전화 0 변경).
  *
- * 목적: 사장님이 매일 아침 "열어서 보고 판단"하는 단 하나의 약점 진단 다이제스트.
+ * 목적: 운영자가 매일 아침 "열어서 보고 판단"하는 단 하나의 약점 진단 다이제스트.
  *   기존 알림들(northstar 08:20 / ga-health 08:00 / ga-optimizer 09:10 / opportunity 주1회)은
  *   "목표 미달시만 울리고 좋아지면 침묵하는 자기수렴 알림"이다. 본 스크립트는 그와 역할이 다르다 —
  *   GSC striking-distance(주1회였음) + 저CTR + GA4 고이탈 페이지를 *매일 한 통에* 모으고,
  *   각 약점에 "사람이 승인 후 직접 할" 안전 레버를 *제안*으로 붙인다. 자동 수정은 절대 하지 않는다.
  *
  * ★자동 수정 0 (사이트 피해 0): 콘텐츠·메타·광고주 전화(staffPhone) 어떤 것도 건드리지 않는다.
- *   오직 GSC searchAnalytics + GA4 runReport 읽기 호출만 한다. 진단·리포트·제안만, 실행은 사장님 승인 후 별도.
+ *   오직 GSC searchAnalytics + GA4 runReport 읽기 호출만 한다. 진단·리포트·제안만, 실행은 운영자 승인 후 별도.
  *
  * ★속성 분리 절대규칙 (런타임 하드가드): NOLCOOL 속성만 읽는다.
  *   GA4 = properties/540830544, GSC = https://nolcool.com/.
@@ -19,8 +19,8 @@
  * ★정직: 데이터 소스가 조회 불가면 "확인불가"로 정직 표기한다(없는 수치 창작 0).
  *   합성(가짜 이벤트/수치 조작)은 Google 활동조작 페널티 → 절대 안 함. 측정·제안만.
  *
- * 메일 발송 조건(노이즈 0 = 사장님 silent-on-success 규칙 준수):
- *   - 손쓸 약점이 1건이라도 있으면 발송(사장님이 검토·판단할 실내용이 있을 때만).
+ * 메일 발송 조건(노이즈 0 = 운영자 silent-on-success 규칙 준수):
+ *   - 손쓸 약점이 1건이라도 있으면 발송(운영자가 검토·판단할 실내용이 있을 때만).
  *   - 모든 소스가 확인불가면 "키/권한 손봐주세요" 셋업 알림 1통(행동 필요).
  *   - 약점 0 + 실패 0 인 깨끗한 날엔 발송 안 함(이상없음/안심 메일 금지).
  *
@@ -208,7 +208,7 @@ function leakTable(list) {
 // 안전 레버 = 검색의도 정렬 · 내부링크 · 합법 포지셔닝. (전부 제안일 뿐, 자동 적용 0)
 const SAFE_LEVERS_HTML = `
   <div style="background:#F5F3FF;border:1px solid #DDD6FE;border-radius:8px;padding:14px;margin:18px 0">
-    <p style="margin:0 0 8px;font-weight:bold;color:#5B21B6">🛠️ 안전 레버 제안 — ★제안일 뿐, 자동 적용 0 (사장님 승인 후 별도 작업)</p>
+    <p style="margin:0 0 8px;font-weight:bold;color:#5B21B6">🛠️ 안전 레버 제안 — ★제안일 뿐, 자동 적용 0 (운영자 승인 후 별도 작업)</p>
     <ul style="margin:0;padding-left:18px;color:#374151;font-size:13px;line-height:1.7">
       <li><b>🎯 클릭 직전(4~15위)</b> — 해당 검색어 의도에 맞춰 그 페이지 본문을 더 채우고, 관련 페이지에서 내부링크를 건다. 순위를 1페이지 상단으로 민다.</li>
       <li><b>✍️ 저CTR(1페이지인데 클릭 적음)</b> — 순위는 그대로 두고 title/description을 더 끌리는 후킹으로 손본다. 클릭만 늘린다.</li>
@@ -224,7 +224,7 @@ function unavailableNote(parts) {
 }
 
 async function send(subject, html) {
-  // 2026-07-12 사장님 지시: 정보성 진단 메일 금지 — 런로그만. 온디맨드 FORCE_EMAIL=1 만 발송.
+  // 2026-07-12 운영자 지시: 정보성 진단 메일 금지 — 런로그만. 온디맨드 FORCE_EMAIL=1 만 발송.
   if (process.env.FORCE_EMAIL !== '1') { console.log('ℹ️ 정보성 진단 — 메일 opt-in 아님, 콘솔만'); return -1; }
   if (!RESEND_API_KEY) { console.log('RESEND_API_KEY 없음 — 메일 skip'); return -1; }
   const r = await fetch('https://api.resend.com/emails', {
@@ -293,7 +293,7 @@ async function main() {
   const html = `<div style="font-family:sans-serif;max-width:800px;margin:0 auto;padding:20px;color:#111">
     <h2 style="color:#7C3AED">[놀쿨] 일일 약점 진단 — 검토·판단용 (${kst()})</h2>
     <p style="color:#374151;font-size:13px;background:#F0FDF4;border:1px solid #BBF7D0;padding:10px;border-radius:8px">
-      ★ <b>읽기 전용</b> · 사이트·콘텐츠·광고주 전화 <b>0 변경</b> · 자동 수정 없음. 아래는 약점 <b>진단과 제안</b>일 뿐이며, 실제 수정은 사장님 승인 후 별도로 진행합니다.</p>
+      ★ <b>읽기 전용</b> · 사이트·콘텐츠·광고주 전화 <b>0 변경</b> · 자동 수정 없음. 아래는 약점 <b>진단과 제안</b>일 뿐이며, 실제 수정은 운영자 승인 후 별도로 진행합니다.</p>
     <p style="color:#6B7280;font-size:12px">🔒 속성 잠금: GA4 ${GA_PROPERTY} · GSC ${pathOf(SITE_PROPERTY) === '/' ? SITE_PROPERTY : SITE_PROPERTY} (NOLCOOL 외 속성 혼입 0)</p>
 
     <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px;margin:12px 0;font-size:13px">
