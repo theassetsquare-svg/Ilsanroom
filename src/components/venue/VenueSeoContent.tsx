@@ -103,7 +103,7 @@ export default function VenueSeoContent({ venue }: { venue: Venue }) {
       {/* ── 양주/룸/부스 정보 ── */}
       {(venue.liquorInfo || venue.roomInfo || venue.boothInfo) && (
         <>
-          <SectionHeader emoji="🍸" label="양주·룸 정보" venueName={v} />
+          <SectionHeader emoji={venue.liquorInfo ? '🍸' : '🚪'} label={venue.liquorInfo ? '양주·룸 정보' : venue.roomInfo ? '룸 정보' : '부스 정보'} venueName={v} />
           {venue.liquorInfo && <p className="text-sm leading-[1.85] text-[#444] mb-3">{venue.liquorInfo}</p>}
           {venue.roomInfo && <p className="text-sm leading-[1.85] text-[#444] mb-3">{venue.roomInfo}</p>}
           {venue.boothInfo && <p className="text-sm leading-[1.85] text-[#444] mb-3">{venue.boothInfo}</p>}

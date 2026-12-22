@@ -27,7 +27,8 @@ const ALL_TABS = ['기본정보', '양주·룸', '리뷰', '이벤트'] as const
 export default function VenueDetailTabs({ venue, faqs, categoryLabel }: VenueDetailTabsProps) {
   const [activeTab, setActiveTab] = useState<string>('기본정보');
   const hasEvent = !!getVenueEvent(venue.slug);
-  const TABS = hasEvent ? ALL_TABS : ALL_TABS.filter(t => t !== '이벤트');
+  // 양주 자료(liquorInfo)가 빈 가게 — 탭은 「룸」으로만 보이고, 룸 자료도 비면 탭을 뺀다
+  const TABS = ALL_TABS.filter(t => (t !== '이벤트' || hasEvent) && (t !== '양주·룸' || venue.liquorInfo || venue.roomInfo));
 
   return (
     <div>
@@ -44,7 +45,7 @@ export default function VenueDetailTabs({ venue, faqs, categoryLabel }: VenueDet
                   : 'border-transparent text-neon-text-muted hover:text-neon-text hover:border-neon-border'
               }`}
             >
-              {tab}
+              {tab === '양주·룸' && !venue.liquorInfo ? '룸' : tab}
             </button>
           ))}
         </div>
@@ -137,17 +138,17 @@ export default function VenueDetailTabs({ venue, faqs, categoryLabel }: VenueDet
             <h2 className="mb-4 text-xl font-bold text-neon-text">{venue.nameKo} 서비스 안내</h2>
 
             {/* 업종별 핵심 정보 카드 */}
-            <div className={`grid gap-4 ${venue.category === 'night' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-              {/* 양주 — 모든 업종 */}
-              <div className="rounded-2xl border border-neon-border bg-neon-surface p-5">
+            <div className={`grid gap-4 ${venue.category === 'night' && venue.liquorInfo ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+              {/* 양주 — 자료가 있는 가게만 */}
+              {venue.liquorInfo && <div className="rounded-2xl border border-neon-border bg-neon-surface p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xl">🥃</span>
                   <h3 className="font-bold text-neon-text">{venue.category === 'lounge' ? '양주·칵테일' : '양주'}</h3>
                 </div>
                 <p className="text-sm text-neon-text-muted leading-relaxed">
-                  {venue.liquorInfo || '매장에 직접 문의해주세요'}
+                  {venue.liquorInfo}
                 </p>
-              </div>
+              </div>}
 
               {/* 부스 — 나이트만 */}
               {venue.category === 'night' && (
