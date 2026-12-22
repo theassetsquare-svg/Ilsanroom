@@ -1,0 +1,19 @@
+{
+ "_설명": "scripts/title-f-rules-audit.mjs 가 실패로 거는 쪽(고친 묶음). 묶음을 올릴 때마다 보탠다.",
+ "paths": [
+  "/nights/busanyeonsandongmulnight/",
+  "/nights/busanmulnight/",
+  "/region/부산/nights/",
+  "/region/부산 연산동/nights/",
+  "/magazine/busan-night-guide/",
+  "/magazine/busan-nightlife-roundup/",
+  "/nights/dapsimnimiraclenight/",
+  "/new/nights/",
+  "/new/clubs/",
+  "/new/hoppa/",
+  "/new/rooms/",
+  "/new/yojeong/",
+  "/nights/",
+  "/"
+ ]
+}
