@@ -58,7 +58,7 @@ export default function TrendingTodayWidget() {
                 to={v.path}
                 className="flex items-center gap-2 rounded-lg px-2 py-1.5 active:bg-orange-50 transition"
               >
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-bold ${i < 3 ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-600'}`}>
+                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-bold ${i < 3 ? 'bg-orange-700 text-white' : 'bg-gray-100 text-gray-600'}`}>
                   {i + 1}
                 </span>
                 <span className="flex-1 min-w-0 text-[13px] text-[#111] truncate font-medium">{v.title}</span>

@@ -136,7 +136,7 @@ export default function InfiniteRecommendLoop({ venues, popularVenues }: { venue
         ) : (
           <div className="space-y-2">
             <p className="text-sm font-bold text-[#111]">전국 {venues.length}곳 다 봤어!</p>
-            <Link to="/community" className="inline-block rounded-full bg-[#8B5CF6] px-5 py-2 text-sm font-bold text-white active:scale-95 transition">커뮤니티 가기 →</Link>
+            <Link to="/community" className="inline-block rounded-full bg-[#7C3AED] px-5 py-2 text-sm font-bold text-white active:scale-95 transition">커뮤니티 가기 →</Link>
           </div>
         )}
       </div>

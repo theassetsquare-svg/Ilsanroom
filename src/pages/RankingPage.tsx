@@ -275,7 +275,7 @@ function VoteSection() {
             <Link
               to="/login"
               className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition active:scale-[0.97]"
-              style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+              style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
             >
               로그인하고 투표하기
             </Link>
@@ -469,7 +469,7 @@ export default function RankingPage() {
             {categories.map(c => (
               <button key={c.key} onClick={() => setCategory(c.key)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all whitespace-nowrap ${
-                  category === c.key ? 'bg-[#8B5CF6] text-white shadow-md' : 'bg-gray-100 text-[#555] hover:bg-gray-200'
+                  category === c.key ? 'bg-[#7C3AED] text-white shadow-md' : 'bg-gray-100 text-[#555] hover:bg-gray-200'
                 }`} style={{ minHeight: 40 }}>
                 {c.emoji} {c.label}
               </button>

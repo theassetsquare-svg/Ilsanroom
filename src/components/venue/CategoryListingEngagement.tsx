@@ -164,7 +164,7 @@ export function TopPicksMini({ venues, hrefPattern, accentColor }: TopPicksProps
       <div className="grid gap-3 sm:grid-cols-3">
         {top3.map((v, i) => (
           <Link key={v.id} to={buildHref(hrefPattern, v)} className="flex items-center gap-3 rounded-xl bg-white p-3 hover:shadow-md transition-shadow">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#8B5CF6] text-white text-sm font-bold flex-shrink-0">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7C3AED] text-white text-sm font-bold flex-shrink-0">
               {i + 1}
             </span>
             <div className="min-w-0">

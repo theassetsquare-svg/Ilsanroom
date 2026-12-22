@@ -341,7 +341,7 @@ export default function StatsPage() {
                 ) : stats.topUsers.map((u, i) => (
                   <div key={u.nickname || i} className="flex items-center gap-3 px-4 py-3">
                     <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                      i < 3 ? 'bg-amber-500 text-white' : 'bg-gray-200 text-gray-700'
+                      i < 3 ? 'bg-amber-700 text-white' : 'bg-gray-200 text-gray-700'
                     }`}>{i + 1}</span>
                     <div className="flex-1 min-w-0">
                       <div className="truncate text-sm font-medium text-gray-900">{u.nickname || '(닉네임 없음)'}</div>

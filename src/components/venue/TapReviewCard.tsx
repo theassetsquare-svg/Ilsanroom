@@ -137,7 +137,7 @@ export default function TapReviewCard({ venue, onSubmitted }: { venue: Venue; on
             onClick={() => setStep('confirm')}
             disabled={!ready}
             className="mt-5 w-full rounded-xl py-3 text-sm font-bold text-white transition active:scale-[0.98] disabled:opacity-30"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+            style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
           >
             {ready ? '이대로 확인하기 →' : '별점 + 분위기 + 느낌을 골라주세요'}
           </button>
@@ -155,7 +155,7 @@ export default function TapReviewCard({ venue, onSubmitted }: { venue: Venue; on
           {err && <p className="mt-2 text-xs" style={{ color: '#EF4444' }}>{err}</p>}
           <div className="mt-3 flex gap-2">
             <button onClick={() => setStep('pick')} className="flex-1 rounded-xl border border-gray-200 py-3 text-sm font-bold" style={{ color: '#555', minHeight: 48 }}>다시 고르기</button>
-            <button onClick={submit} disabled={submitting} className="flex-1 rounded-xl py-3 text-sm font-bold text-white transition active:scale-[0.98] disabled:opacity-40" style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}>
+            <button onClick={submit} disabled={submitting} className="flex-1 rounded-xl py-3 text-sm font-bold text-white transition active:scale-[0.98] disabled:opacity-40" style={{ backgroundColor: '#7C3AED', minHeight: 48 }}>
               {submitting ? '올리는 중...' : '내 후기로 등록'}
             </button>
           </div>

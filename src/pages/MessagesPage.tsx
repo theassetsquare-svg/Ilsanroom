@@ -111,7 +111,7 @@ function ConversationView({
               <div
                 className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   isMine
-                    ? 'bg-[#8B5CF6] text-white rounded-br-md'
+                    ? 'bg-[#7C3AED] text-white rounded-br-md'
                     : 'bg-white text-gray-900 border border-gray-200 rounded-bl-md'
                 }`}
               >
@@ -141,7 +141,7 @@ function ConversationView({
         <button
           onClick={handleSend}
           disabled={!text.trim() || sending}
-          className="rounded-full bg-[#8B5CF6] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-40 hover:bg-[#7C3AED] transition-colors"
+          className="rounded-full bg-[#7C3AED] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-40 hover:bg-[#6D28D9] transition-colors"
         >
           전송
         </button>
@@ -251,7 +251,7 @@ export default function MessagesPage() {
         <p className="text-sm text-gray-500 mb-6">쪽지를 보내고 받으려면 로그인해주세요.</p>
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-6 py-3 text-sm font-bold text-white hover:bg-[#7C3AED] transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-[#7C3AED] px-6 py-3 text-sm font-bold text-white hover:bg-[#6D28D9] transition-colors"
         >
           로그인하기
         </Link>
@@ -294,7 +294,7 @@ export default function MessagesPage() {
           >
             {t === 'received' ? '받은 쪽지' : '보낸 쪽지'}
             {t === 'received' && unreadCount > 0 && (
-              <span className="ml-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">
+              <span className="ml-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}

@@ -58,7 +58,7 @@ export default function HotWidget() {
             className="group flex items-center gap-3 rounded-2xl border border-neon-border bg-neon-surface/50 px-4 py-4 transition-all hover:border-neon-primary/40 card-hover"
             style={{ minHeight: '80px' }}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#8B5CF6] text-sm font-bold text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-sm font-bold text-white">
               {i + 1}
             </span>
             <div className="min-w-0 flex-1">

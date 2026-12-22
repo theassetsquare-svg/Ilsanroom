@@ -53,7 +53,7 @@ export default function FoundingMemberReward({ show, onClose }: { show: boolean;
         <button
           onClick={onClose}
           className="mt-5 w-full rounded-xl py-3 text-sm font-bold text-white transition active:scale-[0.98]"
-          style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+          style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
         >
           확인
         </button>

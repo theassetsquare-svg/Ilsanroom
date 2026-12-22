@@ -220,7 +220,7 @@ export default function ReviewsPage() {
           </button>
           <div className="ml-auto">
             <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold transition"
-              style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 44 }}>
+              style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 44 }}>
               후기 남기기
             </button>
           </div>
@@ -272,7 +272,7 @@ export default function ReviewsPage() {
             <p className="text-base font-bold" style={{ color: '#111' }}>아직 후기가 없어요</p>
             <p className="mt-2 text-sm" style={{ color: '#888' }}>직접 가본 곳, 솔직하게 첫 후기를 남겨주세요. 다음 사람에게 큰 도움이 돼요.</p>
             <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap mt-5 rounded-xl px-6 py-3 text-sm font-bold transition"
-              style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 44 }}>첫 후기 남기기</button>
+              style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 44 }}>첫 후기 남기기</button>
           </div>
         )}
 
@@ -343,7 +343,7 @@ export default function ReviewsPage() {
             <div className="fixed bottom-14 md:bottom-0 left-0 right-0 px-4 py-4 border-t z-40" style={{ backgroundColor: '#FFFFFF', borderColor: '#E5E7EB' }}>
               <button onClick={handleSubmit} disabled={submitting || !writeTitle.trim() || !writeContent.trim()}
                 className="w-full rounded-xl py-4 text-base font-bold transition active:scale-[0.98] disabled:opacity-30"
-                style={{ backgroundColor: '#8B5CF6', color: '#FFFFFF', minHeight: 56 }}>
+                style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 56 }}>
                 {submitting ? "등록 중..." : "후기 저장"}
               </button>
             </div>

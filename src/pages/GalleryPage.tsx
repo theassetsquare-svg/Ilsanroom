@@ -282,7 +282,7 @@ export default function GalleryPage() {
                   </svg>
                 )}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#8B5CF6] text-white text-xs font-bold border-2 border-white">+</span>
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#7C3AED] text-white text-xs font-bold border-2 border-white">+</span>
             </div>
             <span className="text-[10px] text-[#555]">내 클립</span>
           </button>
@@ -335,7 +335,7 @@ export default function GalleryPage() {
             <button
               onClick={() => requireLogin() && setShowUpload(true)}
               className="rounded-xl px-6 py-3 text-sm font-bold text-white"
-              style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+              style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
             >
               클립 올리기
             </button>
@@ -509,7 +509,7 @@ export default function GalleryPage() {
         {!showUpload && (
           <button
             onClick={() => requireLogin() && setShowUpload(true)}
-            className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#8B5CF6] text-white shadow-xl shadow-purple-300/40 active:scale-90 transition"
+            className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#7C3AED] text-white shadow-xl shadow-purple-300/40 active:scale-90 transition"
             aria-label="클립 올리기"
           >
             <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -778,7 +778,7 @@ function UploadModal({ onClose, onPosted }: { onClose: () => void; onPosted: () 
           <button
             onClick={() => cameraRef.current?.click()}
             className="w-full max-w-xs flex items-center justify-center gap-3 rounded-xl py-4 text-base font-bold text-white mb-3 active:scale-[0.98] transition"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 52 }}
+            style={{ backgroundColor: '#7C3AED', minHeight: 52 }}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -923,7 +923,7 @@ function UploadModal({ onClose, onPosted }: { onClose: () => void; onPosted: () 
             onClick={handlePost}
             disabled={uploading || compressing || !file}
             className="w-full rounded-xl text-base font-bold text-white disabled:opacity-40 active:scale-[0.98] transition"
-            style={{ backgroundColor: '#8B5CF6', minHeight: 52 }}
+            style={{ backgroundColor: '#7C3AED', minHeight: 52 }}
           >
             {compressing ? '사진 처리 중...' : uploading ? '게시 중...' : '공유하기'}
           </button>

@@ -79,11 +79,11 @@ export default function Footer() {
           id="owner-inquiry"
           className="mb-10 rounded-2xl px-6 py-7 text-center"
           style={{
-            background: 'linear-gradient(135deg, #7C3AED 0%, #8B5CF6 40%, #A78BFA 100%)',
+            background: 'linear-gradient(135deg, #5B21B6 0%, #6D28D9 50%, #7C3AED 100%)',
             boxShadow: '0 4px 24px rgba(139, 92, 246, 0.2)',
           }}
         >
-          <p className="text-xs font-medium tracking-wider uppercase mb-2" style={{ color: 'rgba(255,255,255,0.7)' }}>
+          <p className="text-xs font-medium tracking-wider uppercase mb-2" style={{ color: 'rgba(255,255,255,0.9)' }}>
             BUSINESS INQUIRY
           </p>
           <p className="text-lg font-bold text-white mb-1">

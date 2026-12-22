@@ -66,7 +66,7 @@ export default function TopSearchBar() {
           placeholder="가게이름 · 지역 · 업종" aria-label="검색어" autoComplete="off" inputMode="search"
           className="flex-1 min-w-0 rounded-xl border-2 border-white/80 bg-white px-4 py-3 text-[16px] text-[#111] outline-none focus:border-pink-400"
         />
-        <button type="submit" className="rounded-xl bg-pink-500 px-4 py-3 text-[15px] font-bold text-white active:bg-pink-600">검색</button>
+        <button type="submit" className="rounded-xl bg-pink-700 px-4 py-3 text-[15px] font-bold text-white active:bg-pink-800">검색</button>
       </form>
       {open && sugg.length > 0 && (
         <ul role="listbox" aria-label="자동완성" className="mt-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg" data-nc-suggest>

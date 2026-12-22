@@ -22,15 +22,15 @@ export default function OnboardingPage() {
         <h2 className="text-base font-bold mb-3" style={{ color: '#111' }}>입점 절차</h2>
         <div className="space-y-3 text-base" style={{ color: '#555', lineHeight: 1.7 }}>
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#8B5CF6' }}>1</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#7C3AED' }}>1</span>
             <span>카카오톡 besta12로 문의</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#8B5CF6' }}>2</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#7C3AED' }}>2</span>
             <span>가게 정보 전달 (상호명, 주소, 연락처, 사진)</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#8B5CF6' }}>3</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: '#7C3AED' }}>3</span>
             <span>검토 후 등록 완료 안내</span>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function OnboardingPage() {
 
       <p className="text-xs text-center mb-6" style={{ color: '#767676' }}>카드 결제 서비스는 준비 중입니다.</p>
 
-      <Link to="/" className="block w-full rounded-xl py-3 text-center text-sm font-bold text-white" style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}>
+      <Link to="/" className="block w-full rounded-xl py-3 text-center text-sm font-bold text-white" style={{ backgroundColor: '#7C3AED', minHeight: 48 }}>
         홈으로 돌아가기
       </Link>
     </div>

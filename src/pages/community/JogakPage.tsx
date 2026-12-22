@@ -10,6 +10,7 @@ import { useFilteredPosts } from '@/hooks/useFilteredPosts';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 // ↑ useDocumentMeta 페이지: 임시저장 (영역 L-9)
 import { fetchPosts, createPost, fetchComments, createComment, deletePost, type Post } from '@/lib/community-api';
+import { jogakMeetAt, jogakIsPast } from '@/lib/jogak-time';
 import { PostListSkeleton } from '@/components/ui/Skeleton';
 
 /* ══════════════════════════════════════════════
@@ -113,12 +114,13 @@ function parseJogakPost(post: Post): JogakPost {
 
 /* getRegionGroup removed — 지역은 조각글 카드 안에서만 표시 */
 
-function getTimeUntil(meetDate?: string, meetTime?: string): string | null {
+function getTimeUntil(meetDate?: string, meetTime?: string, createdAt?: string): string | null {
+  // [12-22] 글의 날짜가 「오늘」 「7월 1일」처럼 제각각이라 그대로 읽으면 「NaN분 후」가 나왔다 → jogakMeetAt 으로 읽고, 못 읽으면 남은 시간을 그리지 않는다
   if (!meetDate) return null;
-  const now = new Date();
-  const target = new Date(`${meetDate}T${meetTime || '22:00'}:00`);
-  const diff = target.getTime() - now.getTime();
-  if (diff < 0) return '마감';
+  if (jogakIsPast(meetDate, meetTime, createdAt)) return '마감';
+  const target = jogakMeetAt(meetDate, meetTime, createdAt);
+  if (!target) return null;
+  const diff = target.getTime() - Date.now();
   const hours = Math.floor(diff / (1000 * 60 * 60));
   const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
   if (hours > 24) return `${Math.floor(hours / 24)}일 후`;
@@ -305,8 +307,8 @@ export default function JogakPage() {
   }
   if (sortBy === 'soon') {
     filtered = [...filtered].sort((a, b) => {
-      const tA = a.meetDate ? new Date(`${a.meetDate}T${a.meetTime || '22:00'}`).getTime() : Infinity;
-      const tB = b.meetDate ? new Date(`${b.meetDate}T${b.meetTime || '22:00'}`).getTime() : Infinity;
+      const tA = jogakMeetAt(a.meetDate, a.meetTime, a.date)?.getTime() ?? Infinity;
+      const tB = jogakMeetAt(b.meetDate, b.meetTime, b.date)?.getTime() ?? Infinity;
       return tA - tB;
     });
   }
@@ -326,7 +328,7 @@ export default function JogakPage() {
 
   // 마감 임박 조각 (24시간 이내)
   const urgentPosts = filtered.filter(p => {
-    const tu = getTimeUntil(p.meetDate, p.meetTime);
+    const tu = getTimeUntil(p.meetDate, p.meetTime, p.date);
     return tu && tu !== '마감' && !tu.includes('일');
   }).slice(0, 5);
 
@@ -353,7 +355,7 @@ export default function JogakPage() {
             </div>
           ) : (
             <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold text-white transition active:scale-[0.97]"
-              style={{ backgroundColor: '#8B5CF6', minHeight: 44 }}>
+              style={{ backgroundColor: '#7C3AED', minHeight: 44 }}>
               + 조각 올리기
             </button>
           )}
@@ -431,7 +433,7 @@ export default function JogakPage() {
           </div>
           <div className="space-y-2">
             {urgentPosts.map((p) => {
-              const tu = getTimeUntil(p.meetDate, p.meetTime);
+              const tu = getTimeUntil(p.meetDate, p.meetTime, p.date);
               return (
                 <div key={p.id} onClick={() => handlePostClick(p.id)}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 cursor-pointer transition hover:bg-white"
@@ -441,7 +443,7 @@ export default function JogakPage() {
                     {tu}
                   </span>
                   {p.region && <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-white"
-                    style={{ backgroundColor: '#8B5CF6' }}>{p.region}</span>}
+                    style={{ backgroundColor: '#7C3AED' }}>{p.region}</span>}
                   <span className="text-sm font-bold truncate flex-1" style={{ color: '#111' }}>{p.title}</span>
                   {p.maxPeople && (
                     <span className="shrink-0 text-xs font-bold" style={{ color: '#D97706' }}>
@@ -516,13 +518,13 @@ export default function JogakPage() {
           </p>
           {(activeCategory !== 'partner' || isOwner) && (
             <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap rounded-xl px-6 py-3 text-sm font-bold text-white transition active:scale-[0.97]"
-              style={{ backgroundColor: '#8B5CF6', minHeight: 44 }}>조각 올리기</button>
+              style={{ backgroundColor: '#7C3AED', minHeight: 44 }}>조각 올리기</button>
           )}
         </div>
       ) : (
         <div className="space-y-3">
           {filtered.map((post) => {
-            const timeUntil = getTimeUntil(post.meetDate, post.meetTime);
+            const timeUntil = getTimeUntil(post.meetDate, post.meetTime, post.date);
             const isUrgent = timeUntil && !timeUntil.includes('일') && timeUntil !== '마감';
             const isClosed = timeUntil === '마감';
             const fillRate = post.maxPeople ? ((post.currentPeople || 1) / post.maxPeople) * 100 : 0;
@@ -549,7 +551,7 @@ export default function JogakPage() {
                 {/* 카드 헤더 — 말머리 */}
                 <div className="flex items-center gap-2 px-4 pt-2.5 pb-1 flex-wrap">
                   {post.region && <span className="rounded px-2 py-0.5 text-[11px] font-bold"
-                    style={{ backgroundColor: '#8B5CF6', color: '#FFF' }}>{post.region}</span>}
+                    style={{ backgroundColor: '#7C3AED', color: '#FFF' }}>{post.region}</span>}
                   {post.jogakType && <span className="rounded px-2 py-0.5 text-[11px] font-bold"
                     style={{ backgroundColor: post.jogakType === '헌팅' ? '#F59E0B' : '#10B981', color: '#FFF' }}>{post.jogakType}</span>}
                   {post.isPartner && <span className="rounded px-2 py-0.5 text-[11px] font-bold"
@@ -627,7 +629,7 @@ export default function JogakPage() {
                     {!isClosed && user && (
                       <div className="flex gap-2 mb-3">
                         <button className="flex-1 rounded-lg py-2.5 text-sm font-bold text-white transition active:scale-[0.98]"
-                          style={{ backgroundColor: '#8B5CF6' }}
+                          style={{ backgroundColor: '#7C3AED' }}
                           onClick={() => { setCommentText('참여 신청합니다!'); }}>
                           참여 신청하기
                         </button>
@@ -681,7 +683,7 @@ export default function JogakPage() {
                                         style={{ borderColor: '#D1D5DB', color: '#111', minHeight: 40 }} autoFocus />
                                       <button onClick={handleReplySubmit} disabled={!replyText.trim()}
                                         className="rounded-lg px-3 py-2 text-sm font-bold text-white disabled:opacity-40"
-                                        style={{ backgroundColor: '#8B5CF6', minHeight: 40 }}>등록</button>
+                                        style={{ backgroundColor: '#7C3AED', minHeight: 40 }}>등록</button>
                                     </div>
                                   )}
                                 </div>
@@ -886,7 +888,7 @@ export default function JogakPage() {
               disabled={submitting || !f.title.trim() || !f.region || !f.date || !f.time || !f.venue.trim()
                 || (f.jogakCategory === 'partner' && !f.mdName.trim())}
               className="w-full rounded-xl py-4 text-base font-bold transition active:scale-[0.98] disabled:opacity-30"
-              style={{ backgroundColor: '#8B5CF6', color: '#FFF', minHeight: 56 }}>
+              style={{ backgroundColor: '#7C3AED', color: '#FFF', minHeight: 56 }}>
               {submitting ? '등록 중...' : '조각 모집글 올리기'}
             </button>
           </div>

@@ -100,7 +100,7 @@ export default function ReportButton({ targetId, targetType, className = '' }: R
               <button
                 onClick={handleSubmit}
                 disabled={!reason}
-                className="flex-1 rounded-lg bg-red-600 py-2.5 text-sm font-medium text-white transition hover:bg-red-500 disabled:opacity-50"
+                className="flex-1 rounded-lg bg-red-600 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 disabled:opacity-50"
               >
                 신고하기
               </button>

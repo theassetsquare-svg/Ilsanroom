@@ -73,7 +73,7 @@ export default function MagazineDetailPage() {
 
           {/* 메타 */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: '#8B5CF6', color: 'white' }}>{article.tag}</span>
+            <span className="rounded-full px-3 py-1 text-xs font-bold" style={{ backgroundColor: '#7C3AED', color: 'white' }}>{article.tag}</span>
             <span className="text-xs" style={{ color: '#999' }}>{article.date}</span>
             <ReadTimeEstimate charCount={contentLength} />
             <PageLiveCounter pageName="이 글 읽는 중" baseCount={18} />

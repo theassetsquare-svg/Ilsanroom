@@ -152,7 +152,7 @@ export default function MobileBottomNav() {
               >
                 {tab.icon(isActive)}
                 <span className={`text-[10px] leading-tight ${isActive ? 'font-bold' : 'font-medium'}`}>{tab.label}</span>
-                <span className="absolute top-0 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white">
+                <span className="absolute top-0 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white">
                   {newPostCount > 9 ? '9+' : newPostCount}
                 </span>
               </button>

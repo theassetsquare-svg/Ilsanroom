@@ -178,7 +178,7 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 rounded-lg bg-[#8B5CF6] px-4 py-2 text-sm font-bold text-white hover:bg-[#7C3AED] disabled:opacity-50"
+                className="flex-1 rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-bold text-white hover:bg-[#6D28D9] disabled:opacity-50"
                 style={{ minHeight: 44 }}
               >{busy ? '제출 중…' : '신고하기'}</button>
             </div>

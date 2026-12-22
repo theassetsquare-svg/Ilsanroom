@@ -261,7 +261,7 @@ export default function AdminPage() {
                 type="submit"
                 disabled={!pinInput.trim()}
                 className="w-full rounded-xl px-6 py-3 text-sm font-bold text-white disabled:opacity-40"
-                style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+                style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
               >
                 확인
               </button>
@@ -277,7 +277,7 @@ export default function AdminPage() {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <p className="text-lg font-bold mb-4" style={{ color: '#111' }}>로그인이 필요합니다</p>
-        <Link to="/login" className="inline-block rounded-xl px-6 py-3 text-sm font-bold text-white" style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}>로그인</Link>
+        <Link to="/login" className="inline-block rounded-xl px-6 py-3 text-sm font-bold text-white" style={{ backgroundColor: '#7C3AED', minHeight: 48 }}>로그인</Link>
       </div>
     );
   }
@@ -286,7 +286,7 @@ export default function AdminPage() {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <p className="text-lg font-bold mb-2" style={{ color: '#111' }}>접근 권한이 없습니다</p>
-        <Link to="/" className="inline-block rounded-xl px-6 py-3 text-sm font-bold text-white" style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}>홈으로</Link>
+        <Link to="/" className="inline-block rounded-xl px-6 py-3 text-sm font-bold text-white" style={{ backgroundColor: '#7C3AED', minHeight: 48 }}>홈으로</Link>
       </div>
     );
   }
@@ -479,7 +479,7 @@ export default function AdminPage() {
                     <button
                       onClick={() => handleDeletePost(post.id)}
                       disabled={deleting === post.id}
-                      className="rounded-md bg-red-500 px-2.5 py-1 text-xs font-medium text-white hover:bg-red-600 disabled:opacity-50"
+                      className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
                     >
                       {deleting === post.id ? '...' : '삭제'}
                     </button>
@@ -705,7 +705,7 @@ export default function AdminPage() {
               onClick={handleAddFilterWord}
               disabled={!newFilterWord.trim()}
               className="rounded-xl px-5 py-3 text-sm font-bold text-white disabled:opacity-40"
-              style={{ backgroundColor: '#8B5CF6', minHeight: 48 }}
+              style={{ backgroundColor: '#7C3AED', minHeight: 48 }}
             >
               추가
             </button>
@@ -815,7 +815,7 @@ export default function AdminPage() {
                 <div key={cat} className="flex items-center justify-between py-1.5 text-sm">
                   <span style={{ color: '#555' }}>{label}</span>
                   <div className="flex items-center gap-2">
-                    <div className="h-2 rounded-full" style={{ width: Math.max(20, count * 3), backgroundColor: '#8B5CF6', opacity: 0.3 }} />
+                    <div className="h-2 rounded-full" style={{ width: Math.max(20, count * 3), backgroundColor: '#7C3AED', opacity: 0.3 }} />
                     <span className="font-bold text-xs" style={{ color: '#111', minWidth: 30, textAlign: 'right' }}>{count}개</span>
                   </div>
                 </div>

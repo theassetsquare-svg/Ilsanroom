@@ -139,7 +139,7 @@ export default function ComparePage() {
                 onClick={() => toggleSelect(v.id)}
                 className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                   selected.includes(v.id)
-                    ? 'bg-[#8B5CF6] text-white shadow-md'
+                    ? 'bg-[#7C3AED] text-white shadow-md'
                     : 'border border-gray-200 bg-white text-[#555] hover:border-[#8B5CF6]/30'
                 }`}
                 style={{ minHeight: 44 }}
@@ -188,7 +188,7 @@ export default function ComparePage() {
 
                   <button
                     onClick={() => vote(v.id)}
-                    className="mt-6 w-full rounded-xl border-2 border-[#8B5CF6]/30 py-2.5 text-sm font-bold text-[#8B5CF6] transition-all hover:bg-[#8B5CF6] hover:text-white active:scale-95"
+                    className="mt-6 w-full rounded-xl border-2 border-[#8B5CF6]/30 py-2.5 text-sm font-bold text-[#8B5CF6] transition-all hover:bg-[#7C3AED] hover:text-white active:scale-95"
                     style={{ minHeight: 44 }}
                   >
                     여기가 더 낫다 {votes[v.id] ? `(${votes[v.id]}표)` : ''}
