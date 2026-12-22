@@ -40,7 +40,11 @@ const check = (p) => {
   if (n > 30) f.push(`F2 30자 넘음(${n})`);
   if (/(^|[^0-9])[12]곳/.test(t)) f.push('F5 1곳·2곳');
   const k = sq(tailOf(t)); if (k && tails.get(k) > 1) f.push(`F6 같은 꼬리 ${tails.get(k)}쪽`);
-  if (p.desc && sq(p.desc).slice(0, 8) === sq(t).slice(0, 8)) f.push('F7 설명이 제목 되풀이');
+  // [2차 묶음] 가게 쪽은 제목도 설명도 「가게이름 — 」로 시작한다(저장소 규칙: 설명 = 가게이름 + 후킹) → 그 머리가 같으면 뒤쪽끼리 견준다
+  const hd = (s) => { const i = s.indexOf(' — '); return i > 0 ? [s.slice(0, i), s.slice(i + 3)] : [null, s]; };
+  const [th, tr] = hd(t); const [dh, dr] = hd(p.desc || '');
+  const sameHead = th && dh && th === dh;
+  if (p.desc && (sameHead ? sq(dr).slice(0, 8) === sq(tr).slice(0, 8) : sq(p.desc).slice(0, 8) === sq(t).slice(0, 8))) f.push('F7 설명이 제목 되풀이');
   return f;
 };
 let bad = 0, strictBad = 0; const count = {};
