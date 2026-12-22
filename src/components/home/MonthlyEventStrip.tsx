@@ -46,7 +46,7 @@ export default function MonthlyEventStrip() {
       <p className="mt-0.5 text-[15px] leading-[1.6] text-white/90">
         {vouchers > 1 ? `지난달 1등이 없어서 ${vouchers - 1}장이 넘어왔어요 · 가게는 1등이 골라요` : '가게는 1등이 직접 골라요'}
       </p>
-      <p className="text-[15px] leading-[1.6] text-white/90">1등이 없으면 댓글 1개만 써도 양주 추첨 🍾</p>
+      <p className="text-[15px] leading-[1.6] text-white/90">1등이 없으면 댓글 1개만 써도 추첨 🎁</p>
       <button
         type="button"
         onClick={go}

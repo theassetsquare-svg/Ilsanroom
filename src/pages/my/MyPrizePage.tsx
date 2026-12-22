@@ -132,7 +132,7 @@ function VoucherCard({ v, offset, onChanged }: { v: Voucher; offset: number; onC
 }
 
 export default function MyPrizePage() {
-  useDocumentMeta('내 당첨권 — 놀쿨왕 · 양주 당첨권', '놀쿨왕 룸 이용권과 양주 당첨권을 휴대폰 화면으로 보여 주는 곳입니다. 로그인한 당첨자 본인만 볼 수 있습니다.');
+  useDocumentMeta('내 당첨권 — 놀쿨왕 · 추첨 당첨권', '놀쿨왕 룸 이용권과 추첨 당첨권을 휴대폰 화면으로 보여 주는 곳입니다. 로그인한 당첨자 본인만 볼 수 있습니다.');
   const { user, loading } = useAuth();
   const [list, setList] = useState<Voucher[] | null>(null);
   const [offset, setOffset] = useState(0);
