@@ -36,7 +36,6 @@ const ROWS = [
   { slug: 'seongnamshampoonight', shop: '성남샴푸나이트', cat: 'night', region: 'seongnam', regionKo: '성남' },
   { slug: 'suwonchancenight', shop: '수원찬스돔나이트', cat: 'night', region: 'suwon', regionKo: '수원' },
   { slug: 'daejeonsevennight', shop: '대전세븐나이트', cat: 'night', region: 'daejeon', regionKo: '대전' },
-  { slug: 'daejeononenight', shop: '대전원나이트', cat: 'night', region: 'daejeon', regionKo: '대전' },
   { slug: 'busanmulnight', shop: '부산물나이트', cat: 'night', region: 'busan', regionKo: '부산' },
 ];
 

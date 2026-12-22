@@ -14,39 +14,39 @@ export type VenueTop4 = {
 export const VENUES_TOP4_BASIS = 'popularity';
 export const VENUES_TOP4: VenueTop4[] = [
   {
+    "id": "v-030",
+    "slug": "bundangpongpongnight",
+    "nameKo": "분당퐁퐁나이트",
+    "regionKo": "분당",
+    "region": "bundang",
+    "category": "night",
+    "rating": 0
+  },
+  {
+    "id": "v-053",
+    "slug": "busanmulnight",
+    "nameKo": "부산물나이트",
+    "regionKo": "부산",
+    "region": "busan",
+    "category": "night",
+    "rating": 0
+  },
+  {
+    "id": "v-052",
+    "slug": "busanasiadnight",
+    "nameKo": "부산아시아드나이트",
+    "regionKo": "부산",
+    "region": "busan",
+    "category": "night",
+    "rating": 0
+  },
+  {
     "id": "v-040",
     "slug": "daejeononenight",
     "nameKo": "대전원나이트",
     "regionKo": "대전",
     "region": "daejeon",
     "category": "night",
-    "rating": 0
-  },
-  {
-    "id": "v-136",
-    "slug": "gangseo-hobak",
-    "nameKo": "강서호박나이트",
-    "regionKo": "강서",
-    "region": "gangseo",
-    "category": "night",
-    "rating": 0
-  },
-  {
-    "id": "v-003",
-    "slug": "ilsanmyeongwolgwanyojeong",
-    "nameKo": "일산명월관요정",
-    "regionKo": "일산",
-    "region": "ilsan",
-    "category": "yojeong",
-    "rating": 0
-  },
-  {
-    "id": "v-001",
-    "slug": "ilsanroom",
-    "nameKo": "일산룸",
-    "regionKo": "일산",
-    "region": "ilsan",
-    "category": "room",
     "rating": 0
   }
 ];

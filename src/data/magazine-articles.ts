@@ -329,9 +329,7 @@ export const articles: MagazineArticle[] = [
 <p>홀 중앙 원형 스테이지를 밴드가 돌며 연주하는 극장식 배치라, 요청곡 카드를 테이블에 적어 내면 10분 안에 소화해주는 재미가 각별하다. 유성 호텔 밀집 지역에서 도보 8분이라 운전 걱정 없이 걸어올 수 있고, 봉명동 골목 24시 칼국수집으로 새벽 마무리가 편하다. 토요일 밤 11시 부킹 타임 조명 전환 30분이 하루 중 가장 뜨거운 순간이다.</p>
 
 <h2>대전 밤, 동선부터 정하면 쉽다</h2>
-<p>정리하면 격식 갖출 자리는 오류동 <a href="/nights/daejeonhangukgwannight/">대전한국관나이트</a>, 화려한 테마존은 유천동 <a href="/nights/daejeonsevennight/">대전세븐나이트</a>, 또래끼리 편한 아담홀은 용전동 <a href="/nights/daejeononenight/">대전원나이트</a>, 유성 온천 동선이면 <a href="/nights/daejeonbongmyeongnight/">대전봉명나이트</a>다. 중구 두 갈래는 원도심 안에 모여 있어 묶어 돌기 좋고, 유성 쪽은 숙소 잡았을 때 답이다. 가기 전에 각 페이지에서 라이브 편성 보고 출발하면 헛걸음 없다. 대전 출장 밤은 이 넷이면 거의 다 커버된다.</p>
-
-<p class="ssr-adlabel"><strong>예약담당</strong> · 대전원나이트 · 홍길동 · <a href="tel:01032421504">010-3242-1504</a></p>`,
+<p>정리하면 격식 갖출 자리는 오류동 <a href="/nights/daejeonhangukgwannight/">대전한국관나이트</a>, 화려한 테마존은 유천동 <a href="/nights/daejeonsevennight/">대전세븐나이트</a>, 또래끼리 편한 아담홀은 용전동 <a href="/nights/daejeononenight/">대전원나이트</a>, 유성 온천 동선이면 <a href="/nights/daejeonbongmyeongnight/">대전봉명나이트</a>다. 중구 두 갈래는 원도심 안에 모여 있어 묶어 돌기 좋고, 유성 쪽은 숙소 잡았을 때 답이다. 가기 전에 각 페이지에서 라이브 편성 보고 출발하면 헛걸음 없다. 대전 출장 밤은 이 넷이면 거의 다 커버된다.</p>`,
   },
   {
     id: 'incheon-bucheon-night-guide',
