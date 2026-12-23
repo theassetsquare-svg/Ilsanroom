@@ -4562,5 +4562,23 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-seoul-east-hoppa-guide-5",
    "alt": "파랑 조명 라운지 유리문 앞에서 안내하는 차콜 정장 한국 남자 그림"
   }
+ ],
+ "/magazine/suwon-hoppa-guide/": [
+  {
+   "file": "nolcool-magazine-suwon-hoppa-guide-1",
+   "alt": "수원 호빠 2곳 — 밤 번화가에서 웃는 네이비 스트라이프 정장 한국 남자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-suwon-hoppa-guide-2",
+   "alt": "금색 조명 복도에서 손을 내미는 네이비 스트라이프 정장 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-magazine-suwon-hoppa-guide-3",
+   "alt": "밤 번화가 보도에 선 네이비 스트라이프 정장 한국 남자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-suwon-hoppa-guide-5",
+   "alt": "문이 늘어선 금색 조명 긴 복도에 선 정장 한국 남자 그림"
+  }
  ]
 };
