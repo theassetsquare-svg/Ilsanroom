@@ -4580,5 +4580,239 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-suwon-hoppa-guide-5",
    "alt": "문이 늘어선 금색 조명 긴 복도에 선 정장 한국 남자 그림"
   }
+ ],
+ "/magazine/seoul-southwest-night-guide/": [
+  {
+   "file": "nolcool-magazine-seoul-southwest-night-guide-1",
+   "alt": "서울 서남권 나이트 3색 — 환승역 앞 밤 큰길에서 웃는 에메랄드 새틴 원피스 단발 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-southwest-night-guide-2",
+   "alt": "역 입구 앞 밤길에서 손으로 가리키는 에메랄드 새틴 원피스 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-southwest-night-guide-3",
+   "alt": "환승역 앞 밤 보도에 선 에메랄드 새틴 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-southwest-night-guide-5",
+   "alt": "청록 조명 댄스홀 무대 앞에 선 에메랄드 새틴 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/uijeongbu-night-guide/": [
+  {
+   "file": "nolcool-magazine-uijeongbu-night-guide-1",
+   "alt": "의정부 나이트·클럽 2곳 — 밤 역 앞 큰길에서 웃는 긴 생머리 머스터드 니트 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-uijeongbu-night-guide-2",
+   "alt": "빨간 조명 무대 앞 댄스홀에서 손을 내미는 머스터드 니트 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-uijeongbu-night-guide-3",
+   "alt": "밤 역 앞 광장에 선 머스터드 니트 원피스와 높은 구두 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-uijeongbu-night-guide-5",
+   "alt": "빨간 커튼 무대가 있는 넓은 나무 바닥 댄스홀 속 머스터드 니트 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/ulsan-night-guide/": [
+  {
+   "file": "nolcool-magazine-ulsan-night-guide-1",
+   "alt": "울산 나이트 2곳 — 밤 번화가에서 셀카처럼 웃는 중단발 하늘색 플리츠 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-ulsan-night-guide-2",
+   "alt": "파란 조명 무대 앞 댄스홀에서 웃는 하늘색 플리츠 원피스 중단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-ulsan-night-guide-3",
+   "alt": "밤 큰길 백화점 앞에 선 하늘색 플리츠 원피스와 높은 구두 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-ulsan-night-guide-5",
+   "alt": "큰 스피커와 파란 무대가 있는 넓은 댄스홀 속 하늘색 플리츠 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/weekly-hot-10-20260517/": [
+  {
+   "file": "nolcool-magazine-weekly-hot-10-20260517-1",
+   "alt": "이번 주 핫플 TOP 10 — 무지개 조명 계단 앞에서 셀카처럼 웃는 검정 민소매 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-weekly-hot-10-20260517-2",
+   "alt": "밤 번화가에서 웃는 검정 사각 넥 원피스 한국 여자 허리 위 그림"
+  },
+  {
+   "file": "nolcool-magazine-weekly-hot-10-20260517-3",
+   "alt": "밤 번화가 보도에 선 검정 반팔 원피스와 검정 구두 차림 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-weekly-hot-10-20260517-5",
+   "alt": "무지개 조명 클럽 입구 계단 앞에 선 검정 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/magazine/daejeon-night-guide/": [
+  {
+   "file": "nolcool-magazine-daejeon-night-guide-1",
+   "alt": "대전 나이트 4곳 — 밤거리 보케 속 라벤더 니트 원피스 웨이브 머리 한국 여자 상반신 그림"
+  },
+  {
+   "file": "nolcool-magazine-daejeon-night-guide-2",
+   "alt": "밤 골목길 라벤더 퍼프소매 원피스 웨이브 머리 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-daejeon-night-guide-3",
+   "alt": "밤 상점가 인도에 선 라벤더 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-daejeon-night-guide-5",
+   "alt": "보라 조명 무대 홀 마루 위 라벤더 미디 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/magazine/hongdae-club-guide/": [
+  {
+   "file": "nolcool-magazine-hongdae-club-guide-1",
+   "alt": "홍대 클럽 4색 — 번화가 밤거리 셀카 속 검은 민소매 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-hongdae-club-guide-2",
+   "alt": "초록 조명 클럽 속 검은 반팔 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-hongdae-club-guide-3",
+   "alt": "네온 거리 위 검은 반팔 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-hongdae-club-guide-5",
+   "alt": "초록 분홍 조명 클럽 라운지의 검은 미디 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/incheon-bucheon-night-guide/": [
+  {
+   "file": "nolcool-magazine-incheon-bucheon-night-guide-1",
+   "alt": "인천·부천 나이트 3곳 — 밤거리 셀카 속 로열블루 랩 원피스 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-incheon-bucheon-night-guide-2",
+   "alt": "샹들리에 연회장 속 로열블루 랩 원피스 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-incheon-bucheon-night-guide-3",
+   "alt": "도심 야경 인도 위 로열블루 랩 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-incheon-bucheon-night-guide-5",
+   "alt": "샹들리에 연회장 한가운데 로열블루 랩 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/magazine/itaewon-club-genre-guide/": [
+  {
+   "file": "nolcool-magazine-itaewon-club-genre-guide-1",
+   "alt": "이태원 클럽 4곳 — 남산 야경 언덕길 셀카 속 차콜 원피스 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-club-genre-guide-2",
+   "alt": "주황 보라 조명 클럽 무대 앞 차콜 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-club-genre-guide-3",
+   "alt": "언덕 골목 야경 속 차콜 원피스 단발 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-club-genre-guide-5",
+   "alt": "보라 주황 조명 클럽 무대 앞 차콜 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/magazine/landmark-night-four-guide/": [
+  {
+   "file": "nolcool-magazine-landmark-night-four-guide-1",
+   "alt": "전국 단독 나이트 4색 — 밤 도심 네온 거리 속 와인색 벨벳 원피스 한국 여자 얼굴 클로즈업 그림"
+  },
+  {
+   "file": "nolcool-magazine-landmark-night-four-guide-2",
+   "alt": "무대 조명 연회장 속 와인색 벨벳 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-landmark-night-four-guide-3",
+   "alt": "밤 도심 빌딩 앞 와인색 벨벳 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-landmark-night-four-guide-5",
+   "alt": "넓은 연회장 무대 앞 와인색 벨벳 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/magazine/metro-suburb-club-guide/": [
+  {
+   "file": "nolcool-magazine-metro-suburb-club-guide-1",
+   "alt": "수도권 외곽 클럽 3색 — 밤 신도시 큰길 앞 하늘색 플리츠 원피스 한국 여자 얼굴 클로즈업 그림"
+  },
+  {
+   "file": "nolcool-magazine-metro-suburb-club-guide-2",
+   "alt": "밤 신도시 건물 앞에서 손짓하는 하늘색 플리츠 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-metro-suburb-club-guide-3",
+   "alt": "밤 신도시 큰길 인도에 선 하늘색 플리츠 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-metro-suburb-club-guide-5",
+   "alt": "파랑 분홍 조명 큰 클럽 무대 앞 하늘색 플리츠 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/nationwide-dancehall-guide/": [
+  {
+   "file": "nolcool-magazine-nationwide-dancehall-guide-1",
+   "alt": "전국 소셜 댄스홀 — 밤 번화가 앞 단발머리 검은 끈 원피스 한국 여자 얼굴 클로즈업 그림"
+  },
+  {
+   "file": "nolcool-magazine-nationwide-dancehall-guide-2",
+   "alt": "사람들 춤추는 나무 바닥 댄스홀 속 검은 원피스 단발 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-nationwide-dancehall-guide-3",
+   "alt": "밝은 나무 바닥 댄스홀에서 팔 들고 춤추는 검은 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-nationwide-dancehall-guide-5",
+   "alt": "주황 조명 댄스홀 바닥에서 스텝 밟는 검은 원피스 단발 한국 여자 그림"
+  }
+ ],
+ "/magazine/nowon-cheongchun-pocha-guide/": [
+  {
+   "file": "nolcool-magazine-nowon-cheongchun-pocha-guide-1",
+   "alt": "노원청춘포차 — 지하철역 앞 밤거리 반묶음 머리 라벤더 원피스 한국 여자 얼굴 클로즈업 그림"
+  },
+  {
+   "file": "nolcool-magazine-nowon-cheongchun-pocha-guide-2",
+   "alt": "빨간 천막 포차 빈 탁자에 턱 괸 라벤더 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-nowon-cheongchun-pocha-guide-3",
+   "alt": "밤 지하철역 입구 앞에 선 라벤더 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-nowon-cheongchun-pocha-guide-5",
+   "alt": "빨간 천막 포차 안 빈 탁자 사이에 선 라벤더 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/seongnam-bundang-night-guide/": [
+  {
+   "file": "nolcool-magazine-seongnam-bundang-night-guide-1",
+   "alt": "성남·분당 나이트 3곳 — 밤 오피스 거리 앞 로열블루 랩 원피스 한국 여자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-magazine-seongnam-bundang-night-guide-2",
+   "alt": "밤 오피스 거리에서 손을 내미는 로열블루 랩 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-seongnam-bundang-night-guide-3",
+   "alt": "보라 조명 연회장 대리석 바닥 위 로열블루 랩 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-seongnam-bundang-night-guide-5",
+   "alt": "밴드 무대가 보이는 넓은 홀에서 안내하는 로열블루 랩 원피스 한국 여자 그림"
+  }
  ]
 };
