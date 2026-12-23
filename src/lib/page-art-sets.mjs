@@ -4544,5 +4544,23 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-paju-hwajeong-night-guide-5",
    "alt": "강변 야경 루프탑 나무 데크의 블랙 니트 미디 원피스 한국 여자 전신 그림"
   }
+ ],
+ "/magazine/seoul-east-hoppa-guide/": [
+  {
+   "file": "nolcool-magazine-seoul-east-hoppa-guide-1",
+   "alt": "장안동 · 건대 호빠 — 밤 라운지 유리문 앞 블랙 터틀넥과 차콜 재킷 한국 남자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-east-hoppa-guide-2",
+   "alt": "밤 번화가 라운지 입구에서 휴대폰을 든 차콜 재킷 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-east-hoppa-guide-3",
+   "alt": "밤 큰길 인도에 선 차콜 정장과 블랙 터틀넥 한국 남자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-seoul-east-hoppa-guide-5",
+   "alt": "파랑 조명 라운지 유리문 앞에서 안내하는 차콜 정장 한국 남자 그림"
+  }
  ]
 };
