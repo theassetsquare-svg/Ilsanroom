@@ -56,7 +56,9 @@ function factsTable(type, ctx) {
   if (type === 'venue') {
     push('업종', f.cat); push('지역', f.region); push('가까운 역', f.station); push('영업시간', f.hours); push('입장 기준', f.ageGroup);
     push('드레스코드', f.dressCode); push('추천 시간', f.bestTime); push('주차', f.parking); if (f.features && f.features.length) push('특징', f.features.slice(0, 6).join(' · '));
-    if (f.staffNickname && f.staffPhone) push('예약담당', f.staffPhoneHidden ? f.staffNickname : `${f.staffNickname} ${f.staffPhone}`);
+    // 번호 글자를 숨긴 줄(staffPhoneHidden)은 「닉네임 · 전화하기」 링크 — 이 칸만 셋째 값(HTML)을 그대로 쓴다
+    if (f.staffNickname && f.staffPhone && f.staffPhoneHidden) rows.push(['예약담당', f.staffNickname, `${esc(f.staffNickname)} · <a href="tel:${String(f.staffPhone).replace(/[^0-9]/g, '')}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:#6D28D9;font-weight:700;text-decoration:underline">전화하기</a>`]);
+    else if (f.staffNickname && f.staffPhone) push('예약담당', `${f.staffNickname} ${f.staffPhone}`);
   } else if (type === 'magazine') { push('분류', f.tag); push('작성일', f.date); push('작성', '놀쿨 편집'); }
   else { push('업소 수', f.n ? `${f.n}곳` : ''); push('업종', f.cats); push('지역', f.regions); push('가까운 역', f.stations); }
   if (!rows.length) return '';
@@ -65,7 +67,7 @@ function factsTable(type, ctx) {
   //   5차원 측정기(naver-watch scripts/platform/measure-p.mjs 규정 틀 낱말 「확인일」)가 본문 겹침(①②③)·틀 글자(⑤)에서 빼는 꼴로 맞춘다
   //   (10-07 실측: 「확인일」 없이 넣었더니 가게 쪽 2곳이 ①②  기준 10% 를 새로 넘었다 — 9.30→10.10% · 9.62→10.63%).
   const checked = (type === 'venue' && f.checkedAt) ? `<p class="nc-checked">정보 확인: <time datetime="${esc(f.checkedAt)}">${esc(f.checkedAt)}</time>${f.checkedFields && f.checkedFields.length ? ` (${esc(f.checkedFields.join(' · '))} 확인일)` : ''}</p>` : '';
-  return `<section data-skel="facts" class="nc-facts"><h2>${esc(f.factsHeading || '한눈에 보는 사실')}</h2><table class="nc-facts-table"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>${checked}</section>`;
+  return `<section data-skel="facts" class="nc-facts"><h2>${esc(f.factsHeading || '한눈에 보는 사실')}</h2><table class="nc-facts-table"><tbody>${rows.map(([k, v, html]) => `<tr><th scope="row">${esc(k)}</th><td>${html || esc(v)}</td></tr>`).join('')}</tbody></table>${checked}</section>`;
 }
 
 function memberList(ctx) {
