@@ -1074,8 +1074,8 @@ const ORG_JSONLD = {
   description: '전국 클럽·나이트·라운지·룸·요정·호빠 가게 정보를 한곳에서 비교하는 안내 사이트.',
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', availableLanguage: 'Korean' },
   // [놀쿨34-1 · G7] sameAs = 놀쿨이 운영하는 곳의 실제 주소만 — 놀쿨 네이버 카페 1관·2관(/cafe/ 쪽에 보이는 그 두 주소 · src/pages/CafePage.tsx).
-  //   영상 채널 주소는 저장소·자료 어디에도 없어 넣지 않았다(없으면 비움).
-  sameAs: ['https://cafe.naver.com/qotjsdnr', 'https://cafe.naver.com/beasunwook'],
+  //   [브랜드 2026-12-23] 놀쿨 유튜브 채널을 보탰다 — 채널표의 @놀쿨(UCYLiJNFezy4h-5Kk8KRRvgw) · 구글 「놀쿨」 첫 화면에서 확인한 주소. 그 밖의 채널은 확인되면 보탠다(없으면 비움).
+  sameAs: ['https://cafe.naver.com/qotjsdnr', 'https://cafe.naver.com/beasunwook', 'https://www.youtube.com/channel/UCYLiJNFezy4h-5Kk8KRRvgw'],
 };
 
 // getVenueReviews() 가공 후기 풀(6 업종 × 6~8개 템플릿) 영구 제거.
