@@ -1,5 +1,6 @@
 import type { Venue } from '@/types';
 import { josa } from '@/lib/text-format';
+import { OWN_TEXT } from '@/lib/venue-own-text';
 
 /**
  * Generate unique hooking title for each venue.
@@ -7,6 +8,8 @@ import { josa } from '@/lib/text-format';
  * NO duplicate words. NO duplicate regions. Each venue gets a unique hook.
  */
 export function getHookingTitle(venue: Venue): string {
+  const ownTitle = OWN_TEXT[venue.slug]?.title;
+  if (ownTitle) return ownTitle;
   const hooks: Record<string, string> = {
     '일산룸': '일산룸 — 마두역 1번출구 도보 3분, 삼중 차음재 시공 프라이빗 비즈니스 공간',
     // 🧪 제목실험 W1(2026-08-18, wish-engine): 기준 CTR 3.5%/노출 1638 — 원문 "일산명월관요정 — 정발산 정원 거문고 선율 한정식 15첩에 다도까지 잠긴다"
@@ -175,6 +178,8 @@ const FIXED_DESCRIPTIONS: Record<string, string> = {
 };
 
 export function getHookingDescription(venue: Venue): string {
+  const ownDesc = OWN_TEXT[venue.slug]?.description;
+  if (ownDesc) return ownDesc;
   const fixed = FIXED_DESCRIPTIONS[`desc:${venue.nameKo}`];
   if (fixed) return fixed;
 
