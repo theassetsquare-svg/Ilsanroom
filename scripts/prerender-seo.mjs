@@ -3478,7 +3478,13 @@ function lastmodFor(routePath) {
 // [구글69-1 · 2026-11-07] 이미지 사이트맵 — 구글 공식(Google Search Central 「이미지 사이트맵」 · 확인 2026-11-07)대로 그 쪽 <url> 안에 <image:image><image:loc> 하나.
 //   쪽 카드가 google: true 인 쪽만(withPageCard 가 SITEMAP_IMAGE_BY_ROUTE 에 적음) · 그 밖의 <url> 줄은 글자 변화 0 · <loc>·<lastmod> 붙어 있는 꼴 그대로(lastmod-honesty-gate 가 읽는 자리) · 자리는 priority 뒤(sitemap.xsd 의 확장 요소 자리).
 //   [놀쿨85-1 · 2026-11-15] 고정 쪽 · 지역 쪽 · 매거진 줄에도 붙인다 — 그 전엔 가게 쪽 · 동적 쪽 줄에만 붙어 google: true 카드 10쪽(/yojeong/ · /rooms/ · /lounge/yojung/ · /yojeong/ilsan/ · /rooms/ilsan/ · /guide/ilsan-yojeong/ · 매거진 넷)이 빠졌다 · 쪽 글자 변화 0
-const imgXml = (route) => { const u = SITEMAP_IMAGE_BY_ROUTE[pageKey(route)]; return u ? `<image:image><image:loc>${u}</image:loc></image:image>` : ''; };
+//   [일산요정 · 2026-12-27] 쪽 글 안의 그림(/art/)도 같이 싣는다 — 구글 공식 「이미지 사이트맵」(2025-12-10 판): 한 <url> 에 1,000개까지 · 스크립트로 나오는 그림처럼 놓치기 쉬운 것에 쓸 것. 만들어진 쪽(HTML)에 실제로 든 그림만 읽어 싣는다(지어낸 주소 0).
+const artOfRoute = (route) => {
+  const f = path.join(DIST, decodeURIComponent(route).replace(/^\//, ''), 'index.html');
+  if (!fs.existsSync(f)) return [];
+  return [...new Set([...fs.readFileSync(f, 'utf8').matchAll(/<img[^>]*src="(\/art\/[^"]+\.jpg)"/g)].map((m) => BASE_URL + m[1]))];
+};
+const imgXml = (route) => [SITEMAP_IMAGE_BY_ROUTE[pageKey(route)], ...artOfRoute(route)].filter(Boolean).map((u) => `<image:image><image:loc>${u}</image:loc></image:image>`).join('');
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
 // Homepage
 sitemapXml += `  <url><loc>${BASE_URL}/</loc><lastmod>${lastmodFor('/')}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n`;
