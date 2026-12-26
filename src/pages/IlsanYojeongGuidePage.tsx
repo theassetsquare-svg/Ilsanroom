@@ -111,7 +111,7 @@ export default function IlsanYojeongGuidePage() {
             <p className="text-[15px] leading-[1.8] text-neon-text-muted">
               {CONFIRMED.coursesNote}을 낸다. 봄에는 냉이된장국, 여름에는 전복삼계탕,
               가을에는 송이버섯전골, 겨울에는 굴떡국으로 첫 상이 바뀐다. 상에는 거문고·해금 합주가
-              함께한다. 코스는 다도 의식으로 마무리한다.
+              함께한다. 마지막에는 차 한 잔이 나온다.
             </p>
             <SeasonCourseGraphic />
           </section>
@@ -120,7 +120,7 @@ export default function IlsanYojeongGuidePage() {
           <section id="rooms" className="scroll-mt-20">
             <h2 className="mb-3 text-lg font-bold text-neon-text">룸 구성과 인원 — 6인부터 대연회장까지</h2>
             <p className="text-[15px] leading-[1.8] text-neon-text-muted">
-              객실은 6인·10인·20인 이상 세 종류로 나뉜다. 6인 소형 다다미방 8개, 10인 중형 한실 5개,
+              객실은 6인·10인·20인 이상 세 종류로 나뉜다. 6인 소형 좌식 방 8개, 10인 중형 한실 5개,
               20인 이상 대연회장 2개다. 인원과 목적에 맞는 방은 예약할 때 함께 정하면 된다.
             </p>
             <RoomLayoutGraphic />
@@ -158,6 +158,9 @@ export default function IlsanYojeongGuidePage() {
             <ul className="space-y-2 text-[15px]">
               <li>
                 <Link to={VENUE_PATH} className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">일산명월관요정 상세 안내</Link>
+              </li>
+              <li>
+                <Link to="/yojeong/ilsan" className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">일산 요정 방 고르기</Link>
               </li>
               <li>
                 <Link to="/yojeong" className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">전국 요정 모아보기</Link>

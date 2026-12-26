@@ -50,9 +50,9 @@ export function RoomLayoutGraphic() {
   const xs = [24, 138, 252];
   const widths = [84, 84, 96];
   return (
-    <Figure w={360} h={150} label={`객실 구성 도식. 6인 소형 다다미방 8개, 10인 중형 한실 5개, 20인 이상 대연회장 2개를 수용 인원 크기 순으로 비교한다.`} caption={`객실 3종 — ${rooms.map(r => `${r.capacity} ${r.type} ${r.count}개`).join(' · ')}. · ${CAP}`}>
+    <Figure w={360} h={150} label={`객실 구성 도식. 6인 소형 좌식 방 8개, 10인 중형 한실 5개, 20인 이상 대연회장 2개를 수용 인원 크기 순으로 비교한다.`} caption={`객실 3종 — ${rooms.map(r => `${r.capacity} ${r.type} ${r.count}개`).join(' · ')}. · ${CAP}`}>
       <title>일산명월관요정 객실 구성</title>
-      <desc>수용 인원이 큰 순서로 소형 다다미방, 중형 한실, 대연회장 세 종류의 상대 크기를 막대로 비교한다.</desc>
+      <desc>수용 인원이 큰 순서로 소형 좌식 방, 중형 한실, 대연회장 세 종류의 상대 크기를 막대로 비교한다.</desc>
       <line x1="12" y1="126" x2="348" y2="126" stroke={C.border} strokeWidth="1" />
       {rooms.map((r, i) => {
         const hgt = heights[i];

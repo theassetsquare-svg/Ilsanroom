@@ -15,6 +15,15 @@ const regionNames: Record<string, string> = {
   gangnam: '강남', hongdae: '홍대', ilsan: '일산', cheongdam: '청담',
 };
 
+/** 일산 = scripts/prerender-seo.mjs ILSAN_HUB_TEXT['yojeong:ilsan'] 의 제목 · 설명과 같은 글자 */
+const REGION_TEXT: Record<string, { title: string; desc: string; hook: string }> = {
+  ilsan: {
+    title: '일산 요정 명월관 — 방 15개, 몇 명이면 어느 방에 앉을까',
+    desc: '일산 요정을 찾는다면 마두역 쪽 일산명월관부터 보면 된다. 여섯 명이면 좌식 방, 열 명이면 한실, 스무 명이 넘으면 대연회장이다. 철마다 바뀌는 15첩 궁중 상차림과 쉬는 날, 예약할 때 말할 것까지 한 쪽에 모았다.',
+    hook: '여섯 명이면 좌식 방, 열 명이면 한실, 스무 명이 넘으면 대연회장이다.',
+  },
+};
+
 function YojeongCard({ venue, region }: { venue: Venue; region: string }) {
   const hasPerformance = venue.features?.some((f) =>
     f.includes('공연') || f.includes('국악') || f.includes('연주') || f.includes('전통')
@@ -49,7 +58,9 @@ function YojeongCard({ venue, region }: { venue: Venue; region: string }) {
 export default function RegionalYojeongPage() {
   const { region = '' } = useParams<{ region: string }>();
   const regionKo = regionNames[region] || region;
-  useDocumentMeta(`${regionKo} 요정 — 정찬 15첩과 국악 라이브 접대 명소`, `${regionKo} 전통 요정 정찬 코스 국악 라이브 프라이빗 룸. 비즈니스 만찬 외국 손님 접대 검증. 코스 구성, 예약 방법, 드레스코드, 매너까지.`);
+  const own = REGION_TEXT[region];
+  // [2026-12-27] 제목 · 설명은 프리렌더(ILSAN_HUB_TEXT)가 주인이다 — 여기 글자는 그 값을 못 읽을 때만 쓰이므로 같은 글자로 둔다(그린 뒤 제목이 달라지면 구글 제목 링크가 갈린다)
+  useDocumentMeta(own?.title || `${regionKo} 요정 — 자리와 상차림 안내`, own?.desc || `${regionKo} 요정의 위치와 여는 시간, 상차림, 방 크기를 모았습니다.`);
   const yojeongs = getVenuesByCategoryAndRegion('yojeong', region);
   const featured = yojeongs.find(v => v.isPremium) || yojeongs[0];
 
@@ -63,8 +74,8 @@ export default function RegionalYojeongPage() {
       <section className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
         <CategoryHero
           emoji="🏮"
-          title={`${regionKo} 일대 요정`}
-          hook={`${regionKo} 일대에서 한국 고유 접객 문화를 경험할 수 있는 곳. 격조 높은 자리에 적합하다.`}
+          title={own?.title || `${regionKo} 요정`}
+          hook={own?.hook || `${regionKo} 요정의 위치와 상차림, 방 크기를 모았다.`}
           venueCount={yojeongs.length}
           gradient="from-emerald-600 via-teal-700 to-cyan-800"
           accentColor="emerald"
@@ -101,40 +112,7 @@ export default function RegionalYojeongPage() {
         )}
       </section>
 
-      {/* 문화적 맥락 안내 */}
-      <section className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
-          <h2 className="mb-2 text-base font-bold text-amber-800">요정이란 어떤 곳?</h2>
-          <p className="text-sm leading-relaxed text-amber-900/80">
-            요정은 한옥 또는 전통식 건물의 독립 좌석에서 코스 한정식과 함께 대화를 나누는
-            격조 높은 만남의 장소입니다. 과거 정치인과 기업인이 주로 이용했으며,
-            지금은 귀빈 초대와 중요한 자리에 주로 쓰입니다.
-            단순한 식사를 넘어 한국의 미학과 예절이 담긴 독자적 문화 체험입니다.
-          </p>
-        </div>
-      </section>
-
-      {/* 코스 요리 안내 */}
-      <section className="mx-auto max-w-[1200px] px-4 pb-8 sm:px-6">
-        <div className="rounded-xl border border-neon-border bg-white p-5">
-          <h2 className="mb-3 text-base font-bold text-neon-text">코스 요리 살펴보기</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg bg-stone-50 p-3 text-center">
-              <p className="font-semibold text-stone-700">기본 코스</p>
-              <p className="mt-1 text-xs text-neon-text-muted">전채, 탕, 구이, 후식 등 8-10첩 구성</p>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-3 text-center">
-              <p className="font-semibold text-stone-700">특선 코스</p>
-              <p className="mt-1 text-xs text-neon-text-muted">계절 재료 활용 12첩 이상 상차림</p>
-            </div>
-            <div className="rounded-lg bg-stone-50 p-3 text-center">
-              <p className="font-semibold text-stone-700">귀빈 코스</p>
-              <p className="mt-1 text-xs text-neon-text-muted">맞춤 메뉴 구성, 사전 협의 필수</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* [2026-12-27] 「요정이란 어떤 곳?」 · 「코스 요리 살펴보기」(8-10첩 · 12첩 · 귀빈 코스) 두 칸을 뺐다 — 근거 자료가 없는 말이고, 가게 자료(15첩)와도 어긋났다. 본문은 프리렌더 글(SsrArticle)이 맡는다. */}
       <section className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6 space-y-8">
         <RelatedMagazine category="yojeong" region={regionKo} />
         <BrowseOtherCategories currentPath="/yojeong" />
