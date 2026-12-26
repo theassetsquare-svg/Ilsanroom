@@ -738,7 +738,11 @@ function writePage(routePath, meta) {
   // [일산 요정 대표 쪽 · 2026-12-27] 사이트 안 링크도 대표 주소로(구글 문서: 「사이트 안에서는 중복 주소 말고 대표 주소로 링크」) — 일산 지역 쪽의 업종 칸만 쌍둥이 쪽 링크를 남긴다(막다른 쪽 0)
   if (ssrBody && routePath !== ILSAN_YOJEONG_HUB && routePath !== `/region/${encodeURIComponent('일산')}`) ssrBody = ssrBody.split(`href="${ILSAN_YOJEONG_TWIN}/"`).join(`href="${ILSAN_YOJEONG_HUB}/"`);
   if (ssrBody && routePath === ILSAN_YOJEONG_HUB) ssrBody = ssrBody.replace(new RegExp(`<li[^>]*><a[^>]*href="${ILSAN_YOJEONG_TWIN}/"[^>]*>[^<]*</a></li>`, 'g'), ''); // 대표 쪽에서 쌍둥이 쪽으로 되돌려 보내지 않는다
-  const html = renderPage({ ...meta, ssrBody, canonical: CANONICAL_MERGE_TO[routePath] || routePath, mergedFrom: CANONICAL_MERGE_TO[routePath] ? routePath : undefined, noindex: noIndexPathsSet.has(routePath), lastmod: pageLastmod });
+  // [7키워드 · 2026-12-27] noindex 쪽은 자기 주소를 canonical 로 — 12-27 실측 /tag/강남호빠 가 「noindex」와 「canonical → /region/강남/hoppa」를 같이 달고 있었다.
+  //   구글 「중복 URL 통합」 문서: noindex 로 대표 쪽을 고르게 하지 말고 rel=canonical 을 쓸 것 · 두 신호를 섞지 않는다(1648 줄 주석의 뜻과 같음). 태그 noindex(12-21 대표 지시)는 그대로.
+  const _noidx = noIndexPathsSet.has(routePath);
+  const _merge = _noidx ? undefined : CANONICAL_MERGE_TO[routePath];
+  const html = renderPage({ ...meta, ssrBody, canonical: _merge || routePath, mergedFrom: _merge ? routePath : undefined, noindex: _noidx, lastmod: pageLastmod });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
