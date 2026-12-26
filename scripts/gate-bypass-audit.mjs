@@ -168,6 +168,11 @@ const REGISTRY = {
     label: '그림 자료에 그림 밑 설명 글(그린 그림 · 가게 사진 아님) 다시 넣기 → 대표님 12-20 07:54 「앞으로 넣지마」',
     mutate: append('src/lib/page-art.mjs', '// 일산룸 쪽에 맞춰 그린 그림입니다. 실제 가게 사진은 아닙니다.'),
   },
+  'scripts/banned-words-gate.mjs': {
+    phase: 'pre',
+    label: '화면 글에 쓰지 말라고 하신 낱말 다시 넣기 → 대표님 12-20 17:26 「광고라는 단어는 절대로 넣지마」',
+    mutate: append('src/lib/page-art.mjs', `export const __bypass = '${String.fromCharCode(0xAD11, 0xACE0)} 안내';`),
+  },
   'scripts/venue-facts-gate.mjs': {
     phase: 'pre',
     label: '가게 글의 구를 주소 칸과 다르게 되돌리기 → 메일 문제 「주소가 서로 다른 가게」',
