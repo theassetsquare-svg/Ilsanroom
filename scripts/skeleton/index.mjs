@@ -195,7 +195,7 @@ export function applySkeleton(type, ssrBody, ctx = {}) {
   const push = (href, label) => { if (href.replace(/\/$/, '') !== self && !hubs.some((h) => h[0] === href) && !chosen.some((x) => keyOf(x.href) === keyOf(href))) hubs.push([href, label]); };
   if (f.region) push(`/region/${encodeURIComponent(f.region)}/`, `${f.region} 전체 업소`);
   // 라벨에 업종어를 되풀이하지 않는다(카테고리 목록 쪽 키워드 밀도 3% 상한) — 앵커 글은 목적지 이름으로 충분하다
-  if (f.cat && CATP[f.cat]) { push(`/${CATP[f.cat]}/`, '업종 전체 목록'); if (f.region) push(`/region/${encodeURIComponent(f.region)}/${CATP[f.cat]}/`, `${f.region} 같은 업종`); if (CATP[f.cat] !== 'clubs') push(`/best/${CATP[f.cat]}/`, '이 업종 인기 순위'); push(`/new/${CATP[f.cat]}/`, '이 업종 신규 입점'); }
+  if (f.cat && CATP[f.cat]) { push(`/${CATP[f.cat]}/`, '업종 전체 목록'); if (f.region) push((ctx.canonHref || ((x) => x))(`/region/${encodeURIComponent(f.region)}/${CATP[f.cat]}/`), `${f.region} 같은 업종`); if (CATP[f.cat] !== 'clubs') push(`/best/${CATP[f.cat]}/`, '이 업종 인기 순위'); push(`/new/${CATP[f.cat]}/`, '이 업종 신규 입점'); }
   if (f.place) push(`/near/${encodeURIComponent(String(f.place))}/`, `${f.place} 근처`);
   push('/ranking/', '인기 랭킹');
   const hubsHtml = hubs.length ? `<ul class="nc-next-hubs">${hubs.map(([h, l]) => `<li><a href="${esc(h)}">${esc(l)}</a></li>`).join('')}</ul>` : '';
