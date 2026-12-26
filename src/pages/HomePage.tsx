@@ -116,9 +116,9 @@ const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, r
             )}
           </div>
           <div className="py-2 pl-2.5 pr-11">
-            <h3 className="truncate text-sm font-bold leading-tight text-neon-text">{venue.nameKo}</h3>
-            <div className="mt-0.5 flex items-center justify-between gap-1">
-              <p className="truncate text-[11px] text-neon-text-subtle">{catLabel[venue.category]} · {venue.regionKo}</p>
+            <h3 className="line-clamp-2 text-sm font-bold leading-tight text-neon-text">{venue.nameKo}</h3>
+            <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5">
+              <p className="whitespace-nowrap text-[11px] text-neon-text-subtle">{catLabel[venue.category]} · {venue.regionKo}</p>
               {img && <span className="shrink-0 rounded bg-neon-text px-1 text-[10px] font-bold text-white">예약담당</span>}
             </div>
           </div>

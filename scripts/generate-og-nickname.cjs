@@ -28,7 +28,7 @@ const NICKNAME_MAP = {
   'cheongdamh2onight': '펩시맨',
   'pajuyadangskydomenight': '딸기',
   // 'ulsanchampionnight' — [놀쿨70-1 · 2026-11-09] 2026-10-25 광고 해지로 뺌(3줄 광고문의 판은 generate-og-name11.mjs)
-  'daejeonsevennight': '영탁',
+  'daejeonsevennight': '', // [듀엣93-1 · 2026-12-27] 광고문의로 바뀜
   'daejeononenight': '',
 };
 

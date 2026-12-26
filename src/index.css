@@ -624,6 +624,15 @@ body[data-sticky-pad] { padding-bottom: calc(72px + env(safe-area-inset-bottom))
   button, [role="tab"] { min-width: 48px !important; }
 }
 
+/* [듀엣93-1 · 대표님 2026-12-27 01:02 「모바일로 봤을때 놀쿨모든페이지에 글씨 잘못되어 있는거 전부다 수정해」]
+   위 두 규칙(44px · 48px)의 min-width 가 flex 칸의 「글자만큼은 지킨다」(min-width:auto)를 지운다.
+   그래서 가로로 미는 칩 줄에서 단추가 48px 로 줄어 글자가 잘렸다(랭킹 쪽 「전」「클」「나이」「라운」).
+   줄바꿈이 없는 단추 · 링크와, 가로로 미는 줄 안의 칸은 줄어들지 않게 한다(누르는 자리 48px 는 그대로). */
+@media (pointer: coarse), (max-width: 1023px) {
+  :is(button, a, [role="button"], [role="tab"], summary).whitespace-nowrap:not(.truncate):not(.text-ellipsis):not(.overflow-hidden) { flex-shrink: 0; }
+  .overflow-x-auto > .flex > *, .overflow-x-auto > .inline-flex > *, .overflow-x-auto.flex > * { flex-shrink: 0; }
+}
+
 /* [놀쿨12-2 · P42] 글자 대비 4.5:1(WCAG 1.4.3) — 연보라·회색 보조 글자를 한 곳에서 짙게. 배경색(background-color)은 건드리지 않는다(style 맨 앞 또는 「; color:」 만) */
 [style^="color: rgb(139, 92, 246)"], [style*="; color: rgb(139, 92, 246)"], .text-\[\#8B5CF6\] { color: #6D28D9 !important; }
 [style^="color: rgb(136, 136, 136)"], [style*="; color: rgb(136, 136, 136)"], [style^="color: rgb(153, 153, 153)"], [style*="; color: rgb(153, 153, 153)"], .text-\[\#999\], .text-\[\#888\] { color: #595959 !important; }

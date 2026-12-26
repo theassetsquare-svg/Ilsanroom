@@ -1,5 +1,4 @@
 import { useParams , Navigate } from 'react-router-dom';
-import { useState, useRef, useEffect } from 'react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import VenueDetailPage from '@/components/venue/VenueDetailPage';
 import { getHookingTitle, getHookingDescription } from '@/lib/seo-hooks';
@@ -18,113 +17,6 @@ const defaultFaqs = (name: string) => [
   { question: `막차 이후 귀가 방법은 어떻게 되나요?`, answer: `영업이 새벽까지 이어지는 곳이 많아 끝나고 나면 대중교통 이용이 어려울 수 있습니다. 카카오T 택시·대리운전을 미리 호출하거나, 업소 앞 택시 승강장을 이용하는 것이 일반적입니다.` },
 ];
 
-/* 대전세븐나이트 헤더 — 울산챔피언나이트(춘자) 스타일 참고
-   SVG <img> 대신 순수 HTML/CSS로 렌더링 (모바일 호환 100%) */
-function DaejeonSevenHeaderSection() {
-  return (
-    <div className="flex flex-col items-center gap-6">
-      {/* 헤더 카드 — 울산챔피언 "춘자" 스타일 */}
-      <div
-        className="w-full max-w-[480px] rounded-2xl overflow-hidden shadow-xl"
-        style={{
-          background: 'linear-gradient(135deg, #0F2744 0%, #1E3A5F 50%, #0a1628 100%)',
-          border: '2px solid rgba(255, 215, 0, 0.3)',
-        }}
-      >
-        <div className="flex flex-col items-center justify-center px-6 py-12 text-center" style={{ minHeight: 440 }}>
-          {/* 가게명 */}
-          <p style={{ color: '#FFFFFF', fontSize: 28, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 12 }}>
-            대전세븐나이트
-          </p>
-          {/* 영탁 닉네임 — 크게 */}
-          <p style={{ color: '#FFD700', fontSize: 80, fontWeight: 900, letterSpacing: '0.02em', lineHeight: 1.1, marginBottom: 16 }}>
-            영탁
-          </p>
-          {/* 부제 */}
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 16, fontWeight: 600 }}>
-            유천동 먹자골목, 격이 다른 댄스홀
-          </p>
-        </div>
-      </div>
-
-      {/* 전화번호 CTA */}
-      <div className="w-full max-w-[480px] text-center">
-        <TelCopyFallback
-          phone="010-7770-0869"
-          className="flex flex-col items-center gap-3 rounded-2xl px-8 py-6 shadow-lg transition hover:shadow-xl active:scale-[0.98]"
-          style={{ background: 'linear-gradient(to right, #1E3A5F, #0F2744)' }}
-          toastClassName="mt-2 text-center text-sm font-bold text-[#FFD700]"
-        >
-          <span style={{ color: '#FFD700', fontSize: 18, fontWeight: 700 }}>대전세븐나이트 담당 영탁</span>
-          <span style={{ color: '#FFFFFF', fontSize: 28, fontWeight: 900, letterSpacing: '0.05em' }}>
-            010 7770 0869
-          </span>
-          <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 14 }}>터치하면 바로 전화 연결</span>
-        </TelCopyFallback>
-      </div>
-    </div>
-  );
-}
-
-
-/* 파트2 — tel: 링크가 다이얼러 없는 환경(PC 등)에서 무반응 = Clarity dead click 실측
-   → 탭 후 800ms 내 화면 이탈이 없으면(=다이얼러 안 열림) 번호 복사 + 안내 토스트. GA4 phone_click 계측은 그대로 발화. */
-function TelCopyFallback({ phone, className, style, toastClassName, children }: {
-  phone: string; className?: string; style?: React.CSSProperties; toastClassName: string; children: React.ReactNode;
-}) {
-  const [copied, setCopied] = useState(false);
-  const detectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (detectTimer.current) clearTimeout(detectTimer.current);
-    if (hideTimer.current) clearTimeout(hideTimer.current);
-  }, []);
-  return (
-    <>
-      <a
-        href={`tel:${phone.replace(/-/g, '')}`}
-        className={className}
-        style={style}
-        onClick={() => {
-          if (detectTimer.current) clearTimeout(detectTimer.current);
-          detectTimer.current = setTimeout(() => {
-            if (document.visibilityState !== 'visible') return; // 다이얼러 열림 = 정상 동작
-            navigator.clipboard?.writeText(phone).catch(() => {});
-            setCopied(true);
-            if (hideTimer.current) clearTimeout(hideTimer.current);
-            hideTimer.current = setTimeout(() => setCopied(false), 2200);
-          }, 800);
-        }}
-      >
-        {children}
-      </a>
-      {copied && <p className={toastClassName}>번호가 복사됐어요 — {phone}</p>}
-    </>
-  );
-}
-
-/* 대전세븐나이트 고정 하단 전화 바 — MobileBottomNav(56px) 바로 위에 위치
-   Tailwind 임의값 대신 inline style로 색상 100% 보장 */
-function DaejeonSevenFixedBar() {
-  return (
-    <div data-fixed-phonebar="true" className="fixed left-0 right-0 z-40 print:hidden bottom-[calc(56px_+_env(safe-area-inset-bottom))] md:bottom-0">
-      <TelCopyFallback
-        phone="010-7770-0869"
-        className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 py-3.5"
-        style={{
-          background: 'linear-gradient(to right, #1E3A5F, #0F2744)',
-          minHeight: 56,
-          boxShadow: '0 -4px 20px rgba(0,0,0,0.4)',
-        }}
-        toastClassName="absolute -top-9 left-0 right-0 bg-[#111]/90 py-1.5 text-center text-sm font-bold text-white"
-      >
-        <span className="whitespace-nowrap" style={{ color: '#FFD700', fontSize: 'clamp(17px,4.4vw,18px)', fontWeight: 700 }}>대전세븐나이트 영탁</span>
-        <span className="whitespace-nowrap" style={{ color: '#FFFFFF', fontSize: 'clamp(17px,4.6vw,20px)', fontWeight: 900, letterSpacing: '0.04em' }}>010 7770 0869</span>
-      </TelCopyFallback>
-    </div>
-  );
-}
-
 export default function NightDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const venue = getVenueBySlug(slug!);
@@ -137,14 +29,9 @@ export default function NightDetailPage() {
   if (!valid || !venue) return <Navigate to="/404" replace />;
   const related = getRelatedVenues(venue, 6);
 
-  const isDaejeonSeven = slug === 'daejeonsevennight';
-
-  const topContent = isDaejeonSeven ? <DaejeonSevenHeaderSection /> : undefined;
-
+  // [듀엣93-1 · 대표님 2026-12-27 「대전세븐나이트/대전나이트 모든사이트페이지 광고문의로 전부다 변경해」] 이 쪽에만 있던 담당 머리 카드와 고정 전화 바를 뺐다 — 다른 광고문의 가게와 같은 틀
   return (
     <>
-      {/* 고정 전화바 venue: 하단 여백 추가 */}
-      {isDaejeonSeven && <style>{`body { padding-bottom: 120px !important; }`}</style>}
       <VenueDetailPage
         venue={venue}
         categoryLabel="나이트"
@@ -155,9 +42,7 @@ export default function NightDetailPage() {
         faqs={defaultFaqs(venue.nameKo)}
         related={related}
         relatedHrefFn={(v) => `/nights/${v.slug}/`}
-        topContent={topContent}
       />
-      {isDaejeonSeven && <DaejeonSevenFixedBar />}
     </>
   );
 }
