@@ -1,0 +1,3281 @@
+{
+ "_설명": "제목 · 설명 3차(2026-12-27). 30자 안 · 1곳/2곳 0 · 같은 꼬리 0 · 확인된 주소와 시간만. {n} 은 빌드 때 그 쪽의 가게 수로 바뀐다",
+ "pages": [
+  {
+   "path": "/rooms/ilsan/ilsanroom/",
+   "title": "일산룸 — 마두역 1번 출구 3분, 일요일은 쉰다",
+   "old": "일산룸 — 마두역 1번출구 도보 3분, 삼중 차음재 시공 프라이빗 비즈니스 공간",
+   "desc": "옆방 소리가 신경 쓰이는 모임이라면 방 구성부터 보세요. 일산룸은 마두역 가까운 중앙로 1171 지하 2층에 있고, 월요일부터 토요일까지 저녁 6시에 열어 새벽 5시에 닫습니다. 예약 전에 인원과 방 크기를 맞춰 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/rooms/busan-haeundae/haeundaegoguryeo/",
+   "title": "해운대고구려 — 백사장 말고 마린시티 지하 1층이다",
+   "old": "해운대고구려 — 마린시티 정액제 60개 룸",
+   "desc": "백사장 앞에서 찾으면 헤맵니다. 해운대고구려는 마린시티3로 23 벽산이오렌지프라자 지하 1층이고, 가까운 역은 동백역입니다. 룸 구성과 술 종류, 예약 전에 물어볼 것을 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/cheongdamh2onight/",
+   "title": "청담H2O나이트 — 왜 호텔부터 찾아야 할까",
+   "old": "청담H2O나이트 — 워터 조명·밴드 라이브 30분, 단골이 왜 다시 찾을까?",
+   "desc": "영동대로 737 호텔 건물 지하 1층에 있어서, 간판보다 호텔을 먼저 찾는 편이 빠릅니다. 청담H2O나이트는 저녁 6시에 문을 열어 새벽 5시에 닫습니다. 자리와 룸 구성, 예약 전화까지 보고 출발하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gangnamjuliananight/",
+   "title": "강남줄리아나나이트 — 강남역 아니고 학동역이다",
+   "old": "강남줄리아나나이트 — 강남역 아니고 학동역, 호텔 지하 1층이다",
+   "desc": "이름만 보고 강남역에서 내리면 다시 지하철을 타야 합니다. 강남줄리아나나이트는 논현로 736 파티오7 호텔 지하 1층이고, 가까운 역은 학동역입니다. 자리 구성과 예약 방법도 함께 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/sinlimgrandprixnight/",
+   "title": "신림그랑프리나이트 — 금·토엔 첫차 타고 집에 간다",
+   "old": "신림그랑프리나이트 — 2호선 신림역 7분, 5인 밴드가 7080부터 K팝까지 셋리스트를 바꾼다",
+   "desc": "평일은 새벽 5시, 금요일과 토요일은 새벽 6시에 닫습니다. 신림그랑프리나이트는 저녁 8시에 열고, 신림역에서 가까운 신림로 340에 있습니다. 단체룸과 일반룸, 예약 전화까지 가기 전에 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/sangbonghangukgwannight/",
+   "title": "상봉동한국관나이트 — 저녁 6시부터 새벽 6시까지",
+   "old": "상봉동한국관나이트 — 망우로 2층 계단 끝 색소폰 30분, 중랑·구리 단골이 몰린다",
+   "desc": "문 여는 시간이 긴 편이라 퇴근하고 바로 가도, 늦게 합류해도 괜찮습니다. 상봉동한국관나이트는 상봉역 가까운 망우로 326 건물 2층에 있습니다. 룸 규모와 술 구성은 가게별 소개에서 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/suyushampoonight/",
+   "title": "수유샴푸나이트 — 지하로 두 층 내려간다",
+   "old": "수유샴푸나이트 — 토요일 자정 조명 꺼지는 순간, 150평 홀에서 무슨 일이 벌어질까",
+   "desc": "도봉로 308 건물의 지하 1층과 지하 2층이 수유샴푸나이트 자리입니다. 가까운 역은 수유역입니다. 어디로 들어가는지, 자리는 어떻게 나뉘는지, 예약은 어떻게 하는지 순서대로 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/doksangukbingwannight/",
+   "title": "독산동국빈관나이트 — 퇴근하고 바로 가도 열려 있다",
+   "old": "독산동국빈관나이트 — 가산디지털단지 7분, 야근족이 트로트 악단에 손뼉 친다",
+   "desc": "저녁 6시면 문을 엽니다. 독산동국빈관나이트는 평일 새벽 5시, 금·토 새벽 6시까지이고 범안로 1209 쪽에 있습니다. 가까운 역은 독산역입니다. 술 구성과 자리, 문의 방법을 미리 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gangseonight/",
+   "title": "강서나이트 — 강서호박나이트와 다른 가게다",
+   "old": "강서나이트 — 마곡 R&D 단지 코앞, 5분이면 도착",
+   "desc": "이름이 비슷해 자주 헷갈립니다. 화곡로 지하 1층에 있는 곳은 강서호박나이트이고, 강서나이트는 따로 있는 가게입니다. 주소와 영업시간은 아직 확인 중이라, 가기 전에 한 번 더 물어보고 출발하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/yeongdeungpoterminalnight/",
+   "title": "영등포터미널나이트 — 버스 말고 성남빌딩을 찾는다",
+   "old": "영등포터미널나이트 — 환승 3분 거리인데 막차를 놓치는 단골이 왜 이렇게 많을까",
+   "desc": "터미널 이름만 보고 찾아가면 길을 돌 수 있습니다. 영등포터미널나이트는 영중로8길 6 성남빌딩이고, 가까운 역은 영등포역입니다. 저녁 6시에 열어 새벽 4시, 금·토는 5시에 닫습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/nowonhobaknight/",
+   "title": "노원호박나이트 — 8시 전에 가면 문이 닫혀 있다",
+   "old": "노원호박나이트 — 4호선 노원역 5분, 한번쯤 안 가본 사람만 모르는 곳",
+   "desc": "1차를 너무 일찍 끝내면 기다려야 합니다. 노원호박나이트는 저녁 8시에 열어 새벽 5시까지이고, 노원역에서 가까운 노해로 456에 있습니다. 자리와 룸 구성, 예약 방법도 이어서 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gildongchancenight/",
+   "title": "길동찬스나이트 — 길동사거리에서 지하 1층으로",
+   "old": "길동찬스나이트 — 5호선 도보 5분, 단골이 직접 가본 진짜 이유",
+   "desc": "천호대로 1135 건물 지하가 길동찬스나이트입니다. 길동사거리와 가깝고, 저녁 8시에 열어 새벽 5시에 닫습니다. 자리는 어떻게 나뉘는지, 술은 무엇이 있는지 질문별로 답을 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ilsanshampoonight/",
+   "title": "일산샴푸나이트 — 마두역에 내리면 다 온 셈이다",
+   "old": "일산샴푸나이트 — 마두역 가까이, 시그니처 타임엔 조명이 왜 다 꺼질까",
+   "desc": "중앙로 1160, 마두역이 가장 가깝습니다. 일산샴푸나이트는 저녁 7시에 열어 새벽 4시에 마감합니다. 막차가 끊긴 뒤라면 집에 갈 택시부터 정해 두고, 술 구성과 문의 방법을 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/pajuyadangskydomenight/",
+   "title": "파주야당스카이돔나이트 — 평일은 새벽 3시 30분까지",
+   "old": "파주야당스카이돔나이트 — 자유로 IC 5분, 은하수 LED 천장 아래 첫 곡부터 발이 안 풀린다",
+   "desc": "금요일과 토요일에는 한 시간 더 열어 새벽 4시 30분에 닫습니다. 파주야당스카이돔나이트는 야당역에서 가까운 소리천로 25에 있고, 저녁 7시에 엽니다. 룸 구성과 예약 전화를 함께 실었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gimposomenight/",
+   "title": "김포썸나이트 — 호박나이트와 주소가 같다고?",
+   "old": "김포썸나이트 — 새로운 만남이 시작되는, 설레는 밤이다",
+   "desc": "두 가게 모두 김포한강9로75번길 38, 구래역 가까운 건물에 있습니다. 김포썸나이트는 지하 1층과 2층으로 적혀 있으니 입구에서 간판을 한 번 더 보세요. 자리와 술 구성, 문의 방법도 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gimpohobaknight/",
+   "title": "김포호박나이트 — 맥스타워 지하 2층, 새벽 4시까지",
+   "old": "김포호박나이트 — 검단·일산에서 왜 차 몰고 올까",
+   "desc": "구래역에서 내려 맥스타워를 찾으면 됩니다. 김포호박나이트는 그 건물 지하 2층이고 저녁 7시에 문을 엽니다. 같은 건물에 김포썸나이트도 있으니 간판을 확인하고 내려가세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gurihobaknight/",
+   "title": "구리호박나이트 — 은산빌딩 지하 1층에서 찾는다",
+   "old": "구리호박나이트 — 주차장 입구만 찾으면 안 헤맨다",
+   "desc": "구리시 안골로 105, 수택동 은산빌딩이 목적지입니다. 구리호박나이트의 영업시간은 확인되면 싣겠습니다. 그 전에 자리와 룸 구성, 예약할 때 물어볼 것부터 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/uijeongbuhangukgwannight/",
+   "title": "의정부한국관나이트 — 엘마트 위층, 2층으로 올라간다",
+   "old": "의정부한국관나이트 — 1호선 도보 5분, 트럼펫이 70년대 디스코·80년대 발라드를 되살린다",
+   "desc": "마트 건물이라 처음엔 지나치기 쉽습니다. 의정부한국관나이트는 의정부동 157-7 엘마트 2층이고, 가까운 역은 경전철 의정부중앙역입니다. 저녁 7시에 열어 새벽 4시, 금·토는 5시에 닫습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/suwonchancenight/",
+   "title": "수원찬스돔나이트 — 저녁 8시, 어느 역에서 내릴까",
+   "old": "수원찬스돔나이트 — 벚꽃이 천장으로 흐르는 권선로 360도 돔, 안 본 사람은 모른다",
+   "desc": "수원시청역이 가깝습니다. 수원찬스돔나이트는 권선로 673에 있고 저녁 8시부터 새벽 5시까지 엽니다. 홀과 룸 구성, 술 종류, 예약 전화까지 한 번에 보고 약속 시간을 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/suwonkoreanight/",
+   "title": "수원코리아나이트 — 평일은 3시, 금·토는 4시 마감",
+   "old": "수원코리아나이트 — 인계동 로데오 정통 10분, 멤버십 단골이 발라드 사이에 모여든다",
+   "desc": "저녁 7시에 문을 열고, 닫는 시간만 요일에 따라 한 시간 다릅니다. 수원코리아나이트는 인계동 경수대로 430에 있고 수원시청역이 가깝습니다. 자리 나누는 방식과 문의 방법을 이어서 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/indeokvon-gukbingwan-night/",
+   "title": "인덕원국빈관나이트 — 삼우프라자 지하로 내려간다",
+   "old": "인덕원국빈관나이트 — 4호선 5분, 수요일 차차차 타임엔 타원 마당 자리부터 사라진다",
+   "desc": "인덕원역에서 흥안대로 524 삼우프라자를 찾으세요. 인덕원국빈관나이트는 그 건물 지하 1층이고, 저녁 7시에 열어 새벽 5시에 닫습니다. 룸이 몇 종류인지, 예약은 누구에게 하는지도 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/seongnamshampoonight/",
+   "title": "성남샴푸나이트 — 모란역에서 내려 새벽 4시까지",
+   "old": "성남샴푸나이트 — 분당선 모란역 5분, 토요일 8인 VIP 룸에 트로트 라이브가 깔린다",
+   "desc": "광명로 21, 모란역이 가깝습니다. 성남샴푸나이트는 저녁 7시에 엽니다. 이름이 비슷한 성남국빈관나이트는 수진역 쪽이니 역부터 맞추고, 자리와 예약 전화를 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/bundangpongpongnight/",
+   "title": "분당퐁퐁나이트 — 처음 간다면 뭘 물어보고 갈까",
+   "old": "분당퐁퐁나이트 — 판교역 7분, 평일 밤은 IT 직장인들 차지더라",
+   "desc": "술은 무엇이 있는지, 자리는 어떻게 나뉘는지, 예약은 어떻게 하는지. 분당퐁퐁나이트에 처음 가는 분이 많이 묻는 것부터 답했습니다. 주소와 영업시간은 확인 중이니 출발 전에 꼭 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/incheonarabiannight/",
+   "title": "인천아라비안나이트 — 맘모스빌딩 4층부터 7층까지다",
+   "old": "인천아라비안나이트 — 작전역 도보 8분, 아치형 부스에 트로트·라틴·새벽 EDM이 시간대로 흐른다",
+   "desc": "작전역에서 가까운 도두리로 14 맘모스빌딩 네 개 층이 인천아라비안나이트입니다. 저녁 7시에 열어 새벽 4시, 금·토는 5시에 닫습니다. 역에서 오는 길과 자리 구성을 질문별로 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/bucheonmeritnight/",
+   "title": "부천메리트나이트 — 지하 아니고 7층이다",
+   "old": "부천메리트나이트 — 7호선 역 도보 3분, 인천·김포 단골이 자정에 한자리로 모인다",
+   "desc": "계단을 내려가지 말고 엘리베이터를 찾으세요. 부천메리트나이트는 상동역 가까운 다승프라자 7층이고, 저녁 7시부터 새벽 5시까지 엽니다. 자리와 룸, 술 구성을 가기 전에 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ansanhitnight/",
+   "title": "안산히트나이트 — 한대앞역 말고 상록수역이다",
+   "old": "안산히트나이트 — 4호선 상록수역 5분, 반월공단 야간조가 자정 무대를 데운다",
+   "desc": "본오동 상록수로 34 건물 지하에 있어서 상록수역에서 내리는 편이 가깝습니다. 안산히트나이트의 영업시간은 확인되면 싣겠습니다. 좌석 방식과 예약 방법부터 먼저 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/cheonanstardomnight/",
+   "title": "천안스타돔나이트 — 저녁 8시, 성정공원 쪽으로 간다",
+   "old": "천안스타돔나이트 — 신부동 돔 12미터 천장, LED 128개 파도가 새벽을 울린다",
+   "desc": "주소는 서북구 성정공원1길 21입니다. 천안스타돔나이트는 저녁 8시에 문을 열어 새벽 5시까지 이어집니다. 홀과 룸 구성, 처음 가는 날 궁금한 것들을 차례로 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/cheonankoreanight/",
+   "title": "천안코리아나이트 — 쌍용역에서 새벽 5시까지 논다",
+   "old": "천안코리아나이트 — 쌍용역 8분, 색소폰 30년 이문세 라이브 아래 왈츠가 돈다",
+   "desc": "쌍용동 차돌들길 7, 이름 그대로 쌍용역이 가깝습니다. 천안코리아나이트는 저녁 8시부터 문을 엽니다. 성정동의 천안스타돔나이트와 동네가 다르니, 어디서 모일지부터 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daejeonsevennight/",
+   "title": "대전세븐나이트 — 유천동에서 저녁 6시에 문을 연다",
+   "old": "대전세븐나이트 — 유천동 골목 새벽 5시까지, 라이브 밴드와 DJ가 번갈아 잡는 7개 테마 존",
+   "desc": "중구 당디로 112, 유천동에 있습니다. 대전세븐나이트는 새벽 5시까지 열어 두어서 늦게 합류하기도 편합니다. 룸 규모와 예약 방법, 역에서 오는 길을 질문별로 답했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daegutotoganight/",
+   "title": "대구토토가나이트 — 동성로 말고 영대병원역에서 내린다",
+   "old": "대구토토가나이트 — 왜 다들 흰 티를 입고 올까",
+   "desc": "남구 이천로 13, 영대병원역이 가깝습니다. 대구토토가나이트의 영업시간은 아직 확인 중이라 가기 전에 물어보는 편이 안전합니다. 자리와 술 구성을 먼저 읽고 일행과 시간을 맞추세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/busanasiadnight/",
+   "title": "부산아시아드나이트 — 온천장역에 내려 새벽 5시까지",
+   "old": "부산아시아드나이트 — 온천장역 5분 발코니에서 내려다보면 토요일 플로어가 왜 차는지 안다",
+   "desc": "온천장로107번길 32, 온천장역이 가깝습니다. 부산아시아드나이트는 저녁 7시에 열어 새벽 5시에 닫습니다. 연산동 쪽 부산물나이트와 동네가 다르니 묵는 곳에서 가까운 쪽을 고르세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ulsannewworldnight/",
+   "title": "울산뉴월드나이트 — 삼산로 1층, 입구부터 찾아 두기",
+   "old": "울산뉴월드나이트 — 삼산동 롯데백화점 뒤 5분, 현대 엔지니어가 레이저 아래 물든다",
+   "desc": "남구 삼산로 375 건물 1층입니다. 가까운 역은 태화강역이고, 울산챔피언나이트와도 같은 동네입니다. 울산뉴월드나이트의 자리와 술 구성, 예약 방법을 보고 두 곳을 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ulsanchampionnight/",
+   "title": "울산챔피언나이트 — 뉴월드와 역은 같고 골목이 다르다",
+   "old": "울산챔피언나이트 — 정동로 75 1층, 태화강역 근처 듀얼 무대",
+   "desc": "둘 다 삼산동, 태화강역이 가깝습니다. 울산챔피언나이트는 정동로 75 건물 1층입니다. 영업시간은 확인되면 싣겠으니, 자리 구성을 읽고 출발 전에 한 번 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gwangjusangmunight/",
+   "title": "광주상무나이트 — 운천역에서 내려 저녁 8시부터",
+   "old": "광주상무나이트 — 치평동 법조타운 뒤 도보 10분, 호남 밴드마스터가 차차차를 풀어낸다",
+   "desc": "상무번영로 30, 치평동에 있습니다. 광주상무나이트는 평일 새벽 4시, 금·토 새벽 5시에 닫습니다. 역에서 오는 길과 자리 구성, 술 종류를 읽고 약속 시간을 잡으세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gwangjutotonight/",
+   "title": "광주토토밤나이트 — 4층, 금·토는 새벽 4시까지",
+   "old": "광주토토밤나이트 — 임방울대로 4층, 금토는 새벽 4시까지",
+   "desc": "평일은 한 시간 이른 새벽 3시에 닫습니다. 광주토토밤나이트는 광산구 임방울대로800번길 39 건물 4층이고, 저녁 7시에 문을 엽니다. 자리와 예약 방법을 먼저 보고 가세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/jejunight/",
+   "title": "제주도나이트 — 오후 5시면 벌써 열려 있다",
+   "old": "제주도나이트 — 한라산 보이는 시내 흑돼지 골목 5분, 관광객·토박이가 트로트로 어울린다",
+   "desc": "여행 일정이 일찍 끝난 날에도 갈 수 있습니다. 제주도나이트는 제주시 연동 제원1길 14에 있고 새벽 3시에 닫습니다. 숙소가 시내인지 먼저 보고, 자리와 술 구성을 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ilsan-mul-night/",
+   "title": "일산물나이트 — 3호선 끝, 대화역까지 간다",
+   "old": "일산물나이트 — 워터 조명 아래 몸이 먼저 움직인다",
+   "desc": "일산서구 쪽이라 마두역 근처 일산샴푸나이트와는 거리가 있습니다. 일산물나이트의 자세한 주소와 영업시간은 확인 중입니다. 홀과 자리 구성을 읽고 가기 전에 꼭 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/changwon-lululalala/",
+   "title": "창원룰루랄라나이트 — 상남동에서 새벽 5시까지",
+   "old": "창원룰루랄라나이트 — 시내 한복판 라이브 밴드 무대와 8인 부스 프라이빗 룸 5개",
+   "desc": "성산구 상남동 22-4, 저녁 7시에 문을 엽니다. 창원룰루랄라나이트의 부스와 룸이 어떻게 나뉘는지, 술은 무엇이 있는지 정리했습니다. 1차를 상남동에서 잡으면 옮기기 편합니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/bupyeongkissnight/",
+   "title": "부평키스나이트 위치 — 인천 부평구 시장로 47, 3층",
+   "old": "부평키스나이트 위치 — 인천 부평구 시장로 47, 3층",
+   "desc": "지도에서 찾을 때는 시장로 47을 넣고, 건물에 도착하면 3층으로 올라가세요. 부평키스나이트의 영업시간은 확인되면 싣겠습니다. 자리와 예약 방법, 자주 묻는 것부터 먼저 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/nowonstarnight/",
+   "title": "노원스타나이트 — 노원역 쪽 호박과는 어디가 다를까",
+   "old": "노원스타나이트 — 춤보다 두부김치 먹으러 온다고?",
+   "desc": "노원에서 나이트를 찾으면 두 이름이 나옵니다. 노해로 456은 노원호박나이트이고, 노원스타나이트는 따로 있는 가게입니다. 주소와 영업시간은 확인 중이니 가기 전에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/hwajeonghangukgwannight/",
+   "title": "화정한국관나이트 — 의정부·대전 한국관과 다른 가게다",
+   "old": "화정한국관나이트 — 춤 몰라도 수요일엔 배운다",
+   "desc": "한국관이라는 이름은 여러 도시에 있습니다. 화정한국관나이트는 고양시 화정 쪽 가게로 실려 있고, 자세한 주소는 확인 중입니다. 술 구성과 자리부터 보고 출발 전에 위치를 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/osanhobaknight/",
+   "title": "오산호박나이트 — 오산역에서 중앙상가를 찾는다",
+   "old": "오산호박나이트 — 7080 신청곡을 밴드가 받는다",
+   "desc": "성호대로 130, 원동 중앙상가가 목적지입니다. 오산호박나이트의 영업시간은 확인되면 싣겠습니다. 자리 구성과 술 종류, 문의 방법을 먼저 보고 일행에게 주소를 보내 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/seongnamgukbingwannight/",
+   "title": "성남국빈관나이트 — 모란역보다 수진역이 가깝다",
+   "old": "성남국빈관나이트 — 바닥에 스프링을 왜 깔았을까",
+   "desc": "중원구 성남동 2195에 있습니다. 성남국빈관나이트는 저녁 7시에 열고, 평일은 새벽 4시, 금·토는 6시까지 이어집니다. 예약 없이 가도 되는지, 좌석은 어떤지 질문별로 답했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/pyeongtaekhobaknight/",
+   "title": "평택호박나이트 — 중앙로 건물 2층과 3층이다",
+   "old": "평택호박나이트 — 컨트리와 케이팝이 번갈아 선다",
+   "desc": "평택역에서 가까운 중앙로 16에 있습니다. 평택호박나이트의 영업시간은 확인 중이라, 멀리서 온다면 출발 전에 물어보는 편이 좋습니다. 룸과 자리 구성은 미리 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/bucheongoraenight/",
+   "title": "부천고래나이트 — 신중동역에서 저녁 8시부터 논다",
+   "old": "부천고래나이트 — 자정이 지나면 선곡이 바뀐다",
+   "desc": "중동로248번길 105, 새벽 4시에 닫습니다. 부천고래나이트와 자주 견주는 부천메리트나이트는 상동역 쪽입니다. 어느 역에서 모이는지에 따라 고르면 쉽습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daejeonbongmyeongnight/",
+   "title": "대전봉명나이트 — 8층까지 올라가야 나온다",
+   "old": "대전봉명나이트 — 8층인데 금요일엔 줄을 선다",
+   "desc": "유성온천역 가까운 봉명동 552-1 건물 8층입니다. 대전봉명나이트는 저녁 7시에 열어 새벽 5시에 닫습니다. 유성에서 묵는 출장이라면 원도심까지 나가지 않아도 됩니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daejeonhangukgwannight/",
+   "title": "대전한국관나이트 — 서대전네거리역에서 가깝다",
+   "old": "대전한국관나이트 — 격식 있는데 왜 편하다고 할까",
+   "desc": "중구 오류동 154-4에 있습니다. 대전한국관나이트의 영업시간은 확인되면 싣겠습니다. 유천동의 대전세븐나이트와 가까운 동네이니, 두 곳을 놓고 자리 구성을 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/cheongjuhobaknight/",
+   "title": "청주호박나이트 — 성안길에는 없다, 우암동이다",
+   "old": "청주호박나이트 — 트로트를 원곡 그대로 튼다",
+   "desc": "청원구 향군로15번길 9로 가세요. 청주호박나이트는 저녁 7시에 열어 새벽 5시에 닫습니다. 처음 가는 분이 많이 묻는 자리와 술, 예약 방법을 차례로 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/seosanhobaknight/",
+   "title": "서산호박나이트 — 평일은 새벽 2시에 문을 닫는다",
+   "old": "서산호박나이트 — 홀 벽을 해녀 벽화가 채웠다",
+   "desc": "금요일과 토요일에는 새벽 4시까지 엽니다. 서산호박나이트는 읍내1로 35 서부상가 지하 1층 101호이고, 저녁 7시에 시작합니다. 평일에 간다면 조금 일찍 움직이세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daeguhangukgwannight/",
+   "title": "대구한국관나이트 — 동성로에서 찾으면 못 찾는다",
+   "old": "대구한국관나이트 — 운동화 신고 가면 어떻게 될까",
+   "desc": "수성구 청수로 123, 어린이세상역이 가깝습니다. 대구한국관나이트는 저녁 7시에 열어 새벽 4시에 닫습니다. 자리 구성과 술 종류, 예약 방법을 보고 어디서 모일지 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daeguhobaknight/",
+   "title": "대구호박나이트 — 칠곡운암역, 금·토는 4시 30분까지",
+   "old": "대구호박나이트 — 악단 서는 날은 수·금·토다",
+   "desc": "평일에는 새벽 2시 30분에 닫으니 두 시간 차이가 납니다. 대구호박나이트는 북구 칠곡중앙대로 435 지하 1층이고, 저녁 8시에 엽니다. 자리와 술 구성도 함께 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daegubabambanight/",
+   "title": "대구바밤바나이트 — 지도에 달구벌대로 1910을 넣는다",
+   "old": "대구바밤바나이트 — 다음 곡을 아무도 못 맞힌다",
+   "desc": "가게 이름보다 주소로 찾는 편이 빠릅니다. 대구바밤바나이트의 주소는 달구벌대로 1910입니다. 영업시간은 확인 중이니, 자리와 술 구성을 읽고 가기 전에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gumihobaknight/",
+   "title": "구미호박나이트 — 산업로 242, 원평동에 있다",
+   "old": "구미호박나이트 — 월급날 다음 토요일이 붐빈다",
+   "desc": "지도에 산업로 242를 넣으면 됩니다. 구미호박나이트의 영업시간은 확인되면 싣겠습니다. 구미에 처음 오는 출장이라면 묵는 곳에서 원평동까지 거리부터 보고, 자리 구성을 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gwangjucheomdanempanight/",
+   "title": "광주첨단엠파이어나이트 — 상무지구와는 다른 동네다",
+   "old": "광주첨단엠파이어나이트 — 저녁은 먹고 가야 한다",
+   "desc": "첨단지구 쪽 가게로 실려 있습니다. 광주첨단엠파이어나이트의 자세한 주소와 영업시간은 확인 중이라, 상무지구에서 모인다면 옮기는 시간까지 넉넉히 잡고 먼저 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gwangjumgmnight/",
+   "title": "광주MGM나이트 — 충장로 말고 우산동으로 간다",
+   "old": "광주MGM나이트 — 밴드가 거의 매일 올라온다",
+   "desc": "광산구 우산동 1607-5에 있습니다. 광주MGM나이트의 영업시간은 확인되면 싣겠습니다. 광주 나이트 다섯 곳 가운데 광산구 쪽을 찾는다면 자리와 룸 구성부터 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gwangjuallnight/",
+   "title": "광주올나이트 — 운천역에서 2층과 3층으로",
+   "old": "광주올나이트 — 남들 문 닫을 때 다시 찬다",
+   "desc": "서구 시청로50번길 21-4 건물의 두 개 층입니다. 광주올나이트는 저녁 8시에 열어 새벽 4시, 금·토는 5시에 닫습니다. 같은 역의 광주상무나이트와 자리 구성을 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/gangseo-hobak/",
+   "title": "강서호박나이트 — 화곡역에서 지하 1층으로 내려간다",
+   "old": "강서호박나이트 — 생밴드에 맞춰 파트너 댄스 춘다",
+   "desc": "화곡로 354-10, 저녁 7시에 문을 엽니다. 강서호박나이트는 평일 새벽 3시, 금·토 새벽 4시에 닫습니다. 이름이 비슷한 강서나이트와는 다른 가게이니 주소를 확인하고 가세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/ilsan-hwajung-tunnel/",
+   "title": "일산화정터널나이트 — 덕양구 화정역에서 내린다",
+   "old": "일산화정터널나이트 — 이름이 왜 이렇게 붙었을까",
+   "desc": "이름에 일산이 들어가지만 일산동구나 일산서구가 아니라 덕양구 화정동입니다. 일산화정터널나이트의 자세한 주소와 영업시간은 확인 중이니 가기 전에 꼭 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-race/",
+   "title": "강남청담클럽 레이스 — 예약 전에 뭘 물어봐야 할까",
+   "old": "강남청담클럽 레이스 — 대기줄 50m, 그래도 들어가야 하는 이유",
+   "desc": "토요일 밤에 바로 들어갈 수 있는지, 자리는 어떻게 잡는지부터 물어보세요. 강남청담클럽 레이스의 주소와 여는 시간은 확인 중입니다. 술과 자리 구성, 첫 방문에 챙길 것을 먼저 읽어 두면 편합니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-sound/",
+   "title": "강남청담클럽 사운드 — 토요일 밤 11시, 신사역에서",
+   "old": "강남청담클럽 사운드 — Funktion-One 6스택, 가슴이 먼저 울린다",
+   "desc": "도산대로 114 지하로 내려갑니다. 강남청담클럽 사운드는 월·화·수·토 밤 11시에 열어 아침 9시에 닫고, 목·금·일은 쉬는 날로 지도에 나옵니다. 금요일에 간다면 먼저 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-jack/",
+   "title": "강남청담클럽 Jack — 렉스호텔 지하 1층과 2층이다",
+   "old": "강남청담클럽 Jack — 영동대교 붉은 벽돌 지하, 90년대 바이닐을 직접 긁는다",
+   "desc": "강남대로 588 렉스관광호텔 건물을 찾으세요. 강남청담클럽 Jack은 이름에 청담이 들어가지만 주소는 강남대로입니다. 술과 자리 구성, 예약 방법을 보고 출발하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-peak/",
+   "title": "강남청담클럽 피크 — 압구정로데오역에서 2층으로",
+   "old": "강남청담클럽 피크 — 선릉로 콘크리트 4층, 천장 개방 새벽 1시 30분 야경이 터진다",
+   "desc": "청담동 118-5 건물 2층입니다. 강남청담클럽 피크는 아르쥬, 디브릿지와 내리는 역이 같아서 함께 견주기 좋습니다. 자리와 술 구성을 읽고 여는 시간은 가기 전에 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-miro/",
+   "title": "강남청담클럽 미로 — 자리는 어떻게 나뉘어 있을까",
+   "old": "강남청담클럽 미로 — 5개 방 탐험, 같은 밤도 두 번 다르다",
+   "desc": "처음 가는 클럽이라면 서서 노는 곳인지 앉아서 노는 곳인지부터 궁금하실 겁니다. 강남청담클럽 미로의 자리와 술 구성을 먼저 적고, 예약할 때 물어볼 것과 처음 가는 날 옷차림을 이어 정리했습니다. 주소와 여는 시간은 확인 중이니 출발하기 전에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-utopia/",
+   "title": "강남청담클럽 유토피아 — 신사역 선샤인호텔 지하다",
+   "old": "강남청담클럽 유토피아 — 새벽 1시 30분 보컬 트랜스, 심장을 쥐어짠다",
+   "desc": "도산대로 205에 있습니다. 이태원에도 같은 이름의 클럽이 있으니 약속 장소를 보낼 때 역 이름까지 적어 주세요. 강남청담클럽 유토피아의 자리와 술 구성, 예약 방법을 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-laputa/",
+   "title": "강남청담클럽 라퓨타 — 처음이라면 어디까지 알고 갈까",
+   "old": "강남청담클럽 라퓨타 — 하늘 위 성, 한번 빠지면 못 나온다",
+   "desc": "술 종류와 자리, 예약 방법까지는 여기서 읽고 갈 수 있습니다. 강남청담클럽 라퓨타의 주소와 여는 시간은 확인 중이라 비워 두었습니다. 확인되지 않은 것은 가기 전에 가게에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-face/",
+   "title": "강남청담클럽 페이스 — 가기 전에 답을 보는 질문들이다",
+   "old": "강남청담클럽 페이스 — 보고타 DJ 격주 바차타 슬로우셋, 둘이서 박자를 감는다",
+   "desc": "찾아가는 길, 술 종류, 예약 방법. 강남청담클럽 페이스에 처음 가는 분이 묻는 것을 질문과 답으로 묶었습니다. 주소와 여는 시간처럼 확인되지 않은 칸은 비워 두었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-bamnbam/",
+   "title": "강남청담클럽 밤앤밤 — 강남에서 고르다 막혔다면 어디?",
+   "old": "강남청담클럽 밤앤밤 — 시티팝에서 퓨처 베이스, 두 개의 밤이 하나로 이어진다",
+   "desc": "다른 강남 클럽과 나란히 놓고 보면 고르기 쉬워집니다. 강남청담클럽 밤앤밤의 술과 자리 구성을 읽고 비교 화면으로 넘어가 보세요. 여는 시간은 확인 중이니 출발 전에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-arte/",
+   "title": "강남청담클럽 아르떼 — 주소는 서초구, 지하 1층이다",
+   "old": "강남청담클럽 아르떼 — 누재즈 위에 미디어 아트, 한 폭에 그린다",
+   "desc": "이름은 강남청담이지만 강남대로 415 대동빌딩, 서초동 쪽입니다. 강남청담클럽 아르떼로 갈 때는 청담동 말고 이 주소를 지도에 넣으세요. 자리와 예약 방법도 이어서 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/gangnamclub-octagon/",
+   "title": "강남클럽 옥타곤 — 줄리아나와 같은 역에서 내린다",
+   "old": "강남클럽 옥타곤 — 학동역 4번 출구 뉴힐탑호텔 지하, 아시아 최정상 메인 플로어가 새벽을 삼킨다",
+   "desc": "둘 다 학동역이 가깝습니다. 강남클럽 옥타곤은 논현로 645, 줄리아나나이트는 논현로 736이라 하룻밤에 두 곳을 견주기 좋습니다. 여는 날은 바뀔 수 있으니 가기 전에 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-hype/",
+   "title": "압구정클럽 하입 — 로데오 여섯 곳, 어디부터 볼까",
+   "old": "압구정클럽 하입 — 입구부터 줄 서는 토요 새벽의 열기",
+   "desc": "디브릿지, 컬러, 인트로, 캔디맨, 무인과 한 목록에 있습니다. 압구정클럽 하입의 술과 자리 구성을 먼저 읽고 나머지와 견줘 보세요. 주소와 여는 시간은 확인 중입니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-intro/",
+   "title": "압구정클럽 인트로 — 가기 전에 3분이면 다 읽는다",
+   "old": "압구정클럽 인트로 — 초행길도 편한 무드, 부담이 진짜 없다",
+   "desc": "술은 무엇이 있는지, 자리는 어떤지, 예약은 어떻게 하는지 짧게 적었습니다. 압구정클럽 인트로에 처음 간다면 이것부터 읽고, 확인 중인 주소와 여는 시간은 가게에 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-color/",
+   "title": "압구정클럽 컬러 — 예약은 어떻게 하면 될까",
+   "old": "압구정클럽 컬러 — 화려한 빛, 몸이 진짜 알아서 움직인다",
+   "desc": "전화로 되는지, 몇 명부터 자리를 잡을 수 있는지가 첫 질문입니다. 압구정클럽 컬러의 자리와 술 구성, 문의 순서를 정리했습니다. 주소와 여는 시간은 확인되는 대로 싣겠습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-dbridge/",
+   "title": "압구정클럽 디브릿지 — 도산대로49길 골목 안이다",
+   "old": "압구정클럽 디브릿지 — 두 플로어 연결, 동선이 재밌다",
+   "desc": "큰길에서 한 번 꺾어야 합니다. 압구정클럽 디브릿지는 도산대로49길 9, 압구정로데오역이 가깝습니다. 술과 자리 구성을 읽고, 여는 시간은 그날 다시 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-candyman/",
+   "title": "압구정클럽 캔디맨 — 술과 자리, 뭘 먼저 정할까",
+   "old": "압구정클럽 캔디맨 — 사탕처럼 빠져드는 곳, 20대 손님이 자주 모인다",
+   "desc": "둘 다 한 화면에서 볼 수 있습니다. 압구정클럽 캔디맨의 술 종류와 자리, 예약 방법을 차례로 적었고, 주소와 여는 시간은 확인 중이라 비워 두었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/apgujeongclub-muin/",
+   "title": "압구정클럽 무인 — 헛걸음 안 하려면 뭘 확인할까",
+   "old": "압구정클럽 무인 — 셀프 입퇴장, 직원 간섭이 진짜 없다",
+   "desc": "여는 요일과 시간이 첫째입니다. 압구정클럽 무인은 그 두 가지가 아직 확인되지 않아 비워 두었습니다. 술과 자리 구성은 미리 읽고, 출발 전에 가게에 한 번 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/cheongdam/cheongdamclub-arju/",
+   "title": "강남청담클럽 아르쥬 — 월·화는 쉬고 저녁 6시에 연다",
+   "old": "강남청담클럽 아르쥬 — 벨벳 커튼 안쪽, 샴페인 타워로 두른다",
+   "desc": "선릉로152길 30 건물 1층, 압구정로데오역이 가깝습니다. 강남청담클럽 아르쥬는 수·목 새벽 2시, 금·토·일은 새벽 4시에 닫습니다. 일찍 여는 편이라 저녁 약속 뒤에 바로 들르기 좋습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewonclub-utopia/",
+   "title": "이태원클럽 유토피아 — 신사역 유토피아와 다른 곳이다",
+   "old": "이태원클럽 유토피아 — 새벽 1시 반 레게톤, 플로어 절반이 외국인이라 놀랐다",
+   "desc": "약속을 잡을 때 동네를 꼭 적으세요. 이태원클럽 유토피아는 이태원로 173-7 지하 1층이고, 신사역에 있는 곳은 강남청담클럽 유토피아입니다. 술과 자리 구성도 함께 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewonclub-maid/",
+   "title": "이태원클럽 메이드 — 홍대 쪽과 헷갈리면 엇갈린다",
+   "old": "이태원클럽 메이드 — 지하 2층 차음에 갇혀, 올드스쿨 힙합이 온몸을 감싼다",
+   "desc": "친구와 다른 동네에서 기다리는 일이 없도록 지역부터 맞추세요. 이태원클럽 메이드의 술과 자리 구성을 적었고, 자세한 주소와 여는 시간은 확인 중입니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewonclub-prism/",
+   "title": "이태원클럽 프리즘 — 주소는 한남동, 지하로 간다",
+   "old": "이태원클럽 프리즘 — 둘째 넷째 토요일 새벽 3시, 사이키델릭 트랜스가 음악을 쪼갠다",
+   "desc": "이태원로 221 건물 지하입니다. 이태원클럽 프리즘은 큰길가 주소라 걸어서 찾기 쉬운 편입니다. 술과 자리 구성을 먼저 읽고, 여는 요일은 가기 전에 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewongaepanpocha/",
+   "title": "이태원개판포차 — 포차인데 왜 클럽으로 찾을까",
+   "old": "이태원개판포차 — 술+댄스, 뭘 해도 눈치 안 보는 곳",
+   "desc": "이름은 포차지만 클럽 목록에 함께 실려 있습니다. 이태원개판포차에서 술만 마실지 춤까지 출지, 자리와 술 구성을 읽고 정해 보세요. 주소와 여는 시간은 확인 중입니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewon-savage/",
+   "title": "이태원클럽 세비지 — 이태원역에서 내리면 될까",
+   "old": "이태원클럽 세비지 — 메인 스트리트 한 블록 안 그래피티, 금요 자정 플로어를 뒤집는다",
+   "desc": "이태원동, 이태원역 쪽입니다. 녹사평역이 가까운 케이크샵과는 내리는 역이 다릅니다. 이태원클럽 세비지의 자세한 주소와 여는 시간은 확인 중이니 술과 자리 구성부터 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/itaewonclub-cakeshop/",
+   "title": "이태원클럽 케이크샵 — 녹사평역 지하, 금·토만 연다",
+   "old": "이태원클럽 케이크샵 — 2번 출구 코너 지하, 베이스 뮤직 매니아가 새벽까지 진동한다",
+   "desc": "밤 10시에 열어 새벽 4시에 닫습니다. 이태원클럽 케이크샵은 이태원로 134 지하 1층이고 녹사평역이 가깝습니다. 평일에 가면 닫혀 있으니 요일부터 맞추고 자리 구성을 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/hongdae/hongdaeclub-bermuda/",
+   "title": "홍대클럽 버뮤다 — 월요일만 쉬고 아침 7시까지 논다",
+   "old": "홍대클럽 버뮤다 — 세 개의 방, 프로그레시브 하우스가 시간 감각을 사라지게 한다",
+   "desc": "밤 10시에 문을 엽니다. 홍대클럽 버뮤다는 와우산로 70 지하 1·2층이고, 홍대입구역보다 상수역이 가깝습니다. 술과 자리 구성, 예약 방법을 보고 어느 역에서 모일지 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/hongdae/hongdaeclub-pacific/",
+   "title": "홍대클럽 퍼시픽 — 마포 네 곳 중 어디부터 볼까",
+   "old": "홍대클럽 퍼시픽 — 와우산로 1번 출구 4분, Funktion-One 저음이 천장 5미터를 꿰뚫는다",
+   "desc": "버뮤다, 도깨비, 메이드와 함께 홍대 목록에 있습니다. 홍대클럽 퍼시픽의 자리와 술 구성을 읽고 나란히 견줘 보세요. 주소와 여는 시간은 확인 중이라 비워 두었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/hongdae/hongdaeclub-maid/",
+   "title": "홍대클럽 메이드 — 이태원에도 같은 이름이 있다",
+   "old": "홍대클럽 메이드 — 양화로23길 빈티지 카페 반지하, K-POP 리믹스가 원곡을 되감는다",
+   "desc": "두 동네에 이름이 같은 클럽이 있어 약속할 때 자주 헷갈립니다. 홍대클럽 메이드의 술과 자리 구성을 정리했습니다. 자세한 주소와 여는 시간은 확인되면 싣겠습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/hongdae/hongdaeclub-dokkaebi/",
+   "title": "홍대클럽 도깨비 — 버뮤다 길 건너, 와우산로 71이다",
+   "old": "홍대클럽 도깨비 — 어울마당로 9번 출구 3분, 요괴 탈이 새벽 베이스에 흔들린다",
+   "desc": "홍대클럽 버뮤다가 와우산로 70, 홍대클럽 도깨비가 71 지하 1층입니다. 한 곳이 붐비면 다른 곳으로 바로 옮길 수 있는 거리입니다. 술과 자리 구성을 보고 순서를 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/nowon/nowoncheongchunpocha/",
+   "title": "노원청춘포차 — 포차인데 호텔 지하 2층이다",
+   "old": "노원청춘포차 — 마들역 4번 출구 빨간 천막, 밤 11시 K-POP 떼창에 잔을 기울인다",
+   "desc": "이름은 포차지만 길가가 아니라 건물 안에 있습니다. 노원청춘포차는 노해로77길 22 노블레스 호텔 지하이고 노원역이 가깝습니다. 노원호박나이트와 같은 역이라 1차와 2차로 묶어 보기도 좋습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/yongsan/yongsandragoncity/",
+   "title": "용산드래곤시티 — 호텔인데 왜 클럽 목록에 있을까",
+   "old": "용산드래곤시티 — 복합문화공간에서 제대로 노는 법의 정석이다",
+   "desc": "청파로20길 95 서울드래곤시티, 용산역에서 가까운 호텔 단지입니다. 용산드래곤시티 안에서 밤을 보낼 곳을 찾는 분을 위해 위치와 자리, 예약 방법을 모았습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/seoul/seoulbanyantree/",
+   "title": "서울반얀트리 — 버티고개역에서 남산 쪽으로 올라간다",
+   "old": "서울반얀트리 — 남산 야경 깔린 옥상 한잔의 정석",
+   "desc": "장충단로 60에 있습니다. 서울반얀트리는 역에서 언덕길이라 구두를 신었다면 택시가 편합니다. 자리와 술 구성, 예약 방법을 읽고 어떤 날 갈지 정해 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/ilsan/ilsanclub-cj/",
+   "title": "일산클럽 CJ — 정발산로 지하 1층과 2층에 있다",
+   "old": "일산클럽 CJ — 킨텍스 5분 대화동 지하 펑션원 8기와 200면 무료 주차",
+   "desc": "정발산로 39가 주소입니다. 일산클럽 CJ를 나이트와 놓고 고민한다면, 음악과 자리 방식이 어떻게 다른지부터 읽어 보세요. 여는 요일은 가기 전에 확인하는 편이 안전합니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/uijeongbu/uijeongbuarena/",
+   "title": "의정부아레나 — 서울까지 안 나가도 된다",
+   "old": "의정부아레나 — 녹양역 앞, 수용 인원이 진짜 남다르다",
+   "desc": "친구들과 경기 북부에서 모이는 밤에 볼 클럽입니다. 의정부아레나의 술과 자리 구성, 예약 방법을 정리했습니다. 여는 요일과 시간은 확인 중이니, 친구들과 날짜를 잡기 전에 먼저 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/yongin/yonginbyeolbam/",
+   "title": "용인사거리별밤 — 6층까지 올라간다, 금·토 밤 9시",
+   "old": "용인사거리별밤 — 역 앞 야외 테라스, 별빛 아래 건배",
+   "desc": "처인구 금령로 116에 있고 새벽 5시에 닫습니다. 용인사거리별밤은 지도에 나온 시간으로 보면 주말에만 밤 영업을 합니다. 엘리베이터로 6층까지 올라가고, 자리 구성은 미리 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/bucheon/bucheonclub-paragon/",
+   "title": "부천클럽 파라곤 — 가까운 데서 찾는다면 먼저 본다",
+   "old": "부천클럽 파라곤 — 중동에서 EDM 치면 여기밖에 없다",
+   "desc": "멀리 나가기 싫은 금요일에 보기 좋습니다. 부천클럽 파라곤의 술과 자리 구성을 적었고, 주소와 여는 시간은 확인 중입니다. 부천의 나이트 두 곳과도 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/incheon/incheonparadisecity/",
+   "title": "인천파라다이스씨티 — 시내 말고 영종도까지 들어간다",
+   "old": "인천파라다이스씨티 — 영종도 리조트 속 하이엔드 경험의 정석이다",
+   "desc": "영종해안남로321번길 186, 인천공항이 있는 섬입니다. 인천파라다이스씨티에서 늦게까지 논다면 묵을 방이나 돌아올 차편부터 정하세요. 자리와 예약 방법을 함께 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/cheongju/cheongju-supermoon/",
+   "title": "청주클럽 슈퍼문 — 금·토 밤 10시, 4층이 열린다",
+   "old": "청주클럽 슈퍼문 — 충북대에서 버스 4정거장, 드롭 순간 2미터 미러볼이 돈다",
+   "desc": "평일에는 쉽니다. 청주클럽 슈퍼문은 청원구 율량동 건물 4층이고 새벽 6시에 닫습니다. 충북대나 성안길에서 온다면 택시로 움직이는 편이 편합니다. 술과 자리 구성도 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/daejeon/daejeonsugarclub/",
+   "title": "대전설탕클럽 — 월평역에서 지하로 내려간다",
+   "old": "대전설탕클럽 — 월평동 지하 베이스와 슈가러시 시그니처 칵테일",
+   "desc": "서구 월평동 건물 지하 1층입니다. 대전설탕클럽의 술과 자리 구성, 예약 방법을 정리했습니다. 여는 요일은 확인 중이라, 유성이나 둔산에서 넘어온다면 먼저 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounges/apgujeongcodelounge/",
+   "title": "압구정코드라운지 — 금·토 밤 10시에만 문이 열린다",
+   "old": "압구정코드라운지 — 초대받은 사람만 들어가는 시크릿 바다",
+   "desc": "일요일부터 목요일까지는 쉽니다. 압구정코드라운지는 선릉로157길 12 지하 1층이고 새벽 6시에 닫습니다. 바로 옆 번지에 라운지 디엠이 있으니 두 곳을 같이 견줘 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounges/apgujeonglounge-dm/",
+   "title": "압구정라운지 디엠 — 코드라운지 바로 옆 번지다",
+   "old": "압구정라운지 디엠 — 초대장 없으면 못 들어가는 멤버스 바",
+   "desc": "선릉로157길 14 지하 1층입니다. 압구정라운지 디엠과 압구정코드라운지는 12번지와 14번지로 나란히 있습니다. 조용히 이야기할 자리인지, 술 구성은 어떤지 읽고 고르세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounges/apgujeongidiotlounge/",
+   "title": "압구정이디엇라운지 — 간판 대신 번지로 찾아야 나온다",
+   "old": "압구정이디엇라운지 — 이름부터 반전, 단골만 아는 스피크이지",
+   "desc": "신사동 655-6 건물 지하 1층, 압구정로데오역이 가깝습니다. 압구정이디엇라운지로 갈 때는 가게 이름보다 번지를 지도에 넣으세요. 술과 자리 구성을 함께 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/gangnamhoppa-royal/",
+   "title": "강남호빠 로얄 — 처음 가는 날 뭘 먼저 물어볼까",
+   "old": "강남호빠 로얄 — 강남역 11번 출구 역삼동 먹자골목 샹들리에 벨벳 룸",
+   "desc": "몇 시부터 되는지, 몇 명이 앉을 수 있는지, 카드가 되는지부터 확인하세요. 강남호빠 로얄에 처음 가는 여성 손님을 위해 순서와 매너를 적었습니다. 주소는 확인 중이라 비워 두었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/busanhoppa-star/",
+   "title": "부산호빠 스타 — 맨즈·아우라와 나란히 놓고 고른다",
+   "old": "부산호빠 스타 — 해운대호빠 단골 코스 마지막에 서면 별 무대 쏟아진다",
+   "desc": "이름을 셋이나 들으면 헷갈립니다. 맨즈와 아우라는 광안리 쪽이고, 부산호빠 스타의 주소는 확인 중입니다. 룸과 술 구성을 읽고 어디서 모이기 편한지 맞춰 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/jangandonghoppa-bbangbbang/",
+   "title": "장안동호빠 빵빵 — 확인된 번호가 아직 없다",
+   "old": "장안동호빠 빵빵 — 가게 번호가 없는 호스트바, 이름과 동네만 확인했다",
+   "desc": "없는 번호를 지어 적지 않았습니다. 장안동호빠 빵빵은 이름과 동네까지만 확인된 곳입니다. 전화로 바로 예약하고 싶다면 같은 동네 장안동호빠 큐브 쪽을 먼저 보고, 처음 가는 날의 순서와 매너는 여기서 읽어 두세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/geondaehoppa-w/",
+   "title": "건대호빠 — 예약은 실장이 전화로 바로 받는다",
+   "old": "건대호빠 — 예약은 실장이 전화로 바로 받는다",
+   "desc": "친구 생일이나 퇴근 뒤 모임이라면 인원과 도착 시간을 먼저 정하세요. 건대호빠는 실장 전화로 예약을 받는 호스트바입니다. 들어가서 어떻게 노는지, 처음이면 무엇을 물어볼지 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/suwonhoppa-beast/",
+   "title": "수원호빠 비스트 — 수원시청역에서 4층으로 올라간다",
+   "old": "수원호빠 비스트 — 인계동 단골이 수원시청역 도보 5분 코스로 자리를 삼킨다",
+   "desc": "팔달구 인계동 1031-16 건물입니다. 수원호빠 비스트는 인계동에서 1차를 하고 걸어서 옮기기 좋은 자리입니다. 여는 시간은 확인 중이니 룸과 술 구성을 읽고 먼저 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/haeundaehoppa-kkantappiya/",
+   "title": "해운대호빠 깐따삐야 — 영무파라드호텔 지하 2층이다",
+   "old": "해운대호빠 깐따삐야 — 부산 구남로 해리단길 3층 광안대교 오션뷰 룸",
+   "desc": "해운대해변로298번길 25, 중동역이 가깝습니다. 해운대호빠 깐따삐야는 바닷가에서 한 블록 들어온 호텔 건물에 있습니다. 룸과 술 구성, 처음 갈 때 매너를 함께 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/haeundaehoppa-michelin/",
+   "title": "해운대호빠 미슐랭 — 이름은 이래도 식당이 아니다",
+   "old": "해운대호빠 미슐랭 — 해운대역 도보 5분 마린시티 대리석 룸과 동백섬 야경 동선",
+   "desc": "이름만 들으면 맛집 같아서 헷갈립니다. 해운대호빠 미슐랭은 여성 손님이 가는 호스트바입니다. 룸과 술 구성을 적었고, 주소와 여는 시간은 확인 중이라 비워 두었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/daejeonhoppa-eclipse/",
+   "title": "대전호빠 이클립스 — 아침 10시까지, 일요일만 쉰다",
+   "old": "대전호빠 이클립스 — 봉명동 6층, 가라오케 달린 모던 룸 9개에 주차까지 되는 곳",
+   "desc": "밤 10시에 문을 엽니다. 대전호빠 이클립스는 계룡로141번길 29-25 건물 6층이고 유성온천역이 가깝습니다. 늦게 일이 끝나는 분도 갈 수 있는 시간이니 룸 구성을 보고 정하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/suwonhoppa-aura/",
+   "title": "수원호빠 아우라 — 부산에도 같은 이름이 있다",
+   "old": "수원호빠 아우라 — 인계동 단골이 수원시청역 도보 5분 토크존에서 분위기에 스며든다",
+   "desc": "지역을 빼고 검색하면 다른 도시 가게가 나옵니다. 수원호빠 아우라의 룸과 술 구성, 처음 갈 때 매너를 정리했습니다. 주소와 여는 시간은 확인 중이니 먼저 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/busanhoppa-menz/",
+   "title": "부산호빠 맨즈 — 광안리 바닷길, 지하 1층에 있다",
+   "old": "부산호빠 맨즈 — 해운대호빠 단골이 넘어오는 광안리 해변 도보 룸에서 토박이 사투리가 격식을 씻겨준다",
+   "desc": "광안해변로 179, 금련산역이 가깝습니다. 부산호빠 맨즈는 바다를 보고 나서 바로 옮기기 좋은 길에 있습니다. 여는 시간은 확인 중이니 룸과 술 구성을 읽고 먼저 물어보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/busanhoppa-aura/",
+   "title": "부산호빠 아우라 — 광안역에서 6층으로 올라간다",
+   "old": "부산호빠 아우라 — 해운대호빠 단골이 광안대교 통유리 룸에서 해무처럼 감싼다",
+   "desc": "수영구 광안동 194-2 건물입니다. 부산호빠 아우라는 광안리에서 저녁을 먹고 옮기기 좋은 거리에 있습니다. 룸과 술 구성을 읽고, 몇 시부터 되는지 가게에 확인하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/haeundaehoppa-velvet/",
+   "title": "해운대호빠 벨벳 — 깐따삐야·미슐랭과 뭐가 다를까",
+   "old": "해운대호빠 벨벳 — 장산역 차로 7분 청사포 야경 룸과 재즈 피아노 와인 페어링",
+   "desc": "해운대 쪽 호빠 세 곳을 놓고 고민하는 분을 위해 적었습니다. 해운대호빠 벨벳의 룸과 술 구성을 읽고 비교 화면에서 나란히 보세요. 주소와 여는 시간은 확인 중입니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/daeguhoppa-perfect/",
+   "title": "대구호빠 퍼펙트 — 동성로에는 없다, 황금동이다",
+   "old": "대구호빠 퍼펙트 — 엘리에나호텔 지하 70룸과 발렛, 황금동에 있다",
+   "desc": "수성구 황금동 846-9, 어린이세상역이 가깝습니다. 대구호빠 퍼펙트에 갈 때는 시내 말고 수성구에서 모이는 편이 편합니다. 룸과 술 구성, 처음 갈 때 매너를 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/gangnam-hoppa-again/",
+   "title": "강남호빠 어게인 — 강남역에서 삼성동까지 가야 한다",
+   "old": "강남호빠 어게인 — 삼성동 6실 프라이빗 룸과 여유로운 오픈 홀, 삼성역 도보 10분",
+   "desc": "삼성동 143-35에 있습니다. 강남호빠 어게인은 역삼동의 플러팅과 동네가 다르니 어디서 모일지부터 정하세요. 룸과 술 구성, 예약 방법을 차례로 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/gangnam-hoppa-flirting/",
+   "title": "강남호빠 플러팅 — 역삼동 어디쯤일까",
+   "old": "강남호빠 플러팅 — 역삼동 부스 5개 조명 무드, 역삼역 도보 7분 콩나물국밥 마무리 동선",
+   "desc": "번지는 832-7입니다. 강남호빠 플러팅은 강남역과 역삼역 사이에서 1차를 하고 옮기기 편한 동네에 있습니다. 룸과 술 구성을 읽고 도착 시간은 먼저 문의하세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/jangandong-hoppa-flex/",
+   "title": "장안동호빠 큐브 — 예약 전화는 실장이 직접 받는다",
+   "old": "장안동호빠 큐브 — 예약 전화는 실장이 직접 받는다",
+   "desc": "전화할 때 인원, 도착 시간, 처음인지 여부를 말하면 이야기가 빨리 끝납니다. 장안동호빠 큐브는 동대문구 장안동의 호스트바입니다. 처음 가는 날의 순서와 매너를 정리했습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/jeonju-hoppa-gallery/",
+   "title": "전주호빠 갤러리 — 한옥마을 말고 덕진구에 있다",
+   "old": "전주호빠 갤러리 — 한옥마을 단골이 객리단길 도보 6분 액자 룸에서 추억을 그린다",
+   "desc": "여행 숙소가 한옥마을이라면 차로 옮겨야 합니다. 전주호빠 갤러리의 자세한 주소는 확인 중이라 구까지만 적었습니다. 룸과 술 구성, 처음 갈 때 매너부터 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/hongdae-hoppa/",
+   "title": "홍대호빠 — 홍대입구역에서 만나 친구들과 간다",
+   "old": "홍대호빠 — 홍대입구역 9번출구 도보 7분 경의선숲길 옆 부스 룸에서 인디 감성에 꽂힌다",
+   "desc": "출구가 많아서 몇 번 출구에서 모일지부터 정하는 게 좋습니다. 홍대호빠는 홍대입구역 근처의 호스트바입니다. 룸과 술 구성, 들어가서 어떻게 노는지를 적었습니다.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/일산/",
+   "title": "일산 밤 — 마두·화정·대화, 어느 역에서 내릴까",
+   "old": "일산 밤 6곳 — 역에서 가까운 순으로 다시 세웠다",
+   "desc": "일산룸과 일산명월관요정, 일산샴푸나이트는 마두역 쪽에 모여 있습니다. 터널나이트는 화정역, 물나이트는 대화역 방향이라 먼저 모일 역을 정하면 고르기 쉽습니다. 요일별 휴무도 함께 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/일산/nights/",
+   "title": "일산 나이트 — 세 가게가 서로 다른 역에 있다",
+   "old": "일산 나이트 3곳 — 호수공원 코스 끝에 합석 잡는 자리",
+   "desc": "마두역 앞은 일산샴푸나이트, 화정역 쪽은 일산화정터널나이트, 대화역 방향은 일산물나이트입니다. 이 가운데 샴푸나이트는 저녁 7시부터 새벽 4시까지로 시간이 확인되었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부산 해운대/",
+   "title": "부산 해운대 밤 — 룸은 동백역, 호빠는 중동역 쪽이다",
+   "old": "부산 해운대 밤 4곳 — 막차 시간까지 계산해 둔 순서",
+   "desc": "룸을 찾으면 동백역 쪽 해운대고구려, 호빠를 찾으면 중동역 쪽부터 봅니다. 바닷가를 사이에 두고 동네가 갈리니 숙소에서 가까운 쪽을 먼저 고르고, 가게별 소개를 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부산 해운대/hoppa/",
+   "title": "해운대호빠 — 깐따삐야·미슐랭·벨벳을 나란히 본다",
+   "old": "해운대호빠 3곳 — 깐따삐야·미슐랭·벨벳, 해운대에서 고르는 세 곳",
+   "desc": "세 곳 가운데 주소가 확인된 곳은 깐따삐야입니다. 해운대해변로298번길 25, 영무파라드호텔 지하 2층이고 중동역이 가깝습니다. 나머지 두 곳은 룸과 술 구성부터 읽고 먼저 문의하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/청담/",
+   "title": "청담 밤 — 저녁 6시에 문 여는 곳이 둘이다",
+   "old": "청담 밤 2곳 — 업종 갈리는 지점부터 짚었다",
+   "desc": "청담H2O나이트는 영동대로 호텔 지하에서 저녁 6시부터, 강남청담클럽 아르쥬는 선릉로 쪽에서 수요일부터 일요일까지 저녁 6시에 엽니다. 춤이냐 음악이냐에 따라 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/청담/nights/",
+   "title": "청담 나이트 — 영동대로 호텔 지하에서 찾는다",
+   "old": "청담 나이트 1곳 — 명품거리 멤버십 부킹 비공개 라인",
+   "desc": "청담H2O나이트가 영동대로 737에 있습니다. 저녁 6시부터 새벽 5시까지라 퇴근 뒤에 바로 가도, 저녁을 먹고 느긋하게 가도 됩니다. 자리와 예약 전화는 가게 소개에서 확인하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/강남/",
+   "title": "강남 밤 — 학동역에서 나이트냐 클럽이냐",
+   "old": "강남 밤 15곳 — 내가 도는 순서 그대로",
+   "desc": "강남줄리아나나이트와 강남클럽 옥타곤이 모두 학동역에서 가깝습니다. 호빠는 삼성동과 역삼동 쪽으로 갈립니다. 업종을 먼저 고르고, 내릴 역을 맞춘 다음 가게 소개를 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/강남/nights/",
+   "title": "강남 나이트 — 논현로 호텔 지하, 어느 역이 가까울까",
+   "old": "강남 나이트 1곳 — 역삼 새벽 부킹 가장 센 거점",
+   "desc": "강남역이 아니라 학동역입니다. 강남줄리아나나이트는 논현로 736 파티오7 호텔 지하 1층에 있습니다. 가까운 청담동에도 나이트가 있으니 두 곳의 자리와 시간을 함께 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/강남/hoppa/",
+   "title": "강남호빠 — 로얄·어게인·플러팅, 동네부터 다르다",
+   "old": "강남호빠 3곳 — 로얄·어게인·플러팅을 한 쪽에서 견준다",
+   "desc": "어게인은 삼성동 143-35, 플러팅은 역삼동 832-7입니다. 로얄은 주소를 확인하는 중입니다. 어디서 모일지 정한 다음 룸과 술 구성을 견주고, 처음 가는 날의 매너까지 읽어 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/신림/",
+   "title": "신림 밤 — 금요일엔 첫차 다닐 때까지 놀 수 있다",
+   "old": "신림 밤 1곳 — 같은 동네인데 결이 갈리는 지점",
+   "desc": "신림그랑프리나이트가 금요일과 토요일에는 새벽 6시까지 엽니다. 신림역에서 가까워서 끝난 뒤 지하철을 기다리기도 좋습니다. 1차를 어디서 할지, 몇 시에 옮길지 함께 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/신림/nights/",
+   "title": "신림 나이트 — 평일은 새벽 5시, 주말은 6시까지",
+   "old": "신림 나이트 1곳 — 순환 라인 솔로도 합석 붙는 자리",
+   "desc": "신림로 340의 신림그랑프리나이트가 저녁 8시에 문을 엽니다. 역에서 걸어서 갈 수 있는 거리입니다. 룸과 자리 구성, 예약 전화는 가게 소개에 따로 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/상봉동/",
+   "title": "상봉동 밤 — 저녁 6시에 나와도 늦지 않을까",
+   "old": "상봉동 밤 1곳 — 어디가 뭐가 다른지 한 줄씩",
+   "desc": "상봉동한국관나이트가 저녁 6시부터 새벽 6시까지 엽니다. 상봉역 가까운 망우로에 있어서 경춘선이나 7호선으로 오는 일행과 만나기도 좋습니다. 언제 모일지부터 정해 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/상봉동/nights/",
+   "title": "상봉동 나이트 — 망우로 건물 2층에서 찾는다",
+   "old": "상봉동 나이트 1곳 — 망우로 동북권 합석 도는 코스",
+   "desc": "주소는 망우로 326입니다. 상봉동한국관나이트는 저녁 6시부터 새벽 6시까지라 시간에 쫓기지 않습니다. 룸 크기와 술 구성을 미리 보고 인원에 맞는 자리를 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/수유/",
+   "title": "수유 밤 — 1차 끝나고 번동까지 걸어갈까",
+   "old": "수유 밤 1곳 — 늦은 시간 귀갓길까지 함께",
+   "desc": "수유샴푸나이트의 주소는 번동 쪽 도봉로 308입니다. 수유역 근처에서 저녁을 먹고 옮기면 됩니다. 영업시간은 확인 중이니 출발 전에 물어보고, 귀갓길 택시도 미리 정해 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/수유/nights/",
+   "title": "수유 나이트 — 4호선에서 내려 도봉로 지하로 간다",
+   "old": "수유 나이트 1곳 — 북한산 산행 끝에 합석 푸는 거점",
+   "desc": "수유샴푸나이트가 도봉로 308 지하 1층과 2층에 있습니다. 어느 층으로 안내받는지, 자리는 어떻게 나뉘는지 전화로 물어보면 기다리는 시간이 줄어듭니다. 자세한 소개도 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/독산/",
+   "title": "독산 밤 — 야근한 날에도 늦지 않는다",
+   "old": "독산 밤 1곳 — 갈 데가 이만큼 있다",
+   "desc": "독산동국빈관나이트가 저녁 6시에 열어 새벽 5시까지, 금·토는 6시까지 이어집니다. 늦게 끝난 날에도 시간이 넉넉합니다. 독산역에서 모일지, 회사 근처에서 차로 옮길지 정해 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/독산/nights/",
+   "title": "독산 나이트 — 범안로에서 저녁 6시에 문을 연다",
+   "old": "독산 나이트 1곳 — 가산 야근족 퇴근하고 합석 붙는 라인",
+   "desc": "독산동국빈관나이트의 주소는 범안로 1209 쪽입니다. 저녁을 먹기 전에 들러도 열려 있는 시간입니다. 술과 자리 구성을 보고, 여럿이 간다면 룸이 되는지 먼저 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/강서/",
+   "title": "강서 밤 — 이름이 비슷한 나이트 둘, 어떻게 가릴까",
+   "old": "강서 밤 2곳 — 어디가 어디 옆인지 적어뒀다",
+   "desc": "화곡로 354-10 지하 1층은 강서호박나이트입니다. 강서나이트는 다른 가게이고 주소를 확인하는 중입니다. 일행에게 가게 이름을 끝까지 적어 보내면 길이 엇갈리지 않습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/강서/nights/",
+   "title": "강서 나이트 — 화곡역 호박은 평일 새벽 3시까지",
+   "old": "강서 나이트 2곳 — 발산역 토박이 합석 척척 붙는 코스",
+   "desc": "강서호박나이트가 저녁 7시에 열고, 금·토에는 새벽 4시까지 이어집니다. 함께 실린 강서나이트는 영업시간을 확인하는 중입니다. 두 곳의 자리와 술 구성을 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/영등포/",
+   "title": "영등포 밤 — 기차 타고 온 친구와 어디서 만날까",
+   "old": "영등포 밤 1곳 — 막차 시간까지 계산해 둔 순서",
+   "desc": "영등포역에서 가까운 영등포터미널나이트가 저녁 6시부터 엽니다. 기차 시간에 맞춰 만나고, 끝난 뒤 첫차까지 얼마나 남는지도 계산해 보세요. 금·토는 새벽 5시에 닫습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/영등포/nights/",
+   "title": "영등포 나이트 — 영중로 골목, 새벽 4시까지",
+   "old": "영등포 나이트 1곳 — 타임스퀘어 끼고 합석 피크 도는 라인",
+   "desc": "영등포터미널나이트는 영중로8길 6 성남빌딩에 있습니다. 평일은 새벽 4시, 금·토는 5시에 닫습니다. 큰길에서 골목으로 한 번 들어가니 건물 이름을 기억하고 출발하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/노원/",
+   "title": "노원 밤 — 나이트 아니면 호텔 지하 포차다",
+   "old": "노원 밤 3곳 — 한 페이지에서 비교",
+   "desc": "노원역에서 가까운 노원호박나이트는 저녁 8시에 열고, 노원청춘포차는 노해로77길 호텔 지하 2층에 있습니다. 춤이 먼저인지 술이 먼저인지 정하면 순서가 나옵니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/노원/nights/",
+   "title": "노원 나이트 — 저녁 8시 전에는 어디서 기다릴까",
+   "old": "노원 나이트 2곳 — 막차 전 동북권 합석 붙는 거점",
+   "desc": "노원호박나이트는 저녁 8시에 열어 새벽 5시에 닫습니다. 노원스타나이트는 주소와 시간을 확인하는 중입니다. 일찍 모였다면 노원역 근처에서 저녁을 먹고 천천히 옮기세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/길동/",
+   "title": "길동 밤 — 천호대로에서 갈 곳을 찾는다면 어디",
+   "old": "길동 밤 1곳 — 늦은 시간 귀갓길까지 함께",
+   "desc": "길동사거리 쪽 길동찬스나이트가 저녁 8시부터 새벽 5시까지 엽니다. 저녁 먹을 곳과 옮길 시간을 먼저 정하고, 룸과 자리 구성은 가게 소개에서 이어서 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/길동/nights/",
+   "title": "길동 나이트 — 저녁 8시부터 새벽 5시까지다",
+   "old": "길동 나이트 1곳 — 천호 라인 합석 빠르게 도는 거점",
+   "desc": "길동찬스나이트는 천호대로 1135 지하 1층에 있습니다. 아홉 시간 동안 열려 있어 늦게 합류하는 일행이 있어도 괜찮습니다. 자리 나누는 방식과 문의 방법을 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/파주/",
+   "title": "파주 밤 — 야당역에 내리면 어디까지 걸어갈까",
+   "old": "파주 밤 1곳 — 같은 동네인데 결이 갈리는 지점",
+   "desc": "소리천로 25의 파주야당스카이돔나이트가 야당역에서 가깝습니다. 운정에서 저녁을 먹고 옮기기도 좋은 거리입니다. 문 여는 저녁 7시에 맞춰 약속을 잡아 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/파주/nights/",
+   "title": "파주 나이트 — 금·토는 새벽 4시 30분까지",
+   "old": "파주 나이트 1곳 — 운정 토박이 합석 회전 도는 자리",
+   "desc": "파주야당스카이돔나이트는 평일에 한 시간 이른 새벽 3시 30분에 닫습니다. 서울에서 온다면 돌아갈 차편부터 정하세요. 룸과 자리 구성, 예약 전화는 소개에 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/화정/",
+   "title": "화정 밤 — 덕양구에서 놀 만한 곳은 어디일까",
+   "old": "화정 밤 1곳 — 어디가 어디 옆인지 적어뒀다",
+   "desc": "화정한국관나이트가 화정 쪽 가게로 실려 있고, 같은 화정역 가까이에 일산화정터널나이트도 있습니다. 두 곳 모두 자세한 주소를 확인하는 중이니 가기 전에 꼭 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/화정/nights/",
+   "title": "화정 나이트 — 한국관과 터널, 이름이 다른 두 가게다",
+   "old": "화정 나이트 1곳 — 덕양 단골 합석 빠르다는 코스",
+   "desc": "화정한국관나이트를 찾다가 일산화정터널나이트로 가는 일이 없도록 이름을 끝까지 확인하세요. 영업시간은 확인되면 싣겠습니다. 술과 자리 구성부터 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/김포/",
+   "title": "김포 밤 — 구래역 앞에서 1차부터 끝까지 될까",
+   "old": "김포 밤 1곳 — 업종별로 갈라 세워뒀다",
+   "desc": "구래역 주변에 식당과 나이트가 함께 있어 차를 두고 움직일 수 있습니다. 김포호박나이트와 김포썸나이트가 같은 번지에 있습니다. 문 여는 저녁 7시에 맞춰 순서를 정하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/김포/nights/",
+   "title": "김포 나이트 — 골드라인 구래역 쪽에 모여 있다",
+   "old": "김포 나이트 1곳 — 한강신도시 토박이 합석 도는 코스",
+   "desc": "김포호박나이트는 맥스타워 지하 2층이고 저녁 7시부터 새벽 4시까지 엽니다. 막차가 끊기는 시간을 먼저 보고, 끝난 뒤 어떻게 돌아갈지 정해 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/구리/",
+   "title": "구리 밤 — 수택동까지 가는 길, 뭘 타고 갈까",
+   "old": "구리 밤 1곳 — 업종 갈리는 지점부터 짚었다",
+   "desc": "구리호박나이트가 수택동 안골로 105에 있습니다. 역에서 거리가 있어서 버스나 택시로 옮기는 편이 낫습니다. 영업시간은 확인 중이니 출발 전에 한 번 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/구리/nights/",
+   "title": "구리 나이트 — 안골로에서 은산빌딩 지하를 찾는다",
+   "old": "구리 나이트 1곳 — 돌다리 동북권 합석 몰리는 라인",
+   "desc": "구리호박나이트는 지하 1층입니다. 자리와 룸 구성, 술 종류는 미리 읽을 수 있고, 여는 시간은 확인되는 대로 싣겠습니다. 처음 가는 날 물어볼 것도 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/의정부/",
+   "title": "의정부 밤 — 한국관이냐 백악관이냐, 클럽도 있다",
+   "old": "의정부 밤 3곳 — 안 가본 사람만 모르는 배치",
+   "desc": "나이트 두 곳과 의정부아레나가 실려 있습니다. 한국관은 의정부중앙역에서 가까운 엘마트 2층입니다. 앉아서 놀지 서서 놀지 정하면 한 곳으로 좁혀집니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/의정부/nights/",
+   "title": "의정부 나이트 — 한 곳은 마트 건물 2층에 있다",
+   "old": "의정부 나이트 2곳 — 1호선 막차까지 합석 도는 거점",
+   "desc": "의정부한국관나이트는 저녁 7시부터 새벽 4시, 금·토는 5시까지입니다. 의정부백악관나이트는 2023년에 연 180평 홀입니다. 자리 구성과 역에서의 거리를 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/수원/",
+   "title": "수원 밤 — 시청역에서 내리면 갈 곳이 다 가깝다",
+   "old": "수원 밤 4곳 — 늦은 시간 귀갓길까지 함께",
+   "desc": "찬스돔나이트와 코리아나이트, 호빠 비스트가 모두 수원시청역 생활권입니다. 화성행궁을 보고 왔다면 인계동으로 옮겨 저녁부터 시작하세요. 업종별로 여는 시간이 다릅니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/수원/nights/",
+   "title": "수원 나이트 — 문 여는 시간이 한 시간 다르다",
+   "old": "수원 나이트 2곳 — 인계동 새벽 부킹 가장 센 라인",
+   "desc": "코리아나이트는 저녁 7시, 찬스돔나이트는 저녁 8시에 엽니다. 닫는 시간도 새벽 3시와 5시로 갈립니다. 일찍 시작할지 늦게까지 놀지에 맞춰 고르면 됩니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/수원/hoppa/",
+   "title": "수원호빠 — 비스트와 아우라, 어디가 편할까",
+   "old": "수원 호빠 2곳 — 인계동 실장이 호스트 붙여주는 자리",
+   "desc": "비스트는 인계동 1031-16 건물 4층이고 수원시청역이 가깝습니다. 아우라는 주소를 확인하는 중입니다. 룸과 술 구성을 견주고, 처음이라면 매너부터 읽어 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/오산/",
+   "title": "오산 밤 — 역 앞 원동에서 어디로 옮길까",
+   "old": "오산 밤 1곳 — 업종별로 갈라 세워뒀다",
+   "desc": "오산호박나이트가 원동 성호대로 130 중앙상가에 있습니다. 오산역에서 저녁을 먹고 옮기면 됩니다. 영업시간은 확인 중이니 전화로 물어보고 약속을 잡으세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/오산/nights/",
+   "title": "오산 나이트 — 성호대로에서 간판부터 찾는다",
+   "old": "오산 나이트 1곳 — 운암동 토박이 합석 자주 붙는 거점",
+   "desc": "오산호박나이트는 중앙상가 건물입니다. 평택이나 화성에서 온다면 1호선 시간부터 맞춰 보세요. 자리와 술 구성, 처음 가는 분이 묻는 것들을 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/성남/",
+   "title": "성남 밤 — 모란역과 수진역, 한 정거장 차이다",
+   "old": "성남 밤 2곳 — 어디가 늦게까지 여는지까지",
+   "desc": "샴푸나이트는 모란역, 국빈관나이트는 수진역이 가깝습니다. 8호선으로 이어진 두 역이라 한 곳이 붐비면 옮기기도 쉽습니다. 저녁 먹을 곳부터 정하고 역을 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/성남/nights/",
+   "title": "성남 나이트 — 금·토에 새벽 6시까지 여는 곳은?",
+   "old": "성남 나이트 2곳 — 모란 웨이터가 합석 척척 붙이는 자리",
+   "desc": "성남국빈관나이트입니다. 성남샴푸나이트는 새벽 4시에 닫습니다. 두 곳 모두 저녁 7시에 문을 여니, 몇 시까지 놀지에 맞춰 고르고 자리 구성을 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인덕원/",
+   "title": "인덕원 밤 — 안양·과천에서 만나기 좋은 자리는?",
+   "old": "인덕원 밤 1곳 — 동네 지리 모르면 여기서부터",
+   "desc": "인덕원역에서 가까운 삼우프라자에 인덕원국빈관나이트가 있습니다. 4호선으로 모이는 일행이라면 역에서 만나 바로 옮기면 됩니다. 새벽 5시까지 이어집니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인덕원/nights/",
+   "title": "인덕원 나이트 — 저녁 7시, 역에서 걸어간다",
+   "old": "인덕원 나이트 1곳 — 범계 라인 토박이 합석 빠른 코스",
+   "desc": "흥안대로 524 지하 1층의 인덕원국빈관나이트가 새벽 5시까지 엽니다. 룸은 어떻게 나뉘는지, 여럿이 가면 언제 예약해야 하는지 가게 소개에서 이어서 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/분당/",
+   "title": "분당 밤 — 멀리 안 나가면 어디서 놀까",
+   "old": "분당 밤 1곳 — 처음이면 이 순서로 봐라",
+   "desc": "분당퐁퐁나이트가 분당 쪽 가게로 실려 있습니다. 자세한 주소와 영업시간은 확인 중이니 먼저 물어보세요. 모란역 쪽 성남 나이트까지 넓혀 견줘 봐도 좋습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/분당/nights/",
+   "title": "분당 나이트 — 퐁퐁 가기 전에 뭘 확인할까",
+   "old": "분당 나이트 1곳 — 서현 평일 저녁 합석 천천히 익는 라인",
+   "desc": "위치와 여는 시간이 첫째입니다. 둘 다 아직 확인되지 않아 비워 두었습니다. 자리와 술 구성은 미리 읽을 수 있으니, 궁금한 것을 추려서 한 번에 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/평택/",
+   "title": "평택 밤 — 역에서 내려 중앙로 쪽으로 걷는다",
+   "old": "평택 밤 1곳 — 첫 방문과 두 번째 방문이 다르다",
+   "desc": "평택호박나이트가 중앙로 16 건물 2층과 3층에 있습니다. 기차로 온다면 역 근처에서 저녁을 먹고 바로 옮길 수 있습니다. 영업시간은 확인 중이니 먼저 문의하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/평택/nights/",
+   "title": "평택 나이트 — 두 개 층, 어디로 안내받을까",
+   "old": "평택 나이트 1곳 — 소사벌 야근족 퇴근하고 합석 코스",
+   "desc": "평택호박나이트는 건물 2층과 3층을 씁니다. 자리마다 분위기가 다를 수 있으니 예약할 때 어느 층인지 물어보세요. 술과 룸 구성, 처음 가는 날 순서를 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인천/",
+   "title": "인천 밤 — 작전역, 부평, 영종도로 갈라진다",
+   "old": "인천 밤 3곳 — 첫 방문과 두 번째 방문이 다르다",
+   "desc": "아라비안나이트는 작전역, 키스나이트는 부평 시장로, 파라다이스씨티는 영종도입니다. 서로 거리가 멀어 하룻밤에 묶기는 어렵습니다. 돌아갈 길까지 보고 한 곳을 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인천/nights/",
+   "title": "인천 나이트 — 작전동이냐 부평 시장로냐",
+   "old": "인천 나이트 2곳 — 구월동 토박이 합석 빠른 자리",
+   "desc": "인천아라비안나이트는 맘모스빌딩 4층부터 7층, 부평키스나이트는 시장로 47 건물 3층입니다. 아라비안은 저녁 7시에 엽니다. 어디서 모이기 편한지 먼저 따져 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부천/",
+   "title": "부천 밤 — 상동역과 신중동역, 어디서 모일까",
+   "old": "부천 밤 3곳 — 같은 동네인데 결이 갈리는 지점",
+   "desc": "메리트나이트는 상동역, 고래나이트는 신중동역이 가깝고 클럽 파라곤도 실려 있습니다. 7호선을 타고 오는 일행이라면 역만 정하면 됩니다. 문 여는 시간도 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부천/nights/",
+   "title": "부천 나이트 — 7시에 여는 곳과 한 시간 늦는 곳",
+   "old": "부천 나이트 2곳 — 7호선 환승객 합석 회전 빠른 거점",
+   "desc": "부천메리트나이트가 저녁 7시부터 새벽 5시, 부천고래나이트가 저녁 8시부터 새벽 4시까지입니다. 앞뒤로 한 시간씩 다릅니다. 오래 놀 생각이라면 상동역 쪽이 넉넉합니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/안산/",
+   "title": "안산 밤 — 상록수역 쪽에서 약속을 잡는다면 어디",
+   "old": "안산 밤 1곳 — 한 동네 안에서 다 끝내는 법",
+   "desc": "본오동 상록수로에 안산히트나이트가 있습니다. 중앙동에서 1차를 했다면 4호선으로 옮기면 됩니다. 영업시간은 확인되면 싣겠으니 출발 전에 먼저 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/안산/nights/",
+   "title": "안산 나이트 — 본오동 지하에서 간판을 찾는다",
+   "old": "안산 나이트 1곳 — 중앙역 단골이 합석 빠르다 찍은 곳",
+   "desc": "안산히트나이트의 주소는 상록수로 34입니다. 자리와 룸 구성, 술 종류를 미리 읽고 전화로 여는 시간만 확인하면 준비가 끝납니다. 처음 가는 날 순서도 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/천안/",
+   "title": "천안 밤 — 성정동과 쌍용동, 숙소에 맞춰 고른다",
+   "old": "천안 밤 2곳 — 어디가 뭐가 다른지 한 줄씩",
+   "desc": "스타돔나이트는 성정공원 쪽, 코리아나이트는 쌍용역 쪽입니다. 천안역에서 온다면 성정동, 전철로 쌍용역에 내린다면 쌍용동이 편합니다. 둘 다 저녁 8시에 엽니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/천안/nights/",
+   "title": "천안 나이트 — 두 곳 다 저녁 8시에 문을 연다",
+   "old": "천안 나이트 2곳 — 신부동 단골 합석 회전 도는 자리",
+   "desc": "닫는 시간도 새벽 5시로 같습니다. 그래서 고르는 기준은 동네입니다. 성정공원1길의 스타돔나이트와 차돌들길의 코리아나이트, 자리 구성까지 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대전/",
+   "title": "대전 밤 — 유성과 원도심, 어디에 묵으면 편할까",
+   "old": "대전 밤 6곳 — 동선 짜기 전에 3분",
+   "desc": "유성온천역 쪽에는 봉명나이트와 호빠 이클립스, 원도심 쪽에는 세븐나이트와 한국관나이트가 있습니다. 용전동 대전원나이트와 월평동 클럽도 있으니 숙소에서 가까운 곳부터 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대전/nights/",
+   "title": "대전 나이트 — 네 곳, 문 닫는 시간이 다 다를까",
+   "old": "대전 나이트 4곳 — 유천동 트로트 라이브부터 용전동 38세+ 홀까지",
+   "desc": "세븐나이트와 봉명나이트는 새벽 5시, 원나이트는 새벽 2시 30분이고 금·토는 한 시간 늦습니다. 한국관나이트는 확인 중입니다. 38세 이상만 받는 곳도 있으니 나이 기준을 보고 가세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대전/hoppa/",
+   "title": "대전호빠 — 유성온천역 이클립스, 밤 10시에 연다",
+   "old": "대전 호빠 1곳 — 갤러리아 실장 호스트 셀렉션 라인",
+   "desc": "계룡로141번길 29-25 건물 6층입니다. 아침 10시까지 열고 일요일에 쉽니다. 유성에서 저녁을 먹고 옮기기 좋은 거리이고, 처음이라면 룸 구성과 매너부터 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/청주/",
+   "title": "청주 밤 — 나이트는 우암동, 클럽은 율량동이다",
+   "old": "청주 밤 2곳 — 동선 짜기 전에 3분",
+   "desc": "두 곳 모두 청원구에 있어서 택시로 옮기기 쉽습니다. 호박나이트는 저녁 7시에 열고, 슈퍼문은 금·토 밤에만 엽니다. 요일을 먼저 맞추세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/청주/nights/",
+   "title": "청주 나이트 — 저녁 7시, 향군로 골목으로 들어간다",
+   "old": "청주 나이트 1곳 — 성안길 웨이터가 합석 바로 잡아주는 라인",
+   "desc": "청주호박나이트가 향군로15번길 9에서 새벽 5시까지 엽니다. 시내에서 멀지 않지만 골목 안이라 지도를 켜고 가는 편이 낫습니다. 자리와 술 구성도 미리 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/서산/",
+   "title": "서산 밤 — 평일과 금요일, 끝나는 시간이 다르다",
+   "old": "서산 밤 1곳 — 안 가본 사람만 모르는 배치",
+   "desc": "서산호박나이트가 평일은 새벽 2시, 금·토는 새벽 4시에 닫습니다. 바닷가에서 하루를 보내고 온다면 읍내동에 숙소를 잡는 편이 편합니다. 저녁 순서를 정해 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/서산/nights/",
+   "title": "서산 나이트 — 서부상가 지하 101호로 간다",
+   "old": "서산 나이트 1곳 — 시내 토박이 합석 자주 도는 거점",
+   "desc": "읍내1로 35, 서산호박나이트가 저녁 7시에 문을 엽니다. 상가 건물이라 층과 호수까지 알고 가면 헤매지 않습니다. 룸과 자리 구성은 가게 소개에서 이어서 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대구/",
+   "title": "대구 밤 — 내릴 역이 다 달라 동네부터 정한다",
+   "old": "대구 밤 5곳 — 업종 6개 중 여기엔 뭐가 있나",
+   "desc": "수성구에는 한국관나이트와 호빠 퍼펙트, 남구에는 토토가나이트, 북구 칠곡에는 호박나이트가 있습니다. 내릴 역이 모두 달라서 동네부터 정해야 길이 짧아집니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대구/nights/",
+   "title": "대구 나이트 — 네 가게가 네 동네에 흩어져 있다",
+   "old": "대구 나이트 4곳 — 동성로 피크에 합석 몰리는 자리",
+   "desc": "어린이세상역은 한국관, 영대병원역은 토토가, 칠곡운암역은 호박나이트입니다. 바밤바나이트는 달구벌대로 1910을 지도에 넣으세요. 확인된 영업시간도 함께 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/대구/hoppa/",
+   "title": "대구호빠 — 황금동 퍼펙트, 어떻게 찾아갈까",
+   "old": "대구 호빠 1곳 — 동성로 실장 매칭 호스트 무대",
+   "desc": "수성구 황금동 846-9이고 가까운 역은 어린이세상역입니다. 대구호빠 퍼펙트의 룸과 술 구성을 읽고 처음 가는 날 매너를 챙기세요. 여는 시간은 먼저 문의하는 편이 안전합니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/구미/",
+   "title": "구미 밤 — 출장 온 날 원평동에서 뭘 하고 놀까",
+   "old": "구미 밤 1곳 — 업종·거리·순서 세 줄로 정리했다",
+   "desc": "구미호박나이트가 산업로 242에 있습니다. 구미역 근처에서 저녁을 먹고 옮기는 순서가 무난합니다. 영업시간은 확인 중이니 일행과 약속하기 전에 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/구미/nights/",
+   "title": "구미 나이트 — 산업로에서 찾기 전에 읽어 둘 것은?",
+   "old": "구미 나이트 1곳 — 원평동 단골 합석 자주 붙는 라인",
+   "desc": "구미호박나이트의 자리와 술 구성, 예약할 때 물어볼 것을 모았습니다. 주소는 원평동 산업로 242로 확인되었고, 여는 시간은 아직 비워 두었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부산 연산동/",
+   "title": "부산 연산동 밤 — 연산역에 내리면 뭐가 있을까",
+   "old": "부산 연산동 밤 1곳 — 동선 짜기 전에 3분",
+   "desc": "부산연산동물나이트가 연산역에서 걸어서 갈 수 있는 거리에 있습니다. 해운대나 서면에서 놀다가 지하철로 넘어오기도 좋습니다. 저녁 먹을 곳과 옮길 시간을 먼저 정해 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부산/",
+   "title": "부산 밤 — 광안리에서 놀까, 연산동은 뭐가 있을까",
+   "old": "부산 밤 5곳 — 오늘 밤 한 곳만 고른다면?",
+   "desc": "광안리 쪽에는 호빠 맨즈와 아우라, 연산동과 온천장에는 나이트가 있습니다. 해운대는 따로 묶어 두었습니다. 숙소 위치를 먼저 보고 가까운 동네부터 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부산/hoppa/",
+   "title": "부산호빠 — 광안리에 둘, 지하 1층과 6층이다",
+   "old": "부산호빠 3곳 — 스타·맨즈·아우라와 안내 글 둘을 한 쪽에 모았다",
+   "desc": "맨즈는 광안해변로 179 지하 1층, 아우라는 광안동 194-2 건물 6층입니다. 스타는 주소를 확인하는 중입니다. 처음 가는 분을 위한 안내 글 둘도 같이 실었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/울산/",
+   "title": "울산 밤 — 태화강역에서 삼산동으로 넘어간다",
+   "old": "울산 밤 2곳 — 오늘 밤 한 곳만 고른다면?",
+   "desc": "뉴월드나이트와 챔피언나이트가 모두 삼산동에 있습니다. 기차로 왔다면 역에서 가까운 편이고, 저녁은 삼산동에서 먹으면 됩니다. 두 곳의 자리 구성을 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/울산/nights/",
+   "title": "울산 나이트 — 뉴월드냐 챔피언이냐, 둘 다 1층이다",
+   "old": "울산 나이트 2곳 — 삼산동 토박이 합석 빠른 라인",
+   "desc": "뉴월드나이트는 삼산로 375, 챔피언나이트는 정동로 75입니다. 걸어서 옮길 수 있는 동네라 한 곳이 붐비면 다른 곳을 봐도 됩니다. 영업시간은 먼저 문의하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/광주/",
+   "title": "광주 밤 — 운천역에 둘, 나머지는 어디 있을까",
+   "old": "광주 밤 5곳 — 어느 업종이 많은지부터 봤다",
+   "desc": "상무나이트와 올나이트는 운천역이 가깝고, 토토밤나이트와 MGM나이트는 광산구에 있습니다. 첨단지구에도 한 곳이 있습니다. 어디서 저녁을 먹는지에 따라 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/광주/nights/",
+   "title": "광주 나이트 — 금·토에 새벽 5시까지 하는 곳은?",
+   "old": "광주 나이트 5곳 — 상무지구 새벽까지 합석 도는 코스",
+   "desc": "상무나이트와 올나이트입니다. 토토밤나이트는 저녁 7시에 열어 금·토 새벽 4시에 닫습니다. 나머지 두 곳은 시간을 확인하는 중이라 먼저 물어보는 편이 좋습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/제주/",
+   "title": "제주 밤 — 연동에 묵으면 걸어서 갈 수 있다",
+   "old": "제주 밤 1곳 — 역에서 가까운 순으로 다시 세웠다",
+   "desc": "제원1길 14의 제주도나이트가 연동에 있습니다. 서귀포나 애월에서 온다면 돌아갈 차편을 먼저 정하세요. 오후 5시에 문을 열어서 저녁 전에 들러도 됩니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/제주/nights/",
+   "title": "제주 나이트 — 새벽 3시에 끝나니 일찍 나선다",
+   "old": "제주 나이트 1곳 — 시청 일대 관광객 섞여 합석 도는 거점",
+   "desc": "제주도나이트는 오후 5시부터 열려 있습니다. 다음 날 비행기를 탄다면 이른 시간이 더 편합니다. 연동 제원1길에서 찾아가는 법과 자리, 술 구성을 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/압구정/",
+   "title": "압구정 밤 — 클럽과 라운지, 순서를 어떻게 짤까",
+   "old": "압구정 밤 9곳 — 내가 도는 순서 그대로",
+   "desc": "압구정로데오역 쪽에 디브릿지와 이디엇라운지가 있고, 선릉로157길에는 코드라운지와 디엠이 나란히 있습니다. 조용히 시작해 춤으로 끝낼지, 반대로 갈지 정해 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/압구정/lounges/",
+   "title": "압구정 라운지 — 코드와 디엠은 바로 옆 건물이다",
+   "old": "압구정 라운지 3곳 — 로데오 칵테일바 조용한 만남 자리",
+   "desc": "선릉로157길 12와 14입니다. 이디엇라운지는 신사동 655-6 지하 1층에 있습니다. 코드라운지는 금·토에만 여니 평일 약속이라면 다른 두 곳부터 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/이태원/",
+   "title": "이태원 밤 — 녹사평역에서 내리면 어디가 가까울까",
+   "old": "이태원 밤 6곳 — 내가 도는 순서 그대로",
+   "desc": "케이크샵은 녹사평역, 세비지는 이태원역이 가깝습니다. 유토피아와 프리즘은 이태원로 큰길가에 있습니다. 포차에서 시작해 클럽으로 옮기는 순서도 함께 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/홍대/",
+   "title": "홍대 밤 — 와우산로에 두 곳이 마주 보고 있다",
+   "old": "홍대 밤 5곳 — 한 페이지에서 비교",
+   "desc": "버뮤다가 70, 도깨비가 71로 길을 사이에 두고 있습니다. 퍼시픽과 메이드, 호빠까지 함께 실었습니다. 상수역에서 내릴지 홍대입구역에서 내릴지 먼저 정하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/홍대/hoppa/",
+   "title": "홍대 호빠 — 연남동 저녁 다음, 몇 명이 모일까?",
+   "old": "홍대 호빠 1곳 — 연남 실장 호스트 추천 도는 곳",
+   "desc": "홍대입구역 근처의 호스트바를 소개합니다. 여성 손님끼리 처음 간다면 인원과 도착 시간을 먼저 말하고 룸이 되는지 물어보세요. 들어가서의 순서도 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/용산/",
+   "title": "용산 밤 — KTX에서 내려 호텔까지 바로 간다",
+   "old": "용산 나이트라이프 1곳 — 업종별로 갈라 세워뒀다",
+   "desc": "청파로20길 95의 용산드래곤시티가 실려 있습니다. KTX로 온 일행과 만나 멀리 옮기지 않아도 됩니다. 이태원이 가까우니 2차 동네로 함께 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/서울/",
+   "title": "서울 밤 — 남산 자락 반얀트리까지 어떻게 올라갈까",
+   "old": "서울 밤 1곳 — 업종별 첫 선택지를 골라뒀다",
+   "desc": "장충단로 60에 있는 서울반얀트리를 소개합니다. 강남·홍대·이태원처럼 동네가 정해졌다면 그 동네 쪽에서 더 많은 가게를 볼 수 있습니다. 약속 장소에 맞춰 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/용인/",
+   "title": "용인 밤 — 평일 말고 금요일에 맞춰야 하는 이유?",
+   "old": "용인 밤 1곳 — 처음이면 여기부터",
+   "desc": "용인사거리별밤이 금·토 밤 9시부터 새벽 5시까지 밤 영업을 하는 것으로 나옵니다. 처인구 금령로에 있어 수지나 죽전에서는 거리가 있으니 차편을 먼저 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/장안동/",
+   "title": "장안동 밤 — 큐브와 빵빵, 전화 되는 곳은 어디",
+   "old": "장안동 밤 2곳 — 처음이면 여기부터",
+   "desc": "큐브는 실장이 전화로 예약을 받고, 빵빵은 확인된 번호가 없습니다. 장안동에서 호빠를 찾는다면 이 차이를 먼저 알아 두세요. 처음 가는 날 순서도 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/장안동/hoppa/",
+   "title": "장안동호빠 — 전화로 뭘 말하면 예약이 빠를까",
+   "old": "장안동호빠 2곳 — 큐브 예약 문의는 실장 전화 한 통으로",
+   "desc": "네, 처음 가는지까지 말하면 실장이 자리를 잡기 쉽습니다. 동대문구 장안동의 큐브와 빵빵을 나란히 놓고, 전화 예약이 되는 곳과 안 되는 곳을 나눠 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/건대/",
+   "title": "건대 밤 — 여자끼리 생일 모임, 어디서 할까",
+   "old": "건대 밤 1곳 — 막차 시간까지 계산해 둔 순서",
+   "desc": "건대 쪽 호스트바를 소개합니다. 예약은 실장이 전화로 받습니다. 저녁을 어디서 먹을지, 몇 시에 옮길지 정하고 인원을 말하면 됩니다. 카드 결제와 매너도 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/건대/hoppa/",
+   "title": "건대호빠 처음이면 — 들어가서 뭘 하면 될까",
+   "old": "건대호빠 1곳 — 실장 전화로 예약 문의를 받는 호스트바 안내",
+   "desc": "자리에 앉고, 호스트를 만나고, 술을 정하는 순서를 차례로 적었습니다. 예약과 문의는 실장이 전화로 받습니다. 여럿이 간다면 인원부터 알려 주고 도착 시간을 맞추세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/전주/",
+   "title": "전주 밤 — 한옥마을에서 덕진구로 넘어간다",
+   "old": "전주 밤 1곳 — 왜 다들 여기서 시작할까",
+   "desc": "한옥마을은 완산구, 전주호빠 갤러리는 덕진구입니다. 걸어서 옮기기는 멀어 택시가 편합니다. 여성 손님끼리 여행 왔다면 숙소 위치부터 보고 계획을 세우세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/전주/hoppa/",
+   "title": "전주호빠 — 덕진구 갤러리, 가기 전에 물어볼 것은?",
+   "old": "전주 호빠 1곳 — 객사 실장 골라주는 호스트 코스",
+   "desc": "자세한 주소와 여는 시간입니다. 전주호빠 갤러리는 덕진구까지만 확인되어 나머지는 비워 두었습니다. 룸과 술 구성, 처음 가는 날의 매너는 미리 읽을 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/창원/",
+   "title": "창원 밤 — 상남동 먹자골목 다음은 어디일까",
+   "old": "창원 밤 1곳 — 오늘 밤 한 곳만 고른다면?",
+   "desc": "창원룰루랄라나이트가 성산구 상남동 22-4에 있습니다. 저녁 7시에 여니 밥을 먹고 바로 옮겨도 됩니다. 마산이나 진해에서 온다면 돌아갈 길부터 정해 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/창원/nights/",
+   "title": "창원 나이트 — 저녁 7시부터 열 시간 문을 연다",
+   "old": "창원 나이트 1곳 — 상남동 피크에 합석 몰리는 자리",
+   "desc": "상남동의 창원룰루랄라나이트가 새벽 5시까지 이어집니다. 부스에 앉을지 룸을 잡을지는 인원에 맞춰 정하세요. 술 종류와 예약 방법도 가게 소개에 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/불광/",
+   "title": "불광 밤 — 1973년부터 이어진 가게가 아직 있을까",
+   "old": "불광 밤 1곳 — 갈 데가 이만큼 있다",
+   "desc": "네, 불광동호박나이트가 1973년 허가를 받은 가게입니다. 은평이나 고양 쪽에서 모인다면 불광역이 가운데쯤입니다. 자리와 시간은 가게 소개에서 확인하고 가세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/불광/nights/",
+   "title": "불광 나이트 — 통일로 지하에서 새벽 5시까지",
+   "old": "불광 나이트 1곳 — 통일로 지하에서 서북권 합석 붙는 자리",
+   "desc": "불광동호박나이트가 통일로 730 지하에서 저녁 7시부터 엽니다. 3호선과 6호선이 만나는 불광역 쪽이라 강북 어디서 와도 길이 단순합니다. 자리와 술 구성, 문의 방법을 모았습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/답십리/",
+   "title": "답십리 밤 — 이름이 바뀐 나이트, 어디로 가면 될까",
+   "old": "답십리 밤 1곳 — 업종 6개 중 여기엔 뭐가 있나",
+   "desc": "답십리미라클나이트가 이 동네에서 새 이름으로 문을 연 가게입니다. 고미술로 99, 저녁 7시부터 새벽 5시까지입니다. 고미술상가 거리에서 저녁을 먹고 옮기면 됩니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/답십리/nights/",
+   "title": "답십리 나이트 — 8월에 새로 연 홀은 뭐가 다를까",
+   "old": "답십리 나이트 1곳 — 장한평 단골 합석 빠른 자리",
+   "desc": "답십리미라클나이트의 자리와 룸, 술 구성을 정리했습니다. 처음 가는 분이 묻는 예약 방법과 옷차림도 함께 답했습니다. 장안동이나 청량리에서 옮기기 좋은 동네입니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/의정부/hoppa/",
+   "title": "의정부호빠 — 서울까지 안 나가도 놀 수 있다",
+   "old": "의정부호빠 — 서울까지 안 가도 크게 웃는 밤, 처음이면 어떻게?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/창원/hoppa/",
+   "title": "창원호빠 — 상남동에서 친구들과 뭘 하고 놀까",
+   "old": "창원호빠, 상남동에서 크게 웃는 밤 — 처음이면?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/부천/hoppa/",
+   "title": "부천호빠 — 여자끼리 모인다면 어디서 놀까",
+   "old": "부천호빠, 서울까지 안 나가도 되는 밤 — 어디서 놀까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/원주/hoppa/",
+   "title": "원주호빠 — 친구들과 가기 전에 뭘 알아 둘까",
+   "old": "원주호빠, 강원도에서 제일 크게 웃는 밤 — 처음이면?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/울산/hoppa/",
+   "title": "울산호빠 — 친구 생일에 간다면 뭐부터 정할까",
+   "old": "울산호빠, 친구 생일에 제일 크게 웃은 밤 — 처음이면?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인천/hoppa/",
+   "title": "인천호빠 — 구월동일까 부평일까",
+   "old": "인천호빠, 서울까지 안 가도 되는 밤 — 구월동? 부평?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/천안/hoppa/",
+   "title": "천안호빠 — 여럿이 갈 때는 누가 예약할까",
+   "old": "천안호빠, 충청도에서 제일 크게 웃는 밤 — 처음이면?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/서면/clubs/",
+   "title": "서면클럽 — 지하철 두 노선이 만난다, 몇 시에 갈까",
+   "old": "서면클럽, 1호선 · 2호선 만나는 곳에서 새벽까지 놀까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/인계동/clubs/",
+   "title": "인계동클럽 — 수원시청역에서 저녁 먹고 뭘 할까",
+   "old": "인계동클럽, 수원에서 밤이 제일 긴 동네 — 몇 시에 갈까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/전주/clubs/",
+   "title": "전주클럽 — 낮에는 한옥마을, 밤에는 어디서 놀까",
+   "old": "전주클럽, 한옥마을 낮 다음은 이런 밤 — 어디서 놀까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/울산/clubs/",
+   "title": "울산클럽 — 삼산동에서 불금 보내려면 언제 나설까?",
+   "old": "울산클럽, 삼산동에서 불금 터지는 순간 — 몇 시에 갈까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/을지로/clubs/",
+   "title": "을지로클럽 — 노가리 골목에서 1차, 그다음은?",
+   "old": "을지로클럽, 노가리 골목 다음은 이 밤 — 힙지로 어디?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/제주/clubs/",
+   "title": "제주클럽 — 여행 둘째 날 밤은 어디서 보낼까",
+   "old": "제주클럽, 섬 여행 둘째 날 밤은 여기 — 어디서 뛰지?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/속초/clubs/",
+   "title": "속초클럽 — 설악산 내려와 바다 앞에서 뭐 하지?",
+   "old": "속초클럽, 설악산 내려와서 바다 앞 밤 — 어디서 놀래?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/양양/clubs/",
+   "title": "양양클럽 — 서핑 끝나고 해 지면 어디로 갈까",
+   "old": "양양클럽, 서핑하고 해 지면 시작되는 밤 — 어디서 놀까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/안산/rooms/",
+   "title": "안산룸 — 퇴근 후 우리끼리, 어디서 모일까",
+   "old": "안산룸, 퇴근 후 동료들이랑 우리끼리 — 어디서 모일까?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/region/천안/clubs/",
+   "title": "천안클럽 — 신부동에서 늦게까지 놀려면 뭘 챙길까",
+   "old": "천안클럽, 신부동에서 대학생들이 새벽까지 노는 이유?",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/rooms/nowon/",
+   "title": "노원룸 — 회식 2차, 우리끼리 어디서 떠들까",
+   "old": "노원룸, 우리끼리만 떠드는 밤 — 회식 2차부터 동창 모임까지",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/rooms/gangnam/",
+   "title": "강남룸 처음 잡는 날 — 어느 역에서 모이면 편할까",
+   "old": "강남룸 처음 잡는 날 — 역삼·선릉·논현, 어느 역에서 모일까",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/gangnam/",
+   "title": "강남 클럽 {n}곳 — 이름은 청담인데 주소는 서초다",
+   "old": "강남 클럽 11곳 — 마니아가 매주 도는 핵심 라인업",
+   "desc": "아르떼는 서초동, Jack은 강남대로, 사운드와 유토피아는 신사역 쪽입니다. 이름만 보고 청담동으로 가면 길을 돌게 됩니다. 확인된 주소와 여는 요일을 가게별로 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/apgujeong/",
+   "title": "압구정 클럽 — 로데오 여섯 가게, 처음이면 어디부터?",
+   "old": "압구정 클럽 6곳 — 단골이 새벽까지 머무는 자리",
+   "desc": "하입, 인트로, 컬러, 디브릿지, 캔디맨, 무인을 한 목록에 모았습니다. 도산대로49길 9로 주소가 확인된 디브릿지부터 보고, 나머지는 술과 자리 구성을 견줘 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/cheongdam/",
+   "title": "청담 클럽 — 수요일부터 일요일까지만 여는 곳이다",
+   "old": "청담 클럽 1곳 — 멤버십 단골만 아는 셋 리스트",
+   "desc": "강남청담클럽 아르쥬가 월·화에 쉽니다. 저녁 6시에 문을 열어 수·목은 새벽 2시, 금·토·일은 새벽 4시까지입니다. 약속 요일을 맞춘 다음 자리 구성을 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/itaewon/",
+   "title": "이태원 클럽 {n}곳 — 녹사평에서 내려야 하는 곳은?",
+   "old": "이태원 클럽 6곳 — 외국인 게스트 DJ 부킹 거점",
+   "desc": "케이크샵은 녹사평역 쪽이고 금·토 밤 10시에 엽니다. 유토피아와 프리즘은 이태원로, 세비지는 이태원역 쪽입니다. 같은 이름의 다른 동네 클럽과 헷갈리지 않게 주소를 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/hongdae/",
+   "title": "홍대 클럽 — 상수역에서 내리면 더 가까운 두 곳",
+   "old": "홍대 클럽 4곳 — 인디 감성과 EDM 같이 흐른다",
+   "desc": "버뮤다와 도깨비가 와우산로 70과 71에 마주 있습니다. 버뮤다는 월요일만 쉬고 밤 10시부터 아침 7시까지 엽니다. 퍼시픽과 메이드의 자리 구성까지 함께 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/nowon/",
+   "title": "노원 클럽 — 노원역 앞 호텔 지하에서 찾는다",
+   "old": "노원 클럽 1곳 — 동북권 단골 자정 거점 모음",
+   "desc": "노해로77길 22, 노블레스 호텔 지하 2층의 노원청춘포차가 실려 있습니다. 강남까지 가지 않고 가볍게 놀고 싶은 날에 맞습니다. 근처 노원호박나이트와도 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/yongsan/",
+   "title": "용산 클럽 — 역에서 걸어가는 드래곤시티 한 곳이다",
+   "old": "용산 클럽 1곳 — 한강뷰 옥상 라운지가 같이 있다",
+   "desc": "청파로20길 95, 용산역에서 가까운 호텔 단지입니다. 호텔 안이라 드나드는 길과 옷차림이 궁금한 분이 많습니다. 자리와 예약 방법, 끝난 뒤 이동까지 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/seoul/",
+   "title": "서울 클럽 — 동네를 아직 못 정했다면 뭘 볼까",
+   "old": "서울 클럽 1곳 — 광역 클러버 거점 한 페이지 비교",
+   "desc": "남산 쪽 서울반얀트리를 여기에 실었습니다. 강남, 홍대, 이태원, 압구정은 동네마다 따로 모아 두었습니다. 어디서 저녁을 먹는지부터 정하고 가까운 동네로 넘어가세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/ilsan/",
+   "title": "일산 클럽 — 정발산로 CJ, 나이트와 뭐가 다를까",
+   "old": "일산 클럽 1곳 — 호수공원 코스 묶어 잡는 자리",
+   "desc": "일산클럽 CJ는 정발산로 39 지하 1층과 2층입니다. 앉아서 노는 나이트와 서서 노는 클럽의 차이를 먼저 읽고, 마두역 쪽 나이트와 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/uijeongbu/",
+   "title": "의정부 클럽 — 막차가 끊기면 집에 어떻게 갈까",
+   "old": "의정부 클럽 1곳 — 1호선 막차까지 노는 거점",
+   "desc": "의정부아레나를 소개합니다. 서울에서 넘어오거나 양주로 돌아간다면 차편을 먼저 정하세요. 여는 요일은 확인 중이니 미리 묻고, 술과 자리 구성을 읽어 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/yongin/",
+   "title": "용인 클럽 — 금령로 6층, 주말 밤에만 여는 곳이다",
+   "old": "용인 클럽 1곳 — 죽전·수지 단골 30분 동선",
+   "desc": "용인사거리별밤이 용인타워 6층에 있습니다. 금·토 밤 9시부터 새벽 5시까지로 나옵니다. 수지·죽전에서 오면 차로 옮겨야 하니 돌아갈 길도 정해 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/bucheon/",
+   "title": "부천 클럽 — 서울 나가기 귀찮은 밤에 볼 만할까",
+   "old": "부천 클럽 1곳 — 7호선 환승 동선이 짧다",
+   "desc": "부천클럽 파라곤을 소개합니다. 주소와 여는 시간은 확인 중이라 비워 두었습니다. 술과 자리 구성을 읽고, 상동역과 신중동역의 나이트 두 곳과도 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/incheon/",
+   "title": "인천 클럽 — 공항 옆 섬에서 놀고 어디서 잘까",
+   "old": "인천 클럽 1곳 — 송도·구월동 클러버 거점 정리",
+   "desc": "인천파라다이스씨티는 영종해안남로321번길 186에 있습니다. 시내에서 멀어 당일로 다녀오기보다 묵는 일정이 편합니다. 자리와 예약 방법, 돌아오는 길을 함께 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/cheongju/",
+   "title": "청주클럽 — 성안길을 돌아도 안 보이는 이유?",
+   "old": "성안길 청주클럽 슈퍼문 — 드롭 순간 직경 2미터 미러볼이 홀을 뒤덮는다",
+   "desc": "청주클럽 슈퍼문은 성안길이 아니라 청원구 율량동 4층에 있습니다. 금·토 밤 10시에 열어 새벽 6시에 닫습니다. 택시에서 말할 동네 이름을 먼저 알아 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/daejeon/",
+   "title": "대전클럽 — 둔산동에서 모여 월평동으로 넘어간다",
+   "old": "월평동 대전설탕클럽 — 미러볼 12개 도는 지하, 이태원 출신 DJ가 새벽까지 끌어올린다",
+   "desc": "대전설탕클럽이 월평역에서 가까운 지하 1층에 있습니다. 둔산에서 저녁을 먹고 지하철로 옮기기 좋습니다. 여는 요일은 확인 중이니 출발 전에 물어보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/clubs/",
+   "title": "클럽 {n}곳 — 입구에서 막히지 않으려면 뭘 입을까",
+   "old": "클럽 38곳 — 강남·홍대·이태원, 입장 전 드레스코드부터",
+   "desc": "강남·홍대·이태원에서 처음 줄을 선다면 옷차림부터 알아 두세요. 문 여는 시간과 붐비는 시간, 테이블과 플로어의 차이를 정리했고 동네별로 가게를 골라 볼 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounges/",
+   "title": "조용히 대화하는 라운지 — 어디에 앉으면 좋을까",
+   "old": "조용히 대화하는 라운지 — 데이트와 접대 자리, 어디에 앉을까",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/rooms/",
+   "title": "룸 첫 예약 — 사진과 다를까 걱정될 때 뭘 물어볼까",
+   "old": "사진과 다를까 걱정되는 룸 첫 예약 — 영업시간과 위치부터 확인",
+   "desc": "일행끼리만 쓰는 방이라 크기와 위치가 먼저입니다. 인원, 도착 시간, 결제 방법처럼 예약 전에 물어볼 것을 정리했습니다. 일산룸과 해운대고구려의 주소와 구성도 볼 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/yojeong/",
+   "title": "요정 첫 접대 — 한정식과 국악, 예약은 언제 할까",
+   "old": "요정 한정식 코스와 국악 — 거래처 첫 접대 전에 챙길 예약 예절",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/hoppa/",
+   "title": "호빠 첫 방문 — 혼자 가도 될까, 뭐부터 말할까",
+   "old": "호빠 첫 방문 안내 — 여성 손님이 알아 둘 진행과 매너, 18곳",
+   "desc": "여성 손님이 처음 갈 때 궁금한 진행 순서와 매너를 정리했습니다. 강남·부산·수원·대전처럼 지역마다 어떤 가게가 있는지, 주소가 확인된 곳은 어디인지도 함께 볼 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/guide/",
+   "title": "밤놀이가 처음이라면 — 여섯 업종, 어디부터 읽을까",
+   "old": "처음이라 긴장된다고? 이거 읽고 가면 프로다",
+   "desc": "나이트와 클럽은 무엇이 다르고, 라운지와 룸은 언제 가는지. 업종마다 옷차림과 예절, 혼자 가도 되는지를 5분이면 읽을 만큼 짧게 정리했습니다. 끌리는 곳부터 눌러 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/quiz/",
+   "title": "나는 클럽형일까 — 8개 문항이면 성향이 나온다",
+   "old": "클럽형인지 라운지형인지, 테스트 해봐",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/roulette/",
+   "title": "오늘 밤 어디 가지? 룰렛이 한 곳을 골라 준다",
+   "old": "고민 끝, 룰렛이 대신 골라준다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/vs/",
+   "title": "둘 중 하나만 고른다면 — 클럽이냐 나이트냐",
+   "old": "어디가 더 낫냐고? 둘 중 하나만 골라 봐",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/ranking/",
+   "title": "밤놀이 인기 순위 — 이번 달엔 어디를 많이 찾았을까",
+   "old": "인기 랭킹 TOP 20 — 28일 조회·문의 순위와 회원 투표",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/venue-info/",
+   "title": "양주·부스·룸 — 처음 가기 전에 뭘 알면 될까",
+   "old": "처음 가는 사람용 — 양주·부스·룸 구성을 한눈에 정리했다",
+   "desc": "자리에 앉으면 술부터 고르게 됩니다. 업종마다 많이 나오는 양주 이름, 부스와 룸이 몇 명까지 맞는지, 예약할 때 물어볼 것을 미리 읽어 두면 그 자리에서 당황하지 않습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/compare/",
+   "title": "가게 두 곳, 어디가 나을까 — 나란히 놓고 본다",
+   "old": "두 곳 놓고 따져보면 후회가 없다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/cafe/",
+   "title": "네이버 카페 두 관 — 1관은 정보, 2관은 소식이다",
+   "old": "네이버 카페 두 곳 — 1관 정보와 2관 소식, 어디로 갈까",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/",
+   "title": "밤놀이 커뮤니티 — 후기·질문·모임, 어디에 쓸까",
+   "old": "밤 사람들이 모이는 우리 동네 커뮤니티다",
+   "desc": "다녀온 가게 후기, 처음 가는 날의 질문, 같이 갈 사람을 찾는 글까지 일곱 게시판으로 나눴습니다. 읽는 것은 누구나 할 수 있고, 글은 회원 가입 뒤에 남길 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/qna/",
+   "title": "오늘 밤 어디 갈까 — 질문 올리면 회원이 답한다",
+   "old": "오늘 밤 어디 가냐고? 여기서 추천받아",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/reviews/",
+   "title": "업소 후기 — 다녀온 사람은 별점을 얼마나 줬을까",
+   "old": "업소 후기 게시판 — 다녀온 가게를 별점과 한 줄로 남긴다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/tips/",
+   "title": "밤놀이 꿀팁 — 처음 가는 날 손해 안 보려면 뭘 할까",
+   "old": "고수들이 풀어놓은 밤놀이 실전 꿀팁 모음이다",
+   "desc": "카드 결제가 되는 곳을 먼저 고르고, 첫 잔만 받아 보고, 일행과 위치를 나누세요. 처음 가는 가게에서 지킬 것과 문 열리는 시간에 맞춰 가는 법, 늦은 밤 집에 가는 길을 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/party/",
+   "title": "같이 갈 사람 찾기 — 몇 명이면 부스가 나올까?",
+   "old": "같이 갈 사람 손! 파티 멤버 지금 모집한다",
+   "desc": "날짜와 동네, 인원을 적어 올리는 모집 게시판입니다. 비용은 어떻게 나눌지 먼저 정하고 만나면 서로 편합니다. 인원에 따라 부스와 룸 중 어디가 맞는지도 함께 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/free/",
+   "title": "밤놀이 자유게시판 — 어젯밤 뭐가 그렇게 웃겼나",
+   "old": "아무 말 대잔치, 자유게시판이다",
+   "desc": "잡담, 질문, 자랑, 푸념까지 편하게 쓰는 곳입니다. 욕설과 비방, 다른 사람의 개인정보만 올리지 않으면 됩니다. 강남·홍대·이태원을 견준 글이나 처음 간 날 이야기를 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/fashion/",
+   "title": "업종별 옷차림 — 운동화 신고 가면 막힐까?",
+   "old": "운동화 신고 가도 돼? 업종별 복장 가이드",
+   "desc": "클럽과 라운지, 나이트와 요정은 어울리는 옷이 다릅니다. 반바지나 슬리퍼처럼 입구에서 말이 나오기 쉬운 옷과 처음 가는 날 무난한 차림을 업종별로 나눠 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/jogak/",
+   "title": "조각 모집 — 자리 하나 비었을 때 어디에 올릴까",
+   "old": "급하게 한 명 구한다, 조각 모집",
+   "desc": "테이블이나 룸에 빈자리가 생겼을 때 함께할 사람을 찾는 게시판입니다. 동네, 업종, 시간, 나눌 금액을 적으면 이야기가 빨라집니다. 글은 로그인한 뒤에 올릴 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/community/guidelines/",
+   "title": "커뮤니티 규칙 — 내 글은 왜 지워졌을까",
+   "old": "이것만 지키면 된다, 커뮤니티 규칙",
+   "desc": "홍보 글, 욕설, 도배, 다른 사람의 개인정보가 담긴 글은 지웁니다. 불편한 글을 보았을 때 신고하고 차단하는 방법, 글을 올리기 전에 한 번 더 볼 것을 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/",
+   "title": "업종별 게시판 — 나이트·클럽·룸 이야기, 어디서 할까",
+   "old": "업종별 라운지 — 같은 취향끼리 모이는 곳이다",
+   "desc": "나이트를 좋아하는 사람과 라운지를 좋아하는 사람은 궁금한 것이 다릅니다. 그래서 업종마다 게시판을 나눴습니다. 내가 자주 가는 업종을 골라 질문을 읽고, 답을 남겨 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/night/",
+   "title": "나이트 게시판 — 처음 간 날 자리는 어디가 좋았을까",
+   "old": "나이트 라운지 — 다녀온 사람들의 진짜 경험담이다",
+   "desc": "부스와 룸, 무대 앞자리 이야기를 나누는 곳입니다. 서울과 경기, 부산과 광주처럼 동네를 적으면 답을 얻기 쉽습니다. 가기 전에 인원에 맞는 자리부터 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/club/",
+   "title": "클럽 게시판 — 줄 안 서려면 몇 시에 가야 할까",
+   "old": "클럽 라운지 — 다녀온 사람들의 진짜 후기",
+   "desc": "강남·홍대·이태원 클럽을 다니는 사람들이 음악과 시간대, 함께 가기 좋은 순서를 묻고 답합니다. 여는 요일이 바뀌는 곳이 많으니 다녀온 날짜를 같이 적어 주세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/room/",
+   "title": "룸 게시판 — 네 명과 열 명, 방 크기가 다를까",
+   "old": "룸 라운지 — 단체석·인원별 인사이더 정보가 있다",
+   "desc": "인원에 맞는 방, 예약할 때 물어볼 것, 모임이 끝난 뒤 돌아가는 길을 이야기합니다. 회식이나 동창 모임을 준비한다면 인원과 동네를 적어 질문을 남겨 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/yojung/",
+   "title": "요정 게시판 — 거래처 모실 때 상차림은 어떻게 할까",
+   "old": "요정 라운지 — 거래처 모실 자리, 상차림과 방 구성을 묻고 답한다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/lounge/",
+   "title": "라운지바 게시판 — 데이트라면 어디 앉는 게 좋을까",
+   "old": "라운지바 게시판 — 칵테일·위스키 데이트 후기다",
+   "desc": "창가와 소파석, 바 자리는 어울리는 날이 다릅니다. 칵테일과 위스키 이야기, 조용히 말하기 좋은 시간대를 나누는 게시판입니다. 압구정 라운지 소개도 함께 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/free/",
+   "title": "업종 상관없는 수다방 — 뭐든 써도 될까",
+   "old": "라운지 자유게시판 — 뭐든 자유롭게 풀어놓는 곳이다",
+   "desc": "어느 게시판에 올릴지 애매한 이야기를 쓰는 곳입니다. 질문, 추천, 웃긴 일 모두 괜찮습니다. 욕설과 개인정보만 빼 주세요. 회원이 된 뒤에 글을 올릴 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/lounge/qna/",
+   "title": "라운지 질문방 — 옷차림부터 예약까지 뭘 물어볼까",
+   "old": "라운지 질문답변 — 뭐든 물어봐도 된다",
+   "desc": "처음 가는 날의 예절, 동네별 분위기 차이, 늦은 밤 안전하게 돌아가는 법을 묻는 게시판입니다. 인원과 동네를 같이 적으면 다녀온 회원이 답하기 쉬워집니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/privacy-promise/",
+   "title": "개인정보 보호 — 놀러 간 기록, 누가 볼 수 있을까",
+   "old": "개인정보 보호 안내 — 지금 동작하는 기능만 적었다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/disclaimer/",
+   "title": "법적 고지와 면책 — 정보가 틀렸다면 누가 고칠까",
+   "old": "법적 고지·면책사항 — 사이트 이용 전 꼭 확인한다",
+   "desc": "영업시간과 주소는 가게 사정으로 바뀔 수 있어, 가기 전 확인을 권합니다. 바깥 사이트로 나가는 링크와 회원이 올린 글, 틀린 정보를 알려 주시는 방법까지 정리했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/venue-terms/",
+   "title": "업소 게재 약관 — 싣기 전에 뭘 읽어야 할까",
+   "old": "업소 등록 전 꼭 봐야 할 게재 약관이다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/safety/",
+   "title": "술 마신 밤 집에 가는 법 — 대리냐 택시냐 어디부터",
+   "old": "취했을 때 이 페이지 하나면 된다",
+   "desc": "술을 마셨다면 운전대는 잡지 마세요. 대리운전과 콜택시, 112와 119를 바로 누를 수 있게 모았고, 마신 양으로 어림잡는 혈중알코올 계산도 있습니다. 일행과 위치를 나누는 법도 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/legal/",
+   "title": "법적 준수 안내 — 청소년은 왜 들어올 수 없을까",
+   "old": "법적 준수 안내 — 정보통신망법·청소년보호법·개인정보보호법 한 번에 정리했다",
+   "desc": "청소년 보호와 개인정보 처리, 올라온 글을 살피고 지우는 기준을 정리했습니다. 문제가 되는 글을 보았을 때 어디로 알리면 되는지, 운영하는 쪽이 무엇을 책임지는지도 적었습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/help/",
+   "title": "자주 묻는 질문 — 몇 살부터, 뭘 입고 가면 될까",
+   "old": "자주 묻는 질문, 여기 다 답해놨다",
+   "desc": "나이 제한과 옷차림, 예약 방법처럼 가기 전에 많이 묻는 것과 회원 가입, 탈퇴, 로그인 문제를 한곳에 모았습니다. 찾는 답이 없으면 질문 게시판에 남겨 주세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/weekend/",
+   "title": "이번 주말 어디 갈까 — 금요일 밤에 볼 만한 30곳",
+   "old": "이번 주말 어디 갈래 — 금토일 갈만한 핫플 30곳",
+   "desc": "금요일 밤과 토요일 밤에 볼 만한 가게를 업종별로 모았습니다. 몇 명이 모이는지에 따라 어울리는 자리가 다르니 인원부터 정하세요. 여는 시간은 가게 소개에서 다시 확인하면 됩니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/budget/",
+   "title": "상황별 코스 4개 — 단체냐 데이트냐에 따라 다르다",
+   "old": "어떤 자리를 찾고 있나 — 상황별 코스 4가지로 정리했다",
+   "desc": "편하게 마실 날, 여럿이 모이는 날, 거래처를 모시는 날, 둘이 만나는 날. 네 가지로 나눠 어울리는 업종과 순서를 적었습니다. 끝나는 시간에 맞춰 돌아갈 차편도 정해 두세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/occasion/",
+   "title": "생일·접대·첫 방문 — 누구와 가는지부터 고른다",
+   "old": "어떤 자리야 — 6가지 상황별 핫플 정리했다",
+   "desc": "누구와 무슨 일로 만나는지에 따라 고를 곳이 달라집니다. 첫 방문, 거래처 접대, 친구 생일, 데이트처럼 여섯 가지로 나눠 어울리는 업종과 가게를 골라 볼 수 있게 했습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/gallery/",
+   "title": "매장 분위기 갤러리 — 가기 전에 뭘 봐야 할까",
+   "old": "가기 전에 분위기부터 — 매장 내부 실제 사진 갤러리다",
+   "desc": "조명은 밝은지, 방은 얼마나 큰지, 무대는 어디에 있는지. 가게 그림을 업종과 동네별로 모아 두고 보는 법을 적었습니다. 마음에 드는 곳을 누르면 자세한 소개로 넘어갑니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/events/",
+   "title": "행사 일정 — 이번 달 가게에서 뭘 할까",
+   "old": "행사 일정 — 가게에서 확인된 일정만 싣는다",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/best/nights/",
+   "title": "나이트 인기 순위 {n} — 이번 달 많이 찾은 곳은?",
+   "old": "나이트 인기 TOP 60 — 왜 다들 여기로 몰릴까",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/best/lounges/",
+   "title": "라운지 인기 순위 — 셋 중에 어디서 한잔할까",
+   "old": "라운지 인기 TOP 3 — 조용히 한잔할 곳 고르기",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/best/rooms/",
+   "title": "룸 인기 순위 — 일산과 해운대, 어디가 맞을까",
+   "old": "룸 인기 TOP 2 — 어디가 나을지 나란히 비교",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/best/hoppa/",
+   "title": "호빠 인기 순위 {n} — 어디부터 많이 찾았을까",
+   "old": "호빠 인기 TOP 18 — 어디부터 많이 찾았을까",
+   "desc": "",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/마두/",
+   "title": "마두역 근처 밤 — 룸·요정·나이트가 다 여기 있다",
+   "old": "마두 도보권 3곳 — 우산 없이도 가는 거리",
+   "desc": "일산룸은 중앙로 1171 지하 2층, 일산샴푸나이트는 중앙로 1160입니다. 일산명월관요정도 마두역 쪽입니다. 접대인지 회식인지 춤인지에 따라 고르고 휴무일을 확인하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/학동/",
+   "title": "학동역 근처 밤 — 논현로에서 나이트냐 클럽이냐",
+   "old": "학동 도보권 2곳 — 늦게 끝나도 역까지 금방",
+   "desc": "강남줄리아나나이트는 논현로 736, 강남클럽 옥타곤은 논현로 645입니다. 역을 가운데 두고 갈라지는 두 곳이라 나온 출구부터 확인하면 됩니다. 자리 구성도 견줘 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/노원/",
+   "title": "노원역 근처 밤 — 8시 전에는 포차부터 갈까",
+   "old": "노원 도보권 2곳 — 지하철 끊기기 전 마무리 코스",
+   "desc": "노원호박나이트는 저녁 8시에 엽니다. 그 전에 모였다면 노해로77길 호텔 지하의 노원청춘포차를 볼 수 있습니다. 두 곳 모두 노원역이 가까워 걸어서 옮깁니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/구래/",
+   "title": "구래역 근처 밤 — 같은 번지에 나이트가 둘이다",
+   "old": "구래 도보권 2곳 — 우산 없이도 가는 거리",
+   "desc": "김포한강9로75번길 38에 김포호박나이트와 김포썸나이트가 있습니다. 입구에서 간판과 층을 확인하세요. 호박나이트는 저녁 7시부터 새벽 4시까지입니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/시청역/",
+   "title": "수원시청역 근처 밤 — 7시와 8시, 언제 나설까?",
+   "old": "시청역 도보권 2곳 — 역에서 몇 분인지 다 적었다",
+   "desc": "코리아나이트가 저녁 7시, 찬스돔나이트가 저녁 8시에 문을 엽니다. 닫는 시간은 찬스돔 쪽이 새벽 5시로 더 늦습니다. 인계동에서 저녁을 먹고 시간에 맞춰 고르세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/유성온천/",
+   "title": "유성온천역 근처 밤 — 8층 나이트와 6층 호빠",
+   "old": "유성온천 도보권 2곳 — 왜 거기부터냐면",
+   "desc": "봉명동 552-1의 대전봉명나이트는 저녁 7시, 계룡로141번길의 대전호빠 이클립스는 밤 10시에 엽니다. 온천에 묵으러 왔다면 걸어서 또는 짧은 택시로 갈 수 있습니다.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/어린이세상/",
+   "title": "어린이세상역 근처 밤 — 청수로와 황금동 두 곳이다",
+   "old": "어린이세상 도보권 2곳 — 내가 먼저 세어봤다",
+   "desc": "청수로 123의 대구한국관나이트가 저녁 7시부터 새벽 4시까지 엽니다. 황금동에는 대구호빠 퍼펙트가 있습니다. 동성로에서 온다면 3호선 갈아타는 길부터 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/태화강/",
+   "title": "태화강역 근처 밤 — 기차에서 내려 삼산동으로 간다",
+   "old": "태화강 도보권 2곳 — 늦은 시간 귀갓길까지 계산",
+   "desc": "울산뉴월드나이트는 삼산로 375, 울산챔피언나이트는 정동로 75입니다. 두 곳 다 건물 1층이라 찾기 쉽습니다. 돌아가는 기차 시간을 먼저 보고 놀 시간을 정하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/운천/",
+   "title": "운천역 근처 밤 — 두 나이트가 똑같이 8시에 연다",
+   "old": "운천 도보권 2곳 — 역에서 몇 분인지 다 적었다",
+   "desc": "두 곳 다 저녁 8시에 열고, 평일 새벽 4시와 금·토 새벽 5시에 닫습니다. 시간이 같으니 자리와 룸 구성으로 고르면 됩니다. 상무번영로와 시청로50번길을 지도에 찍어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/압구정로데오/",
+   "title": "압구정로데오역 근처 밤 — 라운지 다음은 어디일까",
+   "old": "압구정로데오 도보권 5곳 — 헛걸음 전에 한 번 보고 가자",
+   "desc": "코드라운지와 디엠, 이디엇라운지에서 시작해 디브릿지나 피크로 옮길 수 있습니다. 코드라운지는 금·토 밤 10시에만 엽니다. 다섯 곳의 주소를 보고 순서를 짜 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/near/중동/",
+   "title": "부산 중동역 근처 밤 — 바닷가 호텔 지하 2층이다",
+   "old": "중동 도보권 1곳 — 거리·업종 한 줄 정리",
+   "desc": "해운대호빠 깐따삐야가 해운대해변로298번길 25에 있습니다. 영무파라드호텔 건물을 찾으면 됩니다. 룸과 술 구성, 처음 갈 때 매너를 읽고 여는 시간은 먼저 문의하세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/nights/daejeononenight/",
+   "title": "대전원나이트 — 용전동 홀, 38세 이상만 입장한다",
+   "old": "대전원나이트 — 용전동 홀, 38세 이상만 입장한다",
+   "desc": "대전원나이트는 동구 동서대로1683번길 76-8에 있고, 저녁 8시에 열어 새벽 2시 30분, 금·토는 3시 30분에 닫습니다. 나이 기준이 있으니 일행과 먼저 확인하고 자리 구성을 읽어 보세요.",
+   "where": "src/lib/seo-hooks.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/",
+   "title": "놀러 가기 전에 뭘 읽을까 — 동네별·업종별 글",
+   "old": "나이트라이프 읽을거리, 여기 다 모았다",
+   "desc": "강남·홍대·이태원·일산·부산·수원 지역 안내와 업종 비교 글을 모았습니다. 처음 가는 동네라면 역에서 가까운 곳부터, 처음 가는 업종이라면 예절 글부터 읽어 보세요.",
+   "where": "scripts/prerender-seo.mjs(writePage)",
+   "via": "json",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangnam-edm-clubs-2026/",
+   "title": "강남 EDM 클럽 — 레이스·사운드·옥타곤 어디로 갈까",
+   "old": "강남 EDM 클럽 5곳 — 2026 현장 대결",
+   "desc": "음악이 먼저인 밤에 볼 강남 클럽 다섯 곳을 견줬습니다. 옥타곤은 학동역, 사운드는 신사역이 가깝습니다. 라운지에서 시작해 자정에 옮기는 순서도 함께 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/edm-vs-social-dance/",
+   "title": "클럽과 사교 댄스홀 — 음악부터 옷까지 뭐가 다를까",
+   "old": "EDM 파티홀 vs 소셜 댄스홀 — 두 문화 한눈에 정리했다",
+   "desc": "둘 다 춤추는 곳이지만 여는 시간과 음악, 자리 잡는 법이 다릅니다. 서서 노는 곳과 짝을 지어 추는 곳을 나란히 놓고, 어떤 날 어디가 맞는지 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/first-dancehall-manner/",
+   "title": "댄스홀 첫날 — 춤은 어떻게 청하고 뭘 입을까",
+   "old": "처음 댄스홀 방문하는 분을 위한 매너 핸드북이다",
+   "desc": "「한 곡 하실래요?」 한마디면 됩니다. 거절당했을 때, 춤을 못 출 때, 먼저 일어설 때 어떻게 하는지 순서대로 적었습니다. 처음 가는 날 옷차림과 가기 좋은 시간도 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/hongdae-vs-itaewon/",
+   "title": "홍대냐 이태원이냐 — 처음이면 이 차이부터 본다",
+   "old": "홍대 vs 이태원 — 서울 양대 파티 타운 맞대결한다",
+   "desc": "홍대에는 버뮤다와 퍼시픽, 이태원에는 케이크샵과 세비지가 있습니다. 음악과 분위기, 지하철로 가는 길을 견주고 처음 가는 사람이 적응하기 쉬운 쪽을 짚었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/nationwide-dancehall-guide/",
+   "title": "출장 간 도시의 댄스홀 — 서울과는 이런 점이 다르다",
+   "old": "전국 소셜 댄스홀 지역별 특징 한 번에 총정리했다",
+   "desc": "서울, 부산, 대구, 대전, 수원, 인천의 댄스홀을 도시별로 나눠 적었습니다. 낯선 도시에서 처음 갈 때 확인할 것과 옷차림, 시간대를 가기 전에 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/seongnam-bundang-night-guide/",
+   "title": "성남·분당 나이트 — 모란이냐 수진이냐, 역부터 본다",
+   "old": "성남·분당 나이트 3곳 — 모란역 격식이냐 판교 퇴근길이냐",
+   "desc": "성남샴푸나이트는 모란역, 성남국빈관나이트는 수진역이 가깝습니다. 분당퐁퐁나이트까지 세 곳을 놓고, 퇴근길인지 주말 모임인지에 따라 고르는 법을 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/seoul-northeast-night-guide/",
+   "title": "서울 동북권 나이트 — 상봉역과 노원역, 어디서 볼까",
+   "old": "서울 동북권 나이트 3곳 — 상봉 색소폰이냐 수락산 하산길이냐",
+   "desc": "상봉동한국관나이트는 저녁 6시, 노원호박나이트는 저녁 8시에 엽니다. 노원스타나이트까지 함께 견줬습니다. 중랑·노원에 산다면 강남까지 가기 전에 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/itaewon-club-genre-guide/",
+   "title": "이태원 클럽 네 곳 — 듣고 싶은 음악으로 고른다면?",
+   "old": "이태원 클럽 4곳 — 라틴·힙합·트랜스·언더 장르로 갈라봤다",
+   "desc": "유토피아, 메이드, 프리즘, 세비지를 음악과 분위기로 나눠 견줬습니다. 하룻밤에 두 곳을 옮겨 다닐 때 어떤 순서가 좋은지, 어느 역에서 내리는지도 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/daejeon-night-guide/",
+   "title": "대전 나이트 고르기 — 네 가게가 네 동네에 있다",
+   "old": "대전 나이트 4곳 — 구도심 격식이냐 38세 전용이냐 봉명동 부킹이냐",
+   "desc": "네 가게가 네 동네에 있습니다. 세븐나이트는 유천동, 원나이트는 용전동, 봉명나이트는 유성온천역 쪽, 한국관나이트는 오류동입니다. 나이 기준과 닫는 시간까지 견줘 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/incheon-bucheon-night-guide/",
+   "title": "인천·부천 나이트 — 7호선 타고 어디까지 갈까",
+   "old": "인천·부천 나이트 3곳 — 구월동 중동풍이냐 7호선 라인이냐",
+   "desc": "부천메리트나이트는 상동역, 부천고래나이트는 신중동역이 가깝고 인천아라비안나이트는 작전역 쪽입니다. 서울 서쪽에서 모일 때 어느 역이 편한지 견줘 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/daegu-night-guide/",
+   "title": "대구 나이트 네 곳 — 동성로 밖으로 나가야 보인다",
+   "old": "대구 나이트 4곳 — 수성구 격식이냐 호박 릴랙스냐 토토가 신세대냐",
+   "desc": "수성구 한국관, 남구 토토가, 북구 호박나이트와 바밤바나이트를 동네별로 나눴습니다. 내릴 역과 닫는 시간을 견주고 일행이 모이기 쉬운 곳을 고르는 법을 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/ulsan-night-guide/",
+   "title": "울산 나이트 두 곳 — 삼산동에서 옮겨 다녀 볼까",
+   "old": "울산 나이트 2곳 — 삼산동 JBL 설비냐 마이크 입담이냐",
+   "desc": "뉴월드나이트는 삼산로 375, 챔피언나이트는 정동로 75에 있습니다. 태화강역에서 가는 길과 두 곳의 자리 차이, 하룻밤에 묶는 순서를 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gwangju-night-guide/",
+   "title": "광주 나이트 고르기 — 상무지구만 알면 절반이다",
+   "old": "광주 나이트 4곳 — 상무 정통이냐 첨단 IT감성이냐 MGM 대형이냐",
+   "desc": "광산구에도 나이트가 있습니다. 상무나이트, 토토밤나이트, MGM나이트, 첨단엠파이어나이트를 동네별로 나눠 견줬습니다. 저녁 먹는 곳에서 가까운 쪽을 고르세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/suwon-ingyedong-guide/",
+   "title": "수원 인계동의 밤 — 나이트와 호빠, 뭐가 맞을까",
+   "old": "수원 인계동 4곳 — 360도 돔 부킹이냐 호스트 토크냐",
+   "desc": "수원시청역에서 내리면 찬스돔나이트와 코리아나이트, 호빠 비스트가 가깝습니다. 누구와 가는지에 따라 업종을 고르고, 문 여는 시간에 맞춰 옮기는 순서를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/changwon-night-guide/",
+   "title": "창원 나이트 가는 날 — 부스냐 룸이냐, 뭘 잡을까",
+   "old": "창원 나이트 룰루랄라 — 라이브 무대와 부스·룸 구성 직접 가봤다",
+   "desc": "상남동 창원룰루랄라나이트의 자리와 술 구성을 정리했습니다. 저녁 7시에 열고 새벽 5시에 닫습니다. 인원에 맞는 자리와 예약할 때 물어볼 것을 먼저 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/jeonju-hoppa-guide/",
+   "title": "전주 여행 마지막 밤 — 호빠 갤러리는 어떤 곳일까",
+   "old": "전주 호빠 갤러리 — 한옥마을 야경 본 뒤 마무리는 어디서 할까",
+   "desc": "한옥마을을 걷고 저녁을 먹은 뒤에 갈 곳을 찾는 여성 여행자를 위해 적었습니다. 전주호빠 갤러리는 덕진구에 있어 택시로 옮겨야 합니다. 처음 갈 때 매너도 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/cheongju-night-guide/",
+   "title": "청주에서 놀 때 — 우암동 나이트냐 율량동 클럽이냐",
+   "old": "청주 나이트·클럽 2곳 — 우암동 호박 트로트냐 율량동 슈퍼문 드롭이냐",
+   "desc": "청주호박나이트는 저녁 7시, 슈퍼문은 금·토 밤 10시에 문을 엽니다. 두 곳 모두 청원구라 하룻밤에 묶을 수 있습니다. 요일과 시간에 맞춘 순서를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/cheonan-night-guide/",
+   "title": "천안 나이트 두 곳 — 출장 숙소에서 어디가 가까울까",
+   "old": "천안 나이트 2곳 — 신부동 12미터 돔이냐 쌍용동 색소폰 사랑방이냐",
+   "desc": "성정동 스타돔나이트와 쌍용동 코리아나이트를 견줬습니다. 여는 시간은 저녁 8시로 같으니 숙소 위치와 자리 구성으로 고르면 됩니다. 두 곳을 묶는 길도 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/haeundae-night-guide/",
+   "title": "해운대의 밤 — 바다 보고 나서 룸이냐 호빠냐",
+   "old": "해운대 룸·호빠 4곳 — 60여 칸 룸이냐 바다 보이는 호스트바냐",
+   "desc": "마린시티의 해운대고구려와 중동역 쪽 깐따삐야, 그리고 미슐랭과 벨벳까지 모았습니다. 백사장을 걷고 어느 쪽으로 옮기면 편한지 동네를 기준으로 나눴습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/ansan-night-guide/",
+   "title": "안산 나이트 가는 길 — 상록수역에서 얼마나 걸을까",
+   "old": "안산히트나이트 — 한대앞역 5분 공단 터줏대감, 주문 30초",
+   "desc": "안산히트나이트는 본오동 상록수로 34 지하에 있습니다. 중앙동이나 시흥에서 넘어올 때 어떤 길이 편한지, 처음 가면 무엇을 물어볼지 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/uijeongbu-night-guide/",
+   "title": "의정부에서 하룻밤 — 앉아서 노는 곳은 어디일까",
+   "old": "의정부 나이트·클럽 2곳 — 한옥 간판 밴드냐 녹양역 300명 드롭이냐",
+   "desc": "한국관나이트는 엘마트 2층, 아레나는 서서 노는 클럽입니다. 부대찌개 골목에서 저녁을 먹고 옮기는 길과 두 곳의 차이를 적었습니다. 세대가 섞인 모임이라면 먼저 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gimpo-night-guide/",
+   "title": "김포 나이트 두 곳 — 같은 건물에서 어느 간판을 볼까",
+   "old": "김포 나이트 2곳 — 골드라인 호박 정통이냐 풍무동 썸 모던이냐",
+   "desc": "호박나이트와 썸나이트의 주소가 김포한강9로75번길 38로 같습니다. 층과 자리 구성이 어떻게 다른지, 구래역에서 가는 길과 돌아가는 차편을 함께 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangseo-night-guide/",
+   "title": "강서 나이트 둘 — 화곡역에서 이름을 잘 봐야 한다",
+   "old": "강서 나이트 2곳 — 화곡역 조용필 사랑방이냐 생밴드 레이디스 플로어냐",
+   "desc": "강서나이트와 강서호박나이트는 다른 가게입니다. 주소와 시간이 확인된 쪽은 화곡로 354-10의 호박나이트입니다. 마곡과 목동에서 오는 길, 자리 차이도 견줘 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/suwon-night-guide/",
+   "title": "수원 나이트 비교 — 찬스돔이냐 코리아냐",
+   "old": "수원 나이트 2곳 — 인계동 돔 프로젝션이냐 정통 멤버십 라이브냐",
+   "desc": "인계동과 권선동에 하나씩 있습니다. 코리아나이트가 한 시간 일찍 열고, 찬스돔나이트가 더 늦게 닫습니다. 화성행궁을 보고 온 날의 순서와 자리 구성을 함께 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/seoul-east-hoppa-guide/",
+   "title": "장안동·건대 호스트바 — 전화로 예약되는 곳은 어디",
+   "old": "장안동과 건대 호스트바 3곳 — 빵빵, 큐브, 전화로 예약되는 두 곳은 어디인가",
+   "desc": "",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/paju-hwajeong-night-guide/",
+   "title": "파주·화정 나이트 — 야당역과 화정역, 뭘 타고 갈까",
+   "old": "파주·화정 나이트 2곳 — 야당 은하수 돔이냐 한국관 색소폰 사교냐",
+   "desc": "파주야당스카이돔나이트는 저녁 7시부터 엽니다. 화정한국관나이트는 주소를 확인하는 중입니다. 경기 서북부에서 모일 때 어느 역이 편한지, 끝난 뒤 돌아가는 길을 견줬습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gyeonggi-hobak-night-guide/",
+   "title": "경기 호박나이트 — 오산·평택·구리, 뭐가 다를까",
+   "old": "경기 호박나이트 3색 — 오산 시장 7080이냐 평택 미군 컨트리냐 구리 빅밴드냐",
+   "desc": "세 가게는 도시도 건물도 다릅니다. 오산은 중앙상가, 평택은 중앙로 2층과 3층, 구리는 은산빌딩 지하입니다. 집에서 가까운 곳을 고르는 법과 가는 길을 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/local-night-guide/",
+   "title": "여행길에 들르는 나이트 — 서산·구미·제주는 어떨까?",
+   "old": "지방 댄스홀 3색 — 서산 갯벌이냐 구미 공단이냐 제주 섬 트로트냐",
+   "desc": "서산은 읍내동 상가 지하, 구미는 원평동, 제주는 연동에 있습니다. 여행이나 출장 일정에 어떻게 끼워 넣을지, 몇 시에 닫는지 도시별로 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/ilsan-night-guide/",
+   "title": "일산에서 춤추러 간다면 — 가게 네 곳을 견줘 봤다",
+   "old": "일산 나이트·클럽 4곳 — 샴푸 미러볼이냐 터널 네온이냐 물 5:5냐 킨텍스 EDM이냐",
+   "desc": "샴푸나이트는 마두역, 터널나이트는 화정역, 물나이트는 대화역 쪽입니다. 클럽 CJ는 정발산로에 있습니다. 네 곳을 동네와 분위기로 나눠 견주고 모일 역을 정해 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/busan-hoppa-guide/",
+   "title": "부산 호빠 고르기 — 스타·깐따삐야·미슐랭 차이는?",
+   "old": "부산·해운대 호빠 3색 — 서면 무대냐 광안 오션뷰냐 마린시티 별이냐",
+   "desc": "세 곳 가운데 깐따삐야는 해운대 영무파라드호텔 지하 2층으로 주소가 확인되었습니다. 여행 중에 처음 간다면 숙소에서의 거리와 매너부터 읽고 고르세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangnam-hoppa-guide/",
+   "title": "강남 호빠 세 곳 — 여자끼리 처음이면 어디부터?",
+   "old": "강남 호빠 3색 — 궁전 크라운이냐 삼성동 매니저 픽이냐 역삼 조명 무드냐",
+   "desc": "삼성동의 어게인, 역삼동의 플러팅, 그리고 로얄을 견줬습니다. 저녁을 먹고 어떻게 옮길지, 들어가서 무엇부터 정하는지 적었습니다. 이야기하고 싶은 날과 노래하고 싶은 날을 나눠 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/suwon-hoppa-guide/",
+   "title": "수원 호빠 두 곳 — 비스트와 아우라, 어디가 나을까",
+   "old": "수원 호빠 2곳 — 인계동 30명 라인업이냐 토크존 분리냐",
+   "desc": "비스트는 인계동 건물 4층이고 수원시청역이 가깝습니다. 아우라와는 자리와 분위기가 어떻게 다른지 견줬습니다. 처음 가는 여성 손님이 챙길 것도 함께 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/nowon-night-guide/",
+   "title": "노원 나이트 비교 — 호박이냐 스타냐",
+   "old": "노원 나이트 2곳 — 중계동 8구역 음향이냐 상계 손맛 레트로냐",
+   "desc": "상계동 노해로 456의 노원호박나이트는 저녁 8시에 엽니다. 노원스타나이트와 자리와 분위기가 어떻게 다른지 견줬고, 수락산에서 내려온 날의 순서도 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/seoul-southwest-night-guide/",
+   "title": "서울 서남권 나이트 — 독산 6시, 신림 8시에 연다",
+   "old": "서울 서남권 나이트 3색 — 산업단지 악단이냐 환승 거점이냐 관악 솔로냐",
+   "desc": "독산과 영등포는 저녁 6시, 신림은 저녁 8시에 문을 엽니다. 금·토에 새벽 6시까지 하는 곳도 있습니다. 회사와 집 사이에서 어느 역이 편한지 견줘 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/seoul-east-night-guide/",
+   "title": "서울 동부 나이트 — 답십리와 길동, 어디가 가까울까",
+   "old": "서울 동부 나이트 2색 — 답십리 고미술로 미라클이냐 길동 룸바 진풍경이냐",
+   "desc": "답십리미라클나이트와 길동찬스나이트를 견줬습니다. 길동은 천호대로 1135 지하에서 저녁 8시에 엽니다. 잠실이나 청량리에서 모일 때 어느 쪽이 가까운지도 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/chungcheong-club-guide/",
+   "title": "대전·청주 클럽 — 여는 요일을 모르면 헛걸음이다",
+   "old": "충청권 대학가 클럽 2색 — 둔산동 솜사탕 칵테일이냐 성안길 2미터 미러볼이냐",
+   "desc": "청주 슈퍼문은 금·토 밤 10시부터 새벽 6시까지입니다. 대전설탕클럽은 월평역에서 가깝고 여는 요일은 확인 중입니다. 충청권에서 클럽을 찾을 때 먼저 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/local-metro-hoppa-guide/",
+   "title": "대구·대전 호빠 — 출장 온 도시에서 찾아가는 법이다",
+   "old": "지방 광역시 호빠 2색 — 대구 70룸 올셀렉션이냐 대전 50평 모던이냐",
+   "desc": "대전 이클립스는 유성온천역 쪽 6층에서 밤 10시에 열고, 대구 퍼펙트는 황금동에 있습니다. 두 도시의 룸 구성과 찾아가는 길, 처음 갈 때 매너를 견줬습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/busan-hoppa-coast-guide/",
+   "title": "광안리 호빠 두 곳 — 바다 산책하고 바로 옮긴다",
+   "old": "부산 호빠 바다 2색 — 광안대교 통유리 해무냐 해변 앞 사투리 바닷바람이냐",
+   "desc": "맨즈는 광안해변로 179 지하 1층, 아우라는 광안동 건물 6층입니다. 해변을 걷고 나서 옮기기 쉬운 순서와 두 곳의 자리 차이를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/metro-suburb-club-guide/",
+   "title": "부천·의정부·용인 클럽 — 서울 안 나가는 밤엔 어디로",
+   "old": "수도권 외곽 클럽 3색 — 부천 200평이냐 의정부 300명이냐 용인 테라스냐",
+   "desc": "용인사거리별밤은 용인타워 6층에서 금·토 밤에 엽니다. 부천클럽 파라곤과 의정부아레나까지 세 곳을 견줬습니다. 동네에서 놀고 집에 돌아가는 길을 먼저 생각하는 분께 맞습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/itaewon-night-pair-guide/",
+   "title": "이태원 개판포차와 세비지 — 어디서 시작하면 좋을까",
+   "old": "이태원 밤 2색 — 천막 포차 떼창이냐 지하 언더그라운드 테크노냐",
+   "desc": "포차에서 배를 채우고 클럽으로 옮길지, 클럽부터 갈지 고민될 때 읽어 보세요. 이태원역에서 두 곳을 묶는 길과 자리 차이를 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/landmark-night-four-guide/",
+   "title": "수유·강남·인덕원·광주 — 동네 나이트 네 곳은 어떨까",
+   "old": "전국 단독 나이트 4색 — 수유 자정 샴푸·강남 줄리아나·인덕원 라틴·광주 새벽",
+   "desc": "수유샴푸나이트, 강남줄리아나나이트, 인덕원국빈관나이트, 광주올나이트를 한 번에 봅니다. 각각 어느 역에서 내리고 몇 시에 닫는지, 자리는 어떤지 견줬습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/apgujeong-lounge-guide/",
+   "title": "압구정 라운지 고르기 — 코드·이디엇·디엠 차이는?",
+   "old": "압구정 라운지 3색 — 암호 도어냐 LP 오마카세냐 식후주 한 잔이냐",
+   "desc": "코드와 디엠은 선릉로157길에 나란히 있고, 이디엇은 신사동 655-6 지하에 있습니다. 조용히 마시고 싶은 날과 여럿이 모이는 날에 어디가 맞는지 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/hongdae-club-guide/",
+   "title": "홍대 클럽 네 곳 비교 — 하룻밤에 몇 곳을 돌까",
+   "old": "홍대 클럽 4색 — 버뮤다 세 개 방·도깨비 요괴 탈·메이드 재편곡·퍼시픽 5미터",
+   "desc": "버뮤다와 도깨비는 와우산로에 마주 있어 두 곳을 묶기 쉽습니다. 메이드와 퍼시픽까지 음악과 자리를 견주고, 옮겨 다니는 순서를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangnam-club-five-guide-1/",
+   "title": "강남 클럽 다섯 곳 1편 — 레이스·사운드·Jack부터",
+   "old": "강남 클럽 5색 1편 — 레이스 BPM 트랙이냐 잭 바이닐 스크래치냐 미로 다섯 개 방이냐",
+   "desc": "피크와 미로까지 다섯 곳을 견줬습니다. 사운드는 신사역, 피크는 압구정로데오역이 가깝고 Jack은 렉스관광호텔 지하입니다. 어느 동네에서 시작할지부터 정해 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangnam-club-five-guide-2/",
+   "title": "강남 클럽 다섯 곳 2편 — 유토피아와 아르떼까지",
+   "old": "강남 클럽 5색 2편 — 라퓨타 천장 LED냐 페이스 라틴 살사냐 밤앤밤 맥주 탭 여덟 개냐",
+   "desc": "라퓨타, 페이스, 밤앤밤을 함께 봅니다. 유토피아는 신사역 선샤인호텔 지하, 아르떼는 서초동 대동빌딩 지하입니다. 1편과 나란히 놓고 갈 곳을 좁혀 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/apgujeong-club-six-guide/",
+   "title": "압구정 클럽 여섯 곳 비교 — 주소부터 하나씩 견줬다",
+   "old": "압구정 클럽 6색 — 하입 헤네시 네온이냐 디브릿지 보행교냐 무인 럼 여섯 잔이냐",
+   "desc": "하입, 인트로, 컬러, 디브릿지, 캔디맨, 무인을 견줬습니다. 디브릿지는 도산대로49길 9에 있습니다. 로데오에서 저녁을 먹고 옮기는 순서와 자리 차이를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/itaewon-club-three-guide/",
+   "title": "이태원로 클럽 세 곳 — 해밀턴호텔에서 어디로 걸을까",
+   "old": "이태원 클럽 3색 — 유토피아 외국인 절반이냐 메이드 지하 2층이냐 프리즘 트랜스냐",
+   "desc": "유토피아는 이태원로 173-7, 프리즘은 이태원로 221입니다. 메이드까지 세 곳을 놓고 걷는 순서와 음악, 자리를 견줬습니다. 홍대와 신사역의 같은 이름과 헷갈리지 마세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/weekly-hot-10-20260517/",
+   "title": "5월 셋째 주에 고른 열 곳 — 업종마다 어디였을까",
+   "old": "이번 주 핫플 TOP 10 — 5월 셋째 주 솔직 후기다",
+   "desc": "2026년 5월 17일에 고른 목록입니다. 클럽, 나이트, 요정, 룸, 라운지, 호빠에서 골랐습니다. 그 뒤로 영업시간이 바뀐 곳이 있을 수 있으니 가게 소개에서 다시 확인하세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/hotel-resort-landmark-clubs-3/",
+   "title": "호텔에서 노는 밤 — 용산·남산·영종도 어디가 좋을까",
+   "old": "호텔·리조트 랜드마크 클럽 3색 — 루프탑 야경 직접 돌아봤다",
+   "desc": "용산드래곤시티는 용산역, 서울반얀트리는 버티고개역이 가깝고 인천파라다이스씨티는 영종도에 있습니다. 묵으면서 놀지, 놀고 돌아갈지에 따라 고르는 법을 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/cheongdam-arju-guide/",
+   "title": "청담클럽 아르쥬 가는 날 — 옷차림과 요일부터 맞춘다",
+   "old": "강남청담클럽 아르쥬 — 블랙 도어 골목 지나 닿는 파리식 살롱",
+   "desc": "수요일부터 일요일까지 저녁 6시에 문을 엽니다. 강남청담클럽 아르쥬는 선릉로152길 30 건물 1층입니다. 어떤 날 어울리는지, 자리는 어떻게 잡는지 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/nowon-cheongchun-pocha-guide/",
+   "title": "노원 포차에서 밤새 놀기 — 청춘포차엔 누가 올까",
+   "old": "노원청춘포차 — 마들역 빨간 천막, 밤 11시 떼창이 터진다",
+   "desc": "노원청춘포차는 노해로77길 22 호텔 지하 2층, 노원역 쪽에 있습니다. 누가 모이는지, 안주와 음악은 어떤지, 다른 가게와 어떻게 묶을지 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/hongdae-hoppa-guide/",
+   "title": "홍대에서 여자끼리 호빠 — 가기 전에 뭘 정할까",
+   "old": "홍대호빠 — 경의선숲길 옆 24시간, 인디 감성 호스트바",
+   "desc": "인원과 시간, 노래할 룸이 필요한지입니다. 홍대입구역에서 만나 저녁을 먹고 옮기는 순서와 연남동까지 묶는 길을 적었습니다. 처음 가는 분이 확인할 것도 읽어 보세요.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/ilsan-room-guide/",
+   "title": "일산룸 방 고르기 — 회의인지 모임인지부터 정한다",
+   "old": "일산룸 방 고르기 — 프로젝터 있는 비즈니스룸과 화장실 딸린 VIP룸, 마두역 3분",
+   "desc": "",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/regional-nights-roundup/",
+   "title": "서산·구미·제주·상봉동 나이트 — 언제 닫는지 봤다",
+   "old": "지방 나이트 원정 4색 — 서산·구미·제주·상봉동 직접 갔다",
+   "desc": "서산은 금·토 새벽 4시, 제주는 새벽 3시, 상봉동은 새벽 6시까지입니다. 구미는 시간을 확인하는 중입니다. 먼 길을 가기 전에 챙길 것과 도시별 분위기를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/gangnam-octagon-guide/",
+   "title": "강남클럽 옥타곤 첫 방문 — 학동역에서 몇 분일까",
+   "old": "강남클럽 옥타곤 — 2011년 문 연 뉴힐탑호텔 지하, 해외 톱 DJ 내한 첫 무대로 자주 잡히는 곳",
+   "desc": "논현로 645가 주소입니다. 강남클럽 옥타곤에 처음 간다면 서서 놀지 테이블을 잡을지부터 정하세요. 들어가는 길과 다른 강남 클럽과의 차이를 적었습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/itaewon-cakeshop-guide/",
+   "title": "이태원 케이크샵 — 빵집 아니고 금·토에 여는 클럽이다",
+   "old": "이태원클럽 케이크샵 — 코너 지하로 내려가는 베이스 뮤직 성지",
+   "desc": "밤 10시부터 새벽 4시까지, 이태원로 134 지하 1층입니다. 이태원클럽 케이크샵에서는 어떤 음악이 나오는지, 큰 클럽과 무엇이 다른지 정리했습니다.",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/club-age-limit-2026/",
+   "title": "클럽 나이 제한 2026 — 2008년생은 왜 안 될까",
+   "old": "클럽 나이 제한은 연나이 기준, 2007년생은 되고 2008년생은 안 된다",
+   "desc": "",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  },
+  {
+   "path": "/magazine/yeonnai-2026/",
+   "title": "연나이 퀴즈 5문제 — 클럽은 왜 생일을 안 볼까",
+   "old": "연나이 퀴즈 5문제, 클럽 나이 제한은 왜 생일 대신 태어난 해를 볼까",
+   "desc": "",
+   "where": "src/data/magazine-articles.ts",
+   "via": "source",
+   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
+  }
+ ]
+}
