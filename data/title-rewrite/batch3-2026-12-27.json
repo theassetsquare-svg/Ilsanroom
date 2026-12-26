@@ -3233,15 +3233,6 @@
    "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
   },
   {
-   "path": "/magazine/busan-nightlife-roundup/",
-   "title": "부산에서 노는 여섯 곳 — 연산·온천장·해운대 어디로",
-   "old": "부산 나이트라이프 6곳, 연산·동래·해운대 어디로 갈까",
-   "desc": "부산물나이트는 연산역, 부산아시아드나이트는 온천장역이 가깝습니다. 해운대 쪽 룸과 호빠까지 동네별로 나눠 적었습니다. 숙소에서 가까운 곳부터 골라 보세요.",
-   "where": "src/data/magazine-articles.ts",
-   "via": "source",
-   "why": "지도 · 공식 자료로 확인된 값(src/data/venues.ts · places-provenance.json) 또는 쪽에 있는 내용"
-  },
-  {
    "path": "/magazine/regional-nights-roundup/",
    "title": "서산·구미·제주·상봉동 나이트 — 언제 닫는지 봤다",
    "old": "지방 나이트 원정 4색 — 서산·구미·제주·상봉동 직접 갔다",
