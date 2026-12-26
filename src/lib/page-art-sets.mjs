@@ -4814,5 +4814,221 @@ export const PAGE_SETS = {
    "file": "nolcool-magazine-seongnam-bundang-night-guide-5",
    "alt": "밴드 무대가 보이는 넓은 홀에서 안내하는 로열블루 랩 원피스 한국 여자 그림"
   }
+ ],
+ "/magazine/yeonnai-2026/": [
+  {
+   "file": "nolcool-magazine-yeonnai-2026-1",
+   "alt": "연나이 퀴즈 — 분홍 조명 클럽 로비 속 라벤더 원피스 포니테일 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-yeonnai-2026-2",
+   "alt": "클럽 입구 앞 밤 거리의 라벤더 민소매 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-yeonnai-2026-3",
+   "alt": "밤 거리 클럽 앞에 선 라벤더 미디 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-yeonnai-2026-5",
+   "alt": "분홍 조명 안내 데스크 앞 라벤더 원피스 한국 여자 전신 그림"
+  }
+ ],
+ "/region/창원/hoppa/": [
+  {
+   "file": "nolcool-region-changwon-hoppa-1",
+   "alt": "창원 호빠 — 밝은 실내 현관 앞 붉은 재킷과 흰 티셔츠 차림 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-region-changwon-hoppa-2",
+   "alt": "따뜻한 조명 라운지 복도 속 버건디 재킷 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-region-changwon-hoppa-3",
+   "alt": "밤 번화가 큰길에 선 붉은 재킷과 검정 바지 한국 남자 전신 그림"
+  },
+  {
+   "file": "nolcool-region-changwon-hoppa-5",
+   "alt": "고급 라운지 복도에 선 버건디 재킷 한국 남자 전신 그림"
+  }
+ ],
+ "/region/광안리/clubs/": [
+  {
+   "file": "nolcool-region-gwangalli-clubs-1",
+   "alt": "광안리 클럽 — 밤 바닷가 다리 불빛 앞 화이트 셔링 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-region-gwangalli-clubs-2",
+   "alt": "밤바다 산책로 난간 앞 화이트 셔링 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-gwangalli-clubs-3",
+   "alt": "통유리 밖 밤바다 클럽 플로어 화이트 셔링 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-gwangalli-clubs-5",
+   "alt": "청록 · 보라 조명 바다 전망 클럽 화이트 셔링 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/천안/clubs/": [
+  {
+   "file": "nolcool-region-cheonan-clubs-1",
+   "alt": "천안 클럽 — 분홍 · 주황 조명 클럽 입구 앞 코랄 원피스 한국 여자 셀카 그림"
+  },
+  {
+   "file": "nolcool-region-cheonan-clubs-2",
+   "alt": "터미널 앞 밤 번화가 코랄 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-cheonan-clubs-3",
+   "alt": "주황 · 분홍 조명 클럽 입구 앞 코랄 미니 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-cheonan-clubs-5",
+   "alt": "클럽 입구 계단 난간 옆 코랄 미니 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/강릉/clubs/": [
+  {
+   "file": "nolcool-region-gangneung-clubs-1",
+   "alt": "강릉 클럽 — 밤 바닷가 산책로 스카이블루 원피스 한국 여자 셀카 그림"
+  },
+  {
+   "file": "nolcool-region-gangneung-clubs-2",
+   "alt": "밤바다가 보이는 루프탑 스카이블루 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-gangneung-clubs-3",
+   "alt": "밤 바닷가 큰길 난간 앞 스카이블루 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-gangneung-clubs-5",
+   "alt": "파랑 조명 바다 전망 루프탑 스카이블루 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/울산/clubs/": [
+  {
+   "file": "nolcool-region-ulsan-clubs-1",
+   "alt": "울산 클럽 — 빨간 조명 클럽 스피커 앞 블랙 원숄더 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-ulsan-clubs-2",
+   "alt": "밤 번화가 인도 블랙 원숄더 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-ulsan-clubs-3",
+   "alt": "밤 번화가 인도 블랙 원숄더 롱 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-region-ulsan-clubs-5",
+   "alt": "빨강 · 흰색 조명 클럽 무대 앞 블랙 원숄더 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/을지로/clubs/": [
+  {
+   "file": "nolcool-region-euljiro-clubs-1",
+   "alt": "을지로 클럽 — 노출 콘크리트 벽 클럽 머스터드 새틴 민소매 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-euljiro-clubs-2",
+   "alt": "오래된 인쇄 골목 셔터 앞 머스터드 새틴 랩 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-euljiro-clubs-3",
+   "alt": "오래된 인쇄 골목 밤길에 선 머스터드 새틴 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-euljiro-clubs-5",
+   "alt": "노출 콘크리트 클럽 주황·초록 조명 속 머스터드 새틴 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/인천/hoppa/": [
+  {
+   "file": "nolcool-region-incheon-hoppa-1",
+   "alt": "인천 호빠 — 밤 번화가 버건디 벨벳 재킷 한국 남자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-region-incheon-hoppa-2",
+   "alt": "보라·금색 조명 룸 복도의 버건디 벨벳 재킷 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-region-incheon-hoppa-3",
+   "alt": "밤 번화가 큰길에 선 버건디 벨벳 재킷과 검정 바지 한국 남자 그림"
+  },
+  {
+   "file": "nolcool-region-incheon-hoppa-5",
+   "alt": "문이 여러 개인 보라 조명 긴 룸 복도의 버건디 재킷 한국 남자 그림"
+  }
+ ],
+ "/region/제주/clubs/": [
+  {
+   "file": "nolcool-region-jeju-clubs-1",
+   "alt": "제주 클럽 — 야자수와 돌담 밤길의 테라코타 원피스 한국 여자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-region-jeju-clubs-2",
+   "alt": "초록·주황 조명 야외 정원 클럽의 테라코타 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-jeju-clubs-3",
+   "alt": "야자수 돌담 밤 큰길에 선 테라코타 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-jeju-clubs-5",
+   "alt": "초록 조명 야외 정원 클럽 플로어의 테라코타 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/신림/clubs/": [
+  {
+   "file": "nolcool-region-sillim-clubs-1",
+   "alt": "신림 클럽 — 밤 큰길 화단에 앉은 와인 벨벳 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-sillim-clubs-2",
+   "alt": "분홍·파랑 조명 클럽 무대 앞 와인 벨벳 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-sillim-clubs-3",
+   "alt": "역 앞 밤 큰길에 선 와인 벨벳 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-sillim-clubs-5",
+   "alt": "넓은 클럽 무대 앞 분홍·파랑 조명 속 와인 벨벳 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/양양/clubs/": [
+  {
+   "file": "nolcool-region-yangyang-clubs-1",
+   "alt": "양양 클럽 — 서핑보드 늘어선 해변 밤길의 젖은 머리 화이트 원피스 한국 여자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-region-yangyang-clubs-2",
+   "alt": "해변 야외 파티 무대 앞 화이트 린넨 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-yangyang-clubs-3",
+   "alt": "서핑보드 옆 해변 밤길에 선 화이트 린넨 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-yangyang-clubs-5",
+   "alt": "밤바다 앞 모래 위 파티 무대의 화이트 린넨 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/평택/clubs/": [
+  {
+   "file": "nolcool-region-pyeongtaek-clubs-1",
+   "alt": "평택 클럽 — 밤 번화가 불빛 속 에메랄드 원숄더 원피스 한국 여자 얼굴 가까이 그림"
+  },
+  {
+   "file": "nolcool-region-pyeongtaek-clubs-2",
+   "alt": "초록·보라 레이저 클럽 무대 앞 에메랄드 원숄더 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-pyeongtaek-clubs-3",
+   "alt": "역 앞 밤 번화가에 선 에메랄드 원숄더 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-pyeongtaek-clubs-5",
+   "alt": "초록·보라 조명 클럽 플로어의 에메랄드 원숄더 원피스 한국 여자 그림"
+  }
  ]
 };
