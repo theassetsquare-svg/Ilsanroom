@@ -131,7 +131,7 @@ export default function ModerationPage() {
       if (item.user_id) {
         const { error: warnErr } = await supabase.rpc('admin_warn_user', {
           target: item.user_id,
-          warn_reason: item.reason || '스팸/광고성 게시 확인',
+          warn_reason: item.reason || '스팸·홍보 글 게시 확인',
         });
         if (warnErr) { setMsg({ type: 'err', text: `경고 실패: ${warnErr.message}` }); return; }
       }
@@ -366,7 +366,7 @@ export default function ModerationPage() {
       {tab === 'queue' && !loading && (
         <div>
           <p className="mb-3 text-xs text-gray-500">
-            스팸 의심(링크·연락처·광고문구) 자동 감지분. 글은 정상 발행 상태이며 경고도 없음 — 여기서 admin이 확정할 때만 조치됩니다.
+            스팸 의심(링크·연락처·홍보 문구) 자동 감지분. 글은 정상 발행 상태이며 경고도 없음 — 여기서 admin이 확정할 때만 조치됩니다.
           </p>
           {queueItems.filter(x => x.status === 'open').length === 0 ? (
             <div className="py-12 text-center text-sm text-neon-text-muted">검토 대기 없음 🎉</div>
