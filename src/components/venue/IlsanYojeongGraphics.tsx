@@ -3,18 +3,16 @@ import CONFIRMED from '@/data/ilsanmyeongwolgwan-confirmed.json';
 /* 일산요정 가이드 자체 제작 인라인 SVG 정보 그래픽 3종.
    외부 이미지 요청 0 · 사람/스톡 사진 0 · 선정적 요소 0.
    놀쿨 디자인 토큰(#7C3AED primary · #0E7490 accent · #111 text · #D1D5DB border)로 통일.
-   각 컨테이너 aspect-ratio 고정 → CLS 0. role=img + <title>/<desc> + figcaption 로 접근성/정직성 확보. */
+   각 컨테이너 aspect-ratio 고정 → CLS 0. role=img + aria-label + <title>/<desc> 로 접근성 확보. 그림 밑 설명 글 0(대표님 2026-12-20 07:54). */
 
 const C = { primary: '#7C3AED', accent: '#0E7490', text: '#111111', muted: '#6B7280', border: '#D1D5DB', surface: '#FFFFFF', bg: '#F5F5F5' };
-const CAP = '업소 제공 정보 기준 · 2026-07-30 업소 확인';
 
-function Figure({ children, w, h, label, caption }: { children: React.ReactNode; w: number; h: number; label: string; caption: string }) {
+function Figure({ children, w, h, label }: { children: React.ReactNode; w: number; h: number; label: string }) {
   return (
     <figure className="my-4 rounded-xl border border-neon-border bg-neon-surface p-3">
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: `${w} / ${h}` }}>
         {children}
       </svg>
-      <figcaption className="mt-2 text-xs leading-relaxed text-neon-text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -22,7 +20,7 @@ function Figure({ children, w, h, label, caption }: { children: React.ReactNode;
 /* ① 마두역 → 업소 도보 동선 개념도 */
 export function RouteMapGraphic() {
   return (
-    <Figure w={360} h={130} label="지하철 3호선 마두역과 일산명월관요정 위치 개념도. 마두역이 가장 가까운 역이고 발렛 주차가 가능하다." caption={`3호선 마두역(가장 가까운 역) → 일산명월관요정(장항동 895-1 B1층). 발렛 주차 가능. · ${CAP}`}>
+    <Figure w={360} h={130} label="지하철 3호선 마두역과 일산명월관요정 위치 개념도. 마두역이 가장 가까운 역이고 발렛 주차가 가능하다.">
       <title>마두역과 일산명월관요정 위치</title>
       <desc>왼쪽 마두역 노드에서 점선을 따라 오른쪽 일산명월관요정 노드로 이어진다.</desc>
       {/* [일산76-1 · 2026-11-13] 공원 두 곳 지형지물·「도보」 글자는 업소 확인 자료(ilsanmyeongwolgwan-confirmed.json)에 없어 뺐다 — 자료에 있는 것: 가장 가까운 역 · 주소 · 발렛 */}
@@ -50,7 +48,7 @@ export function RoomLayoutGraphic() {
   const xs = [24, 138, 252];
   const widths = [84, 84, 96];
   return (
-    <Figure w={360} h={150} label={`객실 구성 도식. 6인 소형 좌식 방 8개, 10인 중형 한실 5개, 20인 이상 대연회장 2개를 수용 인원 크기 순으로 비교한다.`} caption={`객실 3종 — ${rooms.map(r => `${r.capacity} ${r.type} ${r.count}개`).join(' · ')}. · ${CAP}`}>
+    <Figure w={360} h={150} label={`객실 구성 도식. 6인 소형 좌식 방 8개, 10인 중형 한실 5개, 20인 이상 대연회장 2개를 수용 인원 크기 순으로 비교한다.`}>
       <title>일산명월관요정 객실 구성</title>
       <desc>수용 인원이 큰 순서로 소형 좌식 방, 중형 한실, 대연회장 세 종류의 상대 크기를 막대로 비교한다.</desc>
       <line x1="12" y1="126" x2="348" y2="126" stroke={C.border} strokeWidth="1" />
@@ -75,7 +73,7 @@ export function SeasonCourseGraphic() {
   const colW = 88;
   const startX = 4;
   return (
-    <Figure w={360} h={110} label={`계절 코스 표. ${courses.map(c => `${c.season} ${c.menu}`).join(', ')}. 계절별 15첩 궁중 상차림의 첫 상 메뉴다.`} caption={`계절별 15첩 궁중 상차림 첫 상 — ${courses.map(c => `${c.season} ${c.menu}`).join(' · ')}. · ${CAP}`}>
+    <Figure w={360} h={110} label={`계절 코스 표. ${courses.map(c => `${c.season} ${c.menu}`).join(', ')}. 계절별 15첩 궁중 상차림의 첫 상 메뉴다.`}>
       <title>일산명월관요정 계절 코스</title>
       <desc>봄, 여름, 가을, 겨울 네 칸에 계절별 첫 상 메뉴가 표로 정리돼 있다.</desc>
       {courses.map((c, i) => {
