@@ -18,7 +18,7 @@ import type { Venue } from '@/types';
 import { useRecentVenues } from '@/hooks/useRecentVenues';
 import { useFavorites } from '@/hooks/useFavorites';
 import { getVenueBySlug } from '@/data/venues';
-import { isAdVenue, isPageOnlyAd, regionOf } from '@/lib/venue-order';
+import { isAdVenue, isPageOnlyAd, regionLabel } from '@/lib/venue-order';
 import { pageCardOf, pageCardAlt, pageKey } from '@/lib/venue-file-ver'; // [놀쿨61-1] 쪽 카드 표 — 가게 쪽에 다른 가게(명단 광고주)의 광고 카드가 걸린 쪽(장안동호빠 빵빵·플렉스 = 큐브 카드)
 import { trackEvent } from '@/lib/visitor-tracker'; // [상위89-1] 「입점 문의」 한 줄 누름 셈
 import NC_ROSTER from '@/data/advertisers.nolcool.json'; // [놀쿨70-1] 카드 그림 설명(alt)에 명단의 닉네임·번호를 쓰는 쪽(altFull · 일산룸 쪽) — 프리렌더 withPageCard 와 같은 줄을 찾는다
@@ -134,7 +134,7 @@ export default function VenueDetailPage({
         staffNickname={venue.staffNickname}
         isAd={isAdVenue(venue) || isPageOnlyAd(venue) || !!heroCard}
         category={venue.category}
-        regionLabel={regionOf(venue).label}
+        regionLabel={regionLabel(venue)}
         slug={venue.slug}
         cardFile={heroCard ? heroCard.file : undefined}
         cardAlt={heroCard ? pageCardAlt(heroCard, heroAdRow) : undefined}

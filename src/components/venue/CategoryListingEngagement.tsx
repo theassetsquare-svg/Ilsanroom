@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
 import { popularity, isRanked, popScore, hasPopularityData } from '@/lib/popularity';
-import { isAdVenue, isListed, regionOf, sortVenues } from '@/lib/venue-order';
+import { isAdVenue, isListed, regionLabel, sortVenues } from '@/lib/venue-order';
 import ManagerBadge from '@/components/venue/ManagerBadge';
 
 // ── Category Hero ──
@@ -90,7 +90,7 @@ export function FeaturedVenueCard({ venue, href, accentColor, categoryLabel }: F
           {venue.shortDescription}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm text-[#444]">{regionOf(venue).label}</span>
+          <span className="text-sm text-[#444]">{regionLabel(venue)}</span>
           {venue.atmosphere?.slice(0, 3).map((a) => (
             <span key={a} className={`text-xs ${colors.text}`}>#{a}</span>
           ))}
@@ -166,7 +166,7 @@ export function TopPicksMini({ venues, hrefPattern, accentColor }: TopPicksProps
             </span>
             <div className="min-w-0">
               <p className="text-sm font-bold text-[#111] truncate"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
-              <p className="text-xs text-[#444] truncate">{regionOf(v).label}</p>
+              <p className="text-xs text-[#444] truncate">{regionLabel(v)}</p>
             </div>
           </Link>
         ))}

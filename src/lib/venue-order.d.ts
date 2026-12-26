@@ -1,4 +1,4 @@
-type V = { slug: string; nameKo?: string; id?: string; status?: string; staffPhone?: string; address?: string; sameAs?: string };
+type V = { slug: string; nameKo?: string; id?: string; status?: string; staffPhone?: string; address?: string; regionKo?: string; sameAs?: string };
 type PopMap = Record<string, { ranked?: boolean; score?: number }>;
 export declare const PAGE_ONLY_AD_SLUGS: Set<string>;
 export declare function isPageOnlyAd(v: V | null | undefined): boolean;
@@ -12,6 +12,7 @@ export declare const SIDO_ORDER: string[];
 export declare function adminArea(address: string | undefined): { sido: string; sgg: string | null } | null;
 export declare const UNKNOWN_REGION: string;
 export declare function regionOf(v: V): { sido: string | null; sgg: string | null; label: string; key: string };
+export declare function regionLabel(v: V): string;
 export declare function inRegionKey(v: V, key: string | null | undefined): boolean;
 export declare function regionTree(list: V[]): {
   total: number;

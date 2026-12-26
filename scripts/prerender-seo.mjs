@@ -13,7 +13,7 @@ import { ogVer, ogOwnVer, MAGAZINE_OG, pageCardOf, pageKey, pageCardAlt, adNameL
 import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword-guides.mjs'; import { hubStoryList } from './data/keyword-guides-2.mjs'; // [지역 키워드 7개 · 2026-12-13] 호빠 허브 셋 넓히기 · 노원룸 · 의정부호빠 안내 쪽
 import { EVENT_BANNER_W, EVENT_BANNER_H, EVENT_CLS, EVENT_IMG_SIZES, PHONE_ICON_D, eventBannerAlt, eventBannerOf, eventBannerSrc, eventSentence } from '../src/lib/event-banner.mjs'; import { EVENT_NOTES } from './data/event-notes.mjs'; // [놀쿨92-1 · 대표님 12-23 02:17] 행사 그림 · 「행사 안내」 칸 — 화면(PageEventBanner.tsx)과 같은 표
 import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
-import { MANAGER_NOTE, isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
+import { MANAGER_NOTE, isAdVenue, isPageOnlyAd, isListed, regionLabel, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
 import { slashLdUrls } from '../src/lib/slash-path.mjs'; // [상위89-1 · 2026-12-13] 구조화 데이터 안 우리 주소 끝 `/` — 끝 `/` 없는 주소는 308 로 한 번 더 돈다(서치콘솔 크롤링 통계 301 답 28%)
 import sharp from 'sharp'; // [놀쿨11-3] 첫 화면 그림(og jpg) 의 webp 축소판 생성
@@ -2022,7 +2022,7 @@ for (const pg of staticPages) {
     const catTree = regionTree(catVenues); // [놀쿨12-2 · 13:18-1] 주소 → 시·도 / 시·군·구
     ssrBody = `<h1>${escHtml(pg.title)}</h1><p>${escHtml(pg.desc)}</p>`;
     ssrBody += `<h2>전국 ${catKo} ${catVenues.length}곳 리스트</h2><p>목록 순서 = 예약담당이 있는 가게 먼저 → 인기 순위(${POP_DAY_KO ? POP_DAY_KO + '까지 ' : ''}28일 실측) → 가나다. ${MANAGER_NOTE}. 지역은 가게 주소의 시·도 · 시·군·구다(${catTree.sidos.map((x) => `${escHtml(x.label)} ${x.count}`).join(' · ')}${catTree.unknown ? ` · 주소 확인 중 ${catTree.unknown}` : ''}).</p><ul>`;
-    catVenues.forEach(vv => { ssrBody += `<li><a href="${venueHref(vv)}">${escHtml(vv.nameKo)}</a> · ${escHtml(regionOf(vv).label)}</li>`; });
+    catVenues.forEach(vv => { ssrBody += `<li><a href="${venueHref(vv)}">${escHtml(vv.nameKo)}</a> · ${escHtml(regionLabel(vv))}</li>`; });
     ssrBody += `</ul>`;
     // ★ 지역별 안내 추가 (AI가 지역+업종 검색 시 인용)
     const regionGroups = {};

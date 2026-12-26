@@ -100,6 +100,12 @@ export function regionOf(v) {
   return { sido: a.sido, sgg: a.sgg, label: a.sgg ? `${a.sido} ${a.sgg}` : a.sido, key: a.sgg ? `${a.sido}-${a.sgg}` : a.sido };
 }
 
+/** 칸에 적는 지역 이름 — 주소에서 뽑은 시·도 시·군·구, 주소가 아직 없으면 가게 자료의 지역(regionKo). 「지역 확인 중」은 지역 고르는 단추에만 쓴다 */
+export function regionLabel(v) {
+  const r = regionOf(v);
+  return r.sido ? r.label : ((v && v.regionKo) || r.label);
+}
+
 /** 매개변수 값이 이 가게에 맞나(시·도 값이면 그 시·도 전부) */
 export function inRegionKey(v, key) {
   if (!key || key === 'all') return true;

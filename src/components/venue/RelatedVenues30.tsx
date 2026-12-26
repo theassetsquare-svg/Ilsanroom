@@ -3,7 +3,7 @@ import { Link } from '../ui/SafeLink';
 import type { Venue, VenueCategory } from '@/types';
 import { venues as allVenues } from '@/data/venues';
 import { isRanked, popScore } from '@/lib/popularity';
-import { isAdVenue, isPageOnlyAd } from '@/lib/venue-order';
+import { isAdVenue } from '@/lib/venue-order';
 import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -125,9 +125,6 @@ export default function RelatedVenues30({ venue }: Props) {
                 <ManagerBadge slug={v.slug} block />
                 <p className="text-sm font-bold leading-snug line-clamp-2" style={{ color: '#111' }}>{v.nameKo}</p>
                 <p className="text-xs truncate" style={{ color: '#888' }}>{v.regionKo}</p>
-                {v.staffNickname && !isPageOnlyAd(v) && (
-                  <p className="text-[10px] mt-1 truncate" style={{ color: '#7A5A0E' }}>{v.staffNickname}</p>
-                )}
               </Link>
             ))}
           </div>
