@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { isAdVenue } from '@/lib/venue-order';
 import { useParams } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -11,6 +10,7 @@ import type { Venue } from '@/types';
 import { CategoryHero, FeaturedVenueCard, BrowseOtherCategories, BottomFinishCounter, ListMidHook, TopPicksMini } from '@/components/venue/CategoryListingEngagement';
 import { RelatedMagazine } from '@/components/venue/CategoryExtras';
 import FirstParaArt from '@/components/seo/FirstParaArt';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 // [7개 키워드 · 2026-12-13 · 작업지 C2 · C3] 이태원 · 홍대 화면 첫 두 줄(설명 칸과 같은 글 · scripts/prerender-seo.mjs REGIONAL_DESC_ONLY)
 const CLUB_HOOK: Record<string, string> = {
   itaewon: '이태원클럽은 음악 장르가 가게마다 또렷해서, 오늘 듣고 싶은 음악 하나만 정하면 고르기 쉬워요. 놀쿨에 실린 여섯 곳을 분위기 · 옷차림 · 처음 갈 때 알아 둘 것으로 나눠 적었어요.',
@@ -30,12 +30,11 @@ function ClubCard({ venue, href }: { venue: Venue; href: string }) {
   return (
     <Card href={href}>
       <div className="flex flex-wrap gap-2 mb-3">
-        {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
         {venue.tags?.slice(0, 2).map((tag) => (
           <span key={tag} className="inline-block rounded-full bg-purple-100 px-2 py-0.5 text-xs text-purple-700">{tag}</span>
         ))}
       </div>
-      <h3 className="text-lg font-bold text-neon-text mb-1">{venue.nameKo}</h3>
+      <h3 className="text-lg font-bold text-neon-text mb-1"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h3>
       <div className="mb-2 flex items-center gap-3 text-sm text-neon-text-muted">
         {!venue.nameKo.includes(venue.regionKo) && <span>{venue.regionKo}</span>}
         {venue.ageGroup && <span>{venue.ageGroup}</span>}

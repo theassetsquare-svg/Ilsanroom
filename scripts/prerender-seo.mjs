@@ -13,7 +13,7 @@ import { ogVer, ogOwnVer, MAGAZINE_OG, pageCardOf, pageKey, pageCardAlt, adNameL
 import { HOPPA_HUB_MORE, KEYWORD_GUIDES, CLUB_REGION_MORE } from './data/keyword-guides.mjs'; import { hubStoryList } from './data/keyword-guides-2.mjs'; // [지역 키워드 7개 · 2026-12-13] 호빠 허브 셋 넓히기 · 노원룸 · 의정부호빠 안내 쪽
 import { EVENT_BANNER_W, EVENT_BANNER_H, EVENT_CLS, EVENT_IMG_SIZES, PHONE_ICON_D, eventBannerAlt, eventBannerOf, eventBannerSrc, eventSentence } from '../src/lib/event-banner.mjs'; import { EVENT_NOTES } from './data/event-notes.mjs'; // [놀쿨92-1 · 대표님 12-23 02:17] 행사 그림 · 「행사 안내」 칸 — 화면(PageEventBanner.tsx)과 같은 표
 import { insertPageArts } from '../src/lib/page-art.mjs'; // [이미지 12-11] 쪽마다 맞는 그림 한 장
-import { isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
+import { MANAGER_NOTE, isAdVenue, isPageOnlyAd, isListed, regionOf, regionTree, sortVenues } from '../src/lib/venue-order.mjs'; // [놀쿨12-2 · 13:18-1·2·4] React 목록과 같은 한 자리
 import { HOME_AD_CARDS, CAT_KO as HOME_CAT_KO } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면(React)과 같은 한 자리
 import { slashLdUrls } from '../src/lib/slash-path.mjs'; // [상위89-1 · 2026-12-13] 구조화 데이터 안 우리 주소 끝 `/` — 끝 `/` 없는 주소는 308 로 한 번 더 돈다(서치콘솔 크롤링 통계 301 답 28%)
 import sharp from 'sharp'; // [놀쿨11-3] 첫 화면 그림(og jpg) 의 webp 축소판 생성
@@ -151,6 +151,7 @@ import { makeTitle, registerFixed, report as titleBankReport } from './lib/title
 // [제목 묶음 · 대표님 2026-12-23 01:39 「모든페이지 후킹제목으로 전부다 수정」] data/title-rewrite/*.json — 주소별 새 제목 · 설명. 틀로 만드는 쪽(/new/ · /region/<지역>/<업종>)이 여기를 먼저 본다(「1곳 · 2곳」 0 · 꼬리 겹침 0). 가게 · 매거진 · 정적 쪽은 저마다의 소스 줄에서 고친다
 const TITLE_REWRITE = Object.fromEntries(fs.readdirSync('data/title-rewrite').filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(fs.readFileSync(`data/title-rewrite/${f}`, 'utf8')).pages || []).filter((r) => r.via === 'json').map((r) => [r.path.replace(/\/$/, ''), r]));
 import { applySkeleton, skelTypeOf } from './skeleton/index.mjs';
+import { stampManagers, stripManagerMarks } from './lib/manager-mark.mjs'; // [놀쿨 · 2026-12-27] 「예약담당」 표시는 여기 한 자리에서 모든 쪽에 붙인다
 import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
 // [놀쿨16-1] 4 키워드 허브(강남호빠·장안동호빠·건대호빠) 고유 og 카드 — 목록 한 곳 data/hub-og-cards.json(그림은 gen-category-og.mjs 가 만든다)
 const HUB_OG_CARDS = JSON.parse(fs.readFileSync('data/hub-og-cards.json', 'utf8')).cards; // 다른 자료와 같이 저장소 뿌리 기준 상대 경로
@@ -432,7 +433,7 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
   return html;
 }
 
-const NC_SKEL_STYLE = `<style data-nc-skel>.nc-ssr{max-width:1200px;margin:0 auto;padding:0 16px 32px}.nc-skel{max-width:760px;font-size:16px;line-height:1.75;color:#222}.nc-skel h2{font-size:20px;margin:28px 0 10px;font-weight:700}.nc-skel h3{font-size:17px;margin:20px 0 8px}.nc-skel p{margin:0 0 12px}.nc-skel ul,.nc-skel ol{padding-left:20px;margin:0 0 12px}.nc-skel li{margin:4px 0}.nc-facts-table{border-collapse:collapse;width:100%;margin:0 0 12px}.nc-facts-table th{text-align:left;width:34%;padding:8px 10px;border-bottom:1px solid #e5e5e5;font-weight:600;color:#333}.nc-facts-table td{padding:8px 10px;border-bottom:1px solid #e5e5e5}.nc-faq dt{font-weight:700;margin-top:12px}.nc-faq dd{margin:4px 0 0}.nc-summary{border-left:4px solid #999;padding-left:12px}.nc-next ul{list-style:none;padding:0}.nc-next-list li{padding:8px 0;border-bottom:1px solid #eee}.nc-next-list a{font-weight:600;color:#111}.nc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.nc-actions button,.nc-actions a{padding:10px 14px;border:1px solid #111;border-radius:10px;background:#fff;color:#111;font-size:15px;text-decoration:none;cursor:pointer}.nc-actions button[aria-pressed=true]{background:#111;color:#fff}.nc-meta{color:#666;font-size:14px}.nc-checked{color:#555;font-size:14px;margin:0 0 12px}.nc-rank{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #ccc;border-radius:10px;font-size:12px;color:#444}.nc-rank-note{font-size:13px;color:#666}.nc-ssr .ssr-breadcrumb ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}</style>`;
+const NC_SKEL_STYLE = `<style data-nc-skel>.nc-ad-mark{display:inline-block;flex:none;border:1px solid #111;border-radius:4px;background:#fff;color:#111;padding:0 4px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:0;white-space:nowrap;vertical-align:middle}.nc-ssr{max-width:1200px;margin:0 auto;padding:0 16px 32px}.nc-skel{max-width:760px;font-size:16px;line-height:1.75;color:#222}.nc-skel h2{font-size:20px;margin:28px 0 10px;font-weight:700}.nc-skel h3{font-size:17px;margin:20px 0 8px}.nc-skel p{margin:0 0 12px}.nc-skel ul,.nc-skel ol{padding-left:20px;margin:0 0 12px}.nc-skel li{margin:4px 0}.nc-facts-table{border-collapse:collapse;width:100%;margin:0 0 12px}.nc-facts-table th{text-align:left;width:34%;padding:8px 10px;border-bottom:1px solid #e5e5e5;font-weight:600;color:#333}.nc-facts-table td{padding:8px 10px;border-bottom:1px solid #e5e5e5}.nc-faq dt{font-weight:700;margin-top:12px}.nc-faq dd{margin:4px 0 0}.nc-summary{border-left:4px solid #999;padding-left:12px}.nc-next ul{list-style:none;padding:0}.nc-next-list li{padding:8px 0;border-bottom:1px solid #eee}.nc-next-list a{font-weight:600;color:#111}.nc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.nc-actions button,.nc-actions a{padding:10px 14px;border:1px solid #111;border-radius:10px;background:#fff;color:#111;font-size:15px;text-decoration:none;cursor:pointer}.nc-actions button[aria-pressed=true]{background:#111;color:#fff}.nc-meta{color:#666;font-size:14px}.nc-checked{color:#555;font-size:14px;margin:0 0 12px}.nc-rank{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #ccc;border-radius:10px;font-size:12px;color:#444}.nc-rank-note{font-size:13px;color:#666}.nc-ssr .ssr-breadcrumb ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}</style>`;
 const noIndexPathsSet = new Set(['/login', '/profile', '/dashboard', '/analytics', '/billing', '/onboarding', '/launch', '/admin', '/admin/venues', '/admin/magazine', '/admin/media', '/admin/seo', '/admin/blocks', '/admin/moderation', '/admin/stats', '/admin/visitors', '/admin/audit', '/my/customize', '/search']); const sitemapExcludePathsSet = new Set(['/hidden','/demo','/pricing','/case-studies','/testimonials','/referral','/status','/welcome','/privacy','/terms','/for-business','/price']); const sitemapSkipPath = (p) => noIndexPathsSet.has(p) || sitemapExcludePathsSet.has(p) || p.startsWith('/lead/') || p.startsWith('/tag/'); // [2026-12-21 대표 승인] 태그·hidden·demo·lead 등 저가치 URL은 sitemap·IndexNow 제외, 주소는 유지
 
 // ── 파트2(2026-08-09) 색인 미달 28곳 조치 — 근거: reports/audit/2026-08-korea1.md 색인 전수(08-03) ──
@@ -612,7 +613,7 @@ function writePage(routePath, meta) {
     meta = { ...meta, h1, ssrBody: meta.ssrBody ? applySkeleton(type, meta.ssrBody, { ...sk, route: routePath, answer: sk.answer || meta.description || '', answerCard: meta.answerCard || '', faqPairs, catLabel: catLabelMap, venueHref, popRank: POP_RANK, next: buildNext(type, sk, routePath) }) : meta.ssrBody };
     // [이미지 · 대표님 2026-12-11 「모든 페이지 그 페이지에 맞는 이미지」] 쪽 그림(src/lib/page-art.mjs) — 첫 본문 묶음(data-skel="body") 바로 앞에 한 장
     // [이미지 · 대표님 13:03 「모든 페이지 4개 이상 · 서론 하나는 무조건」] 서론 1 + 본문 중간 + 끝 모음(src/lib/page-art.mjs insertPageArts)
-    if (meta.ssrBody) meta = { ...meta, ssrBody: insertEventNote(insertPageArts(meta.ssrBody, routePath), routePath) };
+    if (meta.ssrBody) meta = { ...meta, ssrBody: stampManagers(insertEventNote(insertPageArts(meta.ssrBody, routePath), routePath)) };
     // FAQPage JSON-LD = 화면 문답(dl) — 생성기 회전 질문과 LD 질문이 다르면 LD 를 화면 쪽으로 맞춘다(구글 「보이지 않는 콘텐츠 마크업 금지」)
     if (meta.ssrBody && Array.isArray(meta.jsonLdList)) {
       const faqBlock = (meta.ssrBody.match(/data-skel="faq"[\s\S]*?(?=<section data-skel="summary"|<nav data-skel="next"|<\/article>)/) || [''])[0];
@@ -641,7 +642,7 @@ function writePage(routePath, meta) {
   // ★ lastmod 정직화 — 의미 콘텐츠(제목+설명+SSR본문)만 해시. 전역 chrome(카테고리 nav·사이트맵
   //   footer)·빌드날짜/ISO타임스탬프는 입력에서 제거 → 푸터 한 줄/오늘 빌드가 lastmod를 흔들지 않게.
   {
-    const body = (meta.ssrBody || '').replace(CHROME_STRIP_RE, '');
+    const body = stripManagerMarks(meta.ssrBody || '').replace(CHROME_STRIP_RE, ''); // 표시 하나 붙은 것은 「글이 바뀐 날」이 아니다
     // [놀쿨34-1] 큰 제목(h1)도 의미 콘텐츠다 → 해시 입력에 넣는다. 34-1 에서 467쪽의 h1 이 틀 문구에서 제목 글자로 바뀌었으므로
     //   이 한 번은 모든 쪽의 해시가 달라져 lastmod 가 「바뀐 날」로 간다(실제로 모든 쪽이 바뀌었다). 그 뒤로는 h1 = 제목이라 값이 같다.
     const hi = `${meta.title || ''}\u0000${meta.description || ''}\u0000${meta.h1 || ''}\u0000${body}`.replace(VOLATILE_DATE_RE, 'DATE');
@@ -1596,7 +1597,6 @@ const POP_DAY_KO = POP_DATE ? `${+POP_DATE.slice(5, 7)}월 ${+POP_DATE.slice(8, 
 const recOrder = (arr) => sortVenues(arr, 'rec', POP_VENUES);
 // 주소(쪽)를 만드는 묶음은 그대로 두고 안의 목록만 같은 가게 한 번으로 — 둘째 쪽만 있는 묶음은 그 쪽을 그대로 보인다(쪽이 사라지지 않게)
 const listMembers = (arr) => { const l = arr.filter(isListed); return l.length ? l : arr; };
-const adMark = (v) => (isAdVenue(v) ? ' <span class="nc-ad-mark" style="display:inline-block;border:1px solid #111;border-radius:4px;padding:0 4px;font-size:12px;font-weight:700;color:#111">예약담당</span>' : '');
 const OPEN_N = LISTED.length; // [놀쿨12-2 R4] 글에 박힌 「N곳」 대신 데이터에서 센 수
 const CAT_N = LISTED.reduce((m, v) => { m[v.cat] = (m[v.cat] || 0) + 1; return m; }, {}); // [놀쿨12-2 R4] 정적 쪽 제목·설명의 업종별 수
 console.log(`🔍 ${venues.length}개 업소 파싱 완료`);
@@ -1736,7 +1736,7 @@ let homeSsr = `<h1>놀쿨 — 오늘 밤 어디 갈지, ${OPEN_N}곳에서 고�
 homeSsr += `<p>놀쿨은 전국 클럽·나이트·라운지·룸·요정·호빠 ${OPEN_N}곳을 업종과 지역으로 나눠 정리한 정보 플랫폼입니다. 업종을 고르고 지역을 누르면 후보가 좁혀지고, 가게 페이지를 열면 소개와 특징이 같은 순서로 나옵니다. 주소가 등록된 곳은 찾아가는 길도 함께 보여 줍니다.</p>`;
 // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장의 글자판 — 카드 그림은 화면(React)에만 싣고 여기는 가게 이름 링크만(번호 · 닉네임 0)
 //   (명단 광고주의 카드는 그 명단 쪽에서만 싣는다는 page-gate 규칙 그대로 — 홈 정적 판에 카드 그림 0)
-homeSsr += `<h2>예약담당이 있는 가게 ${HOME_AD_CARDS.length}곳</h2>`;
+homeSsr += `<h2>예약담당이 있는 가게 ${HOME_AD_CARDS.length}곳</h2><p>${MANAGER_NOTE}</p>`;
 homeSsr += `<ul>${HOME_AD_CARDS.map((c) => `<li><a href="${c.href}">${escHtml(c.shop)}</a> · ${escHtml(c.regionKo)} ${escHtml(HOME_CAT_KO[c.cat] || '')}</li>`).join('')}</ul>`;
 homeSsr += `<p>가게를 이 진열장에 올리려면 카카오톡 besta12 로 연락 주세요. 홈 진열장에 더해 가게 쪽 맨 위 카드와 전화 단추가 같이 들어갑니다.</p>`;
 homeSsr += `<h2>놀쿨이 처음이신가요?</h2>`;
@@ -2021,8 +2021,8 @@ for (const pg of staticPages) {
     const catInfo = catMap[catKey];
     const catTree = regionTree(catVenues); // [놀쿨12-2 · 13:18-1] 주소 → 시·도 / 시·군·구
     ssrBody = `<h1>${escHtml(pg.title)}</h1><p>${escHtml(pg.desc)}</p>`;
-    ssrBody += `<h2>전국 ${catKo} ${catVenues.length}곳 리스트</h2><p>목록 순서 = 예약담당이 있는 가게 먼저 → 인기 순위(${POP_DAY_KO ? POP_DAY_KO + '까지 ' : ''}28일 실측) → 가나다. 지역은 가게 주소의 시·도 · 시·군·구다(${catTree.sidos.map((x) => `${escHtml(x.label)} ${x.count}`).join(' · ')}${catTree.unknown ? ` · 주소 확인 중 ${catTree.unknown}` : ''}).</p><ul>`;
-    catVenues.forEach(vv => { ssrBody += `<li><a href="${venueHref(vv)}">${escHtml(vv.nameKo)}</a>${adMark(vv)} · ${escHtml(regionOf(vv).label)}</li>`; });
+    ssrBody += `<h2>전국 ${catKo} ${catVenues.length}곳 리스트</h2><p>목록 순서 = 예약담당이 있는 가게 먼저 → 인기 순위(${POP_DAY_KO ? POP_DAY_KO + '까지 ' : ''}28일 실측) → 가나다. ${MANAGER_NOTE}. 지역은 가게 주소의 시·도 · 시·군·구다(${catTree.sidos.map((x) => `${escHtml(x.label)} ${x.count}`).join(' · ')}${catTree.unknown ? ` · 주소 확인 중 ${catTree.unknown}` : ''}).</p><ul>`;
+    catVenues.forEach(vv => { ssrBody += `<li><a href="${venueHref(vv)}">${escHtml(vv.nameKo)}</a> · ${escHtml(regionOf(vv).label)}</li>`; });
     ssrBody += `</ul>`;
     // ★ 지역별 안내 추가 (AI가 지역+업종 검색 시 인용)
     const regionGroups = {};
@@ -2600,9 +2600,9 @@ for (const [cat, regions] of Object.entries(regionsByCategory)) {
         const parts = (vv.nameKo || '').split(/\s+/);
         const shortLabel = parts.length > 1 ? parts.slice(1).join(' ') : vv.nameKo;
         if (idx < 3) {
-          regSsr += `<li><a href="${venueHref(vv)}"><strong>${escHtml(shortLabel)}</strong></a>${adMark(vv)} — ${escHtml(cutAtWord(vv.shortDesc, 50))}</li>`;
+          regSsr += `<li><a href="${venueHref(vv)}"><strong>${escHtml(shortLabel)}</strong></a> — ${escHtml(cutAtWord(vv.shortDesc, 50))}</li>`;
         } else {
-          regSsr += `<li><a href="${venueHref(vv)}">${escHtml(shortLabel)}</a>${adMark(vv)}</li>`;
+          regSsr += `<li><a href="${venueHref(vv)}">${escHtml(shortLabel)}</a></li>`;
         }
       });
       regSsr += `</ul>`;
@@ -3287,9 +3287,9 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
       const parts = (cv.nameKo || '').split(/\s+/);
       const shortLabel = parts.length > 1 ? parts.slice(1).join(' ') : cv.nameKo;
       if (idx < 5 && !ov) { // [구글69-1] 덮어쓰기 허브는 이름 링크만(다른 가게의 확인 안 된 소개 글 0)
-        cSsr += `<li><a href="${venueHref(cv)}">${escHtml(shortLabel)}</a>${adMark(cv)} — ${escHtml(cutAtWord(cv.shortDesc, 50))}</li>`;
+        cSsr += `<li><a href="${venueHref(cv)}">${escHtml(shortLabel)}</a> — ${escHtml(cutAtWord(cv.shortDesc, 50))}</li>`;
       } else {
-        cSsr += `<li><a href="${venueHref(cv)}">${escHtml(shortLabel)}</a>${adMark(cv)}</li>`;
+        cSsr += `<li><a href="${venueHref(cv)}">${escHtml(shortLabel)}</a></li>`;
       }
     });
     cSsr += `</ul>`;

@@ -11,9 +11,10 @@ import { trackEvent } from '@/lib/visitor-tracker';
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { ReadFinishCount } from '@/components/engagement/ReadingEngagement';
 import { cardSrc } from '@/lib/venue-file-ver';
-import { isAdVenue, isListed, sortVenues } from '@/lib/venue-order';
+import { isListed, sortVenues } from '@/lib/venue-order';
 import { popularity } from '@/lib/popularity';
 import { VENUES_TOTAL_OPEN, VENUES_BY_CATEGORY } from '@/data/venues-counts';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /* ── 카테고리 설정 ── */
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -447,7 +448,7 @@ export default function SearchPage() {
                   </div>
                   {/* [놀쿨 12-13] 이름 띠는 그림 아래 — 그림 위에 얹으면 카드 속 닉네임 · 번호가 가려졌다(목록 카드와 같은 꼴) */}
                   <div className="px-2.5 py-2">
-                    <h3 className="text-[15px] font-bold text-[#111] leading-snug line-clamp-2">{isAdVenue(venue) && <span className="mr-1 rounded border border-[#111] px-1 text-xs font-bold align-middle" data-ad-label>예약담당</span>}{venue.nameKo}</h3>
+                    <h3 className="text-[15px] font-bold text-[#111] leading-snug line-clamp-2"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h3>
                     <p className="text-xs text-[#444] truncate">{catLabel[venue.category] || venue.category} · {venue.regionKo}</p>
                   </div>
                 </div>

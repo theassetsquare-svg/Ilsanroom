@@ -4,6 +4,7 @@ import { Link } from '@/components/ui/SafeLink';
 import { RouteMapGraphic, RoomLayoutGraphic, SeasonCourseGraphic } from '@/components/venue/IlsanYojeongGraphics';
 import HelpfulVote from '@/components/community/HelpfulVote';
 import CONFIRMED from '@/data/ilsanmyeongwolgwan-confirmed.json';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /* 일산요정 정보 가이드 — "일산요정" 검색의 구글·AI 최상위 인용 페이지.
    업소 확인 실데이터는 src/data/ilsanmyeongwolgwan-confirmed.json 단일 소스 참조.
@@ -157,7 +158,7 @@ export default function IlsanYojeongGuidePage() {
             <h2 className="mb-3 text-lg font-bold text-neon-text">함께 보기</h2>
             <ul className="space-y-2 text-[15px]">
               <li>
-                <Link to={VENUE_PATH} className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">일산명월관요정 상세 안내</Link>
+                <ManagerBadge slug="ilsanmyeongwolgwanyojeong" /><Link to={VENUE_PATH} className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">일산명월관요정 상세 안내</Link>
               </li>
               <li>
                 <Link to="/yojeong/ilsan" className="inline-flex min-h-[44px] items-center text-neon-primary underline underline-offset-2">일산 요정 방 고르기</Link>
@@ -183,7 +184,7 @@ export default function IlsanYojeongGuidePage() {
               className="flex w-full items-center justify-center rounded-xl bg-neon-primary px-6 py-4 text-[15px] font-bold text-white transition hover:opacity-90"
               style={{ minHeight: 52 }}
             >
-              일산명월관요정 상세 안내 보기
+              <ManagerBadge slug="ilsanmyeongwolgwanyojeong" />&nbsp;일산명월관요정 상세 안내 보기
             </Link>
           </div>
         </div>

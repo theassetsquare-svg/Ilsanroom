@@ -6,6 +6,7 @@ import { trackEvent } from '@/lib/visitor-tracker';
 import { loginHref } from '@/lib/auth-return';
 import type { Venue } from '@/types';
 import { popularity, isRanked, popScore, hasPopularityData, POPULARITY_UPDATED_AT } from '@/lib/popularity';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /**
  * 주간 원터치 투표 (파트4 S2c) — 주제는 실측 인기 데이터(28일 점수 상위 2곳)로 자동 생성, 창작 0.
@@ -97,6 +98,7 @@ export default function WeeklyVoteWidget() {
               className={`rounded-xl border-2 px-3 py-3 text-left transition active:scale-[0.98] ${picked ? 'border-[#8B5CF6] bg-[#F6F4FF]' : 'border-gray-200 bg-white'}`}
               style={{ minHeight: 64 }}
             >
+              <ManagerBadge slug={v.slug} block />
               <p className="line-clamp-2 break-keep text-sm font-bold leading-snug [overflow-wrap:anywhere]" style={{ color: '#111' }}>{splitType(v.nameKo)}</p>
               <p className="text-xs" style={{ color: '#767676' }}>{v.regionKo}</p>
               {(myChoice || total > 0) && (

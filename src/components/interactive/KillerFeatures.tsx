@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Link } from '../ui/SafeLink';
 import { venues } from '@/data/venues';
 import ShareButtons from './ShareButtons';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /* ═══ [F] 둘러볼 곳 (날짜·시간대마다 차례로 도는 3곳 — 조회·인기 순위가 아니다) ═══ */
 export function HotRightNow() {
@@ -39,7 +40,7 @@ export function HotRightNow() {
             className="flex items-center gap-3 rounded-xl border border-neon-border bg-neon-bg p-3 transition hover:border-neon-pink/40">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neon-pink/20 text-sm font-bold text-neon-pink">{i + 1}</span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-neon-text">{v.nameKo}</p>
+              <p className="truncate text-sm font-medium text-neon-text"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
               <p className="text-xs text-neon-text-muted">{v.regionKo}</p>
             </div>
           </Link>

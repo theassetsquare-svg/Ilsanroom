@@ -33,6 +33,7 @@ import { sortVenues } from '@/lib/venue-order';
 import { RankingBasisInline } from '@/components/ui/RankingBasisNote';
 import WeeklyVoteWidget from '@/components/community/WeeklyVoteWidget';
 import { jogakIsPast } from '@/lib/jogak-time';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /* ── Helpers ── */
 function getCategoryHref(category: string, slug: string, region: string) {
@@ -116,10 +117,10 @@ const VenueCard = memo(function VenueCard({ venue, isFavorite, toggleFavorite, r
             )}
           </div>
           <div className="py-2 pl-2.5 pr-11">
+            <ManagerBadge slug={venue.slug} block />
             <h3 className="line-clamp-2 text-sm font-bold leading-tight text-neon-text">{venue.nameKo}</h3>
             <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-1 gap-y-0.5">
               <p className="whitespace-nowrap text-[11px] text-neon-text-subtle">{catLabel[venue.category]} · {venue.regionKo}</p>
-              {img && <span className="shrink-0 rounded bg-neon-text px-1 text-[10px] font-bold text-white">예약담당</span>}
             </div>
           </div>
         </div>
@@ -675,7 +676,7 @@ export default function HomePage() {
                       {popularVenues.slice(0, 5).map((v, i) => (
                         <Link key={v.id} to={getCategoryHref(v.category, v.slug, v.region)} className="flex items-center gap-2 py-1">
                           <span className={`flex h-5 w-5 items-center justify-center rounded text-xs font-bold ${i < 3 ? 'bg-[#7C3AED] text-white' : 'bg-gray-200 text-gray-600'}`}>{i + 1}</span>
-                          <span className="text-sm text-[#111] truncate">{v.nameKo}</span>
+                          <span className="text-sm text-[#111] truncate"><ManagerBadge slug={v.slug} />{v.nameKo}</span>
                           <span className="ml-auto text-xs text-[#555]">{v.regionKo}</span>
                         </Link>
                       ))}

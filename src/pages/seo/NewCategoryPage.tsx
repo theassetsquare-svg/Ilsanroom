@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { venues } from '@/data/venues';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catPathMap: Record<string, string> = { club: 'clubs', night: 'nights', lounge: 'lounges', room: 'rooms', yojeong: 'yojeong', hoppa: 'hoppa' };
 const catLabelMap: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -32,7 +33,7 @@ export default function NewCategoryPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {filtered.map(v => (
           <Link key={v.id} to={getHref(v)} className="rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
-            <h2 className="font-semibold">{v.nameKo}</h2>
+            <h2 className="font-semibold"><ManagerBadge slug={v.slug} />{v.nameKo}</h2>
             <p className="mt-1 text-sm text-[#444] line-clamp-2">{v.regionKo} · {v.shortDescription}</p>
           </Link>
         ))}

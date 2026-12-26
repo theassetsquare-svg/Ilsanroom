@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import { venues } from '@/data/venues';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 function getCategoryPath(venue: Venue): string {
   const paths: Record<string, string> = {
@@ -48,7 +49,7 @@ export default function RecentlyViewed() {
             className="flex min-w-[200px] items-center gap-3 rounded-xl border border-neon-border bg-neon-surface/50 px-4 py-3 transition hover:border-violet-500/40"
           >
             <div>
-              <p className="text-sm font-medium text-neon-text">{venue.nameKo}</p>
+              <p className="text-sm font-medium text-neon-text"><ManagerBadge slug={venue.slug} />{venue.nameKo}</p>
               <p className="text-xs text-neon-text-muted">{categoryLabels[venue.category]} · {venue.regionKo}</p>
             </div>
           </Link>

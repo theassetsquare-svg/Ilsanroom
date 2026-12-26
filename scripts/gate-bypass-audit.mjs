@@ -270,6 +270,11 @@ const REGISTRY = {
     label: '[놀쿨11-2] 완독 뼈대 조각 표식(data-skel="answer") 제거 — 뼈대 위반 주입',
     mutate: lazy(() => 'dist/nights/seongnamshampoonight/index.html', (h) => h.replace('data-skel="answer"', 'data-skel="removed"')),
   },
+  'scripts/manager-label-gate.mjs': {
+    phase: 'dist',
+    label: '나이트 목록에서 「예약담당」 표시 하나 떼기 → 대표님 12-27 05:54 「예약담당있는것은 예약담당있다고 적어놔」',
+    mutate: lazy(() => 'dist/nights/index.html', (h) => h.replace(/<span class="[^"]*nc-ad-mark[^"]*">예약담당<\/span> /, '')),
+  },
   'scripts/og-asset-gate.mjs': {
     phase: 'dist',
     label: '카테고리 og JPG(public/og/clubs-v2.jpg — 쪽이 싣는 판 · src/lib/venue-file-ver.mjs catOgFile) 제거',

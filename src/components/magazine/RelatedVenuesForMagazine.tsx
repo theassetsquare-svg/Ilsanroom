@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /**
  * 매거진 글 → 관련 venue 자동 추천 (cross-link).
@@ -117,8 +118,6 @@ export default function RelatedVenuesForMagazine({ articleTitle, articleExcerpt 
         if (articleTag.includes(w)) score += 15;
         if (text.includes(w)) score += 10;
       }
-      /* ④ 프리미엄 가산점 */
-      if (v.isPremium) score += 3;
       if (score > 0) scored.push({ v, score });
     }
     scored.sort((a, b) => b.score - a.score);
@@ -143,6 +142,7 @@ export default function RelatedVenuesForMagazine({ articleTitle, articleExcerpt 
               <span className="text-xs">{catEmoji[v.category]}</span>
               <span className="text-[10px] font-medium" style={{ color: '#7C3AED' }}>{catLabel[v.category]}</span>
             </div>
+            <ManagerBadge slug={v.slug} block />
             <p className="text-sm font-bold leading-tight" style={{ color: '#111' }}>{v.nameKo}</p>
             <p className="text-xs mt-1 truncate" style={{ color: '#888' }}>
               {v.regionKo || (regionKoMap[v.region]?.[0] ?? v.region)}

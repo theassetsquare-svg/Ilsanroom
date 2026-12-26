@@ -3,7 +3,7 @@
 import NcH1 from '@/components/seo/NcH1';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { WEEKEND_N } from '@/data/venues-counts';
-import { isAdVenue, isPageOnlyAd } from '@/lib/venue-order';
+import { isPageOnlyAd } from '@/lib/venue-order';
 import { useSearchParams } from 'react-router-dom';
 import { trackEvent } from '@/lib/visitor-tracker';
 import { Link } from '../components/ui/SafeLink';
@@ -14,6 +14,7 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { MidContentHook, ReadFinishCount, ReadCompletionReward, MidContentQuiz, ReadingMilestone } from '@/components/engagement/ReadingEngagement';
 import { useCompareList } from '@/hooks/useCompareList';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const categoryLabels: Record<string, string> = {
   club: '클럽', night: '나이트', lounge: '라운지', room: '룸',
@@ -144,7 +145,7 @@ export default function ComparePage() {
                 }`}
                 style={{ minHeight: 44 }}
               >
-                {v.nameKo}
+                <ManagerBadge slug={v.slug} />{v.nameKo}
               </button>
             ))}
           </div>
@@ -157,9 +158,8 @@ export default function ComparePage() {
               {selectedVenues.map((v) => (
                 <div key={v.id} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                   <Link to={getCategoryHref(v)}>
-                    <h3 className="text-lg font-bold text-[#7C3AED] hover:text-[#6D28D9] mb-2 transition-colors">{v.nameKo}</h3>
+                    <h3 className="text-lg font-bold text-[#7C3AED] hover:text-[#6D28D9] mb-2 transition-colors"><ManagerBadge slug={v.slug} />{v.nameKo}</h3>
                   </Link>
-                  {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
 
                   <dl className="space-y-2 text-sm">
                     <div><dt className="text-[#999] text-xs">카테고리</dt><dd className="text-[#111] font-medium">{categoryLabels[v.category]}</dd></div>

@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import { CAT_KO, homeAdCardsToday } from '@/lib/home-ad-cards';
 import { trackEvent } from '@/lib/visitor-tracker';
+import ManagerBadge, { ManagerNote } from '@/components/venue/ManagerBadge';
 
 const KAKAO_ID = 'besta12';
 
@@ -36,6 +37,7 @@ export default function HomeAdShowcase() {
         </h2>
         <p className="text-[11px] text-neon-text-subtle">앞자리는 날마다 한 칸씩 돌아갑니다</p>
       </div>
+      <ManagerNote className="mb-2.5" />
 
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
         {cards.map((c, i) => (
@@ -54,6 +56,7 @@ export default function HomeAdShowcase() {
                 className="block aspect-square w-full bg-neon-text object-cover"
               />
               <span className="block px-2 pb-2 pt-1.5">
+                <ManagerBadge slug={c.slug} block />
                 <span className="line-clamp-2 text-[12px] font-bold leading-tight text-neon-text">{c.shop}</span>
                 <span className="block truncate text-[11px] text-neon-text-subtle">
                   {c.regionKo} · {CAT_KO[c.cat]}

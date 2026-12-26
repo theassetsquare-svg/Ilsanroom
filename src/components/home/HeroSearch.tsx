@@ -1,11 +1,11 @@
 
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { isAdVenue } from '@/lib/venue-order';
 import { useNavigate } from 'react-router-dom';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
 import { venues as localVenues } from '@/data/venues';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const CATEGORY_FILTERS = [
   { key: 'all', label: '전체' },
@@ -260,8 +260,7 @@ export default function HeroSearch() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="truncate text-[15px] font-medium text-neon-text">{v.nameKo}</p>
-                          {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
+                          <p className="truncate text-[15px] font-medium text-neon-text"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
                         </div>
                         <p className="truncate text-[13px] text-neon-text-muted">
                           {v.regionKo} · {CATEGORY_FILTERS.find(f => f.key === v.category)?.label}

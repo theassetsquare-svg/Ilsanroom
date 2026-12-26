@@ -40,7 +40,7 @@ import { normalize, grams3, jaccard, hookPart, SIM_LIMIT } from './lib/title-ban
 import { checkSkeleton } from './skeleton/index.mjs';
 import { PAGE_CARD, pageKey, pageCardOf, ogVer, ogOwnVer, OG_OWN_PAGE_VER, OG_FILE_VER, MAGAZINE_OG } from '../src/lib/venue-file-ver.mjs'; // [놀쿨44-1] 쪽 카드 표 · 가게 카드 판 — 프리렌더와 같은 한 자리
 import { HOME_AD_CARDS, venuePath } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면 · 프리렌더와 같은 한 자리
-import { isAdVenue, isListed } from '../src/lib/venue-order.mjs';
+import { isAdVenue, isListCardAd, isListed } from '../src/lib/venue-order.mjs';
 
 const DIST = process.argv.find((a) => a.startsWith('--dist='))?.slice(7) || 'dist';
 const OUT = process.argv.find((a) => a.startsWith('--out='))?.slice(6) || '';
@@ -544,7 +544,7 @@ export function gatePage(html, ctx = {}) {
   // [놀쿨11-4] 다음에 볼 곳 모듈
   // 변형 엔진이 ul→ol·li→p·div 로 바꾸므로 닫는 태그로 자르지 않는다 — nav 안의 data-nc-module 항목을 직접 센다
   const nextNav = (art.match(/<nav[^>]*data-skel="next"[\s\S]*$/) || [''])[0];
-  const modHrefs = [...nextNav.matchAll(/data-nc-module="[^"]*"[^>]*>\s*<a[^>]*href="([^"#]+)"/g)].map((m) => m[1].replace(/\/$/, ''));
+  const modHrefs = [...nextNav.matchAll(/data-nc-module="[^"]*"[^>]*>\s*(?:<span[^>]*>예약담당<\/span>\s*)?<a[^>]*href="([^"#]+)"/g)].map((m) => m[1].replace(/\/$/, ''));
   const nextList = nextNav;
   if (new Set(modHrefs).size !== modHrefs.length) block.push('M1 다음에 볼 곳 안 같은 주소 2번');
   if (type === 'venue' && modHrefs.length < 7) block.push(`M2 가게 쪽 다음에 볼 곳 ${modHrefs.length}칸 < 7`);
@@ -596,7 +596,7 @@ export function homeShowcaseProblems(dist = DIST) {
     if (pageKey(venuePath(v.cat, v.slug, v.region)) !== pageKey(c.href)) block.push(`H1 주소가 가게 쪽과 다름(${c.slug})`);
     if (!isListed(v)) block.push(`H1 목록에 안 드는 가게(닫힘 · 같은 가게 둘째 쪽 · ${c.slug})`);
     if (c.listCard) {
-      if (!isAdVenue(v)) block.push(`H2 광고주가 아닌 가게의 목록 카드 = 광고문의 석 줄 카드(${c.file})`);
+      if (!isListCardAd(v)) block.push(`H2 광고주가 아닌 가게의 목록 카드 = 광고문의 석 줄 카드(${c.file})`);
     } else {
       const ads = AD_CARDS.filter((a) => a.file === c.file);
       if (!ads.length) block.push(`H3 명단 광고 카드로 등록 안 된 그림(${c.file})`);
@@ -611,7 +611,7 @@ export function homeShowcaseProblems(dist = DIST) {
   // 홈 정적 판이 부르는 그림 — 가게 목록 카드(광고주 아닌 가게 = 광고문의 석 줄)는 0
   let home = '';
   try { home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8'); } catch { block.push('H2 홈 정적 판(dist/index.html)을 못 읽음'); }
-  const listFile = new Map(venues.filter((v) => !isAdVenue(v)).map((v) => [`${v.slug}${ogVer(v.slug)}`, v.slug]));
+  const listFile = new Map(venues.filter((v) => !isListCardAd(v)).map((v) => [`${v.slug}${ogVer(v.slug)}`, v.slug]));
   for (const m of home.matchAll(/\/og\/([A-Za-z0-9._-]+?)(?:-w\d+|-i\d+)?\.(?:jpg|webp|png)/g)) if (listFile.has(m[1])) block.push(`H2 홈 정적 판이 광고문의 석 줄 카드를 부름(${m[1]})`);
   // 빠진 광고주 — 가게 자료 번호가 붙은 가게(목록에 드는 것) · 놀쿨 명단 줄
   for (const v of venues) if (isListed(v) && isAdVenue(v) && !seenSlug.has(v.slug)) quality.push(`H5 광고주 가게가 홈 진열장에 없음(${v.slug})`);

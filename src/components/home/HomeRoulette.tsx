@@ -5,6 +5,7 @@ import { Link } from '../ui/SafeLink';
 import { venues } from '@/data/venues';
 import { isPageOnlyAd } from '@/lib/venue-order';
 import ShareButtons from '@/components/interactive/ShareButtons';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const map: Record<string, string> = { club: `/clubs/${region}/${slug}/`, night: `/nights/${slug}/`, lounge: `/lounges/${slug}/`, room: `/rooms/${region}/${slug}/`, yojeong: `/yojeong/${region}/${slug}/`, hoppa: `/hoppa/${slug}/` };
@@ -48,7 +49,7 @@ export default function HomeRoulette() {
         <div className="mb-6 flex h-28 items-center justify-center rounded-xl border-2 border-dashed border-neon-accent/30 bg-neon-bg">
           {result ? (
             <div className={`text-center ${spinning ? 'animate-pulse' : ''}`}>
-              <p className={`text-2xl font-extrabold ${spinning ? 'text-neon-text-muted' : 'text-neon-accent'}`}>{result.nameKo}</p>
+              <p className={`text-2xl font-extrabold ${spinning ? 'text-neon-text-muted' : 'text-neon-accent'}`}>{!spinning && <ManagerBadge slug={result.slug} />}{result.nameKo}</p>
               {!spinning && <p className="text-xs text-neon-text-muted mt-1">{result.regionKo} · {catLabel[result.category] || result.category}{result.staffNickname && !isPageOnlyAd(result) ? ` · ${result.staffNickname}` : ''}</p>}
             </div>
           ) : (

@@ -6,6 +6,7 @@ import { isAdVenue } from '@/lib/venue-order';
 import { Link } from '../components/ui/SafeLink';
 import { venues } from '@/data/venues';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 type CategoryFilter = 'all' | 'club' | 'night' | 'lounge' | 'room' | 'yojeong' | 'hoppa';
 
@@ -32,7 +33,7 @@ export default function PricePage() {
       .filter((v) => v.status !== 'closed_or_unclear' && !v.sameAs)
       .filter((v) => category === 'all' || v.category === category)
       .sort((a, b) => {
-        if (a.isPremium !== b.isPremium) return a.isPremium ? -1 : 1;
+        if (isAdVenue(a) !== isAdVenue(b)) return isAdVenue(a) ? -1 : 1;
         return b.rating - a.rating;
       });
   }, [category]);
@@ -80,12 +81,12 @@ export default function PricePage() {
               {displayed.map((v) => (
                 <tr key={v.id} className="border-b border-neon-border/50 hover:bg-neon-surface-2/50 transition-colors">
                   <td className="px-4 py-3">
+                    <ManagerBadge slug={v.slug} />
                     <Link to={getCategoryHref(v.category, v.slug, v.region)}
                       className="font-medium text-neon-primary-light hover:text-neon-primary hover:underline"
                     >
                       {v.nameKo}
                     </Link>
-                    {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
                   </td>
                   <td className="px-4 py-3 text-neon-text-muted">{v.regionKo}</td>
                   <td className="px-4 py-3 text-neon-text">{v.liquorInfo || '매장 문의'}</td>

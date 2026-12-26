@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
 import { homeCardImg } from '@/lib/home-ad-cards';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const RECOMMEND_BATCH = 6;
 
@@ -99,6 +100,7 @@ export default function InfiniteRecommendLoop({ venues, popularVenues }: { venue
                       )}
                     </div>
                     <div className="px-2 py-1.5">
+                      <ManagerBadge slug={v.slug} block />
                       <p className="truncate text-[12px] font-bold text-neon-text">{v.nameKo}</p>
                       <p className="truncate text-[11px] text-neon-text-subtle">{catLabel[v.category]} · {v.regionKo}</p>
                     </div>

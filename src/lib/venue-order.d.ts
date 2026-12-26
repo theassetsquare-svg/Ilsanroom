@@ -2,7 +2,11 @@ type V = { slug: string; nameKo?: string; id?: string; status?: string; staffPho
 type PopMap = Record<string, { ranked?: boolean; score?: number }>;
 export declare const PAGE_ONLY_AD_SLUGS: Set<string>;
 export declare function isPageOnlyAd(v: V | null | undefined): boolean;
+export declare function hasManagerSlug(slug: string | null | undefined): boolean;
 export declare function isAdVenue(v: V | null | undefined): boolean;
+export declare function isListCardAd(v: V | null | undefined): boolean;
+export declare const MANAGER_MARK: string;
+export declare const MANAGER_NOTE: string;
 export declare function isListed(v: V | null | undefined): boolean;
 export declare const SIDO_ORDER: string[];
 export declare function adminArea(address: string | undefined): { sido: string; sgg: string | null } | null;

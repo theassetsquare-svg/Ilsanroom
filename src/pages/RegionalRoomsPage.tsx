@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { isAdVenue } from '@/lib/venue-order';
 import { useParams } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
@@ -14,6 +13,7 @@ import { RelatedMagazine } from '@/components/venue/CategoryExtras';
 import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
 import FirstParaArt from '@/components/seo/FirstParaArt';
 import NcH1 from '@/components/seo/NcH1';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 
 const regionNames: Record<string, string> = {
@@ -36,14 +36,13 @@ function RoomCard({ venue, region }: { venue: Venue; region: string }) {
   return (
     <Card href={`/rooms/${region}/${venue.slug}/`}>
       <div className="flex flex-wrap gap-2 mb-3">
-        {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
         {hasBooking && (
           <span className="inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
             예약 가능
           </span>
         )}
       </div>
-      <h3 className="text-lg font-bold text-neon-text mb-1">{venue.nameKo}</h3>
+      <h3 className="text-lg font-bold text-neon-text mb-1"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h3>
       <div className="mb-2 flex items-center gap-3 text-sm text-neon-text-muted">
         {!venue.nameKo.includes(venue.regionKo) && <span>{venue.regionKo}</span>}
         {venue.bestTime && <span>{venue.bestTime}</span>}

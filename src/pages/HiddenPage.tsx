@@ -4,6 +4,7 @@ import { Link } from '../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { MidContentHook, ReadFinishCount, MidContentQuiz, ReadingMilestone } from '@/components/engagement/ReadingEngagement';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const hiddenGems = [
   {
@@ -106,7 +107,7 @@ export default function HiddenPage() {
                     <span className="text-xs text-[#999]">{gem.region} · {gem.category}</span>
                     <span className="ml-auto text-xl">{gem.emoji}</span>
                   </div>
-                  <h2 className="text-xl font-bold text-[#111] mb-2">{gem.name}</h2>
+                  <h2 className="text-xl font-bold text-[#111] mb-2"><ManagerBadge slug={gem.href.split('/').pop()} />{gem.name}</h2>
                   <p className="text-sm font-medium mb-3" style={{ color: '#D97706' }}>{gem.hook}</p>
                   <p className="text-sm text-[#555] leading-relaxed" style={{ lineHeight: '1.7' }}>{gem.reason}</p>
                   <p className="mt-4 text-sm font-bold text-[#7C3AED]">자세히 보기 →</p>
