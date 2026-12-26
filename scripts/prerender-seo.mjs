@@ -150,6 +150,28 @@ import { applyProse, PROSE_STATS } from './uniq-prose.mjs';
 import { makeTitle, registerFixed, report as titleBankReport } from './lib/title-bank.mjs'; // [놀쿨34-1 · C5] H1 = 제목 글자 그대로 — makeH1(제목과 다른 문구)은 더 부르지 않는다
 // [제목 묶음 · 대표님 2026-12-23 01:39 「모든페이지 후킹제목으로 전부다 수정」] data/title-rewrite/*.json — 주소별 새 제목 · 설명. 틀로 만드는 쪽(/new/ · /region/<지역>/<업종>)이 여기를 먼저 본다(「1곳 · 2곳」 0 · 꼬리 겹침 0). 가게 · 매거진 · 정적 쪽은 저마다의 소스 줄에서 고친다
 const TITLE_REWRITE = Object.fromEntries(fs.readdirSync('data/title-rewrite').filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(fs.readFileSync(`data/title-rewrite/${f}`, 'utf8')).pages || []).filter((r) => r.via === 'json').map((r) => [r.path.replace(/\/$/, ''), r]));
+// [제목 묶음 3차 · 2026-12-27] 틀 · 정적 쪽도 writePage 한 자리에서 같은 표를 본다 — 제목 · 설명을 바꾸고, 본문과 구조화 데이터에 옛 글자가 그대로 들어 있으면 함께 바꾼다(제목 · H1 · 본문 · 데이터가 서로 어긋나지 않게)
+function applyTitleRewrite(routePath, meta) {
+  let key = routePath;
+  try { key = decodeURIComponent(routePath); } catch { /* 그대로 */ }
+  const rw = TITLE_REWRITE[key.replace(/\/$/, '')];
+  if (!rw || !meta) return meta;
+  const oldT = meta.title || '';
+  const oldD = meta.description || '';
+  const n = (oldT.match(/\d+/) || [''])[0]; // {n} = 이 쪽이 세어 둔 가게 수
+  const title = rw.title ? rw.title.replace('{n}', n) : oldT;
+  const description = rw.desc || oldD;
+  if (title === oldT && description === oldD) return meta;
+  const pairs = [[oldD, description], [oldT, title]].filter(([a, b]) => a && a !== b);
+  const swap = (text, enc) => pairs.reduce((t, [a, b]) => t.split(enc(a)).join(enc(b)), text);
+  const inJson = (x) => JSON.stringify(x).slice(1, -1);
+  return {
+    ...meta, title, description,
+    ...(meta.ssrBody ? { ssrBody: swap(meta.ssrBody, escHtml) } : {}),
+    ...(Array.isArray(meta.jsonLdList) ? { jsonLdList: JSON.parse(swap(JSON.stringify(meta.jsonLdList), inJson)) } : {}),
+    ...(meta.skel ? { skel: { ...meta.skel, generated: false, ...(meta.skel.answer ? { answer: swap(meta.skel.answer, (x) => x) } : {}) } } : {}),
+  };
+}
 import { applySkeleton, skelTypeOf } from './skeleton/index.mjs';
 import { stampManagers, stripManagerMarks } from './lib/manager-mark.mjs'; // [놀쿨 · 2026-12-27] 「예약담당」 표시는 여기 한 자리에서 모든 쪽에 붙인다
 import { withoutNaverHidden } from './lib/naver-hide.mjs'; // [등록87-1] 네이버에 내지 않는 쪽은 IndexNow 에서 뺌
@@ -596,6 +618,7 @@ function withPageCard(meta, pc, routePath) {
 }
 
 function writePage(routePath, meta) {
+  meta = applyTitleRewrite(routePath, meta);
   // ★ 플랫폼 트랙 P — 페이지 고유 문장(src/data/uniq-prose.json) 먼저 적용(해시·변형보다 앞: 글이 바뀌면 lastmod 도 바뀌어야 한다)
   if (meta && meta.ssrBody) meta = { ...meta, ssrBody: applyProse(meta.ssrBody, routePath) };
   // [놀쿨44-1] 쪽 카드(일산 쪽 9곳 · 표 PAGE_CARD) — 고유 문장 뒤 · 뼈대 앞(답 칸에 실린다)
