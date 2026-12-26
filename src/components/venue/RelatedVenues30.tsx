@@ -121,7 +121,7 @@ export default function RelatedVenues30({ venue }: Props) {
                   <span className="text-xs">{catEmoji[v.category]}</span>
                   <span className="text-[10px] font-medium" style={{ color: '#7C3AED' }}>{catLabel[v.category]}</span>
                 </div>
-                <p className="text-sm font-bold truncate" style={{ color: '#111' }}>{v.nameKo}</p>
+                <p className="text-sm font-bold leading-snug line-clamp-2" style={{ color: '#111' }}>{v.nameKo}</p>
                 <p className="text-xs truncate" style={{ color: '#888' }}>{v.regionKo}</p>
                 {v.staffNickname && !isPageOnlyAd(v) && (
                   <p className="text-[10px] mt-1 truncate" style={{ color: '#7A5A0E' }}>{v.staffNickname}</p>

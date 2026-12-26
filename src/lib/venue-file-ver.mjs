@@ -40,7 +40,7 @@ export const OG_FILE_VER = {
   pajuyadangskydomenight: '-u1',
   suwonchancenight: '-u1',
   seongnamshampoonight: '-u1',
-  daejeonsevennight: '-u1',
+  daejeonsevennight: '-u2', // [듀엣93-1 · 대표님 2026-12-27 「대전세븐나이트 … 광고문의로 전부다 변경해」] 담당 줄 뺌 → 3줄 광고문의 카드 새 이름
   'changwon-lululalala': '-u1', // [놀쿨88-2 · 대표님 2026-11-22 01:00 「창원룰루랄라나이트 광고주 로또도 광고문의로 전부 수정」] 석 줄 광고문의 카드
   bulgwangdonghobaknight: '-u3', // [듀엣 · 대표님 2026-12-20 07:05 「불광동호박나이트는 광고문의로」] 담당 줄 뺌 → 3줄 광고문의 카드 새 이름
 };

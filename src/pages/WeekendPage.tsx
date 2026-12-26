@@ -72,7 +72,7 @@ export default function WeekendPage() {
                       </span>
                       <h3 className="font-bold text-base text-neon-text truncate">{v.name}</h3>
                     </div>
-                    <p className="text-sm text-neon-text-muted truncate">{v.address || v.region}</p>
+                    <p className="text-sm text-neon-text-muted">{v.address || v.region}</p>
                   </div>
                 </Link>
               </li>

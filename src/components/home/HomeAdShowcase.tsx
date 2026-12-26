@@ -54,7 +54,7 @@ export default function HomeAdShowcase() {
                 className="block aspect-square w-full bg-neon-text object-cover"
               />
               <span className="block px-2 pb-2 pt-1.5">
-                <span className="block truncate text-[12px] font-bold text-neon-text">{c.shop}</span>
+                <span className="line-clamp-2 text-[12px] font-bold leading-tight text-neon-text">{c.shop}</span>
                 <span className="block truncate text-[11px] text-neon-text-subtle">
                   {c.regionKo} · {CAT_KO[c.cat]}
                 </span>

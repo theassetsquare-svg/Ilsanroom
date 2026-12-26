@@ -447,7 +447,7 @@ export default function SearchPage() {
                   </div>
                   {/* [놀쿨 12-13] 이름 띠는 그림 아래 — 그림 위에 얹으면 카드 속 닉네임 · 번호가 가려졌다(목록 카드와 같은 꼴) */}
                   <div className="px-2.5 py-2">
-                    <h3 className="text-[15px] font-bold text-[#111] leading-snug truncate">{isAdVenue(venue) && <span className="mr-1 rounded border border-[#111] px-1 text-xs font-bold align-middle" data-ad-label>예약담당</span>}{venue.nameKo}</h3>
+                    <h3 className="text-[15px] font-bold text-[#111] leading-snug line-clamp-2">{isAdVenue(venue) && <span className="mr-1 rounded border border-[#111] px-1 text-xs font-bold align-middle" data-ad-label>예약담당</span>}{venue.nameKo}</h3>
                     <p className="text-xs text-[#444] truncate">{catLabel[venue.category] || venue.category} · {venue.regionKo}</p>
                   </div>
                 </div>
