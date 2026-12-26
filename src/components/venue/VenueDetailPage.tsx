@@ -41,7 +41,8 @@ interface VenueDetailPageProps {
   regionKo: string;
   regionPath: string;
   detailPath: string;
-  faqs: FAQ[];
+  /** 그 가게만의 문답(확인된 사실) — 없으면 비운다. 업종마다 돌려 쓰던 질문 여덟 개는 뺐다(2026-12-27 · 확인 안 된 답) */
+  faqs?: FAQ[];
   related: Venue[];
   relatedHrefFn: (v: Venue) => string;
   extraContent?: React.ReactNode;
@@ -56,7 +57,7 @@ export default function VenueDetailPage({
   regionKo,
   regionPath,
   detailPath,
-  faqs,
+  faqs = [],
   related,
   relatedHrefFn,
   extraContent,
@@ -381,10 +382,10 @@ export default function VenueDetailPage({
           <button
             type="button"
             onClick={() => setReportOpen(true)}
-            className="text-[11px] text-[#999] underline-offset-2 hover:text-[#666] hover:underline"
+            className="text-base text-[#666] underline underline-offset-4 hover:text-[#333]"
             style={{ minHeight: 44, padding: '8px 12px' }}
           >
-            이 업소 폐업이거나 정보가 잘못됐나요? 신고
+            문을 닫았거나 정보가 다른가요? 알려 주세요
           </button>
         </div>
       </section>

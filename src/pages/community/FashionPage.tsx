@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { fetchPosts, createPost, type Post } from '@/lib/community-api';
+import { excerpt } from '@/lib/excerpt';
 import { useAuth } from '@/hooks/useAuth';
 import { loginHref } from '@/lib/auth-return';
 import { useFilteredPosts } from '@/hooks/useFilteredPosts';
@@ -29,7 +30,7 @@ function postToStyle(post: Post): StylePost {
     id: post.id,
     title: post.title,
     author: post.users?.nickname || "익명",
-    excerpt: post.content.length > 80 ? post.content.slice(0, 80) + "…" : post.content,
+    excerpt: excerpt(post.content, 80),
     likes: post.likes,
     date: post.created_at.slice(0, 10),
   };
@@ -39,8 +40,8 @@ function postToStyle(post: Post): StylePost {
 const DRESS_GUIDE = [
   { type: '클럽', ok: '깔끔한 셔츠, 슬랙스, 구두/운동화(깨끗한 것)', ng: '슬리퍼, 반바지, 트레이닝복', color: '#7C3AED' },
   { type: '라운지', ok: '스마트 캐주얼, 깔끔한 원피스/재킷', ng: '후드티, 찢어진 청바지, 모자', color: '#10B981' },
-  { type: '나이트', ok: '정장 또는 세미정장, 구두 필수', ng: '운동화, 청바지, 반팔티', color: '#F59E0B' },
-  { type: '요정', ok: '깔끔한 사복 OK, 편안한 복장 가능', ng: '지나치게 캐주얼한 복장', color: '#EC4899' },
+  { type: '나이트', ok: '셔츠, 니트, 깨끗한 운동화', ng: '슬리퍼, 찢어진 청바지, 모자', color: '#F59E0B' },
+  { type: '요정', ok: '깔끔한 사복', ng: '슬리퍼, 트레이닝복', color: '#EC4899' },
 ];
 
 export default function FashionPage() {
@@ -133,6 +134,7 @@ export default function FashionPage() {
             </div>
           ))}
         </div>
+        <p className="-mt-4 mb-8 text-base leading-[1.7] text-neon-text">가게마다 다릅니다. 마음에 걸리는 옷이 있으면 가기 전에 전화로 먼저 물어보세요.</p>
 
         {/* 인기 스타일 글 */}
         {!loading && hotPosts.length > 0 && (

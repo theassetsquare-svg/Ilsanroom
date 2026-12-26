@@ -5,7 +5,6 @@ import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useAuth } from '@/hooks/useAuth';
 import { LOUNGE_DEFS, fetchLoungePosts, createLoungePost, type LoungeType, type LoungePost } from '@/lib/lounge-api';
-import UserLevelCard from '@/components/community/UserLevelCard';
 import { SHOW_BOARD_COUNT_MIN, showCount } from '@/lib/activity-thresholds';
 
 function timeAgo(dateStr: string): string {
@@ -177,8 +176,6 @@ export default function LoungePage() {
 
           {/* 사이드바 */}
           <div className="w-full lg:w-72 space-y-4">
-            <UserLevelCard />
-
             {/* 다른 라운지 */}
             <div className="rounded-xl border border-neon-border bg-neon-surface/50 p-4">
               <h3 className="text-sm font-bold text-neon-text mb-3">다른 라운지</h3>

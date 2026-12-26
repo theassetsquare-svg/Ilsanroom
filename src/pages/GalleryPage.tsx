@@ -66,7 +66,7 @@ function timeAgo(dateStr: string): string {
 /*           CLIP PAGE — 인스타 스타일          */
 /* ══════════════════════════════════════════ */
 export default function GalleryPage() {
-  useDocumentMeta('클립 — 실시간 나이트라이프 포토 피드', '회원이 직접 올린 매장 내부 실사 사진. 조명, 룸 배치, 무대 크기, 부스 분위기, 양주 라인업까지 직접 가기 전에 눈으로 먼저 확인. 강남 홍대 일산 핫플 실시간 사진 피드.');
+  useDocumentMeta('현장 사진 모음 — 그날 밤은 어떤 분위기였을까?', '회원이 다녀온 가게에서 직접 찍어 올린 사진을 모으는 곳입니다. 업종별로 골라 보고, 로그인하면 내 사진도 올릴 수 있습니다. 다른 사람 얼굴이 나온 사진은 올리지 말아 주세요.');
   const { user } = useAuth();
   const navigate = useNavigate();
   const supabase = createClient();
@@ -256,7 +256,7 @@ export default function GalleryPage() {
         <div className="relative mx-auto max-w-lg px-4 py-10 text-center">
           <NcH1 className="text-2xl font-black text-white mb-2">실시간 클립</NcH1>
           <p className="text-sm text-white/50 mb-4" style={{ lineHeight: '1.7' }}>
-            지금 이 순간, 현장 분위기를 사진으로 먼저 확인해
+            회원이 직접 찍어 올린 사진입니다
           </p>
           <div className="flex items-center justify-center gap-4">
             <span className="text-xs text-white/30">{clips.length}개 클립</span>
@@ -407,7 +407,7 @@ export default function GalleryPage() {
 
                   {/* 액션 버튼 */}
                   <div className="flex items-center gap-4 px-4 pt-3 pb-1">
-                    <button onClick={() => toggleLike(clip.id)} style={{ minHeight: 44 }} className="active:scale-110 transition-transform">
+                    <button onClick={() => toggleLike(clip.id)} aria-label="좋아요" aria-pressed={!!clip.liked} style={{ minHeight: 44 }} className="active:scale-110 transition-transform">
                       <svg className="w-7 h-7" fill={clip.liked ? '#EF4444' : 'none'} stroke={clip.liked ? '#EF4444' : '#111'} viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                       </svg>
@@ -426,15 +426,9 @@ export default function GalleryPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                       </svg>
                     </button>
-                    <button onClick={() => { if (navigator.share) navigator.share({ text: clip.caption, url: window.location.href }); }} style={{ minHeight: 44 }}>
+                    <button aria-label="공유하기" onClick={() => { if (navigator.share) navigator.share({ text: clip.caption, url: window.location.href }).catch(() => {}); else navigator.clipboard?.writeText(window.location.href).then(() => alert('주소를 복사했어요')).catch(() => {}); }} style={{ minHeight: 44 }}>
                       <svg className="w-7 h-7" fill="none" stroke="#111" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                      </svg>
-                    </button>
-                    <div className="flex-1" />
-                    <button style={{ minHeight: 44 }}>
-                      <svg className="w-7 h-7" fill="none" stroke="#111" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                       </svg>
                     </button>
                   </div>

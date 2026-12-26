@@ -4,8 +4,9 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
-import { venues as localVenues } from '@/data/venues';
+import { searchVenues, findGuide, type SearchCategory } from '@/lib/venue-search';
 import ManagerBadge from '@/components/venue/ManagerBadge';
+import GuideLink from '@/components/search/GuideLink';
 
 const CATEGORY_FILTERS = [
   { key: 'all', label: '전체' },
@@ -17,10 +18,7 @@ const CATEGORY_FILTERS = [
   { key: 'hoppa', label: '호빠' },
 ] as const;
 
-const POPULAR_TAGS = [
-  '일산룸', '일산명월관요정', '강남청담클럽', '압구정클럽',
-  '강남호빠', '부산나이트', '수원나이트', '해운대고구려',
-];
+const POPULAR_TAGS = ['일산룸', '일산명월관요정', '강남호빠', '부산호빠', '이태원클럽', '홍대클럽', '부산나이트', '해운대고구려'];
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const pathMap: Record<string, string> = {
@@ -75,61 +73,12 @@ export default function HeroSearch() {
     localStorage.setItem('recentSearches', JSON.stringify(updated));
   };
 
-  // 카테고리 키워드 매핑
-  const CAT_KW: Record<string, string> = {
-    '클럽': 'club', '나이트': 'night', '나이트클럽': 'night', '라운지': 'lounge',
-    '바': 'lounge', '룸': 'room',
-    '요정': 'yojeong', '호빠': 'hoppa', '호스트바': 'hoppa', '고구려': 'night',
-  };
-  const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣]/g, '');
-
-  // Client-side smart search
+  // 찾는 법은 한 자리(src/lib/venue-search.ts) — 검색 쪽 · 돋보기 창과 같은 결과
   const performSearch = useCallback((q: string, cat: string) => {
-    if (!q.trim() && cat === 'all') { setResults([]); setLoading(false); return; }
-    setLoading(true);
-
-    const qn = norm(q);
-    // 쿼리에서 카테고리 키워드 추출
-    let detectedCat = cat !== 'all' ? cat : '';
-    let residual = qn;
-    for (const [kw, code] of Object.entries(CAT_KW).sort((a, b) => b[0].length - a[0].length)) {
-      if (residual.includes(norm(kw))) { if (!detectedCat) detectedCat = code; residual = residual.replace(norm(kw), ''); }
-    }
-
-    const scored = localVenues.filter(v => v.status !== 'closed_or_unclear').map(v => {
-      let score = 0;
-      const nk = norm(v.nameKo); const rk = norm(v.regionKo);
-      // 이름 매칭
-      if (nk === qn) score += 1000;
-      else if (nk.startsWith(qn)) score += 600;
-      else if (nk.includes(qn)) score += 300;
-      // 태그 매칭
-      if (v.tags?.some(t => norm(t) === qn)) score += 500;
-      if (v.tags?.some(t => norm(t).includes(qn))) score += 150;
-      // 카테고리 매칭
-      if (detectedCat && v.category === detectedCat) score += 200;
-      // 지역 매칭
-      if (residual && (rk.includes(residual) || residual.includes(rk))) score += 200;
-      // 부분 매칭
-      if (residual && nk.includes(residual)) score += 150;
-      // 역매칭: 쿼리 안의 긴 부분문자열이 이름에 포함
-      if (qn.length >= 2 && score === 0) {
-        for (let len = Math.min(qn.length, nk.length); len >= 2; len--) {
-          let found = false;
-          for (let i = 0; i <= qn.length - len; i++) { if (nk.includes(qn.substring(i, i + len))) { score += len * 15; found = true; break; } }
-          if (found) break;
-        }
-      }
-      if (v.isPremium) score += 20;
-      return { venue: v, score };
-    });
-
-    let filtered = scored.filter(s => s.score > 0);
-    if (cat !== 'all') filtered = filtered.filter(s => s.venue.category === cat);
-    filtered.sort((a, b) => b.score - a.score);
-    setResults(filtered.slice(0, 8).map(s => s.venue));
+    setResults(!q.trim() && cat === 'all' ? [] : searchVenues(q, cat as SearchCategory).slice(0, 8));
     setLoading(false);
   }, []);
+  const guide = findGuide(query);
 
   // Debounce search
   useEffect(() => {
@@ -228,7 +177,7 @@ export default function HeroSearch() {
               <button
                 type="submit"
                 className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${
-                  isFocused ? 'bg-neon-primary text-black shadow-lg shadow-neon-primary/20' : 'bg-neon-surface-2 text-neon-text-muted'
+                  isFocused ? 'bg-neon-primary text-white shadow-lg shadow-neon-primary/20' : 'bg-neon-surface-2 text-neon-text-muted'
                 }`}
               >
                 검색
@@ -240,6 +189,7 @@ export default function HeroSearch() {
           {showResults && (isFocused || query) && (
             <div className="absolute left-0 right-0 top-full z-[70] mt-3 overflow-hidden rounded-2xl border border-neon-border bg-neon-surface shadow-2xl animate-in slide-in-from-top-2 duration-200" style={{ maxHeight: 'calc(100dvh - 220px)', overflowY: 'auto' }}>
               
+              <GuideLink guide={guide} onClick={() => { setIsFocused(false); setShowResults(false); }} className="m-3" />
               {/* Case 1: Search results available */}
               {query.trim() && results.length > 0 ? (
                 <div className="py-2">
@@ -278,10 +228,10 @@ export default function HeroSearch() {
                     "{query}" 통합검색 결과 보기
                   </button>
                 </div>
-              ) : query.trim() && !loading ? (
+              ) : query.trim() && !loading && !guide ? (
                 <div className="p-8 text-center">
                   <p className="text-neon-text-muted">"{query}"에 대한 검색 결과가 없습니다.</p>
-                  <p className="mt-1 text-sm text-neon-text-muted/60">다른 키워드나 지역으로 검색해 보세요.</p>
+                  <p className="mt-1 text-sm text-neon-text-muted">가게 이름이나 지역, 업종으로 다시 찾아 보세요.</p>
                 </div>
               ) : !query.trim() && (
                 /* Case 2: No query, show Recent & Popular (Naver Style) */
@@ -351,7 +301,7 @@ export default function HeroSearch() {
                 onClick={() => { setActiveFilter(f.key); setIsFocused(true); inputRef.current?.focus(); }}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   activeFilter === f.key
-                    ? 'bg-neon-primary text-black shadow-lg shadow-neon-primary/30'
+                    ? 'bg-neon-primary text-white shadow-lg shadow-neon-primary/30'
                     : 'border border-neon-border bg-neon-surface/50 text-neon-text-muted hover:border-neon-primary/50 hover:text-neon-text'
                 }`}
               >

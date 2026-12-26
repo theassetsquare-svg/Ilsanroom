@@ -87,8 +87,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   // 2) 기본 검증
   if (!venueSlug || venueSlug.length > 100) return json({ error: 'venue_slug invalid' }, 400);
   if (!VALID_REASONS.has(reason)) return json({ error: 'reason invalid' }, 400);
-  if (evidenceUrl.length < 10) return json({ error: '증거(사진/링크) URL은 10자 이상 필수' }, 400);
-  if (!/^https?:\/\//i.test(evidenceUrl)) return json({ error: '증거 URL은 http/https로 시작' }, 400);
+  if (evidenceUrl.length < 10) return json({ error: '확인할 수 있는 인터넷 주소를 넣어 주세요.' }, 400);
+  if (!/^https?:\/\//i.test(evidenceUrl)) return json({ error: 'https:// 로 시작하는 인터넷 주소를 넣어 주세요.' }, 400);
   if (fingerprint.length < 8) return json({ error: 'fingerprint 너무 짧음' }, 400);
 
   // 3) Turnstile (있을 때만)
@@ -112,12 +112,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const ipCntRes = await sbQuery(url, serviceKey, `/venue_reports?reporter_ip=eq.${encodeURIComponent(ip)}&created_at=gte.${since24h}&select=id`, { method: 'GET' });
   if (ipCntRes.ok) {
     const arr = await ipCntRes.json() as any[];
-    if (arr.length >= 3) return json({ error: '1일 신고 한도(3건) 초과', code: 'rate_limit_ip' }, 429);
+    if (arr.length >= 3) return json({ error: '하루에 세 번까지만 알릴 수 있습니다. 내일 다시 알려 주세요.', code: 'rate_limit_ip' }, 429);
   }
   const fpCntRes = await sbQuery(url, serviceKey, `/venue_reports?reporter_fingerprint=eq.${encodeURIComponent(fingerprint)}&created_at=gte.${since24h}&select=id`, { method: 'GET' });
   if (fpCntRes.ok) {
     const arr = await fpCntRes.json() as any[];
-    if (arr.length >= 3) return json({ error: '1일 신고 한도(3건) 초과', code: 'rate_limit_fp' }, 429);
+    if (arr.length >= 3) return json({ error: '하루에 세 번까지만 알릴 수 있습니다. 내일 다시 알려 주세요.', code: 'rate_limit_fp' }, 429);
   }
 
   // 6) Cooldown — 같은 venue × 같은 fingerprint 7일
@@ -125,7 +125,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const cdRes = await sbQuery(url, serviceKey, `/venue_reports?venue_slug=eq.${encodeURIComponent(venueSlug)}&reporter_fingerprint=eq.${encodeURIComponent(fingerprint)}&created_at=gte.${since7d}&select=id`, { method: 'GET' });
   if (cdRes.ok) {
     const arr = await cdRes.json() as any[];
-    if (arr.length > 0) return json({ error: '동일 업소 7일 1회만 신고 가능', code: 'cooldown' }, 429);
+    if (arr.length > 0) return json({ error: '같은 가게는 7일에 한 번만 알릴 수 있습니다.', code: 'cooldown' }, 429);
   }
 
   // 7) Insert
@@ -153,7 +153,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     body: JSON.stringify({ fingerprint, total_reports: 1 }),
   }).catch(() => {});
 
-  return json({ ok: true, message: '신고가 접수되었습니다. 검토 후 24~72h 내 처리됩니다.' });
+  return json({ ok: true, message: '알려 주셔서 고맙습니다. 보통 1~3일 안에 확인합니다.' });
 };
 
 export const onRequestOptions: PagesFunction<Env> = async () => {

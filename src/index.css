@@ -339,10 +339,11 @@ html {
 [style*="color: #111"],
 [style*="color:#111"] {
   background-color: rgba(255,255,255,0.85);
-  border-radius: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+/* [2026-12-27] 둥근 모서리를 스스로 정한 칸(rounded-…)은 그대로 — 여기서 2px 로 덮어 단추 · 입력 칸이 각져 보였다 */
+:is(.text-neon-text, .text-neon-text-muted, .text-neon-text-subtle, [style*="color: #111"], [style*="color:#111"]):not([class*="rounded"]) { border-radius: 2px; }
 /* 밝은 배경(bg-white, bg-neon-surface 등) 안에서는 흰 배경 불필요 */
 .bg-white .text-neon-text,
 .bg-white .text-neon-text-muted,
@@ -365,6 +366,8 @@ footer .text-neon-text,
 nav .text-neon-text {
   background-color: transparent;
 }
+/* [2026-12-27] 제 바탕색이 있는 단추 · 이름표는 그 색 그대로(위 규칙이 회색 바탕을 지워 맨 글자처럼 보였다) */
+:is(.text-neon-text, .text-neon-text-muted).bg-neon-surface-2.bg-neon-surface-2.bg-neon-surface-2 { background-color: var(--color-neon-surface-2); }
 
 /* ★ 본문 글씨 색상 보장 — 밝은 배경에서 검정 글 보이게 */
 main, footer, header, nav {
@@ -617,6 +620,7 @@ main:has([data-kw-first-art]) .nc-ssr-adopted .nc-page-art-hero{display:none}
 .nc-ssr-adopted .nc-rank{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font-size:12px}
 .nc-ssr-adopted .nc-rank-note{font-size:13px;opacity:.7}
 .nc-ssr-adopted .ssr-breadcrumb ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.nc-ssr-adopted .ssr-breadcrumb li+li::before{content:"›";margin-right:6px;color:#888}
 
 /* [놀쿨12-2 · E2] 떠 있는 전화 알약(StickyPhoneBar) 높이만큼 쪽 끝 여백 — 마지막 글이 가리지 않게 */
 body[data-sticky-pad] { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }

@@ -7,7 +7,7 @@ import { getMyShareCode, withShareCode, EVENT_SHARE_TEXT } from '@/lib/monthly-e
 export default function MyReferralsPage() {
   useDocumentMeta(
     '내 추천 링크 — 친구 초대하고 같이 보기',
-    '내 추천 링크를 카카오톡·문자·SNS로 공유. 친구가 가입해 글이나 댓글을 남기면 「이달의 엘리트」 점수(친구 15점)가 쌓입니다(놀쿨 이벤트 참여).'
+    '내 추천 링크를 카카오톡·문자·SNS로 공유. 친구가 가입해 글이나 댓글을 남기면 「놀쿨왕」 점수(친구 15점)가 쌓입니다(놀쿨 이벤트 참여).'
   );
 
   const [copied, setCopied] = useState(false);
@@ -31,7 +31,7 @@ export default function MyReferralsPage() {
 
   const share = useCallback(() => {
     if (!referralUrl) return;
-    const message = `${EVENT_SHARE_TEXT} — 놀쿨에서 단골만 아는 후기 보고 가자`;
+    const message = `${EVENT_SHARE_TEXT} — 놀쿨에서 후기 보고 가자`;
     if (navigator.share) {
       navigator.share({ title: '놀쿨 추천', text: message, url: referralUrl });
     } else {
@@ -50,10 +50,10 @@ export default function MyReferralsPage() {
 
       {/* [이달의 엘리트 2026-12-06] 추천 보상 표시(추천 · 보증 심사지침) — 보상이 생겨서 조건 · 기간을 첫머리에 적는다 */}
       <section className="mb-8 rounded-2xl border border-neon-primary/20 bg-neon-surface p-6 text-center" data-nc-reward="monthly-elite">
-        <p className="text-base font-bold text-neon-primary">추천 보상: 「이달의 엘리트」 점수 — 친구 1명당 15점</p>
-        <p className="mt-2 text-sm text-neon-muted">
-          내 링크로 들어와 가입하고 19세 확인을 마친 뒤 글이나 댓글을 하나라도 남긴 친구만 셉니다. 한 달 기준(글 · 댓글 · 공유로 온 사람 · 친구)을
-          모두 채운 분 중 한 분께 제휴 가게 룸 이용권을 드립니다(점수만큼 기회 · 매달 1일 새로 시작). 공유할 때 「{EVENT_SHARE_TEXT}」 문구가 함께 보내집니다.
+        <p className="text-base font-bold text-neon-primary">추천 보상: 「놀쿨왕」 점수 — 친구 1명에 15점</p>
+        <p className="mt-2 text-base leading-[1.7] text-neon-text">
+          내 링크로 들어와 가입하고 19세 확인을 마친 뒤 글이나 댓글을 하나라도 쓴 친구만 셉니다. 한 달 동안 글 · 댓글 · 공유로 온 사람 · 친구
+          네 가지 기준을 모두 채운 분 가운데 점수 1등이 놀쿨왕이 되어 룸 이용권을 받습니다(매달 1일 새로 시작). 공유할 때 「{EVENT_SHARE_TEXT}」 문구가 함께 나갑니다.
         </p>
       </section>
 

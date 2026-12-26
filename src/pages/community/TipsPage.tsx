@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { loginHref } from '@/lib/auth-return';
 import { useFilteredPosts } from '@/hooks/useFilteredPosts';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
+import { excerpt } from '@/lib/excerpt';
 // ↑ useDocumentMeta 페이지: 임시저장 (영역 L-9)
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { PostListSkeleton } from '@/components/ui/Skeleton';
@@ -15,24 +16,9 @@ import { PostListSkeleton } from '@/components/ui/Skeleton';
 const RichTextEditor = lazy(() => import('@/components/community/RichTextEditor'));
 import WriteHeader from '@/components/community/WriteHeader';
 
-type Category = "입문" | "절약" | "보호" | "예절" | "안전";
-type Difficulty = "쉬움" | "보통" | "고급";
-
-const categoryIcons: Record<Category, string> = {
-  "입문": "🌱", "절약": "💰", "보호": "🛡️", "예절": "🤝", "안전": "⚠️",
-};
-
-const difficultyColors: Record<Difficulty, string> = {
-  "쉬움": "bg-neon-green/15 text-neon-green",
-  "보통": "bg-neon-gold/15 text-neon-gold",
-  "고급": "bg-neon-red/15 text-neon-red",
-};
-
 interface TipCard {
   id: string;
   title: string;
-  category: Category;
-  difficulty: Difficulty;
   author: string;
   bookmarks: number;
   summary: string;
@@ -42,22 +28,16 @@ function postToTip(post: Post): TipCard {
   return {
     id: post.id,
     title: post.title,
-    category: "입문",
-    difficulty: "보통",
     author: (post as any).is_official ? "🛡️ 놀쿨 운영팀" : post.users?.nickname || "익명",
     bookmarks: post.likes,
-    summary: post.content.length > 100 ? post.content.slice(0, 100) + "…" : post.content,
+    summary: excerpt(post.content),
   };
 }
-
-const ALL = "전체" as const;
-const categories: Array<Category | typeof ALL> = [ALL, "입문", "절약", "보호", "예절"];
 
 export default function TipsPage() {
   useDocumentMeta('고수들이 풀어놓은 밤놀이 실전 꿀팁 모음이다', '어떤 가게가 안전? 초보가 호구되기 전에 무조건 봐. 입장 타이밍·자리 잡는 법·단골 매너까지 1편 정리. 강남 홍대 부산 6개 지역 팁 바로 확인. 후회 전에.');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const [activeCat, setActiveCat] = useState<Category | "전체">(ALL);
   const [tips, setTips] = useState<TipCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [showWriteModal, setShowWriteModal] = useState(false);
@@ -107,8 +87,6 @@ export default function TipsPage() {
   const displayTips = useFilteredPosts(tips);
   // ↑ useDocumentMeta 페이지 차단 필터 (진짜 DB 팁만 — 가짜 시드 0)
 
-  const filtered = activeCat === ALL ? displayTips : displayTips.filter((t) => t.category === activeCat);
-
   // 인기 팁 TOP 3
   const hotTips = [...displayTips].sort((a, b) => b.bookmarks - a.bookmarks).slice(0, 3);
 
@@ -151,33 +129,15 @@ export default function TipsPage() {
           </div>
         )}
 
-        <div className="mb-8 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button key={cat} onClick={() => setActiveCat(cat)}
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition ${activeCat === cat ? "bg-neon-primary text-neon-text" : "border border-neon-border text-neon-text-muted hover:border-neon-primary/50"}`}
-              style={{ minHeight: 36 }}>
-              {cat !== ALL && <span>{categoryIcons[cat]}</span>}
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {loading && (
           <PostListSkeleton />
         )}
 
-        {!loading && filtered.length > 0 && (
+        {!loading && displayTips.length > 0 && (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((tip) => (
+            {displayTips.map((tip) => (
               <button key={tip.id} onClick={() => navigate('/community/post/' + tip.id)}
                 className="flex flex-col text-left rounded-2xl border border-neon-border bg-neon-surface p-5 transition hover:border-neon-primary/40 hover:shadow-lg hover:shadow-neon-primary/5" style={{ minHeight: 48 }}>
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl">{categoryIcons[tip.category]}</span>
-                    <span className="rounded-full bg-neon-primary-light/10 px-2.5 py-0.5 text-xs text-neon-primary-light">{tip.category}</span>
-                  </div>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${difficultyColors[tip.difficulty]}`}>{tip.difficulty}</span>
-                </div>
                 <h3 className="mb-2 text-base font-bold leading-snug">{tip.title}</h3>
                 <p className="mb-4 flex-1 text-sm leading-relaxed text-neon-text-muted">{tip.summary}</p>
                 <div className="flex items-center justify-between border-t border-neon-border pt-3 text-xs text-neon-text-muted">
@@ -186,12 +146,6 @@ export default function TipsPage() {
                 </div>
               </button>
             ))}
-          </div>
-        )}
-
-        {!loading && filtered.length === 0 && activeCat !== ALL && displayTips.length > 0 && (
-          <div className="rounded-2xl border border-neon-border bg-neon-surface p-12 text-center text-neon-text-muted">
-            해당 카테고리의 팁이 없습니다. 다른 카테고리를 선택해보세요!
           </div>
         )}
 

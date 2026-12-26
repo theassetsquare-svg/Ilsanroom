@@ -1,0 +1,212 @@
+[
+ {
+  "region": "강남",
+  "cat": "hoppa",
+  "path": "/region/강남/hoppa/"
+ },
+ {
+  "region": "부산",
+  "cat": "hoppa",
+  "path": "/region/부산/hoppa/"
+ },
+ {
+  "region": "부산 해운대",
+  "cat": "hoppa",
+  "path": "/region/부산 해운대/hoppa/"
+ },
+ {
+  "region": "이태원",
+  "cat": "club",
+  "path": "/clubs/itaewon/"
+ },
+ {
+  "region": "홍대",
+  "cat": "club",
+  "path": "/clubs/hongdae/"
+ },
+ {
+  "region": "노원",
+  "cat": "room",
+  "path": "/rooms/nowon/"
+ },
+ {
+  "region": "의정부",
+  "cat": "hoppa",
+  "path": "/region/의정부/hoppa/"
+ },
+ {
+  "region": "부산",
+  "cat": "club",
+  "path": "/region/부산/clubs/"
+ },
+ {
+  "region": "대구",
+  "cat": "club",
+  "path": "/region/대구/clubs/"
+ },
+ {
+  "region": "서면",
+  "cat": "club",
+  "path": "/region/서면/clubs/"
+ },
+ {
+  "region": "건대",
+  "cat": "club",
+  "path": "/region/건대/clubs/"
+ },
+ {
+  "region": "창원",
+  "cat": "hoppa",
+  "path": "/region/창원/hoppa/"
+ },
+ {
+  "region": "부천",
+  "cat": "hoppa",
+  "path": "/region/부천/hoppa/"
+ },
+ {
+  "region": "광주",
+  "cat": "club",
+  "path": "/region/광주/clubs/"
+ },
+ {
+  "region": "동탄",
+  "cat": "room",
+  "path": "/region/동탄/rooms/"
+ },
+ {
+  "region": "부천",
+  "cat": "room",
+  "path": "/region/부천/rooms/"
+ },
+ {
+  "region": "원주",
+  "cat": "hoppa",
+  "path": "/region/원주/hoppa/"
+ },
+ {
+  "region": "인계동",
+  "cat": "club",
+  "path": "/region/인계동/clubs/"
+ },
+ {
+  "region": "제주",
+  "cat": "room",
+  "path": "/region/제주/rooms/"
+ },
+ {
+  "region": "광안리",
+  "cat": "club",
+  "path": "/region/광안리/clubs/"
+ },
+ {
+  "region": "수원",
+  "cat": "club",
+  "path": "/region/수원/clubs/"
+ },
+ {
+  "region": "신사",
+  "cat": "club",
+  "path": "/region/신사/clubs/"
+ },
+ {
+  "region": "전주",
+  "cat": "club",
+  "path": "/region/전주/clubs/"
+ },
+ {
+  "region": "천안",
+  "cat": "club",
+  "path": "/region/천안/clubs/"
+ },
+ {
+  "region": "부산 해운대",
+  "cat": "club",
+  "path": "/region/부산 해운대/clubs/"
+ },
+ {
+  "region": "강릉",
+  "cat": "club",
+  "path": "/region/강릉/clubs/"
+ },
+ {
+  "region": "부평",
+  "cat": "club",
+  "path": "/region/부평/clubs/"
+ },
+ {
+  "region": "울산",
+  "cat": "club",
+  "path": "/region/울산/clubs/"
+ },
+ {
+  "region": "울산",
+  "cat": "hoppa",
+  "path": "/region/울산/hoppa/"
+ },
+ {
+  "region": "을지로",
+  "cat": "club",
+  "path": "/region/을지로/clubs/"
+ },
+ {
+  "region": "인천",
+  "cat": "hoppa",
+  "path": "/region/인천/hoppa/"
+ },
+ {
+  "region": "동성로",
+  "cat": "club",
+  "path": "/region/동성로/clubs/"
+ },
+ {
+  "region": "제주",
+  "cat": "club",
+  "path": "/region/제주/clubs/"
+ },
+ {
+  "region": "천안",
+  "cat": "hoppa",
+  "path": "/region/천안/hoppa/"
+ },
+ {
+  "region": "청주",
+  "cat": "hoppa",
+  "path": "/region/청주/hoppa/"
+ },
+ {
+  "region": "속초",
+  "cat": "club",
+  "path": "/region/속초/clubs/"
+ },
+ {
+  "region": "신림",
+  "cat": "club",
+  "path": "/region/신림/clubs/"
+ },
+ {
+  "region": "안산",
+  "cat": "room",
+  "path": "/region/안산/rooms/"
+ },
+ {
+  "region": "양양",
+  "cat": "club",
+  "path": "/region/양양/clubs/"
+ },
+ {
+  "region": "종로",
+  "cat": "club",
+  "path": "/region/종로/clubs/"
+ },
+ {
+  "region": "평택",
+  "cat": "club",
+  "path": "/region/평택/clubs/"
+ },
+ {
+  "region": "강남",
+  "cat": "room",
+  "path": "/rooms/gangnam/"
+ }
+]

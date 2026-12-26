@@ -280,6 +280,11 @@ const REGISTRY = {
     label: '나이트 목록에서 「예약담당」 표시 하나 떼기 → 대표님 12-27 05:54 「예약담당있는것은 예약담당있다고 적어놔」',
     mutate: lazy(() => 'dist/nights/index.html', (h) => h.replace(/<span class="[^"]*nc-ad-mark[^"]*">예약담당<\/span> /, '')),
   },
+  'scripts/policy-text-gate.mjs': {
+    phase: 'dist',
+    label: '이용약관 dist 에서 제2조 제목을 지우기 → 화면과 검색 로봇 글이 달라짐(대표님 12-27 05:54 「문제점을 전부다 찾아서」)',
+    mutate: lazy(() => 'dist/terms/index.html', (h) => h.replace('제2조 (용어)', '')),
+  },
   'scripts/og-asset-gate.mjs': {
     phase: 'dist',
     label: '카테고리 og JPG(public/og/clubs-v2.jpg — 쪽이 싣는 판 · src/lib/venue-file-ver.mjs catOgFile) 제거',

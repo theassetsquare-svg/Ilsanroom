@@ -1,5 +1,3 @@
-"use client";
-
 import NcH1 from '@/components/seo/NcH1';
 import { useState } from "react";
 import {
@@ -10,160 +8,35 @@ import {
   HelpCircle,
   Clock,
   Users,
-  CreditCard,
-  Code,
   Store,
+  UserRound,
+  Smartphone,
 } from "lucide-react";
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import KakaoIdCopy from '@/components/feedback/KakaoIdCopy';
+import { HELP_FAQ } from '@/data/policy-pages'; // 글은 프리렌더와 한 자리
 
-interface FaqItem {
-  question: string;
-  answer: string;
-}
+const ICONS: Record<string, React.ElementType> = { help: HelpCircle, user: UserRound, users: Users, store: Store, code: Smartphone };
+type FaqCategory = (typeof HELP_FAQ)[number];
+const faqCategories = HELP_FAQ;
+// 고른 것은 보라 바탕에 흰 글씨 · 나머지는 테두리 — text-neon-text 를 함께 쓰면 바탕색이 지워진다(index.css)
+const chip = (on: boolean) => `rounded-full border px-4 py-1.5 text-base font-medium transition-colors ${on ? 'border-neon-primary bg-neon-primary text-white' : 'border-neon-border text-neon-text'}`;
 
-interface FaqCategory {
-  name: string;
-  icon: React.ElementType;
-  items: FaqItem[];
-}
-
-const faqCategories: FaqCategory[] = [
-  {
-    name: "일반",
-    icon: HelpCircle,
-    items: [
-      {
-        question: "당사은 어떤 서비스인가요?",
-        answer:
-          "당사는 나이트라이프 매장(룸, 라운지, 클럽, 요정 등)를 위한 올인원 디지털 플랫폼입니다. 매장 검색, 방문후기, 예약, 커뮤니티 도구가 갖춰져 있고, 가게 계정에서는 게재 관리, 데이터 인사이트, 예약 체계 등 전문 수단도 쓸 수 있습니다.",
-      },
-      {
-        question: "가입은 어떻게 하나요?",
-        answer:
-          "홈페이지 우측 상단의 '로그인' 버튼을 클릭하세요. 카카오, 네이버, 구글 소셜 계정으로 간편하게 시작할 수 존재합니다. 가입 후 바로 매장 검색, 방문후기 작성, 커뮤니티 참여가 허용합니다.",
-      },
-      {
-        question: "무료로 이용할 수 있는 기능은 무엇인가요?",
-        answer:
-          "일반 사용자는 장소 검색, 방문후기 열람, 커뮤니티 글 읽기 등 모든 기초 도구를 무료로 이용할 수 존재합니다. 가게 계정의 경우 무료 플랜에서 상점 소개란 1개 생성, 기초 월간 지표 조회, 방문후기 알림 수신이 허용합니다.",
-      },
-      {
-        question: "연락 방법이 궁금해요",
-        answer:
-          "이메일(support@nolcool.com) 또는 카카오톡 besta12로 연락하면 돼. 운영시간은 평일 10:00~18:00이고, 급한 건 24시간 접수해.",
-      },
-    ],
-  },
-  {
-    name: "가게 계정",
-    icon: Store,
-    items: [
-      {
-        question: "상점는 어떻게 생성하나요?",
-        answer:
-          "가게 계정으로 로그인 후 관리화면에서 '상점 등록' 버튼을 클릭하세요. 상점명, 주소, 카테고리, 구동 시간, 사진 등을 입력하면 됩니다. 검토 후 24시간 이내에 등록이 완료됩니다.",
-      },
-      {
-        question: "플랜·단가는 어떻게 안내되나요?",
-        answer:
-          "지역·업종·규모에 맞춰 단가를 협의 후 안내드립니다. 일률적인 요금표를 두지 않고, 필요한 노출만 선택하실 수 있도록 카카오톡 besta12로 상세 상담을 받습니다.",
-      },
-    ],
-  },
-  {
-    name: "과금",
-    icon: CreditCard,
-    items: [
-      {
-        question: "처음 등록할 때 비용이 발생하나요?",
-        answer:
-          "업소 등록 자체는 무료이며, 위치·기간에 따라 노출 옵션을 별도로 선택할 수 있습니다. 자세한 단가는 카카오톡 besta12 상담을 통해 안내드립니다.",
-      },
-      {
-        question: "결제는 어떻게 진행되나요?",
-        answer:
-          "현재 카드 결제 시스템은 준비 중입니다. 가게 등록은 카카오톡 besta12 상담 후 개별 안내로 진행됩니다.",
-      },
-    ],
-  },
-  {
-    name: "커뮤니티",
-    icon: Users,
-    items: [
-      {
-        question: "커뮤니티에 글을 쓰려면 어떻게 하나요?",
-        answer:
-          "로그인 후 커뮤니티 페이지에서 '글쓰기' 버튼을 클릭하세요. 카테고리를 고르기하고 제목과 내용을 작성하면 됩니다. 이미지 첨부도 허용합니다. 첫 글 작성 시 커뮤니티 가이드라인을 조회해 주세요.",
-      },
-      {
-        question: "부적절한 게시글이나 댓글을 신고하려면?",
-        answer:
-          "해당 게시글 또는 댓글의 우측 상단 '...' 메뉴에서 '신고하기'를 고르기하세요. 신고 사유를 고르기하면 구동팀이 검토 후 조치합니다. 일반적으로 1~3 영업일 이내에 진행됩니다.",
-      },
-      {
-        question: "레벨 체계은 어떻게 작동하나요?",
-        answer:
-          "활동에 따라 경험치가 쌓이고 레벨이 올라갑니다. 글 작성(+10), 댓글(+5), 좋아요 받기(+2) 등으로 경험치를 얻게 됩니다. 레벨이 높아지면 소개란 마크, 특별 이모지, 우선 게재 등 혜택이 주어집니다.",
-      },
-    ],
-  },
-  {
-    name: "기술",
-    icon: Code,
-    items: [
-      {
-        question: "어떤 브라우저를 지원하나요?",
-        answer:
-          "Chrome, Safari, Firefox, Edge의 최신 2개 버전을 공식 받습니다. 모바일에서는 iOS Safari와 Android Chrome을 받습니다. Internet Explorer는 지원하지 않습니다.",
-      },
-      {
-        question: "모바일 앱은 언제 출시되나요?",
-        answer:
-          "모바일 앱은 현재 개발 중이며 2026년 상반기 출시를 목표로 합니다. 출시 전까지는 모바일 웹 브라우저에서 최적화된 환경으로 이용하실 수 존재합니다. 앱 출시 알림을 받으시려면 뉴스레터를 구독해 주세요.",
-      },
-      {
-        question: "API를 사용할 수 있나요?",
-        answer:
-          "커스텀형 플랜에서 REST API를 쓸 수 있습니다. 상점 정보 조회, 예약 관리, 방문후기 데이터 연동 등이 허용합니다. API 문서는 커스텀형 가입 후 관리화면에서 확인할 수 있으며, 전담 어드바이저가 연동을 받습니다.",
-      },
-    ],
-  },
-];
-
-function AccordionItem({
-  question,
-  answer,
-}: {
-  question: string;
-  answer: string;
-}) {
-  const [open, setOpen] = useState(false);
-
+// 답은 접혀 있어도 문서 안에 있다(details) — 검색 로봇이 그린 화면에서도 답을 읽는다
+function AccordionItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <div className="border-b border-neon-border last:border-b-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-neon-primary-light"
-      >
-        <span className="pr-4 text-sm font-medium">{question}</span>
-        <ChevronDown
-          className={`h-4 w-4 shrink-0 text-neon-text-muted transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-      {open && (
-        <div className="pb-5">
-          <p className="text-sm leading-relaxed text-neon-text-muted">{answer}</p>
-        </div>
-      )}
-    </div>
+    <details className="group border-b border-neon-border last:border-b-0">
+      <summary className="flex min-h-[48px] w-full cursor-pointer list-none items-center justify-between py-4 text-left transition-colors hover:text-neon-primary-light [&::-webkit-details-marker]:hidden">
+        <span className="pr-4 text-base font-bold leading-snug">{question}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-neon-text-muted transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <p className="pb-5 text-base leading-[1.7] text-neon-text">{answer}</p>
+    </details>
   );
 }
 
 function CategorySection({ category }: { category: FaqCategory }) {
-  const Icon = category.icon;
+  const Icon = ICONS[category.icon];
 
   return (
     <div className="mb-8">
@@ -176,9 +49,9 @@ function CategorySection({ category }: { category: FaqCategory }) {
       <div className="rounded-2xl border border-neon-border bg-neon-surface px-6">
         {category.items.map((item) => (
           <AccordionItem
-            key={item.question}
-            question={item.question}
-            answer={item.answer}
+            key={item.q}
+            question={item.q}
+            answer={item.a}
           />
         ))}
       </div>
@@ -191,9 +64,6 @@ export default function HelpPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
-  const allItems = faqCategories.flatMap((cat) =>
-    cat.items.map((item) => ({ ...item, category: cat.name }))
-  );
 
   const filteredCategories = searchQuery
     ? faqCategories
@@ -201,8 +71,8 @@ export default function HelpPage() {
           ...cat,
           items: cat.items.filter(
             (item) =>
-              item.question.includes(searchQuery) ||
-              item.answer.includes(searchQuery)
+              item.q.includes(searchQuery) ||
+              item.a.includes(searchQuery)
           ),
         }))
         .filter((cat) => cat.items.length > 0)
@@ -220,7 +90,7 @@ export default function HelpPage() {
             고객 <span className="text-neon-primary-light">센터</span>
           </NcH1>
           <p className="text-lg text-neon-text-muted">
-            궁금한 점을 검색하거나 카테고리별 자주 묻는 질문 모아뒀어.
+            궁금한 말을 적어 찾거나, 아래에서 골라 보세요.
           </p>
         </div>
 
@@ -229,13 +99,13 @@ export default function HelpPage() {
           <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-neon-text-muted" />
           <input
             type="text"
-            placeholder="질문을 검색하세요..."
+            placeholder="예: 탈퇴, 예약담당"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
               if (e.target.value) setActiveCategory(null);
             }}
-            className="w-full rounded-xl border border-neon-border bg-neon-surface py-3.5 pl-12 pr-4 text-sm text-neon-text placeholder-neutral-500 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
+            className="w-full rounded-xl border border-neon-border bg-neon-surface py-3.5 pl-12 pr-4 text-base text-neon-text placeholder-neutral-500 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
           />
         </div>
 
@@ -244,11 +114,8 @@ export default function HelpPage() {
           <div className="mb-8 flex flex-wrap gap-2">
             <button
               onClick={() => setActiveCategory(null)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                activeCategory === null
-                  ? "bg-neon-primary text-neon-text"
-                  : "bg-neon-surface-2 text-neon-text-muted hover:bg-neon-surface-2"
-              }`}
+              aria-pressed={activeCategory === null}
+              className={chip(activeCategory === null)}
             >
               전체
             </button>
@@ -256,11 +123,8 @@ export default function HelpPage() {
               <button
                 key={cat.name}
                 onClick={() => setActiveCategory(cat.name)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                  activeCategory === cat.name
-                    ? "bg-neon-primary text-neon-text"
-                    : "bg-neon-surface-2 text-neon-text-muted hover:bg-neon-surface-2"
-                }`}
+                aria-pressed={activeCategory === cat.name}
+                className={chip(activeCategory === cat.name)}
               >
                 {cat.name}
               </button>
@@ -324,7 +188,7 @@ export default function HelpPage() {
             <div className="flex items-start gap-4 rounded-2xl border border-neon-border bg-neon-surface p-6">
               <Clock className="mt-0.5 h-6 w-6 shrink-0 text-neon-primary-light" />
               <div>
-                <h3 className="text-sm font-semibold">구동시간</h3>
+                <h3 className="text-sm font-semibold">답장하는 시간</h3>
                 <p className="mt-1 text-xs text-neon-text-muted">
                   평일 10:00 ~ 18:00
                 </p>

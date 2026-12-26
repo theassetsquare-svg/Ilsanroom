@@ -30,8 +30,6 @@ interface QuestionItem {
   date: string;
   answers: number;
   likes: number;
-  solved: boolean;
-  category: string;
 }
 
 function postToQuestion(post: Post): QuestionItem {
@@ -42,19 +40,14 @@ function postToQuestion(post: Post): QuestionItem {
     date: post.created_at.slice(0, 10),
     answers: post.comment_count || 0,
     likes: post.likes,
-    solved: false,
-    category: "전체",
   };
 }
-
-const categoryFilters = ["전체", "입장", "예약", "드레스코드", "분위기", "교통"] as const;
 
 export default function QnAPage() {
   useDocumentMeta('오늘 밤 어디 가냐고? 여기서 추천받아', '오늘 밤 어디로 갈지 고민이라면 놀쿨 Q&A 게시판에 물어보세요. 인원·분위기·지역을 적어 올리면 회원이 댓글로 답합니다. 질문은 회원 가입 뒤에 올릴 수 있습니다.');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>("전체");
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showWriteModal, setShowWriteModal] = useState(false);
@@ -106,8 +99,6 @@ export default function QnAPage() {
 
   const displayQuestions = useFilteredPosts(questions);
   // ↑ useDocumentMeta 페이지 차단 필터 (진짜 DB 질문만 — 가짜 시드 0)
-
-  const filtered = activeCategory === "전체" ? displayQuestions : displayQuestions.filter((q) => q.category === activeCategory);
 
   // 답변 많은 인기 질문
   const hotQuestions = [...displayQuestions].sort((a, b) => (b.answers + b.likes) - (a.answers + a.likes)).slice(0, 3);
@@ -177,32 +168,21 @@ export default function QnAPage() {
               style={{ backgroundColor: '#7C3AED', color: '#FFFFFF', minHeight: 44 }}>글쓰기</button>
           </div>
 
-          <div className="mb-6 flex flex-wrap gap-2">
-            {categoryFilters.map((cat) => (
-              <button key={cat} onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-sm transition ${activeCategory === cat ? "bg-neon-primary text-neon-text" : "border border-neon-border bg-transparent text-neon-text-muted hover:border-neon-primary/50"}`}
-                style={{ minHeight: 36 }}>
-                {cat}
-              </button>
-            ))}
-          </div>
-
           {loading && (
             <PostListSkeleton />
           )}
 
-          {!loading && filtered.length > 0 && (
+          {!loading && displayQuestions.length > 0 && (
             <div className="space-y-3">
-              {filtered.map((q) => (
+              {displayQuestions.map((q) => (
                 <button key={q.id} onClick={() => navigate('/community/post/' + q.id)}
                   className="w-full text-left flex items-center gap-4 rounded-2xl border border-neon-border bg-neon-surface p-5 transition hover:border-neon-primary/30" style={{ minHeight: 48 }}>
-                  <div className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl text-xs ${q.solved ? "bg-neon-green/10 text-neon-green" : "bg-neon-surface-2 text-neon-text-muted"}`}>
+                  <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-neon-surface-2 text-xs text-neon-text-muted">
                     <span className="text-lg font-bold">{q.answers}</span>
                     <span>답변</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-semibold">
-                      {q.solved && <span className="mr-2 text-xs text-neon-green">[해결]</span>}
                       {q.title}
                     </h3>
                     <div className="mt-2 flex items-center gap-2">
@@ -213,12 +193,6 @@ export default function QnAPage() {
                   <div className="text-right text-xs text-neon-text-muted">♥ {q.likes}</div>
                 </button>
               ))}
-            </div>
-          )}
-
-          {!loading && filtered.length === 0 && activeCategory !== "전체" && displayQuestions.length > 0 && (
-            <div className="rounded-2xl border border-neon-border bg-neon-surface p-12 text-center text-neon-text-muted">
-              해당 카테고리의 글이 없습니다. 다른 카테고리를 선택해보세요!
             </div>
           )}
 
