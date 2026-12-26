@@ -1,10 +1,10 @@
 
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { isAdVenue } from '@/lib/venue-order';
 import { Link } from '../ui/SafeLink';
 import { venues as localVenues } from '@/data/venues';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const popularTerms = [
   '일산룸',
@@ -153,12 +153,11 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                   {v.nameKo.charAt(0)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-neon-text">{v.nameKo}</p>
+                  <p className="truncate text-sm font-medium text-neon-text"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
                   <p className="truncate text-xs text-neon-text-muted">
                     {v.regionKo} · {catLabelMap[v.category] || v.category}
                   </p>
                 </div>
-                {isAdVenue(v) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
               </Link>
             ))}
           </div>

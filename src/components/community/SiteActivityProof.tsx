@@ -7,6 +7,7 @@ import { Link } from '../ui/SafeLink';
 import { popularity, popularityOrder } from '@/lib/popularity';
 import { venues } from '@/data/venues';
 import { venuePath } from '@/lib/home-ad-cards';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const MIN_VIEWS_TO_SHOW = 100;
 
@@ -60,7 +61,7 @@ export default function SiteActivityProof() {
                   style={{ minHeight: 44 }}
                 >
                   <span className="w-5 text-center text-sm font-black" style={{ color: i < 3 ? '#7C3AED' : '#6b7280' }}>{i + 1}</span>
-                  <span className="flex-1 min-w-0 truncate text-[15px] font-medium" style={{ color: '#111' }}>{v.name}</span>
+                  <span className="flex-1 min-w-0 truncate text-[15px] font-medium" style={{ color: '#111' }}><ManagerBadge slug={v.slug} />{v.nameKo}</span>
                   <span className="shrink-0 text-xs" style={{ color: '#595959' }}>{v.regionKo}</span>
                 </Link>
               </li>

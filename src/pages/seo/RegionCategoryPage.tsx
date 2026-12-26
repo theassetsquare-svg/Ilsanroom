@@ -1,6 +1,6 @@
 import NcH1 from '@/components/seo/NcH1';
 import { useParams } from 'react-router-dom';
-import { isAdVenue, isListed, sortVenues } from '@/lib/venue-order';
+import { isListed, sortVenues } from '@/lib/venue-order';
 import { popularity } from '@/lib/popularity';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -9,6 +9,7 @@ import StickyPhoneBar from '@/components/venue/StickyPhoneBar';
 import FirstParaArt from '@/components/seo/FirstParaArt';
 // [펩시17-2] 광고주 카드 자료는 한 곳 — data/hub-og-cards.json(프리렌더·og 생성기와 같은 파일)
 import HUB_OG from '../../../data/hub-og-cards.json';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 type HubAd = { shop: string; nick: string; phone: string; venueSlug: string; venueHref: string; address: string };
 const HUB_AD_BY_ROUTE: Record<string, { slug: string; ad: HubAd }> = Object.fromEntries(
@@ -123,7 +124,7 @@ export default function RegionCategoryPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {filtered.map(v => (
           <Link key={v.id} to={getHref(v)} className="rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
-            <h2 className="font-semibold">{v.nameKo} {isAdVenue(v) && <span className="ml-1 rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111] align-middle" data-ad-label>예약담당</span>}</h2>
+            <h2 className="font-semibold"><ManagerBadge slug={v.slug} />{v.nameKo}</h2>
             <p className="mt-1 text-sm text-[#444] line-clamp-2">{v.shortDescription}</p>{/* [놀쿨12-2] 글자 수로 자르면 낱말 가운데서 끊겼다 → 두 줄 말줄임 */}
           </Link>
         ))}

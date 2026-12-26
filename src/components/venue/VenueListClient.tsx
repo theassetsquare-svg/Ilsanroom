@@ -7,7 +7,8 @@ import { listCardBase } from '@/lib/venue-file-ver';
 import { useBookmarks } from '@/hooks/useBookmarks';
 import { useCompareList } from '@/hooks/useCompareList';
 import { popularity, isRanked } from '@/lib/popularity';
-import { isAdVenue, isListed, regionOf, regionTree, inRegionKey, sortVenues, SORT_KEYS, SORT_LABELS, UNKNOWN_REGION, type SortKey } from '@/lib/venue-order';
+import { isAdVenue, isListed, regionLabel, regionTree, inRegionKey, sortVenues, SORT_KEYS, SORT_LABELS, UNKNOWN_REGION, type SortKey } from '@/lib/venue-order';
+import ManagerBadge, { ManagerNote } from '@/components/venue/ManagerBadge';
 
 interface VenueListClientProps {
   venues: Venue[];
@@ -175,7 +176,10 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
           </span>
         </div>
         {sortKey === 'rec' && (
-          <p className="mt-1 text-center text-xs text-[#444]">기본 = 예약담당이 있는 가게 먼저 → 인기 순위(28일 실측 · {popularity.generatedAt || '집계 전'} 기준) → 가나다</p>
+          <>
+            <ManagerNote className="mt-1 text-center" />
+            <p className="mt-1 text-center text-xs text-[#444]">차례 = 예약담당 → 인기({popularity.generatedAt ? `${+popularity.generatedAt.slice(5, 7)}월 ${+popularity.generatedAt.slice(8, 10)}일 기준` : '집계 전'}) → 가나다</p>
+          </>
         )}
       </div>
 
@@ -265,8 +269,8 @@ export default function VenueListClient({ venues, hrefPattern, showEngagementHoo
                         />
                       </div>
                       <div className="px-2.5 pt-2 pb-12">
-                        <h3 className="text-[15px] font-bold text-[#111] leading-snug line-clamp-2">{ad && <span className="mr-1 rounded border border-[#111] px-1 text-xs font-bold align-middle" data-ad-label>예약담당</span>}{venue.nameKo}</h3>
-                        <p className="text-xs text-[#444] truncate">{regionOf(venue).label}{rank ? ` · 인기 ${rank}위` : ''}</p>
+                        <h3 className="text-[15px] font-bold text-[#111] leading-snug line-clamp-2"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h3>
+                        <p className="text-xs text-[#444] truncate">{regionLabel(venue)}{rank ? ` · 인기 ${rank}위` : ''}</p>
                         {venue.shortDescription && <p className="mt-0.5 text-xs text-[#333] line-clamp-1">{venue.shortDescription}</p>}
                       </div>
                     </div>

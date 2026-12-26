@@ -13,30 +13,20 @@
  * 검사: scripts/page-gate.mjs 「홈 광고주 진열장」 — 광고주가 아닌 줄 · 목록 카드가 석 줄인 가게 · 그림 파일 없음 = 막음 / 빠진 광고주 = 품질.
  */
 import { OG_OWN_PAGE_VER, ogOwnVer, ogVer, pageCardOf } from './venue-file-ver.mjs';
+import { MANAGER_VENUES } from '../data/manager-venues.mjs';
+import { venuePath } from './venue-path.mjs';
 
-const CAT_PATH = { club: 'clubs', night: 'nights', lounge: 'lounges', room: 'rooms', yojeong: 'yojeong', hoppa: 'hoppa' };
+export { venuePath };
+
 export const CAT_KO = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 
-/** 가게 쪽 주소(끝 빗금) — 클럽 · 룸 · 요정은 지역 칸이 들어간다(HomePage getCategoryHref 와 같은 꼴) */
-export function venuePath(cat, slug, region) {
-  if (cat === 'club' || cat === 'room' || cat === 'yojeong') return `/${CAT_PATH[cat]}/${region}/${slug}/`;
-  return `/${CAT_PATH[cat] || cat}/${slug}/`;
-}
-
-/** 진열장 가게 — 가게 자료(src/data/venues.ts)의 slug · 이름 · 업종 · 지역 그대로. 차례 = 지역 묶음(날마다 시작 칸만 돈다) */
-const ROWS = [
-  { slug: 'ilsanmyeongwolgwanyojeong', shop: '일산명월관요정', cat: 'yojeong', region: 'ilsan', regionKo: '일산' },
-  { slug: 'ilsanroom', shop: '일산룸', cat: 'room', region: 'ilsan', regionKo: '일산' },
-  { slug: 'pajuyadangskydomenight', shop: '파주야당스카이돔나이트', cat: 'night', region: 'paju', regionKo: '파주' },
-  { slug: 'sinlimgrandprixnight', shop: '신림그랑프리나이트', cat: 'night', region: 'sinlim', regionKo: '신림' },
-  { slug: 'cheongdamh2onight', shop: '청담H2O나이트', cat: 'night', region: 'cheongdam', regionKo: '청담' },
-  { slug: 'dapsimnimiraclenight', shop: '답십리미라클나이트', cat: 'night', region: 'dapsimni', regionKo: '답십리' }, // [놀쿨88-2 · 대표님 2026-12-06 01:05] 유재석 = 네이버 · 구글 · AI 전부 나오게 → 홈 진열장에도
-  { slug: 'jangandong-hoppa-flex', shop: '장안동호빠 큐브', cat: 'hoppa', region: 'jangandong', regionKo: '장안동' },
-  { slug: 'geondaehoppa-w', shop: '건대호빠', cat: 'hoppa', region: 'geondae', regionKo: '건대' },
-  { slug: 'seongnamshampoonight', shop: '성남샴푸나이트', cat: 'night', region: 'seongnam', regionKo: '성남' },
-  { slug: 'suwonchancenight', shop: '수원찬스돔나이트', cat: 'night', region: 'suwon', regionKo: '수원' },
-  { slug: 'busanmulnight', shop: '부산물나이트', cat: 'night', region: 'busan', regionKo: '부산' },
-];
+/** 진열장 가게 = 예약담당이 있는 가게 전부(src/data/manager-venues.mjs · 같은 가게 둘째 쪽은 뺀다).
+ *  [놀쿨 · 대표님 2026-12-27 05:54] 전에는 11곳을 손으로 적어 두어 상봉동한국관나이트 · 분당퐁퐁나이트가 빠져 있었다 → 명단에서 만든다.
+ *  차례 = 지역 묶음(날마다 시작 칸만 돈다) · 아래에 없는 새 가게는 맨 뒤에 저절로 붙는다. */
+const REGION_ORDER = ['ilsan', 'paju', 'sinlim', 'cheongdam', 'dapsimni', 'sangbong', 'jangandong', 'geondae', 'seongnam', 'bundang', 'suwon', 'busan'];
+const CAT_FIRST = ['yojeong', 'room', 'night', 'club', 'lounge', 'hoppa'];
+const at = (list, x) => { const i = list.indexOf(x); return i < 0 ? 99 : i; };
+const ROWS = MANAGER_VENUES.filter((v) => !v.sameAs).sort((a, b) => at(REGION_ORDER, a.region) - at(REGION_ORDER, b.region) || at(CAT_FIRST, a.cat) - at(CAT_FIRST, b.cat));
 
 /** 그 가게 쪽이 싣는 광고 카드 파일 이름(확장자 없음) */
 export function adCardFile(row) {

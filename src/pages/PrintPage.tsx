@@ -1,9 +1,9 @@
 import { useParams , Navigate } from 'react-router-dom';
-import { isAdVenue } from '@/lib/venue-order';
 
 import { getVenueBySlug } from '@/data/venues';
 import PrintButton from '@/components/ui/PrintButton';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 export default function PrintPage() {
   useDocumentMeta('매장 정보 인쇄 — 종이로 출력', '업소 상세 정보(주소·전화·영업시간·예약 안내)를 종이로 깔끔하게 출력. 인쇄 최적화 레이아웃, 거래처 전달용 1페이지 요약본 생성 가능.');
@@ -41,7 +41,7 @@ export default function PrintPage() {
         <div className="mb-8 border-b-2 border-black pb-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-extrabold">{venue.nameKo}</h1>
+              <h1 className="text-3xl font-extrabold"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h1>
               <p className="mt-1 text-sm text-neon-text-muted">
                 {venue.regionKo} · {categoryLabels[venue.category] || venue.category}
               </p>
@@ -54,7 +54,7 @@ export default function PrintPage() {
         </div>
 
         {/* Rating */}
-        {(venue.reviewCount > 0 || venue.isPremium) && (
+        {venue.reviewCount > 0 && (
           <div className="mb-6 flex items-center gap-4">
             {venue.reviewCount > 0 && (
               <>
@@ -65,7 +65,6 @@ export default function PrintPage() {
                 <span className="text-sm text-neon-text-muted">리뷰 {venue.reviewCount}개</span>
               </>
             )}
-            {isAdVenue(venue) && <span className="rounded border border-[#111] bg-white px-1.5 py-0.5 text-xs font-bold text-[#111]" data-ad-label>예약담당</span>}
           </div>
         )}
 

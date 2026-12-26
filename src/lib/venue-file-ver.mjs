@@ -6,6 +6,8 @@
  * 주의: 등록한 버전의 실제 파일(public/venues/{slug}-1{ver}.jpg/.webp, public/og/{slug}{ver}.jpg)이 실재해야 한다.
  */
 
+import { MANAGER_SLUGS } from '../data/manager-venues.mjs';
+
 /** slot 1(히어로/썸네일) 파일명 버전 */
 export const HERO_FILE_VER = {
   // 2026-09-22 일산룸·일산명월관요정 사진 판 -v3 을 만들었으나 그 그림에 옛 일산룸 총책임자 번호가 들어 있다(대표님 2026-10-04 04:35 「어디에도 0」).
@@ -224,17 +226,13 @@ export const pageCardOf = (route) => PAGE_CARD[pageKey(route)] || null;
  * [이미지 · 대표님 2026-12-11 01:04 「카테고리 나이트 광고주 썸네일이 광고문의로 나오는 이유 … 광고주 번호 썸네일이미지 나오게」]
  *   업종 목록 · 검색 · 최근 본 · 찜 칸의 가게 그림 = 그 가게 쪽이 싣는 광고주 카드(닉네임 · 번호) 그대로.
  *   전에는 목록이 목록 카드(ogVer)만 불러서, 쪽에만 싣던 광고주 카드 대신 「광고문의」 석 줄 카드가 나왔다.
- *   빵빵 · 플렉스(장안동호빠)는 쪽 카드가 다른 가게(큐브) 카드라 목록에는 넣지 않는다.
+ *   장안동호빠 빵빵은 쪽 카드가 다른 가게(큐브) 카드이고 자기 담당이 없어 목록 카드 그대로다.
  *   목록 칸은 브라우저에서만 그린다(미리 만든 쪽 글에는 이 그림이 없다).
+ *   [놀쿨 · 대표님 2026-12-27 05:54] 손으로 적던 9곳 목록을 없애고 예약담당 명단(src/data/manager-venues.mjs)을 그대로 쓴다 — 빠져 있던 장안동호빠 큐브도 목록에서 담당 카드가 나온다.
  */
-export const LIST_AD_SLUGS = [
-  'ilsanmyeongwolgwanyojeong', 'ilsanroom', 'geondaehoppa-w', 'dapsimnimiraclenight',
-  'sangbonghangukgwannight', 'bundangpongpongnight', // [듀엣 · 대표님 2026-12-22 19:20] 대전원나이트 · 대구바밤바나이트 = 광고문의 → 뺌
-  'busanmulnight', 'busanyeonsandongmulnight', 'sinlimgrandprixnight',
-];
 /** 목록 칸 카드 파일 이름(확장자 없음) — 광고주 가게는 그 가게 쪽의 광고주 카드, 그 밖은 목록 카드 */
 export const listCardBase = (slug) => {
-  if (LIST_AD_SLUGS.includes(slug)) {
+  if (MANAGER_SLUGS.has(slug)) {
     const key = Object.keys(PAGE_CARD).find((k) => k.endsWith(`/${slug}/`) && PAGE_CARD[k].kind === 'ad');
     if (key) return PAGE_CARD[key].file;
     if (OG_OWN_PAGE_VER[slug]) return `${slug}${OG_OWN_PAGE_VER[slug]}`;

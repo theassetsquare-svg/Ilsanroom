@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 
@@ -61,7 +62,7 @@ export default function LuckyRoulette({ openVenues }: { openVenues: Venue[] }) {
                 {result.nameKo.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-base font-bold text-[#111] truncate">{result.nameKo}</p>
+                <p className="text-base font-bold text-[#111] truncate"><ManagerBadge slug={result.slug} />{result.nameKo}</p>
                 <p className="text-xs text-[#555]">{result.regionKo} · {catLabel[result.category]}</p>
               </div>
               <span className="text-[#7C3AED] text-lg">→</span>

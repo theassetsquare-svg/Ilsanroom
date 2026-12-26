@@ -3,6 +3,7 @@ import { useState, useCallback } from 'react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { captureLead, isValidEmail } from '@/lib/growth-engine';
 import { getPopularVenues } from '@/data/venues';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 interface QuizAnswer {
   companion: string;
@@ -146,7 +147,7 @@ export default function LeadQuizPage() {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold">{v.nameKo || v.name}</h3>
+                  <h3 className="font-bold"><ManagerBadge slug={v.slug} />{v.nameKo || v.name}</h3>
                   <p className="text-sm text-neon-muted">{v.regionKo} · {v.category}</p>
                 </div>
                 <span className="text-neon-primary">→</span>

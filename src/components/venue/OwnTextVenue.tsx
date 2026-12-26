@@ -7,7 +7,7 @@ import VenueHero from '@/components/venue/VenueHero';
 import VenueGallery from '@/components/venue/VenueGallery';
 import RelatedVenues30 from '@/components/venue/RelatedVenues30';
 import ShareButtons from '@/components/interactive/ShareButtons';
-import { regionOf } from '@/lib/venue-order';
+import { isAdVenue, regionLabel } from '@/lib/venue-order';
 import type { Venue } from '@/types';
 import type { OwnText } from '@/lib/venue-own-text';
 
@@ -36,7 +36,7 @@ export default function OwnTextVenue({ venue, own, categoryLabel, categoryPath, 
         ]} />
       </section>
 
-      <VenueHero name={venue.nameKo} category={venue.category} regionLabel={regionOf(venue).label} slug={venue.slug} />
+      <VenueHero name={venue.nameKo} category={venue.category} regionLabel={regionLabel(venue)} slug={venue.slug} isAd={isAdVenue(venue)} />
 
       <article className="mx-auto max-w-[760px] px-4 sm:px-6">
         <p className="mt-4 rounded-2xl border border-[#111] bg-white p-4 text-[16px] font-bold text-[#111]" style={{ lineHeight: 1.75 }} data-venue-answer>

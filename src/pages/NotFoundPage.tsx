@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from '../components/ui/SafeLink';
 import { getPopularVenues } from '@/data/venues';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const pathMap: Record<string, string> = {
@@ -80,7 +81,7 @@ export default function NotFound() {
               className="rounded-xl border border-neon-border bg-white px-4 py-3 text-left transition-all card-hover"
             >
               <span className="text-xs text-neon-primary">{getCategoryLabel(v.category)}</span>
-              <p className="text-sm font-medium text-neon-text">{v.nameKo}</p>
+              <p className="text-sm font-medium text-neon-text"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
             </Link>
           ))}
         </div>

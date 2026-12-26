@@ -7,6 +7,7 @@ import { Link } from '../components/ui/SafeLink';
 import { venues } from '@/data/venues';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import type { Venue } from '@/types';
+import ManagerBadge, { ManagerNote } from '@/components/venue/ManagerBadge';
 
 function getHref(v: Venue) {
   const map: Record<string, string> = {
@@ -31,7 +32,7 @@ export default function WeekendPage() {
   );
 
   const weekend = useMemo(() => {
-    // [놀쿨12-2 · 13:18-2] 목록과 같은 추천 순서(「광고」 먼저 → 인기 엔진 순위 → 가나다) · 같은 가게 한 번
+    // [놀쿨12-2 · 13:18-2] 목록과 같은 기본 차례(예약담당이 있는 가게 먼저 → 인기 엔진 순위 → 가나다) · 같은 가게 한 번
     return sortVenues(venues.filter((v) => isListed(v)), 'rec', popularity.venues).slice(0, WEEKEND_N);
   }, []);
 
@@ -51,6 +52,7 @@ export default function WeekendPage() {
           <p className="text-neon-text-muted text-base md:text-lg">
             영업 확인된 곳만 큐레이션. 주말 헛걸음 0번 만들자.
           </p>
+          <ManagerNote className="mt-2" />
         </div>
 
         <section className="mb-10">
@@ -70,9 +72,9 @@ export default function WeekendPage() {
                       <span className="text-xs px-2 py-0.5 bg-neon-surface-2 rounded text-neon-text-muted">
                         {catLabel[v.category]}
                       </span>
-                      <h3 className="font-bold text-base text-neon-text truncate">{v.name}</h3>
+                      <h3 className="font-bold text-base text-neon-text truncate"><ManagerBadge slug={v.slug} />{v.nameKo}</h3>
                     </div>
-                    <p className="text-sm text-neon-text-muted">{v.address || v.region}</p>
+                    <p className="text-sm text-neon-text-muted">{v.address || v.regionKo}</p>
                   </div>
                 </Link>
               </li>
@@ -91,8 +93,8 @@ export default function WeekendPage() {
                 to={getHref(v)}
                 className="block bg-neon-surface border border-neon-border rounded-lg p-3 hover:border-neon-primary"
               >
-                <div className="text-xs text-neon-text-muted mb-1">{catLabel[v.category]} · {v.region}</div>
-                <div className="font-bold text-sm text-neon-text">{v.name}</div>
+                <div className="text-xs text-neon-text-muted mb-1">{catLabel[v.category]} · {v.regionKo}</div>
+                <div className="font-bold text-sm text-neon-text"><ManagerBadge slug={v.slug} />{v.nameKo}</div>
               </Link>
             ))}
           </div>

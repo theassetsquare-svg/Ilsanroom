@@ -7,6 +7,7 @@ import { venues } from '@/data/venues';
 import { createClient } from '@/lib/supabase';
 import InlineJoinCard from '@/components/member/JoinCard'; // [놀쿨11-5] 동의를 거치는 가입 카드
 import NotifySettings from '@/components/member/NotifySettings'; // [놀쿨11-5] 알림 설정(새 주소 0)
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 
@@ -104,7 +105,7 @@ export default function MyFavoritesPage() {
           {favVenues.map(v => (
             <div key={v.id} className="flex items-center gap-3 rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-sm">
               <Link to={getHref(v)} className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</p>
+                <p className="truncate text-sm font-bold" style={{ color: '#111' }}><ManagerBadge slug={v.slug} />{v.nameKo}</p>
                 <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
               </Link>
               <button

@@ -7,6 +7,7 @@ import { venues, categories } from '@/data/venues';
 import { splitByPopularity } from '@/lib/popularity';
 import RankingBasisNote from '@/components/ui/RankingBasisNote';
 import InlineJoinCard from '@/components/member/JoinCard'; // [놀쿨11-5] 동의를 거치는 가입 카드
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catPathMap: Record<string, string> = { club: 'clubs', night: 'nights', lounge: 'lounges', room: 'rooms', yojeong: 'yojeong', hoppa: 'hoppa' };
 const catLabelMap: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -84,7 +85,7 @@ export default function BestCategoryPage() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-sm font-bold text-white">{i + 1}</span>
             )}
             <div>
-              <h2 className="break-keep text-lg font-semibold">{v.nameKo}</h2>
+              <h2 className="break-keep text-lg font-semibold"><ManagerBadge slug={v.slug} />{v.nameKo}</h2>
               <p className="mt-1 text-base leading-[1.7] text-[#444] line-clamp-2">{v.regionKo} {catKo} · {v.shortDescription}</p>
               {showRanks && i >= ranked.length && <p className="mt-1 text-sm text-gray-600">조회 기록이 모이는 중이라 순위는 아직 없어요</p>}
             </div>

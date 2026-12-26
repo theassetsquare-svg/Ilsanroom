@@ -3,7 +3,8 @@ import { Link } from '../ui/SafeLink';
 import type { Venue, VenueCategory } from '@/types';
 import { venues as allVenues } from '@/data/venues';
 import { isRanked, popScore } from '@/lib/popularity';
-import { isPageOnlyAd } from '@/lib/venue-order';
+import { isAdVenue } from '@/lib/venue-order';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 // /best/{path}/ 인기 허브 — club은 /best/clubs 폐지(→/clubs/ 301)라 제외
@@ -58,12 +59,12 @@ export default function RelatedVenues30({ venue }: Props) {
     const usedIds = new Set([...sameCategory, ...sameRegion, ...similarVibe].map(v => v.id));
     const otherCategory = active.filter(v => v.category !== venue.category && !usedIds.has(v.id)).slice(0, 5);
 
-    // 5. 광고 강조 업소
+    // 5. 예약담당이 있는 가게(명단 한 곳) — [2026-12-27] 전에는 옛 「프리미엄」 칸 3곳을 「프리미엄 추천」이라 불렀고 담당 없는 가게도 섞였다
     const usedIds2 = new Set([...Array.from(usedIds), ...otherCategory.map(v => v.id)]);
-    const premium = active.filter(v => v.isPremium && !usedIds2.has(v.id)).slice(0, 5);
+    const managed = active.filter(v => isAdVenue(v) && !usedIds2.has(v.id)).slice(0, 5);
 
     // 6. 이번 주 인기 — 파트4 S1: 결정적 해시 폐기, 28일 실측 점수 상위만 (미축적이면 섹션 자체 미노출)
-    const usedIds3 = new Set([...Array.from(usedIds2), ...premium.map(v => v.id)]);
+    const usedIds3 = new Set([...Array.from(usedIds2), ...managed.map(v => v.id)]);
     const weeklyHot = active
       .filter(v => !usedIds3.has(v.id) && isRanked(v.slug))
       .sort((a, b) => popScore(b.slug) - popScore(a.slug))
@@ -74,7 +75,7 @@ export default function RelatedVenues30({ venue }: Props) {
       { title: `${venue.regionKo} 지역`, emoji: '📍', items: sameRegion },
       { title: '비슷한 분위기', emoji: '✨', items: similarVibe },
       { title: '다른 업종도 둘러보기', emoji: '🔄', items: otherCategory },
-      { title: '프리미엄 추천', emoji: '💎', items: premium },
+      { title: '예약담당이 있는 가게', emoji: '📞', items: managed },
       { title: '이번 주 인기 — 28일 실측 조회순', emoji: '🔥', items: weeklyHot },
     ].filter(s => s.items.length > 0);
   }, [venue.id]);
@@ -121,11 +122,9 @@ export default function RelatedVenues30({ venue }: Props) {
                   <span className="text-xs">{catEmoji[v.category]}</span>
                   <span className="text-[10px] font-medium" style={{ color: '#7C3AED' }}>{catLabel[v.category]}</span>
                 </div>
+                <ManagerBadge slug={v.slug} block />
                 <p className="text-sm font-bold leading-snug line-clamp-2" style={{ color: '#111' }}>{v.nameKo}</p>
                 <p className="text-xs truncate" style={{ color: '#888' }}>{v.regionKo}</p>
-                {v.staffNickname && !isPageOnlyAd(v) && (
-                  <p className="text-[10px] mt-1 truncate" style={{ color: '#7A5A0E' }}>{v.staffNickname}</p>
-                )}
               </Link>
             ))}
           </div>

@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../ui/SafeLink';
 import { venues } from '@/data/venues';
-import { isAdVenue } from '@/lib/venue-order';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 function getRecentlyViewed(): string[] {
   if (typeof window === 'undefined') return [];
@@ -88,7 +88,6 @@ export default function PersonalizedPicks() {
         let score = v.rating * 10;
         score += (preferredCategories.get(v.category) || 0) * 30;
         score += (preferredRegions.get(v.region) || 0) * 20;
-        if (v.isPremium) score += 15;
         return { venue: v, score };
       })
       .sort((a, b) => b.score - a.score)
@@ -116,10 +115,7 @@ export default function PersonalizedPicks() {
             className="group rounded-2xl border border-neon-border bg-neon-surface/50 p-5 transition-all hover:border-violet-500/40 hover:bg-white"
           >
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-lg font-bold text-neon-text group-hover:text-violet-400 transition">{venue.nameKo}</span>
-              {isAdVenue(venue) && (
-                <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-bold text-amber-400">예약담당</span>
-              )}
+              <span className="text-lg font-bold text-neon-text group-hover:text-violet-400 transition"><ManagerBadge slug={venue.slug} />{venue.nameKo}</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-neon-text-muted">
               <span>{venue.regionKo}</span>

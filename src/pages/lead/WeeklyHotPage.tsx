@@ -2,6 +2,7 @@ import NcH1 from '@/components/seo/NcH1';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import hot from '@/data/weekly-hot.json';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const CAT: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 const md = (d: string) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
@@ -26,7 +27,7 @@ export default function WeeklyHotPage() {
             <Link to={v.href} className="flex min-h-[44px] items-center gap-4 rounded-xl border border-neon-border bg-neon-surface p-4 hover:border-neon-primary">
               <span className="w-8 shrink-0 text-center text-2xl font-bold text-neon-primary">{i + 1}</span>
               <span className="min-w-0 flex-1">
-                <span className="block break-keep text-base font-bold text-neon-text">{v.name}</span>
+                <span className="block break-keep text-base font-bold text-neon-text"><ManagerBadge slug={v.slug} />{v.name}</span>
                 <span className="block text-sm leading-[1.6] text-neon-text-muted">
                   {v.regionKo} {CAT[v.category]}{v.openHours ? ` · ${v.openHours}` : ''}
                 </span>

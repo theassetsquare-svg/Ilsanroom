@@ -5,6 +5,7 @@
  */
 import { useCompareList } from '@/hooks/useCompareList';
 import { Link } from '@/components/ui/SafeLink';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catEmoji: Record<string, string> = { club: '🎵', night: '🌙', lounge: '🍸', room: '🚪', yojeong: '🏮', hoppa: '🥂' };
 
@@ -44,6 +45,7 @@ export default function CompareBar() {
                 style={{ minHeight: 28 }}
               >
                 <span aria-hidden="true">{catEmoji[v.category] || '·'}</span>
+                <ManagerBadge slug={v.slug} />
                 <span className="truncate max-w-[100px]">{v.nameKo}</span>
                 <span aria-hidden="true">×</span>
               </button>

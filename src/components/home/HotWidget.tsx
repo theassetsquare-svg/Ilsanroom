@@ -5,6 +5,7 @@ import { Link } from '../ui/SafeLink';
 import { getPopularVenues } from '@/data/venues';
 import type { Venue } from '@/types';
 import { RankingBasisInline } from '@/components/ui/RankingBasisNote';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 function getCategoryHref(category: string, slug: string, region: string) {
   const pathMap: Record<string, string> = {
@@ -62,7 +63,7 @@ export default function HotWidget() {
               {i + 1}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-neon-text group-hover:text-neon-primary-light">{v.nameKo}</p>
+              <p className="truncate text-sm font-semibold text-neon-text group-hover:text-neon-primary-light"><ManagerBadge slug={v.slug} />{v.nameKo}</p>
               <p className="truncate text-xs text-neon-text-muted">
                 {!v.nameKo.includes(v.regionKo) && <>{v.regionKo} · </>}
                 {v.shortDescription ? <span className="line-clamp-1">{v.shortDescription}</span> : getCategoryLabel(v.category)}

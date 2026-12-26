@@ -11,6 +11,7 @@ import { Link } from '@/components/ui/SafeLink';
 import { cardSrc } from '@/lib/venue-file-ver';
 import { homeCardImg } from '@/lib/home-ad-cards';
 import type { Venue } from '@/types';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 const catEmoji: Record<string, string> = { club: '🎵', night: '🌙', lounge: '🍸', room: '🚪', yojeong: '🏮', hoppa: '🥂' };
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -91,6 +92,7 @@ export default function SavedVenuesBar() {
                     </div>
                   </div>
                   <div className="px-2 py-1.5">
+                    <ManagerBadge slug={v.slug} block />
                     <p className="text-xs font-bold leading-snug text-[#111] line-clamp-2">{v.nameKo}</p>
                     <p className="text-[10px] text-[#666] truncate">{catLabel[v.category] || v.category} · {v.regionKo}</p>
                   </div>

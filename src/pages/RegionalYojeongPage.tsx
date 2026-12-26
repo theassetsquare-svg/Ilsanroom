@@ -9,6 +9,7 @@ import type { Venue } from '@/types';
 
 import { CategoryHero, FeaturedVenueCard, BrowseOtherCategories, BottomFinishCounter, ListMidHook, TopPicksMini } from '@/components/venue/CategoryListingEngagement';
 import { RelatedMagazine } from '@/components/venue/CategoryExtras';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 
 const regionNames: Record<string, string> = {
@@ -31,14 +32,13 @@ function YojeongCard({ venue, region }: { venue: Venue; region: string }) {
   return (
     <Card href={`/yojeong/${region}/${venue.slug}/`}>
       <div className="flex flex-wrap gap-2 mb-3">
-        {venue.isPremium && <Badge variant="premium">PREMIUM</Badge>}
         {hasPerformance && (
           <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
             전통 공연
           </span>
         )}
       </div>
-      <h3 className="text-lg font-bold text-neon-text mb-1">{venue.nameKo}</h3>
+      <h3 className="text-lg font-bold text-neon-text mb-1"><ManagerBadge slug={venue.slug} />{venue.nameKo}</h3>
       <div className="mb-2 flex items-center gap-3 text-sm text-neon-text-muted">
         {!venue.nameKo.includes(venue.regionKo) && <span>{venue.regionKo}</span>}
         {venue.dressCode && <span>복장: {venue.dressCode}</span>}

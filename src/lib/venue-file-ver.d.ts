@@ -17,5 +17,4 @@ export declare function adNameLine(ad: { shop: string; nickname: string }, sep?:
 export declare function pageCardAlt(pc: { shop: string; altFull?: boolean } | null, ad: { shop: string; nickname: string; phone: string } | null | undefined): string;
 export declare function pageCardJpg(file: string): string;
 export declare function pageCardLight(file: string): string;
-export declare const LIST_AD_SLUGS: string[];
 export declare function listCardBase(slug: string): string;

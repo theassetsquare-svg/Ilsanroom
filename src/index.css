@@ -591,6 +591,9 @@ input[type="text"]::-ms-reveal {
 /* 컴포넌트가 모두 라이트로 직접 작성됐으므로 추가 강제 반전 룰은 두지 않음.
    의도된 흰 글씨(보라/주황 버튼 위)와 충돌을 피하기 위함. */
 
+/* [놀쿨 · 대표님 2026-12-27] 「예약담당」 표시 한 모양 — 화면 부품 ManagerBadge 와 프리렌더 글이 같이 쓴다(scripts/prerender-seo.mjs NC_SKEL_STYLE 과 같은 줄) */
+.nc-ad-mark{display:inline-block;flex:none;border:1px solid #111;border-radius:4px;background:#fff;color:#111;padding:0 4px;font-size:12px;line-height:18px;font-weight:700;letter-spacing:0;white-space:nowrap;vertical-align:middle}
+
 /* [놀쿨11-2] 완독 뼈대 본문(프리렌더 article 을 React 가 끌어안은 뒤) */
 .nc-ssr-adopted{max-width:1200px;margin:0 auto;padding:8px 16px 32px}
 .nc-ssr-adopted .nc-skel{max-width:760px;font-size:16px;line-height:1.75}

@@ -9,7 +9,7 @@ import { createClient } from '@/lib/supabase';
 import { splitByPopularity, hasPopularityData, POPULARITY_UPDATED_AT } from '@/lib/popularity';
 import RankingBasisNote from '@/components/ui/RankingBasisNote';
 import WeeklyVoteWidget from '@/components/community/WeeklyVoteWidget';
-import { isAdVenue } from '@/lib/venue-order';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /* ── 카테고리 ── */
 const categories = [
@@ -517,8 +517,7 @@ export default function RankingPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                    {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#7C3AED', backgroundColor: '#F3F0FF' }}>예약담당</span>}
+                    <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}><ManagerBadge slug={v.slug} />{v.nameKo}</h3>
                   </div>
                   <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                 </div>
@@ -557,8 +556,7 @@ export default function RankingPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}>{v.nameKo}</h3>
-                        {isAdVenue(v) && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ color: '#7C3AED', backgroundColor: '#F3F0FF' }}>예약담당</span>}
+                        <h3 className="truncate text-sm font-bold" style={{ color: '#111' }}><ManagerBadge slug={v.slug} />{v.nameKo}</h3>
                       </div>
                       <p className="text-xs" style={{ color: '#999' }}>{v.regionKo} · {catLabel[v.category] || v.category}</p>
                     </div>

@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { createClient } from '@/lib/supabase';
 import { loginHref } from '@/lib/auth-return';
 import { HOME_AD_CARDS } from '@/lib/home-ad-cards';
+import ManagerBadge from '@/components/venue/ManagerBadge';
 
 /**
  * [내 당첨권 · 대표님 2026-12-06 09:01] 룸 이용권 · 양주를 휴대폰 화면으로 → 가게 담당에게 보여 주면 끝 · 한 장 = 한 번 · 캡처로는 못 쓰게
@@ -102,7 +103,7 @@ function VoucherCard({ v, offset, onChanged }: { v: Voucher; offset: number; onC
           <div className="grid grid-cols-2 gap-2">
             {SHOPS.map((s) => (
               <button key={s.slug} type="button" onClick={() => pick(s.slug)} className="min-h-[48px] rounded-xl border border-neon-border bg-white px-2 text-[15px] font-bold text-[#111] active:bg-gray-50">
-                {s.name}
+                <ManagerBadge slug={s.slug} />{s.name}
               </button>
             ))}
           </div>
