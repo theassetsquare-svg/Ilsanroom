@@ -484,6 +484,14 @@ for (const [list, venuePage, regionKo] of [['/rooms/ilsan', '/rooms/ilsan/ilsanr
   CANONICAL_MERGE_TO[`/region/${encodeURIComponent(regionKo)}/${list.split('/')[1]}`] = venuePage;
 }
 
+// [7키워드 · 2026-12-27] 구글 「중복 URL 통합」(consolidate-duplicate-urls): canonical · 사이트맵 · 내부 링크가 같은 대표 주소를 가리켜야 한다.
+//   12-27 실측: 「이태원클럽」은 canonical 을 건 /region/이태원/clubs 쪽이 11위로 잡힘(대표 /clubs/itaewon 은 안 잡힘) — 우리 쪽 링크가 쌍둥이 주소를 계속 가리킨 탓.
+//   → 지역×업종 링크를 만들 때 canonical 표가 있으면 대표 주소로 잇는다. 쌍둥이 쪽 자체 · 주소는 그대로(301 없음).
+function canonHref(p) {
+  const t = CANONICAL_MERGE_TO[p.replace(/\/$/, '')];
+  return t ? `${t}/` : p;
+}
+
 // 시즌21 — SSR 내부링크: JS 미실행 봇(Yeti/Daum)도 anchor depth 1로 카테고리 도달
 function venueHref(v) {
   if (['club', 'room', 'yojeong'].includes(v.cat)) return `/${catMap[v.cat].path}/${v.region}/${v.slug}/`;
@@ -1439,8 +1447,9 @@ function generateVenueSsrBody(v, allVenues) {
   // "{지역}{업종}" 검색에서 어느 쪽이 랭크되든 서로 못 밀었다. 정확앵커 1개(팩트 내비게이션, 패딩 0).
   {
     const hubCm = catMap[v.cat];
-    if (hubCm) {
-      html += `<p><a href="/region/${encodeURIComponent(v.regionKo)}/${hubCm.path}/">${escHtml(lastRegion)} ${catKo} ${pickN(['전체 목록', '다른 곳까지 한눈에', '모아보기', '전부 비교하기'], 35)}</a></p>`;
+    const hubHref = hubCm ? canonHref(`/region/${encodeURIComponent(v.regionKo)}/${hubCm.path}/`) : '';
+    if (hubCm && !hubHref.endsWith(`/${v.slug}/`)) {
+      html += `<p><a href="${hubHref}">${escHtml(lastRegion)} ${catKo} ${pickN(['전체 목록', '다른 곳까지 한눈에', '모아보기', '전부 비교하기'], 35)}</a></p>`;
     }
   }
   html += `</section>`;
@@ -2085,7 +2094,7 @@ for (const pg of staticPages) {
       // 지역×업종 허브로 딥링크 — 헤드 키워드(예: 건대호빠) 관련성 신호를 허브에 직접 전달
       const regionHref = hasCatRegionPath && sample
         ? `/${catInfo.path}/${sample.region}/`
-        : `/region/${encodeURIComponent(rg)}/${catInfo.path}/`;
+        : canonHref(`/region/${encodeURIComponent(rg)}/${catInfo.path}/`);
       ssrBody += `<h3><a href="${regionHref}">${escHtml(rg)}</a></h3>`;
       ssrBody += `<p>${escHtml(rg)} 등록 매장 ${names.length}곳. 자세한 소개는 각 가게 페이지에서 확인하세요.</p>`;
     }
@@ -2100,7 +2109,7 @@ for (const pg of staticPages) {
     if (allRegionsForCat.length > 0) {
       ssrBody += `<h3>지역별 ${catKo}</h3><ul>`;
       // nights는 지역 수가 많아 catKo 앵커 시 밀도 밴드(≤3.0%) 초과 → href 딥링크만
-      allRegionsForCat.forEach(rk => { ssrBody += `<li><a href="/region/${encodeURIComponent(rk)}/${catInfo.path}/">${escHtml(rk)}${catKey === 'night' ? '' : ` ${catKo}`}</a></li>`; });
+      allRegionsForCat.forEach(rk => { ssrBody += `<li><a href="${canonHref(`/region/${encodeURIComponent(rk)}/${catInfo.path}/`)}">${escHtml(rk)}${catKey === 'night' ? '' : ` ${catKo}`}</a></li>`; });
       ssrBody += `</ul>`;
     }
     // ★ Evergreen 가이드 — 업소 수와 무관하게 SEO 본문 풍부
@@ -3284,7 +3293,7 @@ for (const [regionKo, _regionAll] of Object.entries(allRegions)) {
   for (const [catKey, catInfo] of Object.entries(catMap)) {
     const cv = regionVenues.filter(rv => rv.cat === catKey);
     if (cv.length === 0) continue;
-    ssrBody += `<li><a href="/region/${encodeURIComponent(regionKo)}/${catInfo.path}/">${escHtml(catInfo.labelKo)} ${cv.length}곳</a></li>`;
+    ssrBody += `<li><a href="${canonHref(`/region/${encodeURIComponent(regionKo)}/${catInfo.path}/`)}">${escHtml(catInfo.labelKo)} ${cv.length}곳</a></li>`;
   }
   ssrBody += `</ul>`;
   // 시즌88 — 동일 템플릿 문단 제거 → 멤버 실데이터 본문 + 허브-메시(막다른길 0)
