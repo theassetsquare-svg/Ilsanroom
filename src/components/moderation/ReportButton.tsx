@@ -3,7 +3,7 @@ import { submitReport, type ReportReason, type ReportTargetType } from '@/lib/re
 
 const REASONS: { value: ReportReason; label: string }[] = [
   { value: 'profanity', label: '욕설/비방' },
-  { value: 'spam', label: '광고/스팸' },
+  { value: 'spam', label: '홍보/스팸' },
   { value: 'false_info', label: '허위 정보' },
   { value: 'inappropriate', label: '부적절한 내용' },
   { value: 'other', label: '기타' },

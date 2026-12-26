@@ -11,7 +11,7 @@ interface ReportButtonProps {
 
 const reportReasons = [
   '허위 정보 또는 거짓 리뷰',
-  '스팸 또는 광고',
+  '스팸 또는 홍보 글',
   '욕설 또는 비속어',
   '성적/음란 콘텐츠',
   '개인정보 노출',

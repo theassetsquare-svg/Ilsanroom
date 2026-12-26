@@ -39,7 +39,7 @@ const JOGAK_RULES = [
   { icon: '📝', title: '양식 필수', desc: '장소·날짜·시간·인원·비용 미기재 시 무통보 삭제.' },
   { icon: '🏷️', title: '말머리 필수', desc: '지역과 조각 성향(테이블/헌팅) 반드시 선택.' },
   { icon: '🪑', title: '테이블 미예약 = 헌팅조각', desc: '테이블을 잡지 않은 클럽/라운지 조각은 헌팅조각으로 분류.' },
-  { icon: '👤', title: '제휴 = 광고주 전용', desc: '제휴조각은 놀쿨 광고주만 등록 가능합니다. 담당 MD/웨이터 이름 필수.' },
+  { icon: '👤', title: '제휴 = 제휴 가게 전용', desc: '제휴조각은 놀쿨 제휴 가게만 올릴 수 있습니다. 담당 MD/웨이터 이름 필수.' },
   { icon: '🚫', title: '오픈카톡 금지', desc: '사기 방지. 놀쿨 쪽지/댓글만 허용.' },
   { icon: '💰', title: '비용 분담 명확히', desc: '비용 분담 방식(엔빵·각자·초대)을 게시글에 명시. 모임 전 댓글로 합의 권장.' },
   { icon: '🔞', title: '만 19세 이상', desc: '미성년자는 참여할 수 없습니다.' },
@@ -350,8 +350,8 @@ export default function JogakPage() {
           {activeCategory === 'partner' && !isOwner ? (
             <div className="rounded-xl px-4 py-2.5 text-sm font-bold text-white opacity-50 cursor-not-allowed"
               style={{ backgroundColor: '#F59E0B', minHeight: 44 }}
-              title="놀쿨 광고주만 제휴조각을 등록할 수 있습니다">
-              광고주 전용
+              title="놀쿨 제휴 가게만 제휴조각을 올릴 수 있습니다">
+              제휴 가게 전용
             </div>
           ) : (
             <button onClick={handleWriteClick} className="shrink-0 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-bold text-white transition active:scale-[0.97]"
@@ -396,9 +396,9 @@ export default function JogakPage() {
           <div className="flex items-start gap-3">
             <span className="text-2xl">🏷️</span>
             <div>
-              <p className="text-sm font-bold" style={{ color: '#92400E' }}>제휴조각은 놀쿨 광고주 전용입니다</p>
+              <p className="text-sm font-bold" style={{ color: '#92400E' }}>제휴조각은 놀쿨 제휴 가게 전용입니다</p>
               <p className="text-xs mt-1 leading-relaxed" style={{ color: '#78350F' }}>
-                놀쿨 광고주는 자사 업소에서 조각모임을 직접 모집할 수 있습니다.
+                놀쿨 제휴 가게는 자기 업소에서 조각모임을 직접 모집할 수 있습니다.
                 MD/웨이터가 직접 운영하여 안전하고 믿을 수 있는 조각입니다.
               </p>
             </div>
@@ -511,7 +511,7 @@ export default function JogakPage() {
           </p>
           <p className="text-sm mb-4" style={{ color: '#999' }}>
             {activeCategory === 'partner' && !isOwner
-              ? '광고주가 조각을 올리면 여기에 표시됩니다'
+              ? '제휴 가게가 조각을 올리면 여기에 보입니다'
               : activeCategory === 'all'
               ? '같이 갈 사람을 찾고 있다면 첫 조각을 올려보세요!'
               : '다른 카테고리를 확인하거나 조각을 올려보세요!'}
