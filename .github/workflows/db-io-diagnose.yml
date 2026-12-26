@@ -36,6 +36,7 @@ jobs:
           for f in $(curl -s -m 30 https://nolcool.com/ | grep -o '/assets/[A-Za-z0-9._-]*\.js' | sort -u); do curl -s -m 30 "https://nolcool.com$f" | grep -o 'assets/[A-Za-z0-9._-]*\.js\|[A-Za-z0-9_-]*-[A-Za-z0-9_-]\{8\}\.js' ; done | sed 's#^assets/##' | sort -u > chunks.txt
           for c in $(cat chunks.txt); do curl -s -m 20 "https://nolcool.com/assets/$c" > k.js; if grep -q '꿀팁' k.js && grep -q '모임' k.js && grep -q 'visibilitychange' k.js; then echo "fresh_posts_fix_live $c"; fz=1; fi; done; echo "fresh_posts_fix_found=$fz"
       - name: Diagnose
+        if: ${{ false }}  # 2026-12-27 마무리 확인: 데이터베이스에 표를 만들지 않도록 이번에는 건너뜀
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
