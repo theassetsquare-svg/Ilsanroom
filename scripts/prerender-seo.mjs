@@ -888,6 +888,8 @@ const ILSAN_REGION_X = {
   },
 };
 const venuesSrc = fs.readFileSync('src/data/venues.ts', 'utf8');
+// 사람이 확인해 따로 쓴 가게 글(폐업 안내 포함) — 화면(src/components/venue/OwnTextVenue.tsx)과 같은 자료
+const OWN_TEXT = JSON.parse(fs.readFileSync('src/data/venue-own-text.json', 'utf8'));
 const seoHooksSrc = fs.readFileSync('src/lib/seo-hooks.ts', 'utf8');
 
 function parseVenues() {
@@ -1137,6 +1139,7 @@ const ORG_JSONLD = {
  * 연결어는 slug 해시 pickN으로 회전 → 121 페이지 구조 지문(5-gram) 상관 제거.
  */
 function generateVenueDirectAnswer(v) {
+  if (OWN_TEXT[v.slug]) return `<p class="ssr-answer">${escHtml(OWN_TEXT[v.slug].answer)}</p>`;
   if (ILSAN_VENUE_TEXT[v.slug]?.answer) return `<p class="ssr-answer">${escHtml(ILSAN_VENUE_TEXT[v.slug].answer)}</p>`; // [2026-12-27] 틀 문장 대신 그 가게 글
   const name = escHtml(v.nameKo);
   const catKo = catLabelMap[v.cat] || v.cat;
@@ -1178,7 +1181,28 @@ function generateVenueDirectAnswer(v) {
  * React will replace this on hydration.
  * ★ AI 검색 최적화: FAQ, 시맨틱 마크업, 키워드 밀도 강화
  */
+function venueHrefOf(v) {
+  const path = (catMap[v.cat] || {}).path;
+  return ['club', 'room', 'yojeong'].includes(v.cat) ? `/${path}/${v.region}/${v.slug}/` : `/${path}/${v.slug}/`;
+}
+
+// 따로 쓴 글이 있는 쪽의 검색용 본문 — 틀 문장(특징 · 예약 · 총정리) 0
+function ownVenueSsrBody(v, own, allVenues) {
+  const catKo = catLabelMap[v.cat] || v.cat;
+  let html = `<article><h1>${escHtml(v.nameKo)}</h1>${generateVenueDirectAnswer(v)}`;
+  if (v.address) html += `<p><strong>${own.closed ? '예전 위치' : '주소'}</strong> ${escHtml(v.address)}${!own.closed && v.nearbyStation ? ` · 가까운 역 ${escHtml(v.nearbyStation.replace(/역$/, ''))}역` : ''}</p>`;
+  for (const s of own.sections) html += `<h2>${escHtml(s.h)}</h2>` + s.p.map((p) => `<p>${escHtml(p)}</p>`).join('');
+  html += `<section><h2>많이 묻는 것</h2><dl>${own.faq.map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`).join('')}</dl></section>`;
+  // 지금 목록에 있는 곳만 — 같은 지역 먼저, 모자라면 같은 업종
+  const open = allVenues.filter((x) => x.slug !== v.slug && isListed(x) && !OWN_TEXT[x.slug]?.closed && x.cat === v.cat);
+  const near = [...open.filter((x) => x.region === v.region), ...open.filter((x) => x.region !== v.region)].slice(0, 6);
+  if (near.length) html += `<section><h2>지금 고를 수 있는 다른 ${catKo}</h2><ul>${near.map((x) => `<li><a href="${venueHrefOf(x)}">${escHtml(x.nameKo)}</a> ${escHtml(x.regionKo)}</li>`).join('')}</ul></section>`;
+  html += `<p><a href="/${(catMap[v.cat] || {}).path}/">${catKo} 전체 목록에서 다른 곳 고르기</a> · <a href="/community/">놀쿨 커뮤니티</a></p>`;
+  return html + `</article>`;
+}
+
 function generateVenueSsrBody(v, allVenues) {
+  if (OWN_TEXT[v.slug]) return ownVenueSsrBody(v, OWN_TEXT[v.slug], allVenues);
   const name = escHtml(v.nameKo);
   const catKo = catLabelMap[v.cat] || v.cat;
   const region = escHtml(v.regionKo);
@@ -2739,7 +2763,8 @@ for (const v of venues) {
   const cm = catMap[v.cat];
   if (!cm) continue;
 
-  const hookTitle = getHookingTitle(v.nameKo, v);
+  const own = OWN_TEXT[v.slug];
+  const hookTitle = own?.title || getHookingTitle(v.nameKo, v);
   // meta description: 시즌41 후킹 prefix + shortDesc 보충 → "가게이름 — 후킹. 설명" 150자
   let descBase = v.shortDesc || '';
   if (descBase.length < 80 && v.description) {
@@ -2763,7 +2788,7 @@ for (const v of venues) {
   // 시즌180 — 공용 훅 prefix 폐기: 카테고리 공용 3문구가 venue 수십 곳 desc 머리에 반복돼
   // SERP 스니펫 첫 20자가 전부 동일(n-gram 5회 초과 + 순위 대비 저CTR 실측). venue 고유
   // shortDesc(answer-first)가 곧 후킹 — React(useDocumentMeta) desc와도 동일해진다.
-  const desc = getFixedDescription(v.nameKo) || truncateDesc(`${v.nameKo} — ${descBase}`, 150);
+  const desc = own?.description || getFixedDescription(v.nameKo) || truncateDesc(`${v.nameKo} — ${descBase}`, 150);
 
   // Route path depends on category
   let routePath;
@@ -2774,7 +2799,7 @@ for (const v of venues) {
     routePath = `/${cm.path}/${v.slug}`;
   }
 
-  const faqJsonLd = generateVenueFaqJsonLd(v);
+  const faqJsonLd = own ? faqPairsJsonLd(own.faq) : generateVenueFaqJsonLd(v);
 
   // 가공 aggregateRating + review 배열 제거 (구글 fake review 스팸 정책 회피).
   // 실제 후기 DB 연동 전까지 NightClub/BarOrPub schema는 평점·후기 필드 없이 발행.
@@ -2865,7 +2890,8 @@ for (const v of venues) {
     heroAd: isAdVenue(v) || isPageOnlyAd(v), // 광고주 카드(닉네임·번호가 그려진 판)가 첫 그림인 쪽 = 「광고」 표시(React VenueHero 와 같게)
     ssrBody: generateVenueSsrBody(v, venues),
     skel: venueSkel(v),
-    jsonLdList: [venueJsonLd, faqJsonLd, breadcrumbJsonLd, venueWebPageJsonLd],
+    // 폐업(또는 폐업 기록) 가게는 가게 구조화 데이터(영업 중인 업체 표시)를 싣지 않는다
+    jsonLdList: own?.closed ? [faqJsonLd, breadcrumbJsonLd] : [venueJsonLd, faqJsonLd, breadcrumbJsonLd, venueWebPageJsonLd],
     keywords: venueKeywords,
     preloadImage,
     // [일산76-1 · 2026-11-13] 일산 두 가게 쪽은 첫 문단(hero)에서 이름을 「여기」로 바꾸지 않는다 — 「여기 — …」로 시작하는 첫 문단은 무엇을 말하는지 알 수 없다(후킹 B1 · 첫 두 문장에 누가·어디).

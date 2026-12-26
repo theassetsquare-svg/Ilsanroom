@@ -39,6 +39,9 @@ const DANGEROUS = [
 // owner 승인 예외: { '/some/url/': ['초이스'] } 형태로 URL별 허용 단어 등록 (기본 0건 — dist는 깨끗해야 함).
 const DANGEROUS_EXCEPTIONS = {};
 
+// 문 닫은 곳(closed · unclear)은 영업 중인 가게라고 알리면 안 되므로 LocalBusiness 를 요구하지 않는다
+const CLOSED_SLUGS = Object.entries(JSON.parse(readFileSync('src/data/venue-own-text.json', 'utf8')))
+  .filter(([, v]) => v.closed).map(([slug]) => slug);
 const issues = [];
 const titleMap = new Map();
 
@@ -200,7 +203,8 @@ for (const f of files) {
   // ★ 업소 상세 엔티티 게이트 — 신규 업소 자동 적용 (LocalBusiness·직답·FAQ 미달 시 배포 차단)
   if (isVenueDetail) {
     const LB = ['NightClub', 'BarOrPub', 'Restaurant', 'EntertainmentBusiness'];
-    if (!LB.some(t => rootTypeCounts[t])) add('ERR', 'venue LocalBusiness 스키마 누락 (NightClub/BarOrPub/Restaurant/EntertainmentBusiness)');
+    const isClosed = CLOSED_SLUGS.some(slug => url.endsWith(`/${slug}/`));
+    if (!isClosed && !LB.some(t => rootTypeCounts[t])) add('ERR', 'venue LocalBusiness 스키마 누락 (NightClub/BarOrPub/Restaurant/EntertainmentBusiness)');
     if (!rootTypeCounts['FAQPage']) add('ERR', 'venue FAQPage 스키마 누락');
     if (!/class=["'][^"']*\bssr-answer\b[^"']*["']/.test(html)) add('ERR', 'venue 상단 직답 블록(.ssr-answer) 누락');
   }

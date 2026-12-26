@@ -53,7 +53,7 @@ export default function MyReferralsPage() {
         <p className="text-base font-bold text-neon-primary">추천 보상: 「이달의 엘리트」 점수 — 친구 1명당 15점</p>
         <p className="mt-2 text-sm text-neon-muted">
           내 링크로 들어와 가입하고 19세 확인을 마친 뒤 글이나 댓글을 하나라도 남긴 친구만 셉니다. 한 달 기준(글 · 댓글 · 공유로 온 사람 · 친구)을
-          모두 채운 분 중 한 분께 광고주 가게 룸 이용권을 드립니다(점수만큼 기회 · 매달 1일 새로 시작). 공유할 때 「{EVENT_SHARE_TEXT}」 문구가 함께 보내집니다.
+          모두 채운 분 중 한 분께 제휴 가게 룸 이용권을 드립니다(점수만큼 기회 · 매달 1일 새로 시작). 공유할 때 「{EVENT_SHARE_TEXT}」 문구가 함께 보내집니다.
         </p>
       </section>
 

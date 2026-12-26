@@ -19,6 +19,8 @@ import { useRecentVenues } from '@/hooks/useRecentVenues';
 import { useFavorites } from '@/hooks/useFavorites';
 import { getVenueBySlug } from '@/data/venues';
 import { isAdVenue, isPageOnlyAd, regionOf } from '@/lib/venue-order';
+import { OWN_TEXT } from '@/lib/venue-own-text';
+import OwnTextVenue from '@/components/venue/OwnTextVenue';
 import { pageCardOf, pageCardAlt, pageKey } from '@/lib/venue-file-ver'; // [놀쿨61-1] 쪽 카드 표 — 가게 쪽에 다른 가게(명단 광고주)의 광고 카드가 걸린 쪽(장안동호빠 빵빵·플렉스 = 큐브 카드)
 import { trackEvent } from '@/lib/visitor-tracker'; // [상위89-1] 「입점 문의」 한 줄 누름 셈
 import NC_ROSTER from '@/data/advertisers.nolcool.json'; // [놀쿨70-1] 카드 그림 설명(alt)에 명단의 닉네임·번호를 쓰는 쪽(altFull · 일산룸 쪽) — 프리렌더 withPageCard 와 같은 줄을 찾는다
@@ -112,6 +114,14 @@ export default function VenueDetailPage({
     trackEvent('inquiry_click', { from });
     document.getElementById('owner-inquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
+
+  // 사람이 확인해 따로 쓴 글이 있는 가게(폐업 포함) — 틀 문장 · 예약 칸 없이 그 글만
+  const own = OWN_TEXT[venue.slug];
+  if (own) {
+    return (
+      <OwnTextVenue venue={venue} own={own} categoryLabel={categoryLabel} categoryPath={categoryPath} regionKo={regionKo} regionPath={regionPath} />
+    );
+  }
 
   return (
     <div className="bg-neon-bg">

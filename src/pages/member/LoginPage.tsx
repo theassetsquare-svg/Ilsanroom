@@ -187,7 +187,7 @@ export default function LoginPage() {
         <ConsentRow on={checks.terms} onToggle={() => flip('terms')} req label="이용약관 동의" link="/terms" />
         <ConsentRow on={checks.privacy} onToggle={() => flip('privacy')} req label="개인정보 수집·이용 동의" link="/privacy" note="소셜 계정 식별번호·이메일·닉네임 · 회원 식별과 찜 목록·투표 · 탈퇴하면 바로 지움" />
         <ConsentRow on={checks.service} onToggle={() => flip('service')} req={false} label="서비스 알림 받기" note="내 지역·관심 업종의 새 가게·새 글·주간 투표 결과 · 주 최대 3번 · 밤 9시~아침 8시엔 보내지 않음" />
-        <ConsentRow on={checks.ad} onToggle={() => flip('ad')} req={false} label="광고성 정보 받기" note="이벤트·광고주 소식 · 제목에 (광고) 표시 · 언제든 한 번에 끔" />
+        <ConsentRow on={checks.ad} onToggle={() => flip('ad')} req={false} label="광고성 정보 받기" note="이벤트·제휴 가게 소식 · 제목에 (광고) 표시 · 언제든 한 번에 끔" />
         <p className="pt-1 text-[11px] text-neon-text-muted">선택 항목은 동의하지 않아도 가입·이용할 수 있습니다.</p>
         {needConsent && !reqOk && <p className="pt-1 text-[12px] font-bold text-red-500" role="alert">필수 항목 3개에 체크해 주세요</p>}
       </section>
