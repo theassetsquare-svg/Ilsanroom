@@ -18,7 +18,7 @@ export interface Report {
 
 const REASON_LABELS: Record<ReportReason, string> = {
   profanity: '욕설/비방',
-  spam: '광고/스팸',
+  spam: '홍보/스팸',
   false_info: '허위 정보',
   inappropriate: '부적절한 내용',
   other: '기타',
