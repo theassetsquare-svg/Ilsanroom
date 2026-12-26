@@ -327,7 +327,7 @@ export default function VisitorAnalyticsPage() {
         <strong>읽는 법:</strong>
         <ul style={{ margin: '8px 0 0 16px', lineHeight: 1.7 }}>
           <li><strong>유입 채널:</strong> 어느 검색엔진/SNS에서 들어왔는지. 직접유입이 많으면 브랜드 인지도 ↑.</li>
-          <li><strong>UTM 캠페인:</strong> ?utm_campaign=xxx 태그 단 링크의 성과. 광고/배너별 ROI 비교.</li>
+          <li><strong>UTM 캠페인:</strong> ?utm_campaign=xxx 태그 단 링크의 성과. 홍보 배너별 ROI 비교.</li>
           <li><strong>가입 전환율:</strong> 방문 세션 대비 가입 비율. 1% 이상이면 양호.</li>
           <li><strong>30초전이탈 70% 이상 (빨강):</strong> 그 페이지에 문제 있음. 첫 화면이 매력 없거나 로딩 느림.</li>
         </ul>
