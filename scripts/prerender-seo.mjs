@@ -705,7 +705,7 @@ function writePage(routePath, meta) {
   }
   // [일산 요정 대표 쪽 · 2026-12-27] 사이트 안 링크도 대표 주소로(구글 문서: 「사이트 안에서는 중복 주소 말고 대표 주소로 링크」) — 일산 지역 쪽의 업종 칸만 쌍둥이 쪽 링크를 남긴다(막다른 쪽 0)
   if (ssrBody && routePath !== ILSAN_YOJEONG_HUB && routePath !== `/region/${encodeURIComponent('일산')}`) ssrBody = ssrBody.split(`href="${ILSAN_YOJEONG_TWIN}/"`).join(`href="${ILSAN_YOJEONG_HUB}/"`);
-  if (ssrBody && routePath === ILSAN_YOJEONG_HUB) ssrBody = ssrBody.replace(new RegExp(`<li[^>]*><a href="${ILSAN_YOJEONG_TWIN}/"[^>]*>[^<]*</a></li>`, 'g'), ''); // 대표 쪽에서 쌍둥이 쪽으로 되돌려 보내지 않는다
+  if (ssrBody && routePath === ILSAN_YOJEONG_HUB) ssrBody = ssrBody.replace(new RegExp(`<li[^>]*><a[^>]*href="${ILSAN_YOJEONG_TWIN}/"[^>]*>[^<]*</a></li>`, 'g'), ''); // 대표 쪽에서 쌍둥이 쪽으로 되돌려 보내지 않는다
   const html = renderPage({ ...meta, ssrBody, canonical: CANONICAL_MERGE_TO[routePath] || routePath, mergedFrom: CANONICAL_MERGE_TO[routePath] ? routePath : undefined, noindex: noIndexPathsSet.has(routePath), lastmod: pageLastmod });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
