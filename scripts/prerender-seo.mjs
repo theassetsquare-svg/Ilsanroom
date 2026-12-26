@@ -390,7 +390,7 @@ function renderPage({ title, h1, description, canonical, ogImage, ogImageAlt, ss
       ? `${heroAdMark}${heroLight ? `<picture><source type="image/webp" srcset="${escHtml(heroLight)}">${heroImgEl}</picture>` : heroImgEl}`
       : '';
     const _pt = pageTokens(canonical || title || '');
-    html = html.replace('</head>', `    ${_pt.style}\n    ${NC_SKEL_STYLE}\n    <script>window.__NC_META=${JSON.stringify({ path: canonicalWithSlash, title: title || '', h1: h1 || '', desc: desc || '' }).replace(/</g, '\\u003c')}</script>\n  </head>`);
+    html = html.replace('</head>', `    ${_pt.style}\n    ${NC_SKEL_STYLE}\n    <script>window.__NC_META=${JSON.stringify({ path: mergedFrom ? (mergedFrom.endsWith('/') ? mergedFrom : `${mergedFrom}/`) : canonicalWithSlash /* [2026-12-27] 합친 쪽도 자기 주소로 — 합친 주소를 적으면 화면이 그려진 뒤 제목 · h1 이 옛 틀 문구로 돌아가 구글 제목 링크가 달라졌다 */, title: title || '', h1: h1 || '', desc: desc || '' }).replace(/</g, '\\u003c')}</script>\n  </head>`);
     // [놀쿨34-1 · G2] h1 글자 = 제목 그대로. 모양만 React 화면(NcH1)과 같게 — 「머리 — 꼬리」 꼴은 머리를 크게, 꼬리를 한 줄 아래 작게(한 h1 안 · 빠지는 글자 0).
     const _sep = heroTitle.indexOf(' — ');
     const _h1Inner = _sep > 0
@@ -450,7 +450,13 @@ for (const [ko, en] of [['일산', 'ilsan'], ['강남', 'gangnam'], ['노원', '
 //   (서치콘솔 28일 「일산명월관」 가게 쪽 7.5 · 목록 쪽 8.0 · 지역 허브 36.9). 키워드마다 대표 쪽 하나 = 가게 쪽 — 목록 쪽 · 지역 허브는 가게 쪽으로 canonical(301 없음 · 쪽은 그대로).
 //   지역 허브도 가게 쪽을 바로 가리킨다(canonical 이 한 번 더 이어지지 않게).
 //   해운대고구려(대표님 키워드)도 같은 꼴 — 부산 해운대 룸은 해운대고구려 한 곳뿐.
-for (const [list, venuePage, regionKo] of [['/rooms/ilsan', '/rooms/ilsan/ilsanroom', '일산'], ['/yojeong/ilsan', '/yojeong/ilsan/ilsanmyeongwolgwanyojeong', '일산'], ['/rooms/busan-haeundae', '/rooms/busan-haeundae/haeundaegoguryeo', '부산 해운대']]) {
+// [일산 요정 대표 쪽 · 2026-12-27] /yojeong/ilsan 은 위 묶음에서 뺐다 — 서치콘솔 URL 검사(12-27): 우리 표시는 가게 쪽이었는데 구글이 고른 대표는 목록 쪽 자신이었다
+//   (7일 노출 목록 쪽 321회 · 평균 5.1 / 가게 쪽 29회 · 16.5). 구글 문서 「중복 URL 통합」(consolidate-duplicate-urls · 2026-07-10 판): canonical · 사이트맵 · 내부 링크가 같은 주소를 가리킬 것.
+//   → 목록 쪽 = 「일산 요정」 대표(자기 canonical · 사이트맵 실음) · 지역×업종 쌍둥이(/region/일산/yojeong)만 목록 쪽으로 합친다 · 가게 쪽 = 「일산명월관」 대표(그대로 자기 canonical). 주소 변경 · 301 없음.
+const ILSAN_YOJEONG_HUB = '/yojeong/ilsan';
+const ILSAN_YOJEONG_TWIN = `/region/${encodeURIComponent('일산')}/yojeong`;
+CANONICAL_MERGE_TO[ILSAN_YOJEONG_TWIN] = ILSAN_YOJEONG_HUB;
+for (const [list, venuePage, regionKo] of [['/rooms/ilsan', '/rooms/ilsan/ilsanroom', '일산'], ['/rooms/busan-haeundae', '/rooms/busan-haeundae/haeundaegoguryeo', '부산 해운대']]) {
   CANONICAL_MERGE_TO[list] = venuePage;
   CANONICAL_MERGE_TO[`/region/${encodeURIComponent(regionKo)}/${list.split('/')[1]}`] = venuePage;
 }
@@ -697,6 +703,9 @@ function writePage(routePath, meta) {
       ssrBody = ssrBody.replace('<main id="main-content">', `<main id="main-content">${crumb}`);
     }
   }
+  // [일산 요정 대표 쪽 · 2026-12-27] 사이트 안 링크도 대표 주소로(구글 문서: 「사이트 안에서는 중복 주소 말고 대표 주소로 링크」) — 일산 지역 쪽의 업종 칸만 쌍둥이 쪽 링크를 남긴다(막다른 쪽 0)
+  if (ssrBody && routePath !== ILSAN_YOJEONG_HUB && routePath !== `/region/${encodeURIComponent('일산')}`) ssrBody = ssrBody.split(`href="${ILSAN_YOJEONG_TWIN}/"`).join(`href="${ILSAN_YOJEONG_HUB}/"`);
+  if (ssrBody && routePath === ILSAN_YOJEONG_HUB) ssrBody = ssrBody.replace(new RegExp(`<li[^>]*><a[^>]*href="${ILSAN_YOJEONG_TWIN}/"[^>]*>[^<]*</a></li>`, 'g'), ''); // 대표 쪽에서 쌍둥이 쪽으로 되돌려 보내지 않는다
   const html = renderPage({ ...meta, ssrBody, canonical: CANONICAL_MERGE_TO[routePath] || routePath, mergedFrom: CANONICAL_MERGE_TO[routePath] ? routePath : undefined, noindex: noIndexPathsSet.has(routePath), lastmod: pageLastmod });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
@@ -717,8 +726,22 @@ const ILSAN_VENUE_TEXT = {
   },
   ilsanmyeongwolgwanyojeong: {
     descH2: '위치와 상차림',
-    summary: '장항동 895-1 지하 1층, 마두역에서 가까운 한정식 요정이다. 15첩 궁중 상차림은 계절마다 바뀌고, 예약·문의는 위 예약 카드의 번호로 하면 된다.',
+    summary: '마두역 2번 출구 쪽 우신프라자 지하 1층으로 가면 된다. 상은 철마다 바뀌는 15첩이고 일요일은 쉰다. 예약은 위 예약 카드의 번호로 하면 된다.',
     floor: '일산명월관요정 정보는 2026년 7월 30일 업소 확인 기준이다.',
+    // [2026-12-27] 아래 네 칸이 있으면 돌려 쓰는 틀 문장(「일산에 위치한 요정으로 … 도보로 가깝다」 · 요일 일곱 번 되풀이 · 「담당자와 사전에 확인하면 된다」) 대신 이 글을 쓴다.
+    //   사실 출처: src/data/ilsanmyeongwolgwan-confirmed.json(2026-07-30 업소 확인 · 길 찾기 네 가지는 같은 파일 _wayProvenance)
+    answer: '일산명월관요정은 고양시 일산동구 장항동에 있는 한정식 요정이다. 지하철 3호선 마두역 2번 출구 쪽 우신프라자 지하 1층이고, 월요일부터 토요일까지 저녁 5시에 열어 다음 날 새벽 2시에 닫는다. 방은 15개라 여섯 명 저녁부터 스무 명 넘는 연회까지 받는다.',
+    hours: '월요일 ~ 토요일 오후 5:00 ~ 다음 날 오전 2:00 / 일요일 휴무',
+    sections:
+      `<h2>찾아가는 길 — 1층 편의점을 찾으면 쉽다</h2><p>지하철로 오면 3호선 마두역에서 내려 2번 출구로 나온다. 찾을 건물은 우신프라자다. 1층에 GS25 편의점이 있고, 가게는 그 아래 지하 1층이다.</p><p>내비게이션에는 새 주소 「장백로 184」를 넣으면 된다. 옛 주소로 찾아도 같은 건물이 나온다(경기도 고양시 일산동구 장항동 895-1 B1층). 차는 발렛 주차로 맡긴다.</p>`
+      + `<h2>몇 명이 앉느냐로 방이 갈린다</h2><ul><li>여섯 명까지: 소형 좌식 방(8개)</li><li>열 명까지: 중형 한실(5개)</li><li>스무 명부터: 대연회장(2개)</li></ul><p>대연회장은 두 개뿐이라 연말 모임이나 회사 연회라면 날짜부터 정하고 전화하는 편이 낫다.</p>`
+      + `<h2>전화하기 전에 정해 둘 세 가지</h2><p>날짜, 인원, 도착 시간이다. 이 셋을 말하면 남은 방과 그날 상에 오르는 음식을 한 번에 물어볼 수 있다. 방 고르는 법은 <a href="/yojeong/ilsan/">일산 요정 방 안내</a>에 표로 정리해 두었다.</p>`,
+    faq: [
+      { q: '일산명월관과 일산명월관요정은 같은 곳인가요?', a: '네, 같은 가게입니다. 놀쿨에는 일산명월관요정이라는 이름으로 실려 있고, 줄여서 일산명월관이라고 부르거나 일산요정으로 찾는 분도 있습니다.' },
+      { q: '내비게이션에는 뭐라고 넣나요?', a: '장백로 184를 넣으면 됩니다. 옛 주소로는 장항동 895-1, 우신프라자 지하 1층입니다.' },
+      { q: '쉬는 날이 있나요?', a: '일요일에 쉽니다. 월요일부터 토요일까지는 오후 5시에 열어 다음 날 오전 2시에 닫습니다.' },
+      { q: '국악 연주도 듣나요?', a: '네. 식사하는 동안 거문고와 해금 합주가 함께합니다.' },
+    ],
   },
 };
 // [일산76-1 · 2026-11-13] 일산 요정 · 일산 룸 목록 쪽(/yojeong/ilsan · /rooms/ilsan) — 가게가 한 곳뿐인 이 두 쪽의 제목 · 설명 · 첫 문단 · 자주 묻는 질문 · 본문 칸 · 한 줄 정리.
@@ -745,31 +768,33 @@ const ILSAN_HUB_TEXT = {
         ['영업시간(월~토 17:00~익일 02:00 · 일요일 휴무)', c.hours === '월~토 17:00~익일 02:00, 일요일 휴무'],
         ['주차(발렛 주차 가능)', c.parking === '발렛 주차 가능'],
         ['상차림(계절별 15첩 궁중 상차림 · 네 철)', c.coursesNote === '계절별 15첩 궁중 상차림' && (c.courses || []).length === 4],
-        ['방(6인 소형 다다미방 8 · 10인 중형 한실 5 · 20인 이상 대연회장 2)', roomsKey === '6인 소형 다다미방 8 / 10인 중형 한실 5 / 20인 이상 대연회장 2'],
-        ['국악(거문고·해금 합주 · 다도)', c.gugak === '거문고·해금 합주, 코스는 다도 의식으로 마무리'],
+        ['방(6인 소형 좌식 방 8 · 10인 중형 한실 5 · 20인 이상 대연회장 2)', roomsKey === '6인 소형 좌식 방 8 / 10인 중형 한실 5 / 20인 이상 대연회장 2'],
+        ['국악(거문고·해금 합주 · 끝은 차 한 잔)', c.gugak === '거문고·해금 합주, 코스는 차 한 잔으로 마무리'],
+        ['길 찾기(장백로 184 우신프라자 지하 1층 · 마두역 2번 출구)', c.roadAddress === '경기도 고양시 일산동구 장백로 184 우신프라자 지하 1층' && c.nearestExit === '마두역 2번 출구'],
         ['업소 확인 날짜(2026-07-30)', !!c._provenance && c._provenance.confirmedDate === '2026-07-30'],
       ]);
       return {
-        title: '일산 요정 1곳 — 방 15개, 6인 다다미방부터 20인 이상 대연회장까지',
-        desc: '일산 요정은 장항동 895-1 지하 1층의 일산명월관요정 1곳이다. 방이 15개 있고, 철마다 메뉴가 바뀌는 15첩 궁중 상차림에 거문고·해금 합주가 곁들여진다. 월요일부터 토요일까지 저녁 5시에 열어 새벽 2시에 닫는다.',
-        answer: '일산 요정은 1곳, 일산명월관요정이다. 장항동 895-1 지하 1층에 있고 가장 가까운 역은 지하철 3호선 마두역이다. 방은 6인 다다미방부터 20인 이상 대연회장까지 모두 15개다.',
+        title: '일산 요정 명월관 — 방 15개, 몇 명이면 어느 방에 앉을까',
+        desc: '일산 요정을 찾는다면 마두역 쪽 일산명월관부터 보면 된다. 여섯 명이면 좌식 방, 열 명이면 한실, 스무 명이 넘으면 대연회장이다. 철마다 바뀌는 15첩 궁중 상차림과 쉬는 날, 예약할 때 말할 것까지 한 쪽에 모았다.',
+        answer: '놀쿨에 실린 일산 요정은 일산명월관요정 한 곳이고, 흔히 일산명월관이라고 부른다. 장항동 895-1(새 주소 장백로 184) 지하 1층에 있고 가장 가까운 역은 지하철 3호선 마두역이다. 방은 6인 좌식 방부터 20인 이상 대연회장까지 모두 15개다.',
         faq: [
           { q: '일요일에도 문을 여나요?', a: '일요일은 쉽니다. 월요일부터 토요일까지 17:00에 열어 다음 날 02:00에 닫습니다.' },
           { q: '스무 명 모임도 한 방에 앉을 수 있나요?', a: '20인 이상이 들어가는 대연회장이 2개 있습니다. 정확히 몇 명까지 앉을 수 있는지는 예약할 때 물어보세요.' },
-          { q: '지하철로 가면 어느 역이 가깝나요?', a: '지하철 3호선 마두역이 가장 가깝습니다. 주소는 경기도 고양시 일산동구 장항동 895-1, 지하 1층입니다.' },
+          { q: '지하철로 가면 어느 역이 가깝나요?', a: '지하철 3호선 마두역이 가장 가깝습니다. 2번 출구 쪽 우신프라자 지하 1층이고, 주소는 경기도 고양시 일산동구 장항동 895-1입니다.' },
+          { q: '일산요정과 일산명월관은 다른 가게인가요?', a: '놀쿨에 실린 일산 요정은 일산명월관요정 한 곳입니다. 줄여서 일산명월관이라고 부릅니다.' },
         ],
         sections:
           `<h2>영업시간과 주차</h2><p>월요일부터 토요일까지 저녁 5시에 문을 열어 다음 날 새벽 2시에 닫는다. 일요일은 쉰다. 차를 가져가면 발렛 주차를 맡기면 된다.</p>`
           + `<h2>계절마다 바뀌는 15첩 상차림</h2><p>상은 15첩 궁중 상차림이고, 철마다 바뀌는 메뉴는 아래와 같다.</p>`
           + `<table><caption>계절별로 바뀌는 메뉴</caption><thead><tr><th scope="col">계절</th><th scope="col">메뉴</th></tr></thead><tbody>${c.courses.map((x) => `<tr><td>${escHtml(x.season)}</td><td>${escHtml(x.menu)}</td></tr>`).join('')}</tbody></table>`
-          + `<p>상을 받는 동안 거문고·해금 합주가 이어지고, 코스의 마지막 순서는 다도다.</p>`
+          + `<p>상을 받는 동안 거문고·해금 합주가 이어지고, 마지막에는 차 한 잔이 나온다.</p>`
           + `<h2>인원에 맞는 방 고르기</h2><table><caption>방 종류</caption><thead><tr><th scope="col">방</th><th scope="col">들어가는 인원</th><th scope="col">개수</th></tr></thead><tbody>${c.rooms.map((r) => `<tr><td>${escHtml(r.type)}</td><td>${escHtml(r.capacity)}</td><td>${r.count}개</td></tr>`).join('')}</tbody></table>`
-          + `<p>여섯 명까지는 다다미방, 열 명까지는 한실, 스무 명 이상이면 대연회장을 보면 된다. 인원이 그 사이라면 어느 방이 맞는지 예약할 때 물어보자.</p>`
-          + `<h2>예약 전화에서 말할 것</h2><ul><li>날짜와 도착 시간(일요일은 쉰다)</li><li>인원과 원하는 방(다다미방 · 한실 · 대연회장)</li><li>차를 가져가는지(발렛 주차)</li></ul>`
+          + `<p>여섯 명까지는 좌식 방, 열 명까지는 한실, 스무 명 이상이면 대연회장을 보면 된다. 인원이 그 사이라면 어느 방이 맞는지 예약할 때 물어보자.</p>`
+          + `<h2>예약 전화에서 말할 것</h2><ul><li>날짜와 도착 시간(일요일은 쉰다)</li><li>인원과 원하는 방(좌식 방 · 한실 · 대연회장)</li><li>차를 가져가는지(발렛 주차)</li></ul>`
           + `<p>예약과 문의는 이 쪽 위 예약 카드에 적힌 번호로 하면 된다. 그날 나오는 메뉴와 남은 방도 그때 같이 물어보자.</p>`
           + `<h2>정보를 확인한 날</h2><p>이 쪽의 영업시간, 메뉴, 방 구성은 2026년 7월 30일에 업소가 확인해 준 내용이다. 그 뒤로 바뀌었을 수 있으니 가기 전에 전화로 한 번 더 확인하는 게 좋다.</p>`
-          + `<h2>요정이 처음이라면</h2><p>요정이 어떤 곳인지, 예약은 어떻게 잡는지는 <a href="/guide/ilsan-yojeong/">일산요정 첫 방문 가이드</a>에 따로 적어 두었다. 상차림과 방 구성을 그림으로도 볼 수 있다.</p>`,
-        summary: '일산 요정은 일산명월관요정 1곳이고, 방 15개와 계절별 15첩 궁중 상차림을 갖췄다.',
+          + `<h2>요정이 처음이라면</h2><p>요정이 어떤 곳인지, 예약은 어떻게 잡는지는 <a href="/guide/ilsan-yojeong/">일산요정 첫 방문 가이드</a>에 따로 적어 두었다. 건물 찾는 법과 전화번호는 <a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 안내</a>에 있다.</p>`,
+        summary: '일산 요정은 인원으로 방을 고르고, 일요일만 피해서 날짜를 잡으면 된다.',
       };
     },
   },
@@ -827,7 +852,7 @@ const ILSAN_HUB_TEXT = {
 //   「한 곳뿐 · 하나다」는 아래 지역×업종 고리에서 가게가 1곳이고 그 가게가 build() 의 slug 일 때만 쓰인다. 제목은 지역×업종 틀 그대로(CROSS_SIG 꼬리).
 const ILSAN_REGION_X = {
   yojeong: {
-    desc: '일산 요정은 일산명월관요정 1곳으로, 마두역과 가까운 장항동 895-1 지하 1층에 있다. 계절마다 바뀌는 15첩 궁중 상차림에 거문고·해금 합주가 곁들여지고, 방은 6인 다다미방부터 20인 이상 대연회장까지 15개다.',
+    desc: '일산 요정은 일산명월관요정 1곳으로, 마두역과 가까운 장항동 895-1 지하 1층에 있다. 계절마다 바뀌는 15첩 궁중 상차림에 거문고·해금 합주가 곁들여지고, 방은 6인 좌식 방부터 20인 이상 대연회장까지 15개다.',
     answer: '일산 지역에 실린 요정은 일산명월관요정 한 곳뿐이다. 지하철 3호선 마두역에서 가깝고, 월요일부터 토요일까지 저녁 5시부터 다음 날 새벽 2시까지 연다.',
     summary: '일산 요정은 일산명월관요정 한 곳이고, 고를 것은 날짜와 인원에 맞는 방이다.',
     ctaHtml: `이 집을 더 자세히 보려면 <a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정</a>으로 가면 되고, 같은 동네 다른 곳은 <a href="/region/${encodeURIComponent('일산')}/">일산 지역 안내</a>에 있다.`,
@@ -1026,7 +1051,7 @@ function venueSkel(v) {
   const checkedAt = prov && /^\d{4}-\d{2}-\d{2}$/.test(String(prov.fetchedAt || '')) && String(prov.fetchedAt) <= BUILD_DATE_KST ? String(prov.fetchedAt) : '';
   const CHECKED_KO = { address: ['주소', v.address], openHours: ['영업시간', v.openHours], nearbyStation: ['가까운 역', v.nearbyStation] };
   const checkedFields = checkedAt ? (prov.fields || []).filter((k) => CHECKED_KO[k] && CHECKED_KO[k][1]).map((k) => CHECKED_KO[k][0]) : [];
-  return { type: 'venue', h1Type: 'venue', venue: v, facts: { name: v.nameKo, region: v.regionKo, cat: catKo, station, hours: v.openHours, ageGroup: v.ageGroup, dressCode: v.dressCode, bestTime: v.bestTime, parking: v.parking, features: v.features, staffNickname: v.staffNickname, staffPhone: v.staffPhone, staffPhoneHidden: !!eventAdOf(venueHref(v)), factsHeading: `${v.nameKo} 기본 정보`, checkedAt, checkedFields }, summary };
+  return { type: 'venue', h1Type: 'venue', venue: v, facts: { name: v.nameKo, region: v.regionKo, cat: catKo, station, hours: ILSAN_VENUE_TEXT[v.slug]?.hours || v.openHours, ageGroup: v.ageGroup, dressCode: v.dressCode, bestTime: v.bestTime, parking: v.parking, features: v.features, staffNickname: v.staffNickname, staffPhone: v.staffPhone, staffPhoneHidden: !!eventAdOf(venueHref(v)), factsHeading: `${v.nameKo} 기본 정보`, checkedAt, checkedFields }, summary };
 }
 
 /**
@@ -1089,6 +1114,7 @@ const ORG_JSONLD = {
  * 연결어는 slug 해시 pickN으로 회전 → 121 페이지 구조 지문(5-gram) 상관 제거.
  */
 function generateVenueDirectAnswer(v) {
+  if (ILSAN_VENUE_TEXT[v.slug]?.answer) return `<p class="ssr-answer">${escHtml(ILSAN_VENUE_TEXT[v.slug].answer)}</p>`; // [2026-12-27] 틀 문장 대신 그 가게 글
   const name = escHtml(v.nameKo);
   const catKo = catLabelMap[v.cat] || v.cat;
   const region = escHtml(v.regionKo);
@@ -1153,7 +1179,7 @@ function generateVenueSsrBody(v, allVenues) {
     html += `<p class="nc-inq-line"><strong>광고문의</strong> · 카톡 besta12</p>`;
   }
   if (v.openHours) {
-    html += `<p class="ssr-hours" itemprop="openingHours">⏰ 영업시간: ${escHtml(v.openHours)}</p>`;
+    html += `<p class="ssr-hours" itemprop="openingHours">⏰ 영업시간: ${escHtml(ILSAN_VENUE_TEXT[v.slug]?.hours || v.openHours)}</p>`;
   }
   if (v.ageGroup) {
     html += `<p class="ssr-age">👤 입장 기준: ${escHtml(v.ageGroup)}</p>`;
@@ -1250,15 +1276,20 @@ function generateVenueSsrBody(v, allVenues) {
 
   // 데이터 풍부도 내림차순 → 페이지마다 H2 순서가 자연스럽게 달라진다
   sections.sort((a, b) => b.w - a.w);
-  for (const s of sections) html += s.html;
+  const ownText = ILSAN_VENUE_TEXT[v.slug];
+  if (ownText?.sections) html += ownText.sections; // [2026-12-27] 틀 칸(한눈에 · 공간 · 특징 · 위치) 대신 그 가게 글
+  else for (const s of sections) html += s.html;
 
   // FAQ — 답을 이 가게 데이터에서 생성 (페이지마다 답 내용이 고유)
   // 질문 stem도 offset pick으로 decorrelate — 얇은 페이지(데이터 적음)의 공유 골격 지문 제거
   html += `<section><h2>${pickN(['자주 묻는 질문', '궁금한 점들', '미리 알아두면 좋은 것', '방문 전 체크'], 7)}</h2><dl>`;
+  if (ownText?.faq) for (const f of ownText.faq) html += `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`; // [2026-12-27] 그 가게 문답
+  else {
   html += `<dt>${pickN(['어디에 있나요?', '위치가 어디예요?', '어디쯤인가요?', '찾아가는 길은요?', '주소가 어떻게 되나요?', '어느 동네에 있나요?', '가는 방법이 궁금해요', '위치를 알려 주세요', '어디로 가면 되나요?', '역에서 가까운가요?', '찾아가기 쉬운가요?', '위치 안내 부탁드려요'], 1)}</dt><dd>${region}에 있다.${v.nearbyStation ? ' ' + escHtml(v.nearbyStation) + '에서 가깝다.' : ''}${v.address ? ' 주소는 ' + escHtml(v.address) + '.' : ''}</dd>`;
   if (v.liquorInfo) html += `<dt>${pickN(['양주는 어떤가요?', '주류 구성이 궁금해요', '술은 뭐가 있나요?', '주종은요?', '어떤 양주가 나오나요?', '주류 라인업이 어떻게 되나요?', '술 종류를 알고 싶어요', '양주 셀렉션은 어떤가요?', '주류는 어떻게 갖춰져 있나요?', '마실 수 있는 술은요?', '양주 구성이 어떤지 궁금해요', '술 라인은 어떤가요?'], 2)}</dt><dd>${escHtml(v.liquorInfo.slice(0, 180))}</dd>`;
   if (v.roomInfo) html += `<dt>${pickN(['자리·룸 구성은요?', '룸은 어떻게 돼 있나요?', '좌석 구성이 궁금해요', '공간은 어떤가요?', '자리는 어떻게 나뉘나요?', '룸이 몇 개나 있나요?', '홀과 룸 구성이 궁금해요', '테이블 배치는 어떤가요?', '앉을 자리는 어떻게 되나요?', '공간 구성을 알려 주세요', '룸 규모가 어떻게 되나요?', '좌석은 어떤 식인가요?'], 3)}</dt><dd>${escHtml(v.roomInfo.slice(0, 180))}</dd>`;
   html += `<dt>${pickN(['예약은요?', '예약은 어떻게 하나요?', '문의는 어디로 하나요?', '예약 방법이 궁금해요', '자리를 미리 잡을 수 있나요?', '예약 문의는 누구에게 하나요?', '전화로 예약되나요?', '예약 절차가 어떻게 되나요?', '방문 전 연락은 어디로 하나요?', '예약 없이 가도 되나요?', '예약 접수는 어떻게 하나요?', '문의 창구가 어디예요?'], 5)}</dt><dd>${pickN(['담당자에게 직접 문의하면 된다.', '담당자에게 바로 연락하면 된다.', '담당자 연락처로 문의하면 된다.', '담당자에게 전화로 확인하면 된다.', '담당자와 통화해 자리를 잡으면 된다.', '담당자 번호로 연락해 확인하면 된다.', '담당자에게 미리 문의해 두면 된다.', '담당자 연락처로 예약을 넣으면 된다.', '담당자에게 물어보면 바로 안내받는다.', '담당자 쪽으로 문의하면 정리된다.', '담당자에게 연락해 두는 편이 편하다.', '담당자와 사전에 확인하면 된다.'], 9)}${staff ? ' 담당: ' + staff + '.' : ''}</dd>`;
+  }
   for (const [q, a] of EVENT_NOTES[pageKey(venueHref(v))]?.faq || []) html += `<dt>${escHtml(q)}</dt><dd>${escHtml(a)}</dd>`; // [놀쿨92-1] 행사 문답(부산 두 쪽)
   html += `</dl></section>`;
 
@@ -1937,7 +1968,7 @@ const INTERACTIVE_PAGE_BLURBS = {
   '/vs': () => `<h1>어디가 더 낫냐고? 둘 중 하나만 골라 봐</h1><p>두 가지를 나란히 놓고 하나를 골라 보는 페이지입니다. 주제는 일곱 가지이고, 차례로 넘기며 고를 수 있습니다.</p><h2>고를 주제</h2><ul><li>강남 클럽과 홍대 클럽</li><li>나이트와 클럽</li><li>라운지와 호빠</li><li>일산 룸과 강남 룸</li><li>소셜댄스와 EDM 프리스타일</li><li>혼자 라운지와 친구랑 클럽</li><li>테이블석과 스탠딩</li></ul><h2>고른 것은 어디에 남나</h2><p>고른 것은 이 기기의 브라우저에만 그날 하루 저장됩니다. 다른 사람이 고른 수를 모으거나 보여 주지 않습니다.</p><h2>고른 다음에는</h2><p>가게를 항목별로 견주려면 <a href="/compare/">비교 쪽</a>을, 조회와 문의가 많은 곳을 보려면 <a href="/ranking/">인기 랭킹</a>을 이용하세요.</p>`,
   '/login': () => `<h1>카카오 한 번에 로그인</h1><p>가입하면 후기 작성, 찜하기, 1줄 글쓰기, VS 투표 전부 가능합니다. 카카오·구글 계정으로 탭 한 번이면 됩니다(필수 동의 3개 · 선택 알림은 꺼진 채로 시작).</p><h2>로그인하면 뭐가 달라지나</h2><ul><li>1줄 글쓰기 — 한 줄로 다녀온 곳 자랑</li><li>찜하기 — 가고 싶은 곳 모아두기</li><li>후기 작성</li><li>VS 투표 참여</li><li>퀴즈·룰렛 결과 저장</li></ul><h2>가입 안내</h2><ul><li>가입은 무료, 본명·주민번호 입력 없음</li><li>닉네임만 정하면 끝</li><li>탈퇴 1클릭 가능</li></ul><h2>개인정보 보호</h2><p>닉네임만 공개되고 본명·연락처는 공개되지 않습니다. 채팅·댓글에서도 익명이 보장되며, 탈퇴 시 모든 데이터가 즉시 삭제됩니다.</p>`,
   '/guide': () => `<h1>처음이라 긴장된다고? 이거 읽고 가면 프로다</h1><p>드레스코드, 분위기, 혼자 가도 되는지까지. 업종별 입문 핵심만 정리했습니다. 5분이면 다 읽을 수 있습니다.</p><h2>업종별 입문 가이드</h2><ul><li>클럽 — 입장 시간, 드레스코드, 부킹</li><li>나이트 — 부스 잡는 법, 양주 라인업</li><li>라운지 — 칵테일 추천, 데이트 코스</li><li>룸 — 인원별 사이즈, 양주 구성</li><li>요정 — 한정식 코스, 예약 필수</li><li>호빠 — 첫 방문, 안전 매너</li></ul><h2>상황별 추천 코스</h2><ul><li>가벼운 한 잔 — 라운지바 칵테일</li><li>댄스플로어 입문 — 클럽 입장 + 한 잔</li><li>4인 모임 — 룸 양주 1병 N빵</li><li>여성 사교 — 호빠 기본 세트</li><li>비즈니스 만찬 — 요정 정찬 + 룸</li></ul><h2>처음 가는 사람을 위한 5계명</h2><p>1) 평일 저녁이 가장 안전합니다. 2) 첫 잔은 천천히 마시고 분위기 파악하세요. 3) 신용카드 결제 가능한 곳이 안전합니다. 4) 일행과 연락 자주 하고 위치 공유 켜두세요. 5) 술 강요·과도한 매출 압박이 있으면 즉시 자리 이동하세요.</p>`,
-  '/guide/ilsan-yojeong': () => `<h1>일산요정 첫 방문 가이드 — 15첩 상차림, 방 15개, 일요일 휴무까지</h1><h2>핵심 요약</h2><table><tbody><tr><th>위치</th><td>${escHtml(ILSAN_CONFIRMED.address)}</td></tr><tr><th>가장 가까운 역</th><td>${escHtml(ILSAN_CONFIRMED.nearestStation)}</td></tr><tr><th>영업시간</th><td>${escHtml(ILSAN_CONFIRMED.hours)}</td></tr><tr><th>예약·문의</th><td><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 쪽 연락처</a></td></tr><tr><th>주차</th><td>${escHtml(ILSAN_CONFIRMED.parking)}</td></tr></tbody></table><h2>요정이란 — 전통 한정식 정찬과 접객 문화</h2><p>요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간이다. 근대 요릿집 전통의 연장선에서 자리 잡았다. 여러 첩의 한정식 코스와 국악 연주가 일반 음식점과 구분 짓는 요소다.</p><h2>위치와 교통 — 마두역이 가장 가깝다</h2><p><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정</a>은 ${escHtml(ILSAN_CONFIRMED.nearestStation)}이 가장 가깝다. 주소는 ${escHtml(ILSAN_CONFIRMED.address)}이다. 자가용은 ${escHtml(ILSAN_CONFIRMED.parking)}하다.</p><h2>상차림과 국악 — 계절 15첩 정찬</h2><p>${escHtml(ILSAN_CONFIRMED.coursesNote)}을 낸다. 봄에는 냉이된장국, 여름에는 전복삼계탕, 가을에는 송이버섯전골, 겨울에는 굴떡국으로 첫 상이 바뀐다.</p><p>상에는 거문고·해금 합주가 함께한다. 코스는 다도 의식으로 마무리한다.</p><h2>룸 구성과 인원 — 6인부터 대연회장까지</h2><p>객실은 6인·10인·20인 이상 세 종류로 나뉜다. ${ILSAN_CONFIRMED.rooms.map(r => `${escHtml(r.capacity)} ${escHtml(r.type)} ${r.count}개`).join(', ')}다. 인원과 목적에 맞는 방은 예약할 때 함께 정하면 된다.</p><h2>예약·문의와 방문 전 확인</h2><p>예약과 문의는 <a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 쪽</a>에 적힌 연락처로 하면 된다. 영업시간은 ${escHtml(ILSAN_CONFIRMED.hours)}이다. 전통 정찬 자리인 만큼 단정한 차림이 무난하다.</p><h2>자주 묻는 질문</h2><dl><dt>일산요정은 어떤 곳인가요?</dt><dd>요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간에서 유래한 업태로, 여러 첩의 한정식 코스와 국악 연주가 곁들여집니다. 일산명월관요정은 일산동구 장항동에 있는 요정입니다.</dd><dt>일산명월관요정은 어디에 있고 어떻게 가나요?</dt><dd>${escHtml(ILSAN_CONFIRMED.address)}에 있으며, ${escHtml(ILSAN_CONFIRMED.nearestStation)}이 가장 가깝고 ${escHtml(ILSAN_CONFIRMED.parking)}합니다.</dd><dt>예약과 문의는 어떻게 하나요?</dt><dd>일산명월관요정 쪽에 적힌 연락처로 예약·문의하면 됩니다. 영업은 ${escHtml(ILSAN_CONFIRMED.hours)}입니다.</dd></dl><h2>함께 보기</h2><ul><li><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 상세 안내</a></li><li><a href="/yojeong/">전국 요정 모아보기</a></li><li><a href="/guide/">업종별 첫 방문 입문 가이드</a></li></ul><p>${escHtml(ILSAN_CONFIRMED._provenance.source)}. 본 정보는 만 19세 이상 성인을 대상으로 한 업소 안내입니다.</p>`,
+  '/guide/ilsan-yojeong': () => `<h1>일산요정 첫 방문 가이드 — 15첩 상차림, 방 15개, 일요일 휴무까지</h1><h2>핵심 요약</h2><table><tbody><tr><th>위치</th><td>${escHtml(ILSAN_CONFIRMED.address)}</td></tr><tr><th>가장 가까운 역</th><td>${escHtml(ILSAN_CONFIRMED.nearestStation)}</td></tr><tr><th>영업시간</th><td>${escHtml(ILSAN_CONFIRMED.hours)}</td></tr><tr><th>예약·문의</th><td><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 쪽 연락처</a></td></tr><tr><th>주차</th><td>${escHtml(ILSAN_CONFIRMED.parking)}</td></tr></tbody></table><h2>요정이란 — 전통 한정식 정찬과 접객 문화</h2><p>요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간이다. 근대 요릿집 전통의 연장선에서 자리 잡았다. 여러 첩의 한정식 코스와 국악 연주가 일반 음식점과 구분 짓는 요소다.</p><h2>위치와 교통 — 마두역이 가장 가깝다</h2><p><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정</a>은 ${escHtml(ILSAN_CONFIRMED.nearestStation)}이 가장 가깝다. 주소는 ${escHtml(ILSAN_CONFIRMED.address)}이다. 자가용은 ${escHtml(ILSAN_CONFIRMED.parking)}하다.</p><h2>상차림과 국악 — 계절 15첩 정찬</h2><p>${escHtml(ILSAN_CONFIRMED.coursesNote)}을 낸다. 봄에는 냉이된장국, 여름에는 전복삼계탕, 가을에는 송이버섯전골, 겨울에는 굴떡국으로 첫 상이 바뀐다.</p><p>상에는 거문고·해금 합주가 함께한다. 마지막에는 차 한 잔이 나온다.</p><h2>룸 구성과 인원 — 6인부터 대연회장까지</h2><p>객실은 6인·10인·20인 이상 세 종류로 나뉜다. ${ILSAN_CONFIRMED.rooms.map(r => `${escHtml(r.capacity)} ${escHtml(r.type)} ${r.count}개`).join(', ')}다. 인원과 목적에 맞는 방은 예약할 때 함께 정하면 된다.</p><h2>예약·문의와 방문 전 확인</h2><p>예약과 문의는 <a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 쪽</a>에 적힌 연락처로 하면 된다. 영업시간은 ${escHtml(ILSAN_CONFIRMED.hours)}이다. 전통 정찬 자리인 만큼 단정한 차림이 무난하다.</p><h2>자주 묻는 질문</h2><dl><dt>일산요정은 어떤 곳인가요?</dt><dd>요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간에서 유래한 업태로, 여러 첩의 한정식 코스와 국악 연주가 곁들여집니다. 일산명월관요정은 일산동구 장항동에 있는 요정입니다.</dd><dt>일산명월관요정은 어디에 있고 어떻게 가나요?</dt><dd>${escHtml(ILSAN_CONFIRMED.address)}에 있으며, ${escHtml(ILSAN_CONFIRMED.nearestStation)}이 가장 가깝고 ${escHtml(ILSAN_CONFIRMED.parking)}합니다.</dd><dt>예약과 문의는 어떻게 하나요?</dt><dd>일산명월관요정 쪽에 적힌 연락처로 예약·문의하면 됩니다. 영업은 ${escHtml(ILSAN_CONFIRMED.hours)}입니다.</dd></dl><h2>함께 보기</h2><ul><li><a href="/yojeong/ilsan/ilsanmyeongwolgwanyojeong/">일산명월관요정 상세 안내</a></li><li><a href="/yojeong/ilsan/">일산 요정 방 고르기</a></li><li><a href="/yojeong/">전국 요정 모아보기</a></li><li><a href="/guide/">업종별 첫 방문 입문 가이드</a></li></ul><p>${escHtml(ILSAN_CONFIRMED._provenance.source)}. 본 정보는 만 19세 이상 성인을 대상으로 한 업소 안내입니다.</p>`,
   '/search': () => `<h1>이름만 치면 바로 나온다, 통합 검색</h1><p>지역·업종·업소명 아무거나 입력하면 등록된 업소 중에서 일치하는 곳을 찾아드립니다.</p><h2>검색 가능 항목</h2><ul><li>업소명 — "레이스" "찬스돔" 등</li><li>지역명 — "강남" "홍대" "일산"</li><li>업종 — "클럽" "룸" "호빠"</li><li>분위기 — "조용한" "단체" "데이트"</li><li>콘셉트 — "라이브" "EDM" "정찬"</li></ul><h2>검색 잘 하는 팁</h2><ul><li>지역+업종 조합이 정확도 높음</li><li>최근 검색 기록 저장</li><li>필터로 추가 좁히기</li></ul><h2>검색 결과 활용</h2><p>검색 결과에서 업소 카드를 누르면 상세 페이지로 이동합니다. 지역+업종+인원 키워드 조합이 결과를 좁히는 데 가장 효과적이며, 결과 화면에서 추가 필터를 적용해 분위기·콘셉트로 다시 정렬할 수 있습니다.</p>`,
   '/profile': () => `<h1>내 찜 목록·후기·활동 기록 모아보기</h1><p>내가 찜한 업소, 작성한 후기, 포인트 내역을 한 곳에 모았습니다.</p><h2>프로필 메뉴</h2><ul><li>찜 목록 — 가고 싶은 곳 모음</li><li>내 후기 — 작성한 후기 관리</li><li>포인트 내역 — 적립·사용 기록</li><li>등급 현황</li><li>알림 설정 — 새 글·답글 알림</li></ul><h2>활동 안내</h2><p>찜·후기·VS 투표·퀴즈 등 활동에 따라 포인트가 적립되며, 자세한 적립 기준과 등급 정책은 운영 정책 페이지에서 확인하세요. 닉네임만 노출되고 본명·연락처는 공개되지 않습니다.</p>`,
   '/dashboard': () => `<h1>내 매장 현황판</h1><p>등록 업소의 페이지뷰·전화 클릭·찜·후기 지표를 가게 계정 전용으로 확인할 수 있는 페이지입니다.</p><h2>대시보드 주요 지표</h2><ul><li>페이지뷰</li><li>전화번호 클릭 수</li><li>찜하기 추가 수</li><li>후기 작성 수</li><li>유입 지역 분포</li></ul><h2>매장 운영 인사이트</h2><ul><li>요일별 방문자 추이</li><li>시간대별 클릭 분포</li><li>리뷰 평점 추이</li></ul><h2>대시보드 활용 팁</h2><p>지표가 정체되면 사진·메뉴를 업데이트해보세요. 부정 후기에는 가능한 한 빠르게 답변할수록 좋습니다. 데이터는 모바일에서도 동일하게 확인할 수 있습니다.</p>`,
