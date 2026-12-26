@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { fetchPosts, createPost, type Post } from '@/lib/community-api';
+import { excerpt, hasPhoto } from '@/lib/excerpt';
 import { useAuth } from '@/hooks/useAuth';
 import { loginHref } from '@/lib/auth-return';
 import { useFilteredPosts } from '@/hooks/useFilteredPosts';
@@ -38,8 +39,8 @@ function postToReview(post: Post): ReviewItem {
     rating: post.rating || 0,
     helpful: post.likes,
     comments: post.comment_count || 0,
-    hasPhoto: false,
-    excerpt: post.content.length > 100 ? post.content.slice(0, 100) + "…" : post.content,
+    hasPhoto: hasPhoto(post.content),
+    excerpt: excerpt(post.content),
   };
 }
 

@@ -19,6 +19,8 @@ import { HELP_FAQ } from '@/data/policy-pages'; // 글은 프리렌더와 한 �
 const ICONS: Record<string, React.ElementType> = { help: HelpCircle, user: UserRound, users: Users, store: Store, code: Smartphone };
 type FaqCategory = (typeof HELP_FAQ)[number];
 const faqCategories = HELP_FAQ;
+// 고른 것은 보라 바탕에 흰 글씨 · 나머지는 테두리 — text-neon-text 를 함께 쓰면 바탕색이 지워진다(index.css)
+const chip = (on: boolean) => `rounded-full border px-4 py-1.5 text-base font-medium transition-colors ${on ? 'border-neon-primary bg-neon-primary text-white' : 'border-neon-border text-neon-text'}`;
 
 // 답은 접혀 있어도 문서 안에 있다(details) — 검색 로봇이 그린 화면에서도 답을 읽는다
 function AccordionItem({ question, answer }: { question: string; answer: string }) {
@@ -103,7 +105,7 @@ export default function HelpPage() {
               setSearchQuery(e.target.value);
               if (e.target.value) setActiveCategory(null);
             }}
-            className="w-full rounded-xl border border-neon-border bg-neon-surface py-3.5 pl-12 pr-4 text-sm text-neon-text placeholder-neutral-500 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
+            className="w-full rounded-xl border border-neon-border bg-neon-surface py-3.5 pl-12 pr-4 text-base text-neon-text placeholder-neutral-500 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
           />
         </div>
 
@@ -112,11 +114,8 @@ export default function HelpPage() {
           <div className="mb-8 flex flex-wrap gap-2">
             <button
               onClick={() => setActiveCategory(null)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                activeCategory === null
-                  ? "bg-neon-primary text-neon-text"
-                  : "bg-neon-surface-2 text-neon-text-muted hover:bg-neon-surface-2"
-              }`}
+              aria-pressed={activeCategory === null}
+              className={chip(activeCategory === null)}
             >
               전체
             </button>
@@ -124,11 +123,8 @@ export default function HelpPage() {
               <button
                 key={cat.name}
                 onClick={() => setActiveCategory(cat.name)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
-                  activeCategory === cat.name
-                    ? "bg-neon-primary text-neon-text"
-                    : "bg-neon-surface-2 text-neon-text-muted hover:bg-neon-surface-2"
-                }`}
+                aria-pressed={activeCategory === cat.name}
+                className={chip(activeCategory === cat.name)}
               >
                 {cat.name}
               </button>

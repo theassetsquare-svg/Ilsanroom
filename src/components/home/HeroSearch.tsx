@@ -177,7 +177,7 @@ export default function HeroSearch() {
               <button
                 type="submit"
                 className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${
-                  isFocused ? 'bg-neon-primary text-black shadow-lg shadow-neon-primary/20' : 'bg-neon-surface-2 text-neon-text-muted'
+                  isFocused ? 'bg-neon-primary text-white shadow-lg shadow-neon-primary/20' : 'bg-neon-surface-2 text-neon-text-muted'
                 }`}
               >
                 검색
@@ -301,7 +301,7 @@ export default function HeroSearch() {
                 onClick={() => { setActiveFilter(f.key); setIsFocused(true); inputRef.current?.focus(); }}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   activeFilter === f.key
-                    ? 'bg-neon-primary text-black shadow-lg shadow-neon-primary/30'
+                    ? 'bg-neon-primary text-white shadow-lg shadow-neon-primary/30'
                     : 'border border-neon-border bg-neon-surface/50 text-neon-text-muted hover:border-neon-primary/50 hover:text-neon-text'
                 }`}
               >

@@ -108,7 +108,7 @@ export default function StatusPage() {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-neon-primary px-6 py-3 text-sm font-medium text-neon-text transition hover:bg-violet-500"
+                className="shrink-0 rounded-xl bg-neon-primary px-6 py-3 text-sm font-medium text-white transition hover:bg-violet-500"
               >
                 구독하기
               </button>

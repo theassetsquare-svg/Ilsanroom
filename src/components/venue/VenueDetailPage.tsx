@@ -382,10 +382,10 @@ export default function VenueDetailPage({
           <button
             type="button"
             onClick={() => setReportOpen(true)}
-            className="text-[11px] text-[#999] underline-offset-2 hover:text-[#666] hover:underline"
+            className="text-base text-[#666] underline underline-offset-4 hover:text-[#333]"
             style={{ minHeight: 44, padding: '8px 12px' }}
           >
-            이 업소 폐업이거나 정보가 잘못됐나요? 신고
+            문을 닫았거나 정보가 다른가요? 알려 주세요
           </button>
         </div>
       </section>

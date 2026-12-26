@@ -365,6 +365,8 @@ footer .text-neon-text,
 nav .text-neon-text {
   background-color: transparent;
 }
+/* [2026-12-27] 제 바탕색이 있는 단추 · 이름표는 그 색 그대로(위 규칙이 회색 바탕을 지워 맨 글자처럼 보였다) */
+:is(.text-neon-text, .text-neon-text-muted).bg-neon-surface-2.bg-neon-surface-2.bg-neon-surface-2 { background-color: var(--color-neon-surface-2); }
 
 /* ★ 본문 글씨 색상 보장 — 밝은 배경에서 검정 글 보이게 */
 main, footer, header, nav {

@@ -24,9 +24,9 @@ interface Props {
 const REASONS: Array<{ value: string; label: string }> = [
   { value: 'closed', label: '폐업했어요' },
   { value: 'wrong_info', label: '정보가 잘못됐어요' },
-  { value: 'duplicate', label: '같은 업소가 중복 등록' },
-  { value: 'scam', label: '사기·바가지 의심' },
-  { value: 'other', label: '기타' },
+  { value: 'duplicate', label: '같은 가게가 두 번 올라와 있어요' },
+  { value: 'scam', label: '사기나 바가지가 의심돼요' },
+  { value: 'other', label: '그 밖의 것' },
 ];
 
 function getOrCreateFingerprint(): string {
@@ -65,7 +65,7 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
     e.preventDefault();
     if (busy) return;
     if (evidenceUrl.trim().length < 10 || !/^https?:\/\//i.test(evidenceUrl.trim())) {
-      setResult({ ok: false, msg: '증거 URL은 http/https로 시작하고 10자 이상 입력하세요.' });
+      setResult({ ok: false, msg: 'https:// 로 시작하는 인터넷 주소를 넣어 주세요.' });
       return;
     }
     setBusy(true);
@@ -86,12 +86,12 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
       });
       const j = await res.json().catch(() => ({}));
       if (res.ok) {
-        setResult({ ok: true, msg: j.message || '신고가 접수되었습니다. 검토 후 24~72h 내 처리됩니다.' });
+        setResult({ ok: true, msg: j.message || '알려 주셔서 고맙습니다. 보통 1~3일 안에 확인합니다.' });
       } else {
-        setResult({ ok: false, msg: j.error || '신고 처리 실패. 잠시 후 다시 시도해 주세요.' });
+        setResult({ ok: false, msg: j.error || '보내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.' });
       }
     } catch {
-      setResult({ ok: false, msg: '네트워크 오류. 잠시 후 다시 시도해 주세요.' });
+      setResult({ ok: false, msg: '인터넷 연결이 끊겼습니다. 잠시 뒤에 다시 눌러 주세요.' });
     } finally {
       setBusy(false);
     }
@@ -101,17 +101,16 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#111]">{venueName} 신고</h2>
+          <h2 className="text-lg font-bold text-[#111]">{venueName} 정보 알리기</h2>
           <button onClick={onClose} aria-label="닫기" className="text-[#555] hover:text-[#111]" style={{ minWidth: 44, minHeight: 44 }}>✕</button>
         </div>
 
-        <p className="mb-3 text-xs text-[#666] leading-relaxed">
-          허위 신고 방지를 위해 증거 URL이 필수입니다. 같은 업소는 7일 1회만 신고 가능합니다.
-          반복 거짓 신고는 자동 차단됩니다.
+        <p className="mb-3 text-base leading-[1.6] text-[#444]">
+          문을 닫았거나 정보가 다르면 알려 주세요. 보고 확인할 수 있는 인터넷 주소가 꼭 있어야 하고, 같은 가게는 7일에 한 번만 알릴 수 있습니다.
         </p>
 
         {result && (
-          <div className={`mb-3 rounded-lg p-3 text-xs ${result.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}>
+          <div className={`mb-3 rounded-lg p-3 text-base ${result.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`}>
             {result.msg}
           </div>
         )}
@@ -131,11 +130,11 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
             />
 
             <div>
-              <label className="block text-xs font-bold text-[#333] mb-1">신고 사유</label>
+              <label className="mb-1 block text-base font-bold text-[#333]">무엇이 다른가요?</label>
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#111] outline-none focus:border-[#8B5CF6]"
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base text-[#111] outline-none focus:border-[#8B5CF6]"
                 style={{ minHeight: 44 }}
               >
                 {REASONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
@@ -143,44 +142,44 @@ export default function VenueReportModal({ venueSlug, venueName, onClose }: Prop
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#333] mb-1">증거 URL <span className="text-rose-500">*</span></label>
+              <label className="mb-1 block text-base font-bold text-[#333]">확인할 수 있는 인터넷 주소 <span className="text-rose-500">*</span></label>
               <input
                 type="url"
                 value={evidenceUrl}
                 onChange={(e) => setEvidenceUrl(e.target.value)}
-                placeholder="https:// 로 시작하는 사진/뉴스/SNS 링크"
+                placeholder="https://"
                 required
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#111] outline-none focus:border-[#8B5CF6]"
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base text-[#111] outline-none focus:border-[#8B5CF6]"
                 style={{ minHeight: 44 }}
               />
-              <p className="mt-1 text-[10px] text-[#999]">현장 사진(임고)·네이버 폐업 표시·뉴스 기사 URL 등</p>
+              <p className="mt-1 text-sm leading-normal text-[#666]">지도, 가게 공식 계정, 뉴스 기사처럼 보고 확인할 수 있는 주소</p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#333] mb-1">상세 설명 (선택)</label>
+              <label className="mb-1 block text-base font-bold text-[#333]">덧붙일 말 (선택)</label>
               <textarea
                 value={memo}
                 onChange={(e) => setMemo(e.target.value.slice(0, 500))}
                 rows={3}
-                placeholder="언제·어디서 확인했는지 등 (최대 500자)"
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#111] outline-none focus:border-[#8B5CF6]"
+                placeholder="언제 어떻게 알게 됐는지(500자까지)"
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-base text-[#111] outline-none focus:border-[#8B5CF6]"
               />
-              <p className="mt-0.5 text-[10px] text-[#999]">{memo.length} / 500</p>
+              <p className="mt-0.5 text-sm text-[#666]">{memo.length} / 500</p>
             </div>
 
             <div className="flex gap-2 pt-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-[#333] hover:bg-gray-50"
+                className="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-base font-bold text-[#333] hover:bg-gray-50"
                 style={{ minHeight: 44 }}
               >취소</button>
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-bold text-white hover:bg-[#6D28D9] disabled:opacity-50"
+                className="flex-1 rounded-lg bg-[#7C3AED] px-4 py-2 text-base font-bold text-white hover:bg-[#6D28D9] disabled:opacity-50"
                 style={{ minHeight: 44 }}
-              >{busy ? '제출 중…' : '신고하기'}</button>
+              >{busy ? '보내는 중…' : '보내기'}</button>
             </div>
           </form>
         )}
