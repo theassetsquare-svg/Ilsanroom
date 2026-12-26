@@ -1089,7 +1089,10 @@ function hubSkel(type, members, facts, faqPairs, summary, h1Type) {
 function venueSkel(v) {
   const catKo = catLabelMap[v.cat] || v.cat;
   const station = (v.nearbyStation || '').match(/([^\s]+역)/)?.[1] || v.nearbyStation || '';
-  const summary = `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${v.regionKo} ${catKo}${station ? `이고 ${station} 근처에 있다` : '이다'}. ${(v.shortDesc || '').trim()}`.trim();
+  // 문 닫은 곳은 「근처에 있다」라고 쓰지 않는다
+  const summary = (OWN_TEXT[v.slug]?.closed
+    ? `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${v.regionKo}에서 운영하던 ${catKo} 이름이다. ${(v.shortDesc || '').trim()}`
+    : `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${v.regionKo} ${catKo}${station ? `이고 ${station} 근처에 있다` : '이다'}. ${(v.shortDesc || '').trim()}`).trim();
   // [놀쿨34-1 · G6] 「정보 확인: 날짜」 = 출처 장부(places-provenance.json)의 fetchedAt — 그날 확인한 항목 가운데 이 쪽에 실제로 보이는 것(주소·영업시간·가까운 역)만 옆에 적는다.
   //   날짜 꼴이 아니거나 빌드한 날보다 뒤면 쓰지 않는다(미래 날짜 0). 장부에 없는 가게는 줄 자체가 없다(지어내지 않음).
   const prov = PLACES_PROV[v.slug];
