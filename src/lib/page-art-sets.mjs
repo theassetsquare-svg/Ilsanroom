@@ -5030,5 +5030,95 @@ export const PAGE_SETS = {
    "file": "nolcool-region-pyeongtaek-clubs-5",
    "alt": "초록·보라 조명 클럽 플로어의 에메랄드 원숄더 원피스 한국 여자 그림"
   }
+ ],
+ "/magazine/apgujeong-lounge-guide/": [
+  {
+   "file": "nolcool-magazine-apgujeong-lounge-guide-r1",
+   "alt": "압구정 라운지 — 밝은 라운지 소파에서 웃는 아이보리 민소매 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-apgujeong-lounge-guide-r2",
+   "alt": "창가 라운지 소파에 비스듬히 앉아 웃는 아이보리 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-apgujeong-lounge-guide-r3",
+   "alt": "밝은 라운지에 서 있는 아이보리 민소매 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-apgujeong-lounge-guide-r5",
+   "alt": "도시가 보이는 넓은 라운지에 선 아이보리 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/gimpo-night-guide/": [
+  {
+   "file": "nolcool-magazine-gimpo-night-guide-r1",
+   "alt": "김포 나이트 — 밤 도심 거리에서 웃는 웨이브 긴 머리 베이지 니트 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-gimpo-night-guide-r2",
+   "alt": "밝은 홀에서 비스듬히 서서 웃는 베이지 니트 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-gimpo-night-guide-r3",
+   "alt": "밤 도심 보도에 선 베이지 니트 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-gimpo-night-guide-r5",
+   "alt": "무대가 보이는 넓은 홀에 선 베이지 니트 원피스 한국 여자 그림"
+  }
+ ],
+ "/magazine/itaewon-night-pair-guide/": [
+  {
+   "file": "nolcool-magazine-itaewon-night-pair-guide-r1",
+   "alt": "이태원 포차 · 클럽 — 어두운 라운지에서 미소 짓는 층 낸 중단발 베이지 새틴 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-night-pair-guide-r2",
+   "alt": "밤거리에서 비스듬히 서서 웃는 베이지 새틴 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-night-pair-guide-r3",
+   "alt": "강 야경 테라스에 선 베이지 새틴 민소매 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-magazine-itaewon-night-pair-guide-r5",
+   "alt": "도시가 보이는 넓은 라운지에 선 베이지 새틴 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/부천/rooms/": [
+  {
+   "file": "nolcool-region-bucheon-rooms-r1",
+   "alt": "부천 룸 — 밝은 라운지 소파에서 웃는 웨이브 중단발 네이비 랩 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-region-bucheon-rooms-r2",
+   "alt": "밝은 거실에서 손짓하며 웃는 네이비 랩 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-bucheon-rooms-r3",
+   "alt": "밝은 거실에 선 네이비 랩 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-region-bucheon-rooms-r5",
+   "alt": "도시가 보이는 넓은 거실 소파 옆에 선 네이비 랩 원피스 한국 여자 그림"
+  }
+ ],
+ "/region/건대/clubs/": [
+  {
+   "file": "nolcool-region-geondae-clubs-r1",
+   "alt": "건대 클럽 — 밤 유리 건물 앞에서 활짝 웃는 짧은 단발 민트 니트 원피스 한국 여자 얼굴 그림"
+  },
+  {
+   "file": "nolcool-region-geondae-clubs-r2",
+   "alt": "민트빛 라운지에서 손 흔들며 웃는 민트 니트 원피스 한국 여자 그림"
+  },
+  {
+   "file": "nolcool-region-geondae-clubs-r3",
+   "alt": "밤 유리 건물 앞에 선 민트 니트 원피스 한국 여자 전신 그림"
+  },
+  {
+   "file": "nolcool-region-geondae-clubs-r5",
+   "alt": "민트 조명의 넓은 로비에 선 민트 니트 원피스 한국 여자 그림"
+  }
  ]
 };
