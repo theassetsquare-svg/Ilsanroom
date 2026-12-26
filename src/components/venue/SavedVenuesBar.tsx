@@ -91,7 +91,7 @@ export default function SavedVenuesBar() {
                     </div>
                   </div>
                   <div className="px-2 py-1.5">
-                    <p className="text-xs font-bold text-[#111] truncate">{v.nameKo}</p>
+                    <p className="text-xs font-bold leading-snug text-[#111] line-clamp-2">{v.nameKo}</p>
                     <p className="text-[10px] text-[#666] truncate">{catLabel[v.category] || v.category} · {v.regionKo}</p>
                   </div>
                 </Link>
