@@ -168,6 +168,12 @@ const REGISTRY = {
     label: '그림 자료에 그림 밑 설명 글(그린 그림 · 가게 사진 아님) 다시 넣기 → 대표님 12-20 07:54 「앞으로 넣지마」',
     mutate: append('src/lib/page-art.mjs', '// 일산룸 쪽에 맞춰 그린 그림입니다. 실제 가게 사진은 아닙니다.'),
   },
+  'scripts/venue-facts-gate.mjs': {
+    phase: 'pre',
+    label: '가게 글의 구를 주소 칸과 다르게 되돌리기 → 메일 문제 「주소가 서로 다른 가게」',
+    mutate: replaceAll('src/data/venues.ts',
+      '광주MGM나이트는 광산구 우산동 1607-5에 있는 대형 댄스홀이다.', '광주MGM나이트는 남구에 박힌 대형 댄스홀이다.'),
+  },
   'scripts/auto-content-variety-gate.mjs': {
     phase: 'pre',
     label: 'auto-content 댓글풀을 단일행(seed_comment_pool?limit=1)으로 조회 → 동일 댓글 반복 버그 재유입',
