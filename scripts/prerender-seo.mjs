@@ -1080,7 +1080,7 @@ function venueSkel(v) {
   const station = (v.nearbyStation || '').match(/([^\s]+역)/)?.[1] || v.nearbyStation || '';
   // 문 닫은 곳은 「근처에 있다」라고 쓰지 않는다
   const summary = (OWN_TEXT[v.slug]?.closed
-    ? `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${v.regionKo}에서 운영하던 ${catKo} 이름이다. ${(v.shortDesc || '').trim()}`
+    ? `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${OWN_TEXT[v.slug].closed === 'closed' ? `${v.regionKo}에서 운영하던 ${catKo} 이름이다` : `${v.regionKo} ${catKo} 가운데 영업 여부를 확인하지 못한 이름이다`}. ${(v.shortDesc || '').trim()}`
     : `${v.nameKo}${hasJongseong(v.nameKo) ? '은' : '는'} ${v.regionKo} ${catKo}${station ? `이고 ${station} 근처에 있다` : '이다'}. ${(v.shortDesc || '').trim()}`).trim();
   // [놀쿨34-1 · G6] 「정보 확인: 날짜」 = 출처 장부(places-provenance.json)의 fetchedAt — 그날 확인한 항목 가운데 이 쪽에 실제로 보이는 것(주소·영업시간·가까운 역)만 옆에 적는다.
   //   날짜 꼴이 아니거나 빌드한 날보다 뒤면 쓰지 않는다(미래 날짜 0). 장부에 없는 가게는 줄 자체가 없다(지어내지 않음).
@@ -1202,7 +1202,7 @@ function venueHrefOf(v) {
 function ownVenueSsrBody(v, own, allVenues) {
   const catKo = catLabelMap[v.cat] || v.cat;
   let html = `<article><h1>${escHtml(v.nameKo)}</h1>${generateVenueDirectAnswer(v)}`;
-  if (v.address) html += `<p><strong>${own.closed ? '예전 위치' : '주소'}</strong> ${escHtml(v.address)}${!own.closed && v.nearbyStation ? ` · 가까운 역 ${escHtml(v.nearbyStation.replace(/역$/, ''))}역` : ''}</p>`;
+  if (v.address) html += `<p><strong>${own.closed === 'closed' ? '예전 위치' : own.closed ? '알려진 주소' : '주소'}</strong> ${escHtml(v.address)}${!own.closed && v.nearbyStation ? ` · 가까운 역 ${escHtml(v.nearbyStation.replace(/역$/, ''))}역` : ''}</p>`;
   for (const s of own.sections) html += `<h2>${escHtml(s.h)}</h2>` + s.p.map((p) => `<p>${escHtml(p)}</p>`).join('');
   html += `<section><h2>많이 묻는 것</h2><dl>${own.faq.map((f) => `<dt>${escHtml(f.q)}</dt><dd>${escHtml(f.a)}</dd>`).join('')}</dl></section>`;
   // 지금 목록에 있는 곳만 — 같은 지역 먼저, 모자라면 같은 업종

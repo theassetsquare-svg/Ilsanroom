@@ -20,8 +20,8 @@ const WEATHER_RECS: Record<WeatherType, WeatherRecommendation> = {
     title: '맑은 날씨에 딱!',
     description: '야외 테라스가 있는 곳을 추천드려요',
     venues: [
-      { name: '압구정라운지 디엠', reason: '감성 하이엔드 라운지', link: '/lounges/apgujeong-dm' },
-      { name: '강남청담클럽 레이스', reason: '탁 트인 플로어에서 즐기는 나이트', link: '/clubs/gangnam/gangnamclub-race' },
+      { name: '압구정라운지 디엠', reason: '감성 하이엔드 라운지', link: '/lounges/apgujeonglounge-dm' },
+      { name: '수원찬스돔나이트', reason: '탁 트인 홀에서 즐기는 나이트', link: '/nights/suwonchansdomnight' },
     ],
   },
   rain: {
@@ -30,9 +30,9 @@ const WEATHER_RECS: Record<WeatherType, WeatherRecommendation> = {
     title: '비 오는 밤엔 실내 라운지',
     description: '비 오는 날 분위기 있는 실내 공간을 추천해요',
     venues: [
-      { name: '압구정라운지 디엠', reason: '프라이빗한 하이엔드 라운지', link: '/lounges/apgujeong-dm' },
+      { name: '압구정라운지 디엠', reason: '프라이빗한 하이엔드 라운지', link: '/lounges/apgujeonglounge-dm' },
       { name: '일산명월관요정', reason: '거문고·해금 합주를 들으며 먹는 한정식', link: '/yojeong/ilsan/ilsanmyeongwolgwanyojeong' }, // [일산76-1] 지하 1층 가게라 「빗소리」는 근거 없음
-      { name: '강남청담클럽 사운드', reason: '실내에서 즐기는 사운드 클럽', link: '/clubs/gangnam/gangnamclub-sound' },
+      { name: '압구정클럽 컬러', reason: '금·토에 여는 지하 클럽', link: '/clubs/apgujeong/apgujeongclub-color' },
     ],
   },
   cloudy: {
@@ -52,7 +52,7 @@ const WEATHER_RECS: Record<WeatherType, WeatherRecommendation> = {
     description: '따뜻한 실내에서 즐기는 밤 시간',
     venues: [
       { name: '일산명월관요정', reason: '따뜻한 한정식과 국악', link: '/yojeong/ilsan/ilsanmyeongwolgwanyojeong' },
-      { name: '강남호빠 로얄', reason: '따뜻하고 분위기 좋은 호빠', link: '/hoppa/gangnam-hoppa-royal' },
+      { name: '강남호빠 어게인', reason: '따뜻하고 분위기 좋은 호빠', link: '/hoppa/gangnam-hoppa-again' },
     ],
   },
   hot: {
@@ -61,8 +61,8 @@ const WEATHER_RECS: Record<WeatherType, WeatherRecommendation> = {
     title: '더운 날엔 시원한 실내로',
     description: '에어컨 빵빵한 곳에서 즐기세요',
     venues: [
-      { name: '강남청담클럽 레이스', reason: '시원한 대형 클럽', link: '/clubs/gangnam/gangnamclub-race' },
-      { name: '강남청담클럽 사운드', reason: '쾌적한 실내 클럽', link: '/clubs/gangnam/gangnamclub-sound' },
+      { name: '압구정클럽 하입', reason: '실내에서 보내는 시원한 밤', link: '/clubs/apgujeong/apgujeongclub-hype' },
+      { name: '압구정클럽 컬러', reason: '금·토에 여는 실내 클럽', link: '/clubs/apgujeong/apgujeongclub-color' },
     ],
   },
   cold: {

@@ -31,7 +31,7 @@ function getCategoryHref(v: Venue) {
 /* 비교 추천 조합 — 편집부 큐레이션 (실 사용자 통계 아님) */
 const popularComparisons = [
   { pair: ['일산룸', '일산명월관요정'], label: '일산 룸 vs 요정' },
-  { pair: ['강남청담클럽 레이스', '홍대클럽'], label: '강남 클럽 vs 홍대 클럽' },
+  { pair: ['압구정클럽 컬러', '홍대클럽'], label: '압구정 클럽 vs 홍대 클럽' },
   { pair: ['수원찬스돔나이트', '성남샴푸나이트'], label: '수원 vs 성남 나이트' },
 ];
 
