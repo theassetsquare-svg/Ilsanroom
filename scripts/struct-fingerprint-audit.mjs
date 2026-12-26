@@ -25,8 +25,12 @@ function walk(dir, out = []) {
 function articleText(html) {
   const m = html.match(/<article[\s\S]*?<\/article>/);
   const body = m ? m[0] : '';
-  return body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // 「다음에 볼 곳」은 링크 묶음(메뉴)이라 본문 비교에서 뺀다.
+  return body.replace(/<nav data-skel="next"[\s\S]*?<\/nav>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
+// 가게 쪽 표시: prerender 의 data-skel-type="venue".
+// 전에는 itemprop="name" 으로 찾았는데 큰 제목 꼴이 바뀌며 표시가 사라져, 가게 쪽을 0곳 보고도 통과했다(2026-12-27 찾음).
+function isVenue(h) { return /<article[^>]*data-skel-type="venue"/.test(h); }
 // 집계 페이지(tag/region/near/best/new)는 <article> 없이 <main>에 본문 → main 추출.
 function mainText(html) {
   const m = html.match(/<main id="main-content">[\s\S]*?<\/main>/);
@@ -41,14 +45,15 @@ function shingles(text, n = 5) {
 }
 function jaccard(a, b) { let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i || 1); }
 
-let fail = 0, warn = 0;
+let fail = 0, warn = 0, venueSeen = 0;
 console.log(`🔬 구조 지문 감사 — FAIL>${(FAIL_AT * 100)}% / WARN>${(WARN_AT * 100)}% (5-gram Jaccard, 전수 쌍)`);
 
 for (const [cat, d] of Object.entries(CAT_DIRS)) {
   const base = join(DIST, d);
   if (!existsSync(base)) continue;
-  const files = walk(base).filter(f => { const h = readFileSync(f, 'utf8'); return /itemprop="name"/.test(h) && /<article/.test(h); });
+  const files = walk(base).filter(f => { return isVenue(readFileSync(f, 'utf8')); });
   const arts = files.map(f => { const t = articleText(readFileSync(f, 'utf8')); return { f, len: t.length, sh: shingles(t) }; }).filter(a => a.len > 200);
+  venueSeen += arts.length;
   if (arts.length < 2) { if (arts.length) console.log(`[${cat}] n=${arts.length} (쌍 비교 불가)`); continue; }
 
   let sum = 0, pairs = 0, maxJ = 0; const flagged = [];
@@ -67,6 +72,10 @@ for (const [cat, d] of Object.entries(CAT_DIRS)) {
   }
 }
 
+if (venueSeen < 50) {
+  console.log(`❌ 가게 쪽을 ${venueSeen}곳만 찾음 — 표시(data-skel-type="venue")가 바뀌어 검사가 눈먼 상태. isVenue 를 고칠 것.`);
+  process.exit(1);
+}
 console.log(`\n📊 결과: 🛑 FAIL ${fail}쌍 / ⚠️ WARN ${warn}쌍`);
 
 // ── 매거진 본문 구조 지문 — venue와 동일하게 전수 쌍 FAIL>15% ──

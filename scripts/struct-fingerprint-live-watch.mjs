@@ -28,7 +28,7 @@ function fetchText(url) {
 function articleText(html) {
   const m = html.match(/<article[\s\S]*?<\/article>/);
   const body = m ? m[0] : '';
-  return body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return body.replace(/<nav data-skel="next"[\s\S]*?<\/nav>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function shingles(text, n = 5) {
   const toks = text.split(/\s+/);
@@ -42,7 +42,7 @@ async function main() {
   const sm = await fetchText(`${BASE}/sitemap.xml`);
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   // 카테고리 접두 + 1개 이상 하위 세그먼트(= 카테고리 인덱스 제외). clubs는 3-seg, nights/hoppa/lounges는 2-seg.
-  // URL 모양이 아닌 본문 내용(article + itemprop=name)으로 venue 상세를 최종 판별 → 두 구조 모두 robust, listing 제외.
+  // URL 모양이 아닌 본문 내용(article data-skel-type=venue)으로 venue 상세를 최종 판별 → 두 구조 모두 robust, listing 제외.
   const byCat = {};
   for (const u of urls) {
     const mm = u.match(/^https:\/\/nolcool\.com\/(clubs|nights|lounges|rooms|yojeong|hoppa)\/[^/]+(\/[^/]+)?\/?$/);
@@ -56,8 +56,8 @@ async function main() {
     const arts = [];
     for (const u of byCat[cat]) {
       const h = await fetchText(u);
-      // 실제 venue 상세만: <article> + itemprop="name" (region/카테고리 listing 자동 제외)
-      if (!/itemprop="name"/.test(h) || !/<article/.test(h)) continue;
+      // 실제 venue 상세만: <article data-skel-type="venue"> (region/카테고리 listing 자동 제외)
+      if (!/<article[^>]*data-skel-type="venue"/.test(h)) continue;
       const t = articleText(h);
       if (t.length > 200) arts.push({ u: u.replace(BASE, ''), sh: shingles(t) });
     }
