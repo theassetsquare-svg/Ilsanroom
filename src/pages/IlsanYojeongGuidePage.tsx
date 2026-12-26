@@ -28,21 +28,45 @@ const TOC: { id: string; label: string }[] = [
   { id: 'course', label: '상차림과 국악' },
   { id: 'rooms', label: '룸 구성' },
   { id: 'booking', label: '예약·확인' },
+  { id: 'order', label: '자리 순서' },
+  { id: 'price', label: '가격 물어보기' },
   { id: 'faq', label: '자주 묻는 질문' },
+];
+
+// [일산요정 · 2026-12-27] 구글 자동완성(「일산명월관 가격」 · 「일산요정 명월관 후기」 · 「요정집 시스템」)에 답이 없던 것만 보탬 — 금액 숫자는 업소 확인 자료가 없어 적지 않는다 · scripts/prerender-seo.mjs 와 같은 글
+const ORDER = [
+  '인원에 맞춰 예약한 방에 앉는다. 여섯 명까지는 좌식 방, 열 명까지는 한실, 스무 명부터는 대연회장이다.',
+  '계절 15첩 상을 받는다. 겨울이면 굴떡국이 오른다.',
+  '먹는 동안 거문고와 해금 합주가 함께한다.',
+  '마지막에 차 한 잔을 마시고 일어선다.',
+];
+const PRICE_ASKS = [
+  '상차림 값이 한 사람 기준인지, 한 상 기준인지',
+  '술과 국악 연주가 그 값에 들어 있는지',
+  '방에 따라 값이 달라지는지, 최소 인원이 있는지',
+  '예약금이 있는지, 취소하면 언제까지 돌려받는지',
 ];
 
 const FAQS = [
   {
     q: '일산요정은 어떤 곳인가요?',
-    a: '요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간에서 유래한 업태입니다. 여러 첩의 한정식 코스와 국악 연주가 곁들여집니다. 일산명월관요정은 일산동구 장항동에 있는 요정입니다.',
+    a: '요정은 전통 한정식 정찬을 격식 있게 대접하는 접객 공간에서 유래한 업태로, 여러 첩의 한정식 코스와 국악 연주가 곁들여집니다. 일산명월관요정은 일산동구 장항동에 있는 요정입니다.',
   },
   {
     q: '일산명월관요정은 어디에 있고 어떻게 가나요?',
-    a: `${CONFIRMED.address}에 있습니다. ${CONFIRMED.nearestStation}이 가장 가깝고, ${CONFIRMED.parking}합니다.`,
+    a: `${CONFIRMED.address}에 있으며, ${CONFIRMED.nearestStation}이 가장 가깝고 ${CONFIRMED.parking}합니다.`,
   },
   {
     q: '예약과 문의는 어떻게 하나요?',
-    a: `예약·문의는 일산명월관요정 쪽에 적힌 연락처로 하면 됩니다. 영업시간은 ${CONFIRMED.hours}입니다. 프라이빗 룸은 6인·10인·20인 이상으로 구성됩니다.`,
+    a: `일산명월관요정 쪽에 적힌 연락처로 예약·문의하면 됩니다. 영업은 ${CONFIRMED.hours}입니다.`,
+  },
+  {
+    q: '일산명월관 가격은 얼마인가요?',
+    a: '업소가 확인해 준 가격이 없어 금액은 적지 않았습니다. 상차림 값이 한 사람 기준인지, 술과 연주가 들어 있는지, 예약금이 있는지를 전화로 물어보세요.',
+  },
+  {
+    q: '후기를 볼 때 무엇을 먼저 보면 되나요?',
+    a: '쓴 날짜와 인원부터 보세요. 상이 계절마다 바뀌고 방도 인원에 따라 달라서, 여름에 여섯 명이 다녀온 후기는 겨울 연회와 많이 다릅니다.',
   },
 ];
 
@@ -99,7 +123,8 @@ export default function IlsanYojeongGuidePage() {
           <section id="location" className="scroll-mt-20">
             <h2 className="mb-3 text-lg font-bold text-neon-text">위치와 교통 — 마두역이 가장 가깝다</h2>
             <p className="text-[15px] leading-[1.8] text-neon-text-muted">
-              일산명월관요정은 {CONFIRMED.nearestStation}이 가장 가깝다. 주소는 {CONFIRMED.address}이다.
+              일산명월관요정은 {CONFIRMED.nearestStation}이 가장 가깝다. 2번 출구로 나와 우신프라자를 찾으면 된다.
+              주소는 {CONFIRMED.address}이고, 내비게이션에는 새 주소 장백로 184를 넣으면 된다.
               자가용은 {CONFIRMED.parking}하다.
             </p>
             <RouteMapGraphic />
@@ -136,6 +161,32 @@ export default function IlsanYojeongGuidePage() {
               <li>· 영업시간: {CONFIRMED.hours}</li>
               <li>· 주차: {CONFIRMED.parking}</li>
               <li>· 복장: 전통 정찬 자리인 만큼 단정한 차림이 무난하다</li>
+            </ul>
+          </section>
+
+          {/* 자리 순서 */}
+          <section id="order" className="scroll-mt-20">
+            <h2 className="mb-3 text-lg font-bold text-neon-text">요정에서는 어떤 순서로 자리가 이어지나</h2>
+            <p className="text-[15px] leading-[1.8] text-neon-text-muted">
+              자리는 네 순서로 이어진다. 새벽 2시에 문을 닫으니, 도착 시간은 상과 연주를 다 누릴 만큼 넉넉히 잡자.
+            </p>
+            <ol className="mt-2 list-decimal space-y-2 pl-5 text-[15px] leading-[1.8] text-neon-text-muted">
+              {ORDER.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 가격 — 금액 숫자 0(업소 확인 자료 없음) · 물어볼 것만 */}
+          <section id="price" className="scroll-mt-20">
+            <h2 className="mb-3 text-lg font-bold text-neon-text">가격이 궁금하면 — 전화로 물어볼 네 가지</h2>
+            <p className="text-[15px] leading-[1.8] text-neon-text-muted">
+              업소가 확인해 준 가격표가 없어서 놀쿨에는 금액을 적지 않았다. 인터넷에 올라온 금액은 언제 어떤 상을 기준으로 적은 것인지 알기 어려우니, 전화할 때 아래 네 가지를 물어보는 편이 정확하다.
+            </p>
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-neon-text-muted">
+              {PRICE_ASKS.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
             </ul>
           </section>
 
