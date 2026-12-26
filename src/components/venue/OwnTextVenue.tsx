@@ -45,7 +45,7 @@ export default function OwnTextVenue({ venue, own, categoryLabel, categoryPath, 
 
         {venue.address && (
           <p className="mt-4 text-[15px] text-neon-text" style={{ lineHeight: 1.7 }}>
-            <strong>{closed ? '예전 위치' : '주소'}</strong> {venue.address}
+            <strong>{own.closed === 'closed' ? '예전 위치' : own.closed ? '알려진 주소' : '주소'}</strong> {venue.address}
             {!closed && venue.nearbyStation ? ` · 가까운 역 ${venue.nearbyStation.replace(/역$/, '')}역` : ''}
           </p>
         )}
