@@ -11,18 +11,6 @@ const regionNames: Record<string, string> = {
   gangnam: '강남', ilsan: '일산', cheongdam: '청담', jongno: '종로',
   busan: '부산', daegu: '대구', daejeon: '대전', suwon: '수원', gwangju: '광주', jeju: '제주', yeouido: '여의도',
 };
-
-const defaultFaqs = (name: string) => [
-  { question: `요정 문화가 처음인데 ${name}은 어떻게 이용하나요?`, answer: `요정은 프라이빗 룸에서 코스 요리와 함께 가무를 즐기는 고급 접대 문화 공간입니다. 입장 후 담당 도우미가 배정되어 식사 진행·술 서빙·대화를 도와주며, 처음이라도 자연스럽게 분위기에 녹아들 수 있습니다.` },
-  { question: `코스 요리 메뉴는 어떻게 구성되나요?`, answer: `전채·구절판·생선회·갈비찜·전골·후식 등 10~15가지 이상의 정찬 코스가 줄줄이 나옵니다. 계절별로 식재료가 달라지며, 인원과 예산에 따라 코스 등급을 골라 잡으면 된다.` },
-  { question: `가야금·대금 같은 공연은 언제 하나요?`, answer: `식사 시작 후 30분~1시간 사이에 악사가 룸을 방문하여 10~20분간 연주합니다. 가야금·해금·대금 등 악기 구성은 업소마다 다르며, 요청곡 연주가 가능한 곳도 있습니다.` },
-  { question: `접대나 비즈니스 모임 예약은 어떻게 하나요?`, answer: `최소 2~3일 전에 전화로 인원·일시·목적·예산을 알려주면 맞춤 코스와 룸을 배정받을 수 있습니다. VIP 접대 시에는 1주일 전 예약이 안정적이며, 경험 많은 담당자가 진행을 도와줍니다.` },
-  { question: `복장 규정과 전반적인 분위기는 어떤가요?`, answer: `남성은 정장 또는 셔츠에 슬랙스, 여성은 단정한 원피스나 한복이 어울리는 격식 있는 공간입니다. 조용하고 격식 있는 분위기가 특징이며, 큰 소리나 과한 행동은 자제하는 것이 매너입니다.` },
-  { question: `최소 이용 금액이 정해져 있나요?`, answer: `코스 요리와 주류가 포함된 세트 금액이 기본이며, 인원수에 따라 총액이 결정됩니다. 정찰제를 운영하는 곳이 많아 사전에 총 비용을 명확히 안내받을 수 있습니다.` },
-  { question: `외국인 손님 응대가 가능한가요?`, answer: `영어 기본 응대가 가능한 곳이 있으며, 사전에 외국인 동행 사실을 알려주면 영어 메뉴판이나 통역 지원을 준비해 주는 곳도 있습니다. 한국 고유의 접대 문화를 체험하려는 외국인 방문객이 점차 늘고 있습니다.` },
-  { question: `단체 행사는 몇 명까지 수용 가능한가요?`, answer: `소규모 룸(4~8인)부터 대연회장(30~50인)까지 크고 작은 룸이 골고루 갖춰진 곳이 많습니다. 비즈니스 접대·거래처 만찬·기업 연회 모두 수용 가능하며, 대규모 행사는 1~2주 전 예약이 필수입니다.` },
-];
-
 /* ★ 일산명월관요정 전용 FAQ 8개 — 가게이름 Q에 2회만
  *   [일산76-1 · 2026-11-13] 답의 사실은 src/data/ilsanmyeongwolgwan-confirmed.json(2026-07-30 업소 확인)만
  *   옛 답의 장항로·30개 방·1인실·전용 주차장·가야금·도보 10분은 확인 자료와 어긋나 고쳤고, 근거가 없는 외국어 응대·복장 권장·추천 시간대·정찰제 묻고 답하기는 뺐다 */
@@ -92,7 +80,7 @@ export default function YojeongDetailPage() {
       regionKo={regionKo}
       regionPath={`/yojeong/${region}`}
       detailPath={`/yojeong/${region}/${slug}/`}
-      faqs={isMyeongwolgwan ? myeongwolgwanFaqs : defaultFaqs(venue.nameKo)}
+      faqs={isMyeongwolgwan ? myeongwolgwanFaqs : []}
       related={related}
       relatedHrefFn={(v) => `/yojeong/${v.region}/${v.slug}/`}
       extraContent={isMyeongwolgwan ? <MyeongwolgwanExtraContent /> : undefined}

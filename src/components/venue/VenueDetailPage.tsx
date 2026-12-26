@@ -41,7 +41,8 @@ interface VenueDetailPageProps {
   regionKo: string;
   regionPath: string;
   detailPath: string;
-  faqs: FAQ[];
+  /** 그 가게만의 문답(확인된 사실) — 없으면 비운다. 업종마다 돌려 쓰던 질문 여덟 개는 뺐다(2026-12-27 · 확인 안 된 답) */
+  faqs?: FAQ[];
   related: Venue[];
   relatedHrefFn: (v: Venue) => string;
   extraContent?: React.ReactNode;
@@ -56,7 +57,7 @@ export default function VenueDetailPage({
   regionKo,
   regionPath,
   detailPath,
-  faqs,
+  faqs = [],
   related,
   relatedHrefFn,
   extraContent,

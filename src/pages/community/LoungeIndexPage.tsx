@@ -4,7 +4,6 @@ import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { LOUNGE_DEFS } from '@/lib/lounge-api';
 import { createClient } from '@/lib/supabase';
-import UserLevelCard from '@/components/community/UserLevelCard';
 import { SHOW_TODAY_POSTS_MIN, SHOW_BOARD_COUNT_MIN, showCount } from '@/lib/activity-thresholds';
 
 export default function LoungeIndexPage() {
@@ -87,15 +86,12 @@ export default function LoungeIndexPage() {
 
           {/* 사이드바 */}
           <div className="w-full lg:w-72 space-y-4">
-            <UserLevelCard />
-
             <div className="rounded-xl border border-neon-border bg-neon-surface/50 p-4">
               <h3 className="text-sm font-bold text-neon-text mb-2">라운지 이용 안내</h3>
               <ul className="space-y-1 text-xs text-neon-text-muted">
                 <li>· 같은 업종에 관심 있는 사람들의 자유 게시판</li>
                 <li>· 후기, 질문, 정보 공유 뭐든 OK</li>
-                <li>· 글 작성 시 포인트 적립 (8P)</li>
-                <li>· 댓글 작성 시 포인트 적립 (5P)</li>
+                <li>· 30자 넘는 글 1개 = 놀쿨왕 점수 10점, 5자 넘는 댓글 1개 = 1점</li>
               </ul>
             </div>
 

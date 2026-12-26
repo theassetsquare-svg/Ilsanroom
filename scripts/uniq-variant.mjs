@@ -1,4 +1,5 @@
 import { STORY_ORDER_PATHS, storyKey } from './data/keyword-guides.mjs';
+import { POLICY_PATHS } from '../src/data/policy-pages.mjs'; // 약관은 제1조부터 차례대로 — 섞지 않는다
 /**
  * [플랫폼 트랙 P · 설계도 14장] 페이지 고유 레이아웃 변형 엔진 — prerender-seo.mjs 가 쓴다.
  *   - 글(문장·숫자·제목·URL)은 한 글자도 바꾸지 않는다. 마크업(섹션 순서·요소 형태·클래스 토큰·페이지별 CSS)만 바꾼다.
@@ -146,7 +147,7 @@ export function transformSsr(ssrBody, routePath) {
   const walk = (n) => { if (n.text !== undefined) return; if (n.tag === 'article' || n.tag === 'main') containers.push(n); n.children.forEach(walk); };
   walk(root);
   if (!containers.length) containers.push(root);
-  const keepOrder = STORY_ORDER_PATHS.has(storyKey(routePath));
+  const keepOrder = STORY_ORDER_PATHS.has(storyKey(routePath)) || POLICY_PATHS.includes(storyKey(routePath));
   for (const c of containers) reorder(c, seed, keepOrder);
   reshape(root, seed, []);
   tokenize(root, pageId(routePath), { n: 0 }, 0);

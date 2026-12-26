@@ -4,6 +4,9 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { captureLead, isValidEmail } from '@/lib/growth-engine';
 import { getPopularVenues } from '@/data/venues';
 import ManagerBadge from '@/components/venue/ManagerBadge';
+import { venuePath } from '@/lib/venue-path'; // 가게 쪽 주소 한 자리 — 전에는 나이트 주소에 지역이 끼어 없는 쪽으로 갔다
+
+const CAT_KO: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
 
 interface QuizAnswer {
   companion: string;
@@ -142,13 +145,13 @@ export default function LeadQuizPage() {
           {result.venues.map((v) => (
             <a
               key={v.slug}
-              href={`/${v.category === 'club' ? 'clubs' : v.category === 'night' ? 'nights' : v.category === 'lounge' ? 'lounges' : v.category === 'room' ? 'rooms' : v.category}/${v.region ? v.region + '/' : ''}${v.slug}`}
+              href={venuePath(v.category, v.slug, v.region)}
               className="block rounded-xl border border-neon-border bg-neon-surface p-4 transition hover:border-neon-primary/40"
             >
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-bold"><ManagerBadge slug={v.slug} />{v.nameKo || v.name}</h3>
-                  <p className="text-sm text-neon-muted">{v.regionKo} · {v.category}</p>
+                  <p className="text-sm text-neon-muted">{v.regionKo} · {CAT_KO[v.category] || v.category}</p>
                 </div>
                 <span className="text-neon-primary">→</span>
               </div>

@@ -11,10 +11,10 @@ import { trackEvent } from '@/lib/visitor-tracker';
 import { PageLiveCounter } from '@/components/ui/LiveStats';
 import { ReadFinishCount } from '@/components/engagement/ReadingEngagement';
 import { cardSrc } from '@/lib/venue-file-ver';
-import { isListed, sortVenues } from '@/lib/venue-order';
-import { popularity } from '@/lib/popularity';
+import { searchVenues, suggestQueries, findGuide, type SearchCategory } from '@/lib/venue-search'; // 찾는 법은 이 한 자리(돋보기 창 · 홈 검색칸과 같다)
 import { VENUES_TOTAL_OPEN, VENUES_BY_CATEGORY } from '@/data/venues-counts';
 import ManagerBadge from '@/components/venue/ManagerBadge';
+import GuideLink from '@/components/search/GuideLink';
 
 /* ── 카테고리 설정 ── */
 const catLabel: Record<string, string> = { club: '클럽', night: '나이트', lounge: '라운지', room: '룸', yojeong: '요정', hoppa: '호빠' };
@@ -35,15 +35,6 @@ const CATEGORIES = [
   { key: 'hoppa', label: '호빠' },
 ];
 
-const CATEGORY_KEYWORDS: Record<string, string> = {
-  '클럽': 'club', '클럽스': 'club', '나이트': 'night', '나이트클럽': 'night',
-  '라운지': 'lounge', '바': 'lounge', '룸': 'room',
-  '요정': 'yojeong', '한정식': 'yojeong', '호빠': 'hoppa', '호스트바': 'hoppa',
-  '고구려': 'night',
-};
-
-const REGION_SET = new Set(allVenues.map(v => v.regionKo));
-
 function getCategoryPath(venue: Venue): string {
   const pathMap: Record<string, string> = {
     club: '/clubs', night: '/nights', lounge: '/lounges',
@@ -56,177 +47,11 @@ function getCategoryPath(venue: Venue): string {
   return `${base}/${venue.slug}`;
 }
 
-function normalize(text: string): string {
-  return text.toLowerCase().replace(/\s+/g, '').replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣]/g, '');
-}
-
-function smartSearch(query: string, categoryFilter: string): { results: Venue[]; total: number } {
-  const q = query.trim();
-  if (!q && categoryFilter === 'all') {
-    // [놀쿨12-2 · 13:18-2] 검색어 없을 때 = 목록과 같은 추천 순서(광고 → 인기 → 가나다)
-    const sorted = sortVenues(allVenues.filter((v) => isListed(v)), 'rec', popularity.venues);
-    return { results: sorted, total: sorted.length };
-  }
-
-  const qNorm = normalize(q);
-  let detectedCategory = categoryFilter !== 'all' ? categoryFilter : '';
-  let regionTokens: string[] = [];
-  let remainingTokens: string[] = [];
-
-  let residual = qNorm;
-  for (const [keyword, catCode] of Object.entries(CATEGORY_KEYWORDS).sort((a, b) => b[0].length - a[0].length)) {
-    const kNorm = normalize(keyword);
-    if (residual.includes(kNorm)) {
-      if (!detectedCategory) detectedCategory = catCode;
-      residual = residual.replace(kNorm, '');
-    }
-  }
-
-  if (residual) {
-    for (const region of REGION_SET) {
-      const rNorm = normalize(region);
-      if (residual.includes(rNorm) || rNorm.includes(residual)) {
-        regionTokens.push(rNorm);
-      }
-    }
-    if (residual.length > 0) remainingTokens.push(residual);
-  }
-
-  const openVenues = allVenues.filter(v => v.status !== 'closed_or_unclear');
-
-  const scored = openVenues.map(v => {
-    let score = 0;
-    const nameKo = normalize(v.nameKo || '');
-    const nameEn = normalize(v.name || '');
-    const rKo = normalize(v.regionKo || '');
-    const allText = [nameKo, nameEn, rKo, ...((v.tags || []).map(normalize)), ...((v.features || []).map(normalize))].join(' ');
-
-    if (nameKo === qNorm) score += 1000;
-    else if (nameKo.startsWith(qNorm)) score += 600;
-    else if (nameKo.includes(qNorm)) score += 300;
-    if (nameEn.includes(qNorm)) score += 200;
-
-    if (v.tags?.some(t => normalize(t) === qNorm)) score += 500;
-    if (v.tags?.some(t => normalize(t).includes(qNorm))) score += 150;
-
-    if (detectedCategory && v.category === detectedCategory) score += 200;
-
-    if (regionTokens.length > 0) {
-      if (regionTokens.some(rt => rKo === rt)) score += 300;
-      else if (regionTokens.some(rt => rKo.includes(rt) || rt.includes(rKo))) score += 150;
-    }
-
-    for (const token of remainingTokens) {
-      if (token.length < 1) continue;
-      if (nameKo.includes(token)) score += 200;
-      if (rKo.includes(token)) score += 150;
-      if (allText.includes(token)) score += 50;
-    }
-
-    if (allText.includes(qNorm)) score += 30;
-
-    if (qNorm.length >= 2) {
-      for (let len = Math.min(qNorm.length, nameKo.length); len >= 2; len--) {
-        for (let i = 0; i <= qNorm.length - len; i++) {
-          const sub = qNorm.substring(i, i + len);
-          if (nameKo.includes(sub)) {
-            score += len * 20;
-            break;
-          }
-        }
-        if (score > 0) break;
-      }
-    }
-
-    // [놀쿨12-2 · E4] 옛 PREMIUM 가산점(+30)을 뺐다 — 검색어와 상관없는 가게가 「검색 결과」로 나오던 뿌리(없는 이름을 쳐도 3곳)
-
-    return { venue: v, score };
-  });
-
-  let filtered = scored;
-  if (categoryFilter !== 'all') {
-    filtered = filtered.filter(s => s.venue.category === categoryFilter);
-  }
-
-  filtered = filtered.filter(s => s.score > 0).sort((a, b) => b.score - a.score);
-
-  // [놀쿨 · 대표님 2026-12-13 01:00 「일산명월관검색을 하면 일산명월관페이지만 나와야 … 검색하는 키워드페이지만 나오게」]
-  // 가게 이름을 친 검색(이름이 검색어를 품거나, 검색어가 이름을 품음)은 그 가게만 보여 준다.
-  // 지역 이름 · 업종 이름만 친 검색(「일산」 「나이트」)은 그대로 — 그 지역 · 업종 가게를 다 보여 준다.
-  const isRegionOnly = [...REGION_SET].some(r => normalize(r) === qNorm);
-  const isCategoryOnly = Object.keys(CATEGORY_KEYWORDS).some(k => normalize(k) === qNorm);
-  if (qNorm.length >= 2 && !isRegionOnly && !isCategoryOnly) {
-    const named = filtered.filter(({ venue: v }) => {
-      const nameKo = normalize(v.nameKo || '');
-      const nameEn = normalize(v.name || '');
-      return nameKo.includes(qNorm) || (nameKo.length >= 3 && qNorm.includes(nameKo)) || (nameEn.length >= 3 && nameEn === qNorm);
-    });
-    if (named.length > 0) filtered = named;
-  }
-
-  return { results: filtered.map(s => s.venue), total: filtered.length };
-}
-
-function getSuggestions(query: string): string[] {
-  if (!query.trim() || query.length < 1) return [];
-  const q = normalize(query);
-  const seen = new Set<string>();
-  const suggestions: string[] = [];
-
-  for (const v of allVenues) {
-    if (suggestions.length >= 8) break;
-    const nk = normalize(v.nameKo);
-    if (nk.includes(q) || q.split('').every(c => nk.includes(c))) {
-      if (!seen.has(v.nameKo)) {
-        seen.add(v.nameKo);
-        suggestions.push(v.nameKo);
-      }
-    }
-  }
-
-  for (const region of REGION_SET) {
-    if (suggestions.length >= 8) break;
-    const rn = normalize(region);
-    if (rn.includes(q) || q.includes(rn)) {
-      for (const [label] of Object.entries(catLabel)) {
-        const combo = `${region}${catLabel[label]}`;
-        if (!seen.has(combo)) {
-          seen.add(combo);
-          suggestions.push(combo);
-          if (suggestions.length >= 8) break;
-        }
-      }
-    }
-  }
-
-  for (const v of allVenues) {
-    if (suggestions.length >= 8) break;
-    for (const tag of v.tags || []) {
-      if (suggestions.length >= 8) break;
-      if (normalize(tag).includes(q) && !seen.has(tag)) {
-        seen.add(tag);
-        suggestions.push(tag);
-      }
-    }
-  }
-
-  return suggestions.slice(0, 8);
-}
-
 /* ── 추천 검색어 (고정 목록 · 검색 기록에서 뽑은 순위가 아니다) ── */
-const TRENDING = ['강남클럽', '일산룸', '홍대나이트', '해운대클럽', '강남라운지', '부산호빠', '이태원', '압구정'];
+const TRENDING = ['강남호빠', '부산호빠', '해운대호빠', '노원룸', '이태원클럽', '홍대클럽', '의정부호빠', '일산룸'];
 
-/* ── 검색박스 placeholder 회전 — 막막함 → 영감 ── */
-const PLACEHOLDER_HINTS = [
-  '오늘 강남 갈만한 곳',
-  '혼자 가도 되는 라운지',
-  '주말 사람 많은 클럽',
-  '일산 양주 라인업 좋은 룸',
-  '홍대 새벽까지 영업하는 곳',
-  '분위기 좋은 압구정 라운지',
-  '부산 해운대 핫스팟',
-  '강남 단골 많은 곳',
-];
+/* ── 검색칸 보기 — 실제로 결과가 나오는 말만 ── */
+const PLACEHOLDER_HINTS = ['강남 클럽', '일산 룸', '해운대 호빠', '압구정 라운지', '수원 나이트', '홍대 클럽', '연산동', '야당역'];
 
 export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -245,8 +70,10 @@ export default function SearchPage() {
       : '지역·업종·이름·분위기 아무거나 입력하면 ' + VENUES_TOTAL_OPEN + '곳 중 딱 맞는 곳. 자동완성·오타 보정·인기 검색어 추천까지 통합 검색 엔진.'
   );
 
-  const { results, total } = useMemo(() => smartSearch(queryParam, categoryParam), [queryParam, categoryParam]);
-  const suggestions = useMemo(() => getSuggestions(inputValue), [inputValue]);
+  const results = useMemo(() => searchVenues(queryParam, categoryParam as SearchCategory), [queryParam, categoryParam]);
+  const total = results.length;
+  const guide = useMemo(() => findGuide(queryParam), [queryParam]);
+  const suggestions = useMemo(() => suggestQueries(inputValue), [inputValue]);
 
   /* 실제 검색(URL 확정 쿼리)을 GA4로 전달 — 무엇을 찾는지/무엇이 없어서 못 찾는지 수집.
    * search_no_result = 사용자가 원하는데 사이트에 없는 페이지 = 만들어야 할 1순위 신호. */
@@ -429,6 +256,8 @@ export default function SearchPage() {
           </div>
         )}
 
+        <GuideLink guide={guide} className="mb-4" />
+
         {/* ── 검색 결과 그리드 ── */}
         {results.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -460,8 +289,8 @@ export default function SearchPage() {
             <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
               <Search className="h-8 w-8 text-gray-300" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">"{queryParam}" 결과가 없네</h3>
-            <p className="mt-1 text-sm text-gray-500">못 찾으면 큐레이션부터 둘러봐 — 4가지 추천</p>
+            <h3 className="text-lg font-bold text-gray-900">{guide ? '등록된 가게는 아직 없어요' : `"${queryParam}"에 맞는 가게가 없어요`}</h3>
+            <p className="mt-1 text-base text-gray-600">{guide ? '위 안내 글을 먼저 읽어 보세요.' : '가게 이름이나 지역, 업종으로 다시 찾아 보세요. 예: 강남 클럽'}</p>
             <div className="mt-6 grid grid-cols-2 gap-2 max-w-md mx-auto">
               <Link to="/ranking" className="flex items-center justify-center gap-2 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 px-3 py-3 text-sm font-bold text-[#111] active:scale-95">
                 🏆 인기 랭킹

@@ -66,6 +66,13 @@ function normPath(p: string) {
   return p === '/' ? '/' : p.replace(/\/+$/, '') + '/';
 }
 
+// 화면(React)이 같은 글을 직접 그리는 쪽 — 약관 · 방침 · 도움말 · 규칙 · 짧은 안내(src/data/policy-pages.mjs POLICY_PATHS 와 같아야 한다 · scripts/policy-text-gate.mjs 가 본다).
+// 같은 글이 두 번 보이지 않게 끌어안은 글에서 본문만 뺀다(현재 위치 · 「다음에 볼 곳」은 남긴다).
+const OWN_TEXT = new Set(['/terms/', '/venue-terms/', '/privacy/', '/help/', '/community/guidelines/', '/disclaimer/', '/legal/', '/launch/', '/referral/', '/case-studies/', '/testimonials/']);
+function dropOwnText(host: HTMLElement, key: string) {
+  if (OWN_TEXT.has(key)) host.querySelectorAll('[data-skel="answer"],[data-skel="body"],[data-skel="faq"],[data-skel="summary"]').forEach((n) => n.remove());
+}
+
 export default function SsrArticle() {
   const ref = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -84,6 +91,7 @@ export default function SsrArticle() {
       host.replaceChildren();
       if (crumb) host.appendChild(crumb);
       if (art) host.appendChild(art);
+      dropOwnText(host, normPath(pathname));
       cache.set(normPath(pathname), host.innerHTML);
       ssr.remove();
       markSaved(host);
@@ -105,8 +113,9 @@ export default function SsrArticle() {
         const m = html.match(/<article id="nc-article"[\s\S]*?<\/article>(?=\s*<\/main>)/);
         const c = html.match(/<nav aria-label="현재 위치" class="ssr-breadcrumb">[\s\S]*?<\/nav>/);
         const out = (c ? c[0] : '') + (m ? m[0] : '');
-        cache.set(key, out);
         host.innerHTML = out;
+        dropOwnText(host, key);
+        cache.set(key, host.innerHTML);
         markSaved(host);
         // 제목·설명 = 프리렌더 값(창고가 만든 고유 제목) — React 의 옛 틀 제목이 덮어쓰지 않게 뒤에서 한 번 더 맞춘다
         applyPrerenderMeta(html, key);

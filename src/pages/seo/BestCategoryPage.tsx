@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import NcH1 from '@/components/seo/NcH1';
+import { josa } from '@/lib/text-format';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -73,7 +74,7 @@ export default function BestCategoryPage() {
           <p className="text-sm font-bold text-gray-900">순위 준비 중 · 데이터 쌓이는 중</p>
           <p className="mt-0.5 text-xs text-gray-500">
             {smallSample
-              ? `${catKo}는 등록 업소가 적어 순위 대신 최신 등록순으로 보여드려요.`
+              ? `${josa(catKo, '은/는')} 실린 가게가 적어 순위 대신 나중에 실은 차례로 보여 드려요.`
               : '28일 조회 표본이 모이면 실측 순위가 열립니다. 지금은 최신 등록순입니다.'}
           </p>
         </div>
