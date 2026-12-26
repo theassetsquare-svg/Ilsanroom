@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import NcH1 from '@/components/seo/NcH1';
 import { useParams } from 'react-router-dom';
 import { Link } from '../../components/ui/SafeLink';
@@ -32,6 +33,8 @@ const BEST_BODY: Record<string, { lead: string; paras: string[]; sub: string }> 
   },
 };
 
+const STEP = 10; // 한 번에 보이는 가게 수 — 60곳을 한꺼번에 늘어놓으면 휴대폰에서 끝까지 못 읽는다(GA4 끝까지 읽기 0% · 2026-12-26)
+
 function getHref(v: { category: string; region: string; slug: string }) {
   const base = catPathMap[v.category] || v.category;
   return ['club', 'room', 'yojeong'].includes(v.category) ? `/${base}/${v.region}/${v.slug}/` : `/${base}/${v.slug}/`;
@@ -55,6 +58,9 @@ export default function BestCategoryPage() {
   const { ranked, recent } = splitByPopularity(filtered);
   const smallSample = filtered.length <= 3;
   const showRanks = !smallSample && ranked.length > 0;
+  const [shown, setShown] = useState({ cat: catKey, n: STEP });
+  const n = shown.cat === catKey ? shown.n : STEP;
+  const list = showRanks ? [...ranked, ...recent] : [...filtered].reverse();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
@@ -72,40 +78,35 @@ export default function BestCategoryPage() {
         </div>
       )}
       <div className="space-y-4">
-        {(showRanks ? ranked : [...filtered].reverse()).map((v, i) => (
+        {list.slice(0, n).map((v, i) => (
           <Link key={v.id} to={getHref(v)} className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
-            {showRanks && (
+            {showRanks && i < ranked.length && (
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-sm font-bold text-white">{i + 1}</span>
             )}
             <div>
-              <h2 className="font-semibold">{v.nameKo}</h2>
-              <p className="mt-1 text-sm text-[#444] line-clamp-2">{v.regionKo} {catKo} · {v.shortDescription}</p>
+              <h2 className="break-keep text-lg font-semibold">{v.nameKo}</h2>
+              <p className="mt-1 text-base leading-[1.7] text-[#444] line-clamp-2">{v.regionKo} {catKo} · {v.shortDescription}</p>
+              {showRanks && i >= ranked.length && <p className="mt-1 text-sm text-gray-600">조회 기록이 모이는 중이라 순위는 아직 없어요</p>}
             </div>
           </Link>
         ))}
       </div>
-      {showRanks && recent.length > 0 && (
-        <div className="mt-8">
-          <p className="mb-3 text-xs font-bold text-gray-400">최신 등록순 — 조회 데이터가 쌓이는 중이라 순위 없이 보여드려요</p>
-          <div className="space-y-4">
-            {recent.map((v) => (
-              <Link key={v.id} to={getHref(v)} className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md">
-                <div>
-                  <h2 className="font-semibold">{v.nameKo}</h2>
-                  <p className="mt-1 text-sm text-[#444] line-clamp-2">{v.regionKo} {catKo} · {v.shortDescription}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+      {n < list.length && (
+        <button
+          type="button"
+          onClick={() => setShown({ cat: catKey, n: n + STEP })}
+          className="mt-5 min-h-[48px] w-full rounded-xl bg-purple-700 px-5 py-3 text-base font-bold text-white hover:bg-purple-800"
+        >
+          다음 {Math.min(STEP, list.length - n)}곳 더 보기 ({n} / {list.length})
+        </button>
       )}
 
       {BEST_BODY[catKey] && (
         <section className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-6 space-y-3">
           <h2 className="text-base font-bold text-gray-900">{BEST_BODY[catKey].sub}</h2>
-          <p className="text-sm leading-relaxed text-gray-700">{BEST_BODY[catKey].lead}</p>
+          <p className="text-base leading-[1.7] text-gray-700">{BEST_BODY[catKey].lead}</p>
           {BEST_BODY[catKey].paras.map((p, i) => (
-            <p key={i} className="text-sm leading-relaxed text-gray-700">{p}</p>
+            <p key={i} className="text-base leading-[1.7] text-gray-700">{p}</p>
           ))}
         </section>
       )}
