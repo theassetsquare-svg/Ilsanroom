@@ -41,6 +41,8 @@ import { checkSkeleton } from './skeleton/index.mjs';
 import { PAGE_CARD, pageKey, pageCardOf, ogVer, ogOwnVer, OG_OWN_PAGE_VER, OG_FILE_VER, MAGAZINE_OG } from '../src/lib/venue-file-ver.mjs'; // [놀쿨44-1] 쪽 카드 표 · 가게 카드 판 — 프리렌더와 같은 한 자리
 import { HOME_AD_CARDS, venuePath } from '../src/lib/home-ad-cards.mjs'; // [놀쿨86-1 · 대표님 11-22 18:26] 홈 광고주 진열장 — 화면 · 프리렌더와 같은 한 자리
 import { isAdVenue, isListed } from '../src/lib/venue-order.mjs';
+const CLOSED_SLUGS = new Set(Object.entries((() => { try { return JSON.parse(fs.readFileSync('src/data/venue-own-text.json', 'utf8')); } catch { return {}; } })())
+  .filter(([, v]) => v.closed).map(([slug]) => slug));
 
 const DIST = process.argv.find((a) => a.startsWith('--dist='))?.slice(7) || 'dist';
 const OUT = process.argv.find((a) => a.startsWith('--out='))?.slice(6) || '';
@@ -518,7 +520,9 @@ export function gatePage(html, ctx = {}) {
   if (rawLd.some((x) => { try { JSON.parse(x); return false; } catch { return true; } })) block.push('J1 JSON-LD 파싱 오류');
   const ldTypes = lds.filter(Boolean).map((x) => String(x['@type']));
   const need = { venue: [/NightClub|BarOrPub|EntertainmentBusiness|Restaurant|LocalBusiness/, /BreadcrumbList/], list: [/CollectionPage|ItemList/, /BreadcrumbList/], hub: [/CollectionPage|ItemList/, /BreadcrumbList/], magazine: [/Article/, /BreadcrumbList/], community: [/CollectionPage|WebPage/, /BreadcrumbList/], guide: [route === '/' ? /WebSite/ : /WebPage|CollectionPage|FAQPage|Restaurant/, route === '/' ? /Organization/ : /BreadcrumbList/] };
-  for (const re of (need[type] || [])) if (!ldTypes.some((t) => re.test(t))) block.push(`J2 마크업 없음 ${re.source.slice(0, 30)}`);
+  // 문 닫은 곳(venue-own-text.json 의 closed)은 영업 중인 가게라고 알리면 안 되므로 가게 마크업을 요구하지 않는다
+  const closedShop = type === 'venue' && CLOSED_SLUGS.has(String(route).replace(/\/+$/, '').split('/').pop());
+  for (const re of (need[type] || [])) if (!(closedShop && re.source.includes('LocalBusiness')) && !ldTypes.some((t) => re.test(t))) block.push(`J2 마크업 없음 ${re.source.slice(0, 30)}`);
   const pageText = strip(html);
   for (const ld of lds.filter(Boolean)) {
     if (/NightClub|BarOrPub|EntertainmentBusiness|Restaurant/.test(String(ld['@type']))) {
