@@ -652,7 +652,7 @@ function writePage(routePath, meta) {
     //   쪽마다 다른 것(11-2 고유성)은 제목 자체(창고·명시 제목 · 동일 0 · 유사 0.8↑ 0)와 소제목·본문이 맡는다.
     const h1 = meta.title || '';
     const faqPairs = sk.faqPairs || (meta.jsonLdList || []).filter((j) => j && j['@type'] === 'FAQPage').flatMap((j) => (j.mainEntity || []).map((q) => ({ q: q.name, a: q.acceptedAnswer?.text || '' })));
-    meta = { ...meta, h1, ssrBody: meta.ssrBody ? applySkeleton(type, meta.ssrBody, { ...sk, route: routePath, answer: sk.answer || meta.description || '', answerCard: meta.answerCard || '', faqPairs, catLabel: catLabelMap, venueHref, popRank: POP_RANK, next: buildNext(type, sk, routePath) }) : meta.ssrBody };
+    meta = { ...meta, h1, ssrBody: meta.ssrBody ? applySkeleton(type, meta.ssrBody, { ...sk, route: routePath, answer: sk.answer || meta.description || '', answerCard: meta.answerCard || '', faqPairs, catLabel: catLabelMap, venueHref, popRank: POP_RANK, canonHref, next: buildNext(type, sk, routePath) }) : meta.ssrBody };
     // [이미지 · 대표님 2026-12-11 「모든 페이지 그 페이지에 맞는 이미지」] 쪽 그림(src/lib/page-art.mjs) — 첫 본문 묶음(data-skel="body") 바로 앞에 한 장
     // [이미지 · 대표님 13:03 「모든 페이지 4개 이상 · 서론 하나는 무조건」] 서론 1 + 본문 중간 + 끝 모음(src/lib/page-art.mjs insertPageArts)
     if (meta.ssrBody) meta = { ...meta, ssrBody: stampManagers(insertEventNote(insertPageArts(meta.ssrBody, routePath), routePath)) };

@@ -3,6 +3,7 @@ import { useRef, lazy, Suspense } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Link } from '../components/ui/SafeLink';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { useDropRepeatedBody } from '@/hooks/useDropRepeatedBody';
 import { articles as localArticles } from '@/data/magazine-articles';
 import { useArticle, useArticles } from '@/hooks/useMagazine';
 import ShareButton from '@/components/ui/ShareButton';
@@ -16,6 +17,8 @@ import { splitHtmlParagraphs, josa } from '@/lib/text-format';
 import { MAGAZINE_OG } from '@/lib/venue-file-ver';
 // [놀쿨 첫 화면 속도 · 대표님 2026-12-13 01:01] 전화 알약은 가게 장부(압축 94KB)로 번호를 맞춰 보므로, 글 첫 화면 짐에서 빼고 붙은 뒤 따로 받는다(검사 동작은 그대로)
 const StickyPhoneBar = lazy(() => import('@/components/venue/StickyPhoneBar'));
+
+const decodeText = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
 
 export default function MagazineDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,6 +36,13 @@ export default function MagazineDetailPage() {
       // [2번 창 · 2026-12-06] 광고 카드가 없는 새 글 — 글 카드(프리렌더 og:image 와 같은 PNG)
       : article?.ogCard ? `https://nolcool.com/og/${article.ogCard}.png` : undefined
   );
+
+  useDropRepeatedBody(article ? {
+    titles: [...(article.content || '').matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map((m) => decodeText(m[1])),
+    answer: article.answer,
+    excerpt: article.excerpt,
+    lead: decodeText((article.content || '').split('<h2>')[0]),
+  } : null);
 
   if (!article) {
     return (
